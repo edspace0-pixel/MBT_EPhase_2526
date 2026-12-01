@@ -1,0 +1,1540 @@
+<p class="kurz">Ziehen mehrere Kräfte gleichzeitig an einem Bauteil, kann man sie alle durch <b>eine einzige Kraft</b> ersetzen,
+  die genau dasselbe bewirkt. Diese Ersatzkraft heißt <b>Resultierende</b> \(\cR{F_R}\) — hier lernst du Schritt für Schritt, wie man sie findet.</p>
+
+<section class="sec" id="r-idee">
+  <h2>1 · Was ist die Resultierende?</h2>
+  <p>In der Technik greift an einem Bauteil fast nie nur <b>eine</b> Kraft an. Ein Kranhaken wird von mehreren Seilen gezogen,
+    ein Knotenpunkt von mehreren Stäben, ein Schiff von zwei Schleppern. Um zu verstehen, was das Bauteil <b>insgesamt</b> spürt,
+    fasst man alle Kräfte zu einer einzigen Kraft zusammen.</p>
+  <p>Die <b>Resultierende</b> \(\cR{F_R}\) ist eine gedachte <b>Ersatzkraft</b>: Sie hat <b>genau dieselbe Wirkung</b> auf den Körper
+    wie alle einzelnen Kräfte zusammen. Das Wort kommt von „resultieren“ = „sich ergeben“: Die Resultierende ist das, was sich aus allen
+    Kräften <b>ergibt</b>. Der kleine Buchstabe R unten am F (der <b>Index</b>) steht für „resultierend“. In den Bildern ist die Resultierende immer <b>blau</b>.</p>
+  <div class="figs">
+    <figure class="fig">
+<svg viewBox="-122 -104 386 152" width="432" role="img" aria-label="Kiste mit zwei Seilkräften">
+<line x1="-10" y1="0" x2="175" y2="0" class="help"/>
+<rect x="-110" y="-38" width="100" height="76" class="body"/>
+<text x="-60" y="4.5" class="ts tG" text-anchor="middle">Kiste</text>
+<line x1="-10" y1="0" x2="117" y2="0" class="aF"/>
+<text x="55" y="21" class="tx tF" text-anchor="middle">F<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> = 5 kN</tspan></text>
+<line x1="-10" y1="0" x2="27.5" y2="-65" class="aF"/>
+<text x="36" y="-71.2" class="tx tF">F<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = 3 kN</tspan></text>
+<path d="M20,0 A30,30 0 0 0 5,-26" class="arc"/>
+<text x="27.2" y="-17" class="tv tK" text-anchor="middle">60°</text>
+<circle cx="-10" cy="0" r="4" class="pin"/>
+</svg>
+<figcaption>Bild 1: Zwei Seile ziehen an einer Kiste (von oben gesehen).</figcaption></figure>
+    <figure class="fig">
+<svg viewBox="-122 -104 386 152" width="432" role="img" aria-label="Kiste mit der Resultierenden als einziger Kraft">
+<line x1="-10" y1="0" x2="175" y2="0" class="help"/>
+<rect x="-110" y="-38" width="100" height="76" class="body"/>
+<text x="-60" y="4.5" class="ts tG" text-anchor="middle">Kiste</text>
+<line x1="-10" y1="0" x2="156.2" y2="-66.4" class="aR"/>
+<text x="170.3" y="-66.3" class="tx tR">F<tspan dy="4" font-size="74%">R</tspan><tspan dy="-4"> = 7 kN</tspan></text>
+<path d="M50,0 A60,60 0 0 0 45.7,-22.3" class="arc"/>
+<text x="74.5" y="-11.8" class="tv tK" text-anchor="middle">21,79°</text>
+<circle cx="-10" cy="0" r="4" class="pin"/>
+</svg>
+<figcaption>Bild 2: Ein einziges Seil mit \(\cR{F_R} = 7\,\text{kN}\) bewirkt genau dasselbe.</figcaption></figure>
+  </div>
+  <p>In Bild 1 ziehen zwei Seile an der Kiste: \(\cF{F_1} = 5\,\text{kN}\) nach rechts und \(\cF{F_2} = 3\,\text{kN}\) schräg nach rechts oben.
+    Die Kiste rutscht dann in eine ganz bestimmte Richtung los. In Bild 2 zieht nur <b>ein</b> Seil — mit \(7\,\text{kN}\) genau in diese Richtung.
+    Für die Kiste ist das <b>kein Unterschied</b>. Darum darf man die zwei Kräfte durch die eine ersetzen.
+    Wie man auf die \(7\,\text{kN}\) und die Richtung kommt, siehst du in <a href="#/thema/resultierende/r-bsp5">Beispiel 5</a> (zeichnerisch)
+    und <a href="#/thema/resultierende/r-bsp6">Beispiel 6</a> (rechnerisch).</p>
+  <div class="box falle"><div class="lbl">⚠️ Achtung</div><p>\(5\,\text{kN} + 3\,\text{kN}\) sind hier <b>nicht</b> \(8\,\text{kN}\)! Die beiden Seile ziehen in
+    <b>verschiedene Richtungen</b>, darum arbeiten sie nur zum Teil zusammen. Nur wenn alle Kräfte in <b>dieselbe</b> Richtung zeigen,
+    darf man die Beträge einfach addieren.</p></div>
+  <div class="box alltag"><div class="lbl">🌍 Aus dem Alltag</div><p>Zwei Kinder ziehen einen Schlitten an zwei Leinen — eins etwas nach links,
+    eins etwas nach rechts. Der Schlitten fährt trotzdem geradeaus, in die „Mitte“ zwischen den Leinen. Ein Erwachsener mit nur
+    <b>einer</b> Leine in genau diese Richtung könnte die zwei Kinder ersetzen. Seine Kraft wäre die Resultierende.</p></div>
+
+  <h3 id="r-begriffe">Was gehört zu einer Kraft?</h3>
+  <p>Eine Kraft ist erst vollständig beschrieben, wenn man drei Dinge kennt:</p>
+  <ul>
+    <li><b>Betrag</b> = wie stark die Kraft ist, z. B. \(7\,\text{kN}\). Im Bild: die <b>Länge</b> des Pfeils.</li>
+    <li><b>Richtung</b> = wohin die Kraft zeigt, z. B. „unter \(21{,}79^\circ\) zur Waagerechten nach rechts oben“. Im Bild: wohin die <b>Pfeilspitze</b> zeigt.</li>
+    <li><b>Angriffspunkt</b> = wo die Kraft am Körper anpackt. Im Bild: der <b>Anfang</b> des Pfeils.</li>
+  </ul>
+  <p>Die <b>Wirkungslinie</b> ist die Gerade, auf der der Kraftpfeil liegt. Man denkt sich den Pfeil nach vorne und nach hinten unendlich verlängert
+    (in den Bildern dünn gestrichelt).</p>
+  <div class="box merke"><div class="lbl">🧠 Merke: Verschieben auf der Wirkungslinie</div><p>Man darf eine Kraft <b>entlang ihrer Wirkungslinie</b>
+    verschieben, ohne dass sich ihre Wirkung auf einen festen (starren) Körper ändert. Beispiel: Ob du ein Seil am Ende oder in der Mitte packst —
+    wenn du gleich stark in dieselbe Richtung ziehst, zieht das Seil die Kiste genau gleich. <b>Seitlich</b> verschieben darf man eine Kraft dagegen
+    nicht: Dann würde sie den Körper anders drehen.</p></div>
+
+  <h3 id="r-systeme">Zentrales und allgemeines Kräftesystem</h3>
+  <p>Alle Kräfte, die an einem Körper angreifen, nennt man zusammen ein <b>Kräftesystem</b>. Man unterscheidet zwei Fälle:</p>
+  <div class="figs">
+    <figure class="fig">
+<svg viewBox="-170 -100 340 210" width="381" role="img" aria-label="Zentrales Kräftesystem: drei Seilkräfte an einem Ring">
+<line x1="147.2" y1="85" x2="-147.2" y2="-85" class="help"/>
+<line x1="-147.2" y1="85" x2="147.2" y2="-85" class="help"/>
+<line x1="0" y1="-170" x2="0" y2="170" class="help"/>
+<line x1="0" y1="0" x2="-75.3" y2="-43.5" class="aF"/>
+<text x="-88.6" y="-45" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">1</tspan></text>
+<line x1="0" y1="0" x2="92.7" y2="-53.5" class="aF"/>
+<text x="105.9" y="-55" class="tx tF">F<tspan dy="4" font-size="74%">2</tspan></text>
+<line x1="0" y1="0" x2="0" y2="69" class="aF"/>
+<text x="0" y="96" class="tx tF" text-anchor="middle">F<tspan dy="4" font-size="74%">3</tspan></text>
+<circle cx="0" cy="0" r="7" class="pin"/>
+</svg>
+<figcaption>Bild 3: <b>Zentrales</b> Kräftesystem — alle Wirkungslinien gehen durch <b>einen</b> Punkt (hier den Ring).</figcaption></figure>
+    <figure class="fig">
+<svg viewBox="-170 -100 340 210" width="381" role="img" aria-label="Allgemeines Kräftesystem: drei Kräfte an verschiedenen Stellen eines Balkens">
+<line x1="-110" y1="-96" x2="-110" y2="92" class="help"/>
+<line x1="120" y1="-96" x2="120" y2="92" class="help"/>
+<line x1="-45" y1="-103.3" x2="66" y2="89" class="help"/>
+<rect x="-150" y="-8" width="300" height="16" class="body"/>
+<line x1="-110" y1="-78" x2="-110" y2="-11" class="aF"/>
+<text x="-118" y="-43" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">1</tspan></text>
+<line x1="-30" y1="-77.3" x2="8.5" y2="-10.6" class="aF"/>
+<text x="4" y="-47" class="tx tF">F<tspan dy="4" font-size="74%">2</tspan></text>
+<line x1="120" y1="76" x2="120" y2="11" class="aF"/>
+<text x="128" y="51" class="tx tF">F<tspan dy="4" font-size="74%">3</tspan></text>
+<text x="-60" y="27" class="ts tG" text-anchor="middle">Balken</text>
+</svg>
+<figcaption>Bild 4: <b>Allgemeines</b> Kräftesystem — die Wirkungslinien treffen sich <b>nicht</b> in einem gemeinsamen Punkt.</figcaption></figure>
+  </div>
+  <table>
+    <tr><th></th><th>zentrales Kräftesystem</th><th>allgemeines Kräftesystem</th></tr>
+    <tr><td>Wirkungslinien</td><td>schneiden sich alle in <b>einem</b> Punkt</td><td>schneiden sich nicht in einem gemeinsamen Punkt (z. B. parallele Kräfte)</td></tr>
+    <tr><td>Beispiele</td><td>Knotenpunkt von Seilen, Kranhaken, Ring, Gelenk (B 49, B 50, B 55, B 57)</td><td>Balken mit Lasten an verschiedenen Stellen, Hebel, Kranausleger (Thema 4)</td></tr>
+    <tr><td>Was können die Kräfte bewirken?</td><td>nur <b>verschieben</b></td><td>verschieben <b>und drehen</b></td></tr>
+    <tr><td>Was muss man von \(\cR{F_R}\) bestimmen?</td><td>Betrag und Richtung (Angriffspunkt = der gemeinsame Punkt)</td><td>Betrag, Richtung <b>und Lage</b> der Wirkungslinie</td></tr>
+  </table>
+  <div class="box warum"><div class="lbl">❓ Warum ist das zentrale Kräftesystem so praktisch?</div><p>Weil man jede Kraft auf ihrer Wirkungslinie bis zum
+    gemeinsamen Schnittpunkt schieben darf (siehe „Merke“ oben). Dann greifen alle Kräfte im selben Punkt an, und um das Drehen muss man sich
+    keine Gedanken machen. Die Aufgabenblätter 21 und 22 („Zentrales Kräftesystem“) handeln genau davon.</p></div>
+  <p>In den Abschnitten 1 bis 7 geht es nur um zentrale Kräftesysteme. In <a href="#/thema/resultierende/r-allgemein">Abschnitt 8</a>
+    schauen wir zum Schluss kurz auf parallele Kräfte an einem Balken.</p>
+
+  <h3 id="r-wege">Drei Wege zur Resultierenden</h3>
+  <table>
+    <tr><th>Wie liegen die Kräfte?</th><th>Methode</th><th>Abschnitt</th></tr>
+    <tr><td>alle auf <b>einer</b> Linie</td><td>mit Vorzeichen addieren</td><td><a href="#/thema/resultierende/r-linie">2</a></td></tr>
+    <tr><td>zwei Kräfte im <b>rechten Winkel</b></td><td>Pythagoras und \(\tan^{-1}\)</td><td><a href="#/thema/resultierende/r-rechtwinklig">3</a></td></tr>
+    <tr><td><b>beliebig</b> viele Kräfte in beliebigen Richtungen</td><td>zeichnerisch (Krafteck) <b>oder</b> rechnerisch (Komponentenmethode)</td>
+      <td><a href="#/thema/resultierende/r-zeichnerisch">4</a> und <a href="#/thema/resultierende/r-rechnerisch">5</a></td></tr>
+  </table>
+  <p>Die rechnerische Methode aus Abschnitt 5 funktioniert <b>immer</b> — sie ist die wichtigste. Sie baut aber auf den Abschnitten 2 und 3 auf.
+    Darum lohnt es sich, der Reihe nach zu lesen.</p>
+</section>
+
+<section class="sec" id="r-linie">
+  <h2>2 · Kräfte auf einer Wirkungslinie</h2>
+  <p>Der einfachste Fall: Alle Kräfte liegen auf <b>derselben Linie</b>. Sie ziehen also nur nach rechts oder links (oder nur nach oben oder unten).
+    Denk an <b>Tauziehen</b>: Die eine Mannschaft zieht nach links, die andere nach rechts.</p>
+  <ul>
+    <li>Kräfte in <b>dieselbe</b> Richtung <b>verstärken</b> sich → Beträge addieren.</li>
+    <li>Kräfte in <b>entgegengesetzte</b> Richtungen <b>schwächen</b> sich → Beträge voneinander abziehen.</li>
+  </ul>
+  <p>Damit man nicht jedes Mal überlegen muss, ob man addiert oder abzieht, gibt man jeder Kraft ein <b>Vorzeichen</b> — genau wie im Aufschrieb:</p>
+  <div class="formel"><div class="lbl">Vorzeichen-Regel</div>
+    <p>waagerecht: nach <b>rechts +</b>, nach <b>links −</b> &nbsp;·&nbsp; senkrecht: nach <b>oben +</b>, nach <b>unten −</b></p>
+    \[ \cR{F_R} = \pm\,\cF{F_1} \pm \cF{F_2} \pm \cF{F_3} \pm \dots \]
+    <p>Ist das Ergebnis <b>positiv</b>, zeigt \(\cR{F_R}\) nach rechts (bzw. oben). Ist es <b>negativ</b>, zeigt \(\cR{F_R}\) nach links (bzw. unten).</p>
+  </div>
+  <p>Das Zeichen \(\sumH\) bedeutet: „Summe aller waagerechten Kräfte, nach rechts positiv“. Das \(\Sigma\) (großes griechisches S, „Sigma“) steht für <b>Summe</b>,
+    der kleine Pfeil darüber für die Richtung, die positiv zählt. Entsprechend heißt \(\sumV\): „Summe aller senkrechten Kräfte, nach oben positiv“.</p>
+
+  <div class="bsp" id="r-bsp1">
+    <div class="bsp-h">Beispiel 1 · Tauziehen</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Links ziehen \(\cF{F_1} = 400\,\text{N}\) und \(\cF{F_2} = 350\,\text{N}\),
+        rechts ziehen \(\cF{F_3} = 550\,\text{N}\) und \(\cF{F_4} = 350\,\text{N}\).</div>
+        <div><b>Gesucht:</b> die Resultierende \(\cR{F_R}\) (Betrag und Richtung) — wer gewinnt?</div></div>
+      <figure class="fig">
+<svg viewBox="-245 -65 490 290" width="549" role="img" aria-label="Tauziehen: vier Kräfte auf einer Linie und ihre Pfeile aneinandergehängt">
+<line x1="-110" y1="66" x2="-110" y2="186" class="help"/>
+<line x1="-74" y1="138" x2="-74" y2="186" class="help"/>
+<text x="-235" y="-44" class="ts tG">Lageplan</text>
+<line x1="-235" y1="0" x2="235" y2="0" class="ln"/>
+<line x1="0" y1="-9" x2="0" y2="9" class="ln3"/>
+<text x="0" y="24" class="ts tG" text-anchor="middle">Mitte</text>
+<circle cx="-60" cy="0" r="3" class="dot"/>
+<line x1="-60" y1="-12" x2="-97" y2="-12" class="aF"/>
+<text x="-80" y="-22" class="tx tF" text-anchor="middle">F<tspan dy="4" font-size="74%">1</tspan></text>
+<text x="-80" y="20.5" class="tv tK" text-anchor="middle">400 N</text>
+<circle cx="-140" cy="0" r="3" class="dot"/>
+<line x1="-140" y1="-12" x2="-172" y2="-12" class="aF"/>
+<text x="-157.5" y="-22" class="tx tF" text-anchor="middle">F<tspan dy="4" font-size="74%">2</tspan></text>
+<text x="-157.5" y="20.5" class="tv tK" text-anchor="middle">350 N</text>
+<circle cx="60" cy="0" r="3" class="dot"/>
+<line x1="60" y1="-12" x2="112" y2="-12" class="aF"/>
+<text x="87.5" y="-22" class="tx tF" text-anchor="middle">F<tspan dy="4" font-size="74%">3</tspan></text>
+<text x="87.5" y="20.5" class="tv tK" text-anchor="middle">550 N</text>
+<circle cx="140" cy="0" r="3" class="dot"/>
+<line x1="140" y1="-12" x2="172" y2="-12" class="aF"/>
+<text x="157.5" y="-22" class="tx tF" text-anchor="middle">F<tspan dy="4" font-size="74%">4</tspan></text>
+<text x="157.5" y="20.5" class="tv tK" text-anchor="middle">350 N</text>
+<text x="-235" y="60" class="ts tG">Pfeile aneinandergehängt</text>
+<line x1="-110" y1="78" x2="19" y2="78" class="aF"/>
+<text x="30" y="83" class="tx tF">F<tspan dy="4" font-size="74%">3</tspan></text>
+<line x1="22" y1="100" x2="103" y2="100" class="aF"/>
+<text x="114" y="105" class="tx tF">F<tspan dy="4" font-size="74%">4</tspan></text>
+<line x1="106" y1="122" x2="13" y2="122" class="aF"/>
+<text x="114" y="127" class="tx tF">F<tspan dy="4" font-size="74%">1</tspan></text>
+<line x1="10" y1="144" x2="-71" y2="144" class="aF"/>
+<text x="18" y="149" class="tx tF">F<tspan dy="4" font-size="74%">2</tspan></text>
+<line x1="-110" y1="170" x2="-77" y2="170" class="aR"/>
+<text x="-66" y="175" class="tx tR">F<tspan dy="4" font-size="74%">R</tspan><tspan dy="-4"> = +150 N</tspan></text>
+<line x1="-118" y1="192" x2="114" y2="192" class="axis"/>
+<line x1="-110" y1="189" x2="-110" y2="195" class="axis"/>
+<line x1="-86" y1="189" x2="-86" y2="195" class="axis"/>
+<line x1="-62" y1="189" x2="-62" y2="195" class="axis"/>
+<line x1="-38" y1="189" x2="-38" y2="195" class="axis"/>
+<line x1="-14" y1="189" x2="-14" y2="195" class="axis"/>
+<line x1="10" y1="189" x2="10" y2="195" class="axis"/>
+<line x1="34" y1="189" x2="34" y2="195" class="axis"/>
+<line x1="58" y1="189" x2="58" y2="195" class="axis"/>
+<line x1="82" y1="189" x2="82" y2="195" class="axis"/>
+<line x1="106" y1="189" x2="106" y2="195" class="axis"/>
+<text x="-110" y="210" class="ts tG" text-anchor="middle">0</text>
+<text x="-74" y="210" class="ts tG" text-anchor="middle">150</text>
+<text x="10" y="210" class="ts tG" text-anchor="middle">500</text>
+<text x="106" y="210" class="ts tG" text-anchor="middle">900</text>
+<text x="120" y="210" class="ts tG">N</text>
+</svg>
+<figcaption>Bild 5: Oben, wer wohin zieht. Unten dieselben Pfeile maßstäblich
+        <b>aneinandergehängt</b>: Der blaue Pfeil reicht vom Anfang bis zum Ende der Kette — das ist \(\cR{F_R}\).</figcaption></figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sumH:\quad \cR{F_R} = -\cF{F_1} - \cF{F_2} + \cF{F_3} + \cF{F_4} \]</div><div class="o">Vorzeichen</div>
+          <div class="w">\(\cF{F_1}\) und \(\cF{F_2}\) zeigen nach <b>links</b> → Minus. \(\cF{F_3}\) und \(\cF{F_4}\) zeigen nach <b>rechts</b> → Plus.</div></div>
+        <div class="r"><div class="e">\[ \cR{F_R} = -400\,\text{N} - 350\,\text{N} + 550\,\text{N} + 350\,\text{N} \]</div><div class="o">einsetzen</div>
+          <div class="w">Für jede Kraft ihren Betrag einsetzen. Das Vorzeichen steht schon davor.</div></div>
+        <div class="r"><div class="e">\[ \cR{F_R} = -750\,\text{N} + 900\,\text{N} \]</div><div class="o">zusammenfassen</div>
+          <div class="w">Erst jede Mannschaft für sich: links \(400 + 350 = 750\), rechts \(550 + 350 = 900\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cR{F_R} = +150\,\text{N}}} \]</div><div class="o"></div>
+          <div class="w">Das Ergebnis ist <b>positiv</b> → \(\cR{F_R}\) zeigt nach <b>rechts</b>. Die rechte Mannschaft gewinnt: Das Seil setzt sich nach rechts in Bewegung.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bsp" id="r-bsp2">
+    <div class="bsp-h">Beispiel 2 · Last am Kranseil (alles senkrecht)</div>
+    <div class="bsp-b">
+      <p>Am Kranseil hängt die <b>Hakenflasche</b> (das schwere Teil mit Rolle und Haken unten am Seil), daran eine Last. Das Seil zieht nach oben,
+        die Gewichtskräfte ziehen nach unten.</p>
+      <div class="gg"><div><b>Gegeben:</b> Seilkraft \(\cF{F_1} = 15\,\text{kN}\) nach oben, Gewichtskraft der Last \(\cF{F_2} = 10\,\text{kN}\) nach unten,
+        Gewichtskraft der Hakenflasche \(\cF{F_3} = 2\,\text{kN}\) nach unten.</div>
+        <div><b>Gesucht:</b> \(\cR{F_R}\) — und: Wie groß müsste \(\cF{F_1}\) sein, damit die Last ruhig hängt?</div></div>
+      <figure class="fig">
+<svg viewBox="-118 -224 501 402" width="561" role="img" aria-label="Last am Kranseil: drei senkrechte Kräfte und ihre Kette">
+<line x1="190" y1="-35" x2="218" y2="-35" class="help"/>
+<line x1="218" y1="55" x2="246" y2="55" class="help"/>
+<line x1="246" y1="73" x2="284" y2="73" class="help"/>
+<rect x="-30" y="-212" width="60" height="10" class="gnd"/>
+<line x1="-30" y1="-202" x2="30" y2="-202" class="ln"/>
+<text x="36" y="-203" class="ts tG">Kran</text>
+<line x1="0" y1="-202" x2="0" y2="-40" class="ln"/>
+<rect x="-18" y="-40" width="36" height="30" class="body"/>
+<text x="-26" y="-21" class="ts tG" text-anchor="end">Hakenflasche</text>
+<line x1="0" y1="-10" x2="0" y2="34" class="ln"/>
+<path d="M0,2 L0,10" class="ln"/>
+<rect x="-32" y="34" width="64" height="44" class="body"/>
+<text x="0" y="60.5" class="ts tG" text-anchor="middle">Last</text>
+<line x1="0" y1="-40" x2="0" y2="-172" class="aF"/>
+<text x="9" y="-113" class="tx tF">F<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> = 15 kN</tspan></text>
+<line x1="0" y1="78" x2="0" y2="165" class="aF"/>
+<text x="9" y="129" class="tx tF">F<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = 10 kN</tspan></text>
+<line x1="27" y1="-25" x2="27" y2="-10" class="aF"/>
+<text x="35" y="-13" class="tx tF">F<tspan dy="4" font-size="74%">3</tspan><tspan dy="-4"> = 2 kN</tspan></text>
+<line x1="172" y1="100" x2="302" y2="100" class="axis"/>
+<text x="166" y="104" class="ts tG" text-anchor="end">0</text>
+<line x1="190" y1="100" x2="190" y2="-32" class="aF"/>
+<text x="182" y="37.5" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">1</tspan></text>
+<line x1="218" y1="-35" x2="218" y2="52" class="aF"/>
+<text x="226" y="15" class="tx tF">F<tspan dy="4" font-size="74%">2</tspan></text>
+<line x1="246" y1="55" x2="246" y2="70" class="aF"/>
+<text x="254" y="54.6" class="tx tF">F<tspan dy="4" font-size="74%">3</tspan></text>
+<line x1="284" y1="100" x2="284" y2="76" class="aR"/>
+<text x="292" y="91.5" class="tx tR">F<tspan dy="4" font-size="74%">R</tspan><tspan dy="-4"> = +3 kN</tspan></text>
+<text x="166" y="-31" class="ts tG" text-anchor="end">15 kN</text>
+</svg>
+<figcaption>Bild 6: Links die Kräfte am Kran (\(\cF{F_3}\) liegt auf derselben senkrechten Linie,
+        nur zur besseren Sicht etwas versetzt gezeichnet). Rechts die Pfeile senkrecht aneinandergehängt.</figcaption></figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sumV:\quad \cR{F_R} = +\cF{F_1} - \cF{F_2} - \cF{F_3} \]</div><div class="o">Vorzeichen</div>
+          <div class="w">Senkrecht zählt <b>nach oben positiv</b>. \(\cF{F_1}\) zeigt nach oben → Plus. \(\cF{F_2}\) und \(\cF{F_3}\) zeigen nach unten → Minus.</div></div>
+        <div class="r"><div class="e">\[ \cR{F_R} = 15\,\text{kN} - 10\,\text{kN} - 2\,\text{kN} \]</div><div class="o">einsetzen</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cR{F_R} = +3\,\text{kN}}} \]</div><div class="o"></div>
+          <div class="w">Positiv → \(\cR{F_R}\) zeigt nach <b>oben</b>. Es bleiben \(3\,\text{kN}\) „übrig“, die nach oben ziehen: Die Last wird nach oben
+            <b>beschleunigt</b> (sie wird immer schneller).</div></div>
+      </div>
+      <p><b>Und wenn die Last ruhig hängen soll?</b> Dann darf nichts „übrig bleiben“: Die Resultierende muss <b>null</b> sein.
+        Das Ausrufezeichen über dem Gleichheitszeichen \(\soll\) heißt „soll gleich sein“ — wir <b>fordern</b>, dass die Summe null ist.</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sumV:\quad \cF{F_1} - 10\,\text{kN} - 2\,\text{kN} \soll 0 \]</div><div class="o">zusammenfassen</div>
+          <div class="w">\(\cF{F_1}\) ist jetzt unbekannt, die beiden Gewichtskräfte setzen wir mit ihren Vorzeichen ein.</div></div>
+        <div class="r"><div class="e">\[ \cF{F_1} - 12\,\text{kN} = 0 \]</div><div class="o">\(+12\,\text{kN}\)</div>
+          <div class="w">Wir wollen \(\cF{F_1}\) allein haben. Links stört das \(-12\,\text{kN}\). Rechnet man auf <b>beiden</b> Seiten \(+12\,\text{kN}\),
+            wird links \(-12 + 12 = 0\) (es verschwindet) und rechts \(0 + 12 = 12\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cF{F_1} = 12\,\text{kN}}} \]</div><div class="o"></div>
+          <div class="w">Das Seil muss genau so stark ziehen, wie Last und Hakenflasche zusammen wiegen. Das ist die Idee des <b>Gleichgewichts</b>
+            — mehr dazu in <a href="#/thema/resultierende/r-gleichgewicht">Abschnitt 7</a> und in <a href="#/thema/seilkraefte">Thema 3</a>.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box merke"><div class="lbl">🧠 Merke</div><p>Liegen alle Kräfte auf einer Linie: jede Kraft mit Vorzeichen versehen (rechts/oben +, links/unten −)
+    und alles zusammenzählen. Das <b>Vorzeichen des Ergebnisses</b> verrät die Richtung von \(\cR{F_R}\).</p></div>
+  <details class="probe"><summary>Probier selbst: \(7\,\text{kN}\) nach links, \(3\,\text{kN}\) nach rechts und \(2\,\text{kN}\) nach links</summary>
+    <div class="pb">\[ \sumH:\quad \cR{F_R} = -7\,\text{kN} + 3\,\text{kN} - 2\,\text{kN} = \underline{\underline{-6\,\text{kN}}} \]
+      <p>Negativ → \(\cR{F_R}\) ist \(6\,\text{kN}\) groß und zeigt nach <b>links</b>. Im <a href="#/tool/resultierende/linie">Werkzeug „Resultierende“ (Beispiel „auf einer Linie“)</a>
+        kannst du weitere Zahlen ausprobieren.</p></div>
+  </details>
+</section>
+
+<section class="sec" id="r-rechtwinklig">
+  <h2>3 · Zwei Kräfte im rechten Winkel</h2>
+  <p>Jetzt zeigt eine Kraft waagerecht und die andere senkrecht — sie stehen <b>rechtwinklig</b> (unter \(90^\circ\)) aufeinander.
+    Addieren geht jetzt nicht mehr, denn die Kräfte liegen nicht auf einer Linie. Der Trick: Wir <b>hängen die Pfeile aneinander</b>.
+    Den zweiten Pfeil schieben wir (ohne ihn zu drehen) mit seinem Anfang an die Spitze des ersten. Die Resultierende geht dann vom Anfang
+    des ersten Pfeils bis zur Spitze des zweiten.</p>
+  <p>Dabei entsteht ein <b>rechtwinkliges Dreieck</b>:</p>
+  <ul>
+    <li>Die beiden Kräfte \(\cF{F_1}\) und \(\cF{F_2}\) bilden den rechten Winkel. Die zwei Seiten am rechten Winkel heißen <b>Katheten</b>.</li>
+    <li>\(\cR{F_R}\) liegt dem rechten Winkel <b>gegenüber</b>. Diese Seite ist immer die längste und heißt <b>Hypotenuse</b>.</li>
+  </ul>
+  <p>Für rechtwinklige Dreiecke gilt der <b>Satz des Pythagoras</b>: (Kathete 1)² + (Kathete 2)² = (Hypotenuse)².
+    Mehr dazu im <a href="#/thema/grundlagen">Mathe-Werkzeugkasten (Thema 0)</a>.</p>
+  <div class="formel"><div class="lbl">Formeln für zwei rechtwinklige Kräfte</div>
+    \[ \cR{F_R} = \sqrt{\cF{F_1}^{\,2} + \cF{F_2}^{\,2}} \qquad\qquad \tan\alpha = \frac{\text{Gegenkathete}}{\text{Ankathete}} = \frac{\cF{F_2}}{\cF{F_1}} \;\;\Rightarrow\;\; \alpha = \tan^{-1}\!\left(\frac{\cF{F_2}}{\cF{F_1}}\right) \]
+    <p>\(\cF{F_1}\) = waagerechte Kraft, \(\cF{F_2}\) = senkrechte Kraft, \(\alpha\) = Winkel zwischen \(\cR{F_R}\) und der Waagerechten.</p>
+  </div>
+
+  <div class="bsp" id="r-bsp3">
+    <div class="bsp-h">Beispiel 3 · 3 kN nach rechts und 4 kN nach oben</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cF{F_1} = 3\,\text{kN}\) waagerecht nach rechts, \(\cF{F_2} = 4\,\text{kN}\) senkrecht nach oben,
+        beide am selben Punkt</div>
+        <div><b>Gesucht:</b> Betrag von \(\cR{F_R}\) und Winkel \(\alpha\) zur Waagerechten</div></div>
+      <figure class="fig">
+<svg viewBox="-94 -172 336 213" width="376" role="img" aria-label="Zwei rechtwinklige Kräfte 3 kN und 4 kN mit Resultierender 5 kN">
+<path d="M0,0 L120,0 L120,-160 z" class="fillR"/>
+<line x1="0" y1="-160" x2="120" y2="-160" class="help"/>
+<line x1="120" y1="0" x2="120" y2="-157" class="aF dash"/>
+<line x1="0" y1="0" x2="117" y2="0" class="aF"/>
+<line x1="0" y1="0" x2="0" y2="-157" class="aF"/>
+<line x1="0" y1="0" x2="118.2" y2="-157.6" class="aR"/>
+<path d="M120,-11 L109,-11 L109,0" class="thin"/>
+<circle cx="114.5" cy="-5.5" r="1.6" class="dot"/>
+<path d="M36,0 A36,36 0 0 0 21.6,-28.8" class="arc"/>
+<text x="42.9" y="-16.5" class="tx tK" text-anchor="middle">α</text>
+<text x="60" y="22" class="tx tF" text-anchor="middle">F<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> = 3 kN</tspan></text>
+<text x="-9" y="-75" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = 4 kN</tspan></text>
+<text x="130" y="-75.5" class="ts tF">F<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> (verschoben)</tspan></text>
+<text x="50" y="-123" class="tx tR" text-anchor="middle">F<tspan dy="4" font-size="74%">R</tspan><tspan dy="-4"> = 5 kN</tspan></text>
+<circle cx="0" cy="0" r="4" class="pin"/>
+</svg>
+<figcaption>Bild 7: \(\cF{F_2}\) wird an die Spitze von \(\cF{F_1}\) geschoben (gestrichelt).
+        Es entsteht ein rechtwinkliges Dreieck (blau getönt) mit \(\cR{F_R}\) als Hypotenuse.</figcaption></figure>
+      <p><b>Schritt 1 — Betrag mit Pythagoras.</b></p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cR{F_R}^{\,2} = \cF{F_1}^{\,2} + \cF{F_2}^{\,2} \]</div><div class="o">\(\sqrt{\phantom{x}}\)</div>
+          <div class="w">Im Dreieck aus Bild 7 sind \(\cF{F_1}\) und \(\cF{F_2}\) die Katheten (sie bilden den rechten Winkel), \(\cR{F_R}\) ist
+            die Hypotenuse. Pythagoras liefert aber \(\cR{F_R}^{\,2}\) — wir wollen \(\cR{F_R}\) selbst. Das Gegenteil von „hoch 2“ ist die Wurzel,
+            also ziehen wir auf beiden Seiten die Wurzel.</div></div>
+        <div class="r"><div class="e">\[ \cR{F_R} = \sqrt{\cF{F_1}^{\,2} + \cF{F_2}^{\,2}} = \sqrt{(3\,\text{kN})^2 + (4\,\text{kN})^2} \]</div><div class="o">einsetzen</div>
+          <div class="w">Achtung: Die Wurzel gilt für die <b>ganze Summe</b>. Man darf <b>nicht</b> einzeln die Wurzel ziehen (\(\sqrt{9+16} \neq 3+4\)).</div></div>
+        <div class="r"><div class="e">\[ \cR{F_R} = \sqrt{9\,\text{kN}^2 + 16\,\text{kN}^2} = \sqrt{25\,\text{kN}^2} \]</div><div class="o">ausrechnen</div>
+          <div class="w">\((3\,\text{kN})^2 = 3^2\cdot\text{kN}^2 = 9\,\text{kN}^2\): Die Einheit wird mitquadriert. Die Wurzel macht das am Ende wieder rückgängig: \(\sqrt{\text{kN}^2} = \text{kN}\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cR{F_R} = 5\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+      <p><b>Schritt 2 — Winkel mit dem Tangens.</b> Wir stellen uns in Bild 7 an den Winkel \(\alpha\) (unten links, zwischen \(\cF{F_1}\) und \(\cR{F_R}\))
+        und schauen von dort auf das Dreieck:</p>
+      <ul>
+        <li>\(\cF{F_1}\) <b>liegt am Winkel an</b> (sie ist ein Schenkel von \(\alpha\)) → <b>Ankathete</b>.</li>
+        <li>Der verschobene Pfeil \(\cF{F_2}\) liegt dem Winkel <b>gegenüber</b> → <b>Gegenkathete</b>.</li>
+        <li>\(\cR{F_R}\) liegt dem rechten Winkel gegenüber → <b>Hypotenuse</b>.</li>
+      </ul>
+      <p>Die beiden Katheten kennen wir <b>genau</b> (sie sind gegeben). Die Funktion, die Gegenkathete und Ankathete verbindet, ist der <b>Tangens</b>:</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \tan\alpha = \frac{\text{Gegenkathete}}{\text{Ankathete}} = \frac{\cF{F_2}}{\cF{F_1}} \]</div><div class="o">\(\tan^{-1}\)</div>
+          <div class="w">Wir wollen \(\alpha\) allein haben. Der \(\tan\) „verpackt“ den Winkel. Die Umkehrfunktion \(\tan^{-1}\) (sprich „Tangens hoch minus eins“
+            oder „Arcustangens“) packt ihn wieder aus: Sie beantwortet die Frage „Welcher Winkel hat diesen Tangens-Wert?“.</div></div>
+        <div class="r"><div class="e">\[ \alpha = \tan^{-1}\!\left(\frac{\cF{F_2}}{\cF{F_1}}\right) = \tan^{-1}\!\left(\frac{4\,\text{kN}}{3\,\text{kN}}\right) = \tan^{-1}(1{,}3333) \]</div><div class="o">einsetzen</div>
+          <div class="w">Die Einheit kN steht oben und unten — sie kürzt sich weg. Ein Winkel hat keine Kraft-Einheit.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\alpha \approx 53{,}13^\circ}} \quad\text{zur Waagerechten, nach rechts oben} \]</div><div class="o"></div></div>
+      </div>
+      <div class="box tr"><div class="lbl">🧮 Taschenrechner</div><p>Erst prüfen, ob oben im Display <b>D</b> (bzw. DEG) steht — sonst rechnet der Rechner in einer
+        anderen Winkeleinheit. \(\tan^{-1}\) liegt meist auf der Zweitbelegung: <b>SHIFT</b> und dann <b>tan</b>. Eintippen: <b>SHIFT tan ( 4 ÷ 3 ) =</b> → 53,1301…</p></div>
+      <div class="box warum"><div class="lbl">❓ Warum nicht sin oder cos?</div><p>Ginge auch: \(\sin\alpha = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} = \frac{4}{5}\)
+        liefert ebenfalls \(53{,}13^\circ\). Der Tangens benutzt aber nur die beiden <b>gegebenen</b> Kräfte. Hätte man sich bei \(\cR{F_R}\) verrechnet, wäre der Winkel
+        mit sin oder cos gleich mit falsch. Mit tan nicht.</p></div>
+      <div class="box falle"><div class="lbl">⚠️ Typische Falle</div><p>\(3\,\text{kN} + 4\,\text{kN} = 7\,\text{kN}\) ist <b>falsch</b>! Die Kräfte zeigen in verschiedene Richtungen.
+        Die Resultierende ist nur \(5\,\text{kN}\) groß — kürzer als die beiden Pfeile zusammen, weil der Weg „über die Ecke“ länger ist als der direkte Weg.</p></div>
+    </div>
+  </div>
+
+  <div class="bsp" id="r-bsp4">
+    <div class="bsp-h">Beispiel 4 · 6 kN nach links und 2,5 kN nach unten</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cF{F_1} = 6\,\text{kN}\) waagerecht nach <b>links</b>, \(\cF{F_2} = 2{,}5\,\text{kN}\) senkrecht nach <b>unten</b></div>
+        <div><b>Gesucht:</b> \(\cR{F_R}\) nach Betrag und Richtung</div></div>
+      <figure class="fig">
+<svg viewBox="-312 -34 423 126" width="474" role="img" aria-label="6 kN nach links und 2,5 kN nach unten mit Resultierender 6,5 kN nach links unten">
+<path d="M0,0 L-192,0 L-192,80 z" class="fillR"/>
+<line x1="0" y1="80" x2="-192" y2="80" class="help"/>
+<line x1="-192" y1="0" x2="-192" y2="77" class="aF dash"/>
+<line x1="0" y1="0" x2="-189" y2="0" class="aF"/>
+<line x1="0" y1="0" x2="0" y2="77" class="aF"/>
+<line x1="0" y1="0" x2="-189.2" y2="78.8" class="aR"/>
+<path d="M-192,11 L-181,11 L-181,0" class="thin"/>
+<circle cx="-186.5" cy="5.5" r="1.6" class="dot"/>
+<path d="M-70,0 A70,70 0 0 0 -64.6,26.9" class="arc"/>
+<text x="-80.4" y="21.1" class="tx tK" text-anchor="middle">α</text>
+<text x="-96" y="-9" class="tx tF" text-anchor="middle">F<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> = 6 kN</tspan></text>
+<text x="10" y="45" class="tx tF">F<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = 2,5 kN</tspan></text>
+<text x="-200" y="44.5" class="ts tF" text-anchor="end">F<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> (verschoben)</tspan></text>
+<text x="-81" y="53.9" class="tx tR">F<tspan dy="4" font-size="74%">R</tspan><tspan dy="-4"> = 6,5 kN</tspan></text>
+<circle cx="0" cy="0" r="4" class="pin"/>
+</svg>
+<figcaption>Bild 8: Wieder ein rechtwinkliges Dreieck — diesmal liegt es links unten.
+        Der Winkel \(\alpha\) wird ab der Waagerechten (nach links) gemessen.</figcaption></figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cR{F_R} = \sqrt{\cF{F_1}^{\,2} + \cF{F_2}^{\,2}} = \sqrt{(6\,\text{kN})^2 + (2{,}5\,\text{kN})^2} \]</div><div class="o">einsetzen</div>
+          <div class="w">Gleiches Dreieck wie in Beispiel 3: \(\cF{F_1}\) und \(\cF{F_2}\) bilden den rechten Winkel (Katheten), \(\cR{F_R}\) ist die Hypotenuse.
+            Die Richtungen (links, unten) spielen für den <b>Betrag</b> keine Rolle — die Länge einer Seite ist immer positiv.</div></div>
+        <div class="r"><div class="e">\[ \cR{F_R} = \sqrt{36\,\text{kN}^2 + 6{,}25\,\text{kN}^2} = \sqrt{42{,}25\,\text{kN}^2} \]</div><div class="o">ausrechnen</div>
+          <div class="w">\(2{,}5^2 = 2{,}5\cdot 2{,}5 = 6{,}25\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cR{F_R} = 6{,}5\,\text{kN}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \tan\alpha = \frac{\text{Gegenkathete}}{\text{Ankathete}} = \frac{\cF{F_2}}{\cF{F_1}} = \frac{2{,}5\,\text{kN}}{6\,\text{kN}} = 0{,}4167 \]</div><div class="o">\(\tan^{-1}\)</div>
+          <div class="w">Vom Winkel \(\alpha\) (rechts oben im Bild, am gemeinsamen Anfangspunkt) aus gesehen: \(\cF{F_1}\) liegt am Winkel an → Ankathete;
+            der verschobene Pfeil \(\cF{F_2}\) liegt gegenüber → Gegenkathete. Darum wieder der Tangens.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\alpha = \tan^{-1}(0{,}4167) \approx 22{,}62^\circ}} \quad\text{zur Waagerechten, nach links unten} \]</div><div class="o"></div></div>
+      </div>
+      <div class="box merke"><div class="lbl">🧠 Merke</div><p>Zu einer Richtungsangabe gehören <b>zwei Teile</b>: der Winkel <b>und</b> in Worten, wohin der Pfeil zeigt.
+        „\(22{,}62^\circ\)“ allein ist unvollständig — es gibt vier Pfeile mit diesem Winkel zur Waagerechten (rechts oben, links oben, links unten, rechts unten).
+        Mehr dazu in <a href="#/thema/resultierende/r-viertel">Abschnitt 5</a>.</p></div>
+    </div>
+  </div>
+  <details class="probe"><summary>Probier selbst: \(\cF{F_1} = 8\,\text{kN}\) nach rechts, \(\cF{F_2} = 6\,\text{kN}\) nach unten</summary>
+    <div class="pb">\[ \cR{F_R} = \sqrt{(8\,\text{kN})^2 + (6\,\text{kN})^2} = \sqrt{64 + 36}\,\text{kN} = \sqrt{100}\,\text{kN} = \underline{\underline{10\,\text{kN}}} \]
+      \[ \alpha = \tan^{-1}\!\left(\frac{6\,\text{kN}}{8\,\text{kN}}\right) = \tan^{-1}(0{,}75) \approx \underline{\underline{36{,}87^\circ}} \;\text{ zur Waagerechten, nach rechts unten} \]</div>
+  </details>
+</section>
+
+<section class="sec" id="r-zeichnerisch">
+  <h2>4 · Zeichnerisch: Kräfteparallelogramm und Krafteck</h2>
+  <p>Stehen die Kräfte <b>nicht</b> rechtwinklig aufeinander, funktioniert Pythagoras nicht direkt. Eine Möglichkeit: Man zeichnet die Kräfte
+    <b>ganz genau</b> mit Lineal und Geodreieck und <b>misst</b> die Resultierende einfach aus. Dafür braucht man zuerst einen Maßstab.</p>
+
+  <h3 id="r-massstab">Der Kräftemaßstab</h3>
+  <p>Eine Kraft hat keine Länge in Zentimetern. Darum legt man fest, wie viele Kilonewton ein Zentimeter Pfeil bedeuten soll: den <b>Kräftemaßstab</b>.
+    Man schreibt zum Beispiel \(1\,\text{cm} \mathrel{\widehat{=}} 2\,\text{kN}\). Das Zeichen \(\widehat{=}\) heißt „<b>entspricht</b>“ (es ist kein echtes Gleichheitszeichen,
+    denn 1 cm ist natürlich nicht dasselbe wie 2 kN).</p>
+  <p><b>Von der Kraft zur Pfeillänge</b> (wie lang wird ein Pfeil für \(7\,\text{kN}\)?) — mit dem Dreisatz:</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ 2\,\text{kN} \;\widehat{=}\; 1\,\text{cm} \]</div><div class="o">\(:2\)</div>
+      <div class="w">Der Maßstab. Wir rechnen erst auf \(1\,\text{kN}\) herunter, darum beide Seiten durch 2.</div></div>
+    <div class="r"><div class="e">\[ 1\,\text{kN} \;\widehat{=}\; 0{,}5\,\text{cm} \]</div><div class="o">\(\cdot 7\)</div>
+      <div class="w">Jetzt auf \(7\,\text{kN}\) hoch: beide Seiten mal 7.</div></div>
+    <div class="r res"><div class="e">\[ 7\,\text{kN} \;\widehat{=}\; 3{,}5\,\text{cm} \]</div><div class="o"></div>
+      <div class="w">Kurz: <b>Länge = Kraft geteilt durch den Maßstab</b>: \(7\,\text{kN} : 2\,\tfrac{\text{kN}}{\text{cm}} = 3{,}5\,\text{cm}\).</div></div>
+  </div>
+  <p><b>Von der gemessenen Länge zurück zur Kraft</b> (du misst einen Pfeil mit \(4{,}2\,\text{cm}\)):</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ 1\,\text{cm} \;\widehat{=}\; 2\,\text{kN} \]</div><div class="o">\(\cdot 4{,}2\)</div>
+      <div class="w">Beide Seiten mal \(4{,}2\), damit links die gemessene Länge steht.</div></div>
+    <div class="r res"><div class="e">\[ 4{,}2\,\text{cm} \;\widehat{=}\; 8{,}4\,\text{kN} \]</div><div class="o"></div>
+      <div class="w">Kurz: <b>Kraft = Länge mal Maßstab</b>.</div></div>
+  </div>
+  <div class="box idee"><div class="lbl">💡 Tipp zur Wahl des Maßstabs</div><p>Wähle den Maßstab so, dass die Zeichnung schön groß wird (die längsten Pfeile etwa 5 bis 12 cm),
+    aber noch aufs Blatt passt. Gut sind „runde“ Maßstäbe wie \(1\,\text{cm} \mathrel{\widehat{=}} 1\,\text{kN}\), \(2\,\text{kN}\), \(5\,\text{kN}\) oder \(10\,\text{kN}\).</p></div>
+
+  <h3 id="r-lageplan">Lageplan und Kräfteplan</h3>
+  <p>Bei der zeichnerischen Lösung macht man <b>zwei</b> Zeichnungen nebeneinander:</p>
+  <ul>
+    <li>Der <b>Lageplan</b> zeigt, <b>wo</b> die Kräfte angreifen und unter welchen Winkeln sie wirken — wie eine Skizze des Bauteils. Die Pfeillängen müssen hier nicht maßstäblich sein.</li>
+    <li>Der <b>Kräfteplan</b> zeigt die Kräfte <b>maßstäblich</b> und <b>aneinandergehängt</b>. Er heißt auch <b>Krafteck</b> (bei drei Kräften: Kräftedreieck).</li>
+  </ul>
+  <p>In den Beispielen dieser Seite steht deshalb meistens links der Lageplan und rechts das Krafteck.</p>
+
+  <h3 id="r-parallelogramm">Das Kräfteparallelogramm (für zwei Kräfte)</h3>
+  <ol>
+    <li>Beide Kräfte vom gemeinsamen Angriffspunkt aus maßstäblich zeichnen.</li>
+    <li>Durch die Spitze von \(\cF{F_1}\) eine <b>Parallele</b> zu \(\cF{F_2}\) zeichnen (Geodreieck verschieben, ohne es zu drehen).</li>
+    <li>Durch die Spitze von \(\cF{F_2}\) eine Parallele zu \(\cF{F_1}\) zeichnen.</li>
+    <li>Die beiden Parallelen schneiden sich. Die <b>Diagonale</b> vom Angriffspunkt bis zu diesem Schnittpunkt ist \(\cR{F_R}\).</li>
+  </ol>
+  <figure class="fig">
+<svg viewBox="-16 -135 364 175" width="408" role="img" aria-label="Kräfteparallelogramm aus 5 kN und 3 kN unter 60 Grad">
+<path d="M0,0 L200,0 L260,-103.9 L60,-103.9 z" class="fillR"/>
+<line x1="200" y1="0" x2="260" y2="-103.9" class="help"/>
+<line x1="60" y1="-103.9" x2="260" y2="-103.9" class="help"/>
+<line x1="0" y1="0" x2="197" y2="0" class="aF"/>
+<line x1="0" y1="0" x2="58.5" y2="-101.3" class="aF"/>
+<line x1="0" y1="0" x2="257.2" y2="-102.8" class="aR"/>
+<path d="M34,0 A34,34 0 0 0 17,-29.4" class="arc"/>
+<text x="40.7" y="-19" class="tv tK" text-anchor="middle">60°</text>
+<text x="100" y="22" class="tx tF" text-anchor="middle">F<tspan dy="4" font-size="74%">1</tspan></text>
+<text x="22" y="-53" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">2</tspan></text>
+<text x="166.4" y="-40.4" class="tx tR" text-anchor="middle">F<tspan dy="4" font-size="74%">R</tspan></text>
+<text x="236" y="-40" class="ts tG">Parallele zu F<tspan dy="4" font-size="74%">2</tspan></text>
+<text x="160" y="-112" class="ts tG" text-anchor="middle">Parallele zu F<tspan dy="4" font-size="74%">1</tspan></text>
+<circle cx="0" cy="0" r="4" class="pin"/>
+<circle cx="260" cy="-103.9" r="3" class="dot"/>
+</svg>
+<figcaption>Bild 9: Kräfteparallelogramm. Die beiden gestrichelten Parallelen ergänzen die Pfeile
+    zu einem Parallelogramm; seine Diagonale ist die Resultierende.</figcaption></figure>
+  <div class="box warum"><div class="lbl">❓ Warum die Diagonale?</div><p>Die rechte gestrichelte Seite des Parallelogramms ist genauso lang und genauso gerichtet wie \(\cF{F_2}\)
+    — sie ist \(\cF{F_2}\), nur verschoben. Läuft man erst \(\cF{F_1}\) entlang und dann diese Seite hoch, landet man an derselben Stelle wie auf der Diagonalen.
+    Beide Wege führen zum selben Ziel — darum hat die Diagonale dieselbe Wirkung wie beide Kräfte zusammen.</p></div>
+
+  <h3 id="r-krafteck">Das Krafteck (für beliebig viele Kräfte)</h3>
+  <p>Beim Parallelogramm braucht man eigentlich nur die <b>untere Hälfte</b>: ein Dreieck aus \(\cF{F_1}\), dem verschobenen \(\cF{F_2}\) und \(\cR{F_R}\).
+    Das lässt sich auf beliebig viele Kräfte erweitern:</p>
+  <ol>
+    <li>Maßstab wählen.</li>
+    <li>Die <b>erste</b> Kraft maßstäblich zeichnen: Richtung mit dem Geodreieck (Winkel zur Waagerechten), Länge mit dem Lineal.</li>
+    <li>Die <b>nächste</b> Kraft mit ihrem Anfang an die <b>Spitze</b> der vorigen hängen — gleiche Richtung, gleiche Länge, nur parallel verschoben.</li>
+    <li>So weiter, bis alle Kräfte aneinanderhängen.</li>
+    <li>\(\cR{F_R}\) zeichnen: vom <b>Anfang der ersten</b> Kraft zur <b>Spitze der letzten</b> Kraft.</li>
+    <li>Länge von \(\cR{F_R}\) messen und mit dem Maßstab umrechnen. Winkel zur Waagerechten mit dem Geodreieck messen.</li>
+  </ol>
+  <figure class="fig">
+<svg viewBox="-16 -239 494 299" width="553" role="img" aria-label="Zwei Kraftecke mit verschiedener Reihenfolge und gleicher Resultierender">
+<line x1="0" y1="0" x2="163.7" y2="-94.5" class="aF"/>
+<text x="89.6" y="-31.7" class="tx tF">F<tspan dy="4" font-size="74%">1</tspan></text>
+<line x1="166.3" y1="-96" x2="77.9" y2="-184.4" class="aF"/>
+<text x="130.2" y="-145.4" class="tx tF">F<tspan dy="4" font-size="74%">2</tspan></text>
+<line x1="75.8" y1="-186.5" x2="75.8" y2="-93.5" class="aF"/>
+<text x="62.8" y="-133.5" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">3</tspan></text>
+<line x1="0" y1="0" x2="73.8" y2="-88.2" class="aR"/>
+<text x="27.9" y="-48.6" class="tx tR" text-anchor="end">F<tspan dy="4" font-size="74%">R</tspan></text>
+<circle cx="0" cy="0" r="3.2" class="dot"/>
+<line x1="300" y1="-48" x2="300" y2="45" class="aF"/>
+<text x="287" y="5" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">3</tspan></text>
+<line x1="300" y1="48" x2="463.7" y2="-46.5" class="aF"/>
+<text x="389.6" y="16.3" class="tx tF">F<tspan dy="4" font-size="74%">1</tspan></text>
+<line x1="466.3" y1="-48" x2="377.9" y2="-136.4" class="aF"/>
+<text x="430.2" y="-97.4" class="tx tF">F<tspan dy="4" font-size="74%">2</tspan></text>
+<line x1="300" y1="-48" x2="373.8" y2="-136.2" class="aR"/>
+<text x="327.9" y="-96.6" class="tx tR" text-anchor="end">F<tspan dy="4" font-size="74%">R</tspan></text>
+<circle cx="300" cy="-48" r="3.2" class="dot"/>
+<text x="85" y="-216.5" class="ts tG" text-anchor="middle">Reihenfolge 1 → 2 → 3</text>
+<text x="385" y="-216.5" class="ts tG" text-anchor="middle">Reihenfolge 3 → 1 → 2</text>
+</svg>
+<figcaption>Bild 10: Dieselben drei Kräfte (aus <a href="#/thema/resultierende/r-bsp8">Beispiel 8</a>) in zwei verschiedenen
+    Reihenfolgen aneinandergehängt. Das Krafteck sieht anders aus — aber \(\cR{F_R}\) ist <b>genau gleich</b>.</figcaption></figure>
+  <div class="box merke"><div class="lbl">🧠 Merke</div><ul>
+    <li>Im Krafteck laufen die Kräfte <b>hintereinander</b>: Spitze an Anfang, Spitze an Anfang, …</li>
+    <li>\(\cR{F_R}\) läuft dagegen vom Anfang zum Ende. Ihre Spitze trifft auf die <b>Spitze</b> der letzten Kraft („Spitze an Spitze“).</li>
+    <li>Die <b>Reihenfolge</b> der Kräfte ist <b>egal</b> — so wie \(2 + 3 + 4\) dasselbe ist wie \(4 + 2 + 3\).</li>
+  </ul></div>
+
+  <div class="bsp" id="r-bsp5">
+    <div class="bsp-h">Beispiel 5 · Zeichnerische Lösung mit Maßstab</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cF{F_1} = 5\,\text{kN}\) waagerecht nach rechts, \(\cF{F_2} = 3\,\text{kN}\) unter \(60^\circ\) zur Waagerechten nach rechts oben
+        (die Kiste aus Bild 1)</div>
+        <div><b>Gesucht:</b> \(\cR{F_R}\) zeichnerisch (Betrag und Winkel)</div></div>
+      <div class="figs">
+        <figure class="fig">
+<svg viewBox="-17 -102 254 125" width="284" role="img" aria-label="Lageplan: 5 kN nach rechts und 3 kN unter 60 Grad">
+<line x1="0" y1="0" x2="137" y2="0" class="aF"/>
+<text x="152" y="5" class="tx tF">F<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> = 5 kN</tspan></text>
+<line x1="0" y1="0" x2="40.5" y2="-70.1" class="aF"/>
+<text x="49" y="-76.4" class="tx tF">F<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = 3 kN</tspan></text>
+<path d="M34,0 A34,34 0 0 0 17,-29.4" class="arc"/>
+<text x="41.6" y="-19.5" class="tv tK" text-anchor="middle">60°</text>
+<circle cx="0" cy="0" r="4.5" class="pin"/>
+</svg>
+<figcaption>Bild 11: Lageplan.</figcaption></figure>
+        <figure class="fig">
+<svg viewBox="-38 -145 295 183" width="398" role="img" aria-label="Krafteck auf Kästchenpapier mit Maßstab 1 cm entspricht 1 kN">
+<line x1="-30" y1="-120" x2="-30" y2="30" class="grid"/>
+<line x1="0" y1="-120" x2="0" y2="30" class="grid"/>
+<line x1="30" y1="-120" x2="30" y2="30" class="grid"/>
+<line x1="60" y1="-120" x2="60" y2="30" class="grid"/>
+<line x1="90" y1="-120" x2="90" y2="30" class="grid"/>
+<line x1="120" y1="-120" x2="120" y2="30" class="grid"/>
+<line x1="150" y1="-120" x2="150" y2="30" class="grid"/>
+<line x1="180" y1="-120" x2="180" y2="30" class="grid"/>
+<line x1="210" y1="-120" x2="210" y2="30" class="grid"/>
+<line x1="240" y1="-120" x2="240" y2="30" class="grid"/>
+<line x1="-30" y1="-120" x2="240" y2="-120" class="grid"/>
+<line x1="-30" y1="-90" x2="240" y2="-90" class="grid"/>
+<line x1="-30" y1="-60" x2="240" y2="-60" class="grid"/>
+<line x1="-30" y1="-30" x2="240" y2="-30" class="grid"/>
+<line x1="-30" y1="0" x2="240" y2="0" class="grid"/>
+<line x1="-30" y1="30" x2="240" y2="30" class="grid"/>
+<line x1="150" y1="0" x2="190" y2="0" class="help"/>
+<line x1="0" y1="0" x2="147" y2="0" class="aF"/>
+<line x1="150" y1="0" x2="193.5" y2="-75.3" class="aF"/>
+<line x1="0" y1="0" x2="192.2" y2="-76.8" class="aR"/>
+<path d="M172,0 A22,22 0 0 0 161,-19.1" class="arc"/>
+<text x="179.4" y="-12.5" class="tv tK" text-anchor="middle">60°</text>
+<path d="M62,0 A62,62 0 0 0 57.6,-23" class="arc"/>
+<text x="82.5" y="-11.4" class="tv tK" text-anchor="middle">≈ 22°</text>
+<text x="75" y="20" class="tx tF" text-anchor="middle">F<tspan dy="4" font-size="74%">1:</tspan><tspan dy="-4"> 5 cm</tspan></text>
+<text x="186" y="-25" class="tx tF">F<tspan dy="4" font-size="74%">2:</tspan><tspan dy="-4"> 3 cm</tspan></text>
+<text x="92.3" y="-51" class="tx tR" text-anchor="middle">F<tspan dy="4" font-size="74%">R:</tspan><tspan dy="-4"> 7,0 cm gemessen</tspan></text>
+<text x="-28" y="-126" class="ts tG">Maßstab: 1 cm ≙ 1 kN</text>
+<circle cx="0" cy="0" r="3.2" class="dot"/>
+</svg>
+<figcaption>Bild 12: Krafteck auf Kästchenpapier; ein Kästchen \(= 1\,\text{cm} \mathrel{\widehat{=}} 1\,\text{kN}\).</figcaption></figure>
+      </div>
+      <ol>
+        <li><b>Maßstab:</b> \(1\,\text{cm} \mathrel{\widehat{=}} 1\,\text{kN}\). Dann wird \(\cF{F_1}\) \(5\,\text{cm}\) lang und \(\cF{F_2}\) \(3\,\text{cm}\) lang.</li>
+        <li><b>\(\cF{F_1}\) zeichnen:</b> \(5\,\text{cm}\) waagerecht nach rechts.</li>
+        <li><b>\(\cF{F_2}\) anhängen:</b> An der Spitze von \(\cF{F_1}\) das Geodreieck anlegen, \(60^\circ\) gegen die Waagerechte abtragen, \(3\,\text{cm}\) in diese Richtung zeichnen.</li>
+        <li><b>\(\cR{F_R}\) zeichnen:</b> vom Anfang von \(\cF{F_1}\) bis zur Spitze von \(\cF{F_2}\).</li>
+        <li><b>Messen:</b> Der blaue Pfeil ist \(7{,}0\,\text{cm}\) lang; mit dem Geodreieck misst man etwa \(22^\circ\) zur Waagerechten.</li>
+      </ol>
+      <div class="calc">
+        <div class="r"><div class="e">\[ 1\,\text{cm} \;\widehat{=}\; 1\,\text{kN} \]</div><div class="o">\(\cdot 7{,}0\)</div>
+          <div class="w">Gemessene Länge mit dem Maßstab in eine Kraft umrechnen.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cR{F_R} \approx 7{,}0\,\text{kN}, \quad \alpha_R \approx 22^\circ}} \;\text{ zur Waagerechten, nach rechts oben} \]</div><div class="o"></div></div>
+      </div>
+      <div class="box falle"><div class="lbl">⚠️ Grenzen der Zeichnung</div><p>Ein Messfehler von \(1\,\text{mm}\) bedeutet hier schon \(0{,}1\,\text{kN}\), und den Winkel trifft man nur auf etwa \(1^\circ\) genau.
+        Zeichnerische Lösungen sind darum gut zum <b>Verstehen</b> und zum <b>Kontrollieren</b>. Genau wird es erst <b>rechnerisch</b> — das kommt jetzt.</p></div>
+      <p>Im <a href="#/tool/resultierende/zwei">Werkzeug „Resultierende“ (Beispiel „zwei Kräfte“)</a> kannst du die Pfeile verschieben und siehst Krafteck und Rechnung gleichzeitig.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="r-rechnerisch">
+  <h2>5 · Rechnerisch: die Komponentenmethode (Hauptmethode)</h2>
+  <p>Die rechnerische Methode ist genau, funktioniert für beliebig viele Kräfte in beliebigen Richtungen und wird in Klassenarbeiten fast immer verlangt.
+    Sie heißt <b>Komponentenmethode</b>. <b>Komponente</b> ist ein anderes Wort für <b>Anteil</b>: der waagerechte Anteil \(\cH{F_H}\) und der senkrechte Anteil \(\cV{F_V}\) einer Kraft.</p>
+  <div class="box idee"><div class="lbl">💡 Die Idee</div><p>Schräge Kräfte kann man nicht direkt addieren. Aber man kann jede schräge Kraft in einen
+    <b>waagerechten</b> und einen <b>senkrechten</b> Anteil zerlegen (<a href="#/thema/zerlegung">Thema 1</a>). Alle waagerechten Anteile liegen dann auf
+    <b>einer Linie</b> → mit Vorzeichen addieren (Abschnitt 2). Genauso alle senkrechten Anteile. Die beiden Summen stehen <b>rechtwinklig</b>
+    aufeinander → Pythagoras und \(\tan^{-1}\) (Abschnitt 3). Die Komponentenmethode setzt also nur Dinge zusammen, die du schon kennst.</p></div>
+  <figure class="fig">
+<svg viewBox="-9 -168 638 251" width="638" role="img" aria-label="Komponentenmethode in drei Schritten: zerlegen, addieren, zusammensetzen">
+<line x1="3" y1="0" x2="203" y2="0" class="help"/>
+<line x1="240" y1="0" x2="450" y2="0" class="help"/>
+<line x1="523" y1="0" x2="607.9" y2="0" class="help"/>
+<line x1="75" y1="0" x2="175.9" y2="0" class="aH dash"/>
+<line x1="178.9" y1="0" x2="178.9" y2="-57" class="aV dash"/>
+<line x1="75" y1="0" x2="25" y2="0" class="aH dash"/>
+<line x1="22" y1="0" x2="22" y2="-50" class="aV dash"/>
+<line x1="75" y1="0" x2="176.3" y2="-58.5" class="aF"/>
+<line x1="75" y1="0" x2="24.1" y2="-50.9" class="aF"/>
+<text x="184.9" y="-65" class="tx tF">F<tspan dy="4" font-size="74%">1</tspan></text>
+<text x="16" y="-58" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">2</tspan></text>
+<circle cx="75" cy="0" r="3.2" class="dot"/>
+<text x="100" y="-147" class="ts tK" text-anchor="middle">① zerlegen</text>
+<line x1="250" y1="22" x2="350.9" y2="22" class="aH dash"/>
+<text x="361.9" y="27" class="tx tH">F<tspan dy="4" font-size="74%">1H</tspan></text>
+<line x1="353.9" y1="15" x2="353.9" y2="45" class="thin"/>
+<line x1="353.9" y1="38" x2="303.9" y2="38" class="aH dash"/>
+<text x="292.9" y="43" class="tx tH" text-anchor="end">F<tspan dy="4" font-size="74%">2H</tspan></text>
+<line x1="250" y1="62" x2="297.9" y2="62" class="aH"/>
+<text x="308.9" y="67" class="tx tH">F<tspan dy="4" font-size="74%">RH</tspan></text>
+<line x1="390" y1="0" x2="390" y2="-57" class="aV dash"/>
+<text x="382" y="-25" class="tx tV" text-anchor="end">F<tspan dy="4" font-size="74%">1V</tspan></text>
+<line x1="385" y1="-60" x2="411" y2="-60" class="thin"/>
+<line x1="406" y1="-60" x2="406" y2="-110" class="aV dash"/>
+<text x="398" y="-81.5" class="tx tV" text-anchor="end">F<tspan dy="4" font-size="74%">2V</tspan></text>
+<line x1="432" y1="0" x2="432" y2="-110" class="aV"/>
+<text x="440" y="-51.5" class="tx tV">F<tspan dy="4" font-size="74%">RV</tspan></text>
+<text x="350" y="-147" class="ts tK" text-anchor="middle">② addieren</text>
+<line x1="535" y1="0" x2="582.9" y2="0" class="aH"/>
+<line x1="585.9" y1="0" x2="585.9" y2="-110" class="aV"/>
+<line x1="535" y1="0" x2="584.7" y2="-110.3" class="aR"/>
+<path d="M585.9,-9 L576.9,-9 L576.9,0" class="thin"/>
+<circle cx="581.4" cy="-4.5" r="1.6" class="dot"/>
+<text x="560.4" y="22" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">RH</tspan></text>
+<text x="593.9" y="-51.5" class="tx tV">F<tspan dy="4" font-size="74%">RV</tspan></text>
+<text x="554.6" y="-67.7" class="tx tR" text-anchor="end">F<tspan dy="4" font-size="74%">R</tspan></text>
+<path d="M561,0 A26,26 0 0 0 545.7,-23.7" class="arc"/>
+<text x="566.2" y="-13" class="tx tK" text-anchor="middle">α<tspan dy="4" font-size="74%">R</tspan></text>
+<circle cx="535" cy="0" r="3.2" class="dot"/>
+<text x="565" y="-147" class="ts tK" text-anchor="middle">③ zusammensetzen</text>
+</svg>
+<figcaption>Bild 13: Die Komponentenmethode in drei Bildern (Kräfte aus <a href="#/thema/resultierende/r-bsp7">Beispiel 7</a>):
+    ① jede Kraft zerlegen, ② waagerechte und senkrechte Anteile jeweils aneinanderhängen (= addieren), ③ die beiden Summen zu \(\cR{F_R}\) zusammensetzen.</figcaption></figure>
+
+  <h3 id="r-schritte">Das Rezept in fünf Schritten</h3>
+  <ol>
+    <li><b>Skizze (Lageplan):</b> Alle Kräfte vom gemeinsamen Punkt aus zeichnen, eine waagerechte Hilfslinie dazu. Für jede Kraft den <b>spitzen Winkel zur Waagerechten</b>
+      \(\alpha_i\) (zwischen \(0^\circ\) und \(90^\circ\)) eintragen und notieren, wohin sie zeigt (rechts oben, links oben, links unten oder rechts unten).
+      Der Index \(i\) steht für „die \(i\)-te Kraft“: \(i = 1, 2, 3, \dots\)</li>
+    <li><b>Zerlegen:</b> Für jede Kraft den waagerechten Anteil \(\cH{F_{iH}}\) und den senkrechten Anteil \(\cV{F_{iV}}\) ausrechnen. Vorzeichen aus der Zeichnung.</li>
+    <li><b>Addieren:</b> Alle waagerechten Anteile zu \(\cH{F_{RH}}\) zusammenzählen, alle senkrechten zu \(\cV{F_{RV}}\) — mit Vorzeichen.</li>
+    <li><b>Betrag:</b> \(\cR{F_R}\) mit Pythagoras aus \(\cH{F_{RH}}\) und \(\cV{F_{RV}}\).</li>
+    <li><b>Richtung:</b> Winkel \(\alpha_R\) mit \(\tan^{-1}\), dazu aus den Vorzeichen das Viertel bestimmen.</li>
+  </ol>
+  <div class="formel"><div class="lbl">Komponentenmethode — alle Formeln</div>
+    \[ \cH{F_{iH}} = \pm\,\cF{F_i}\cdot\cos\alpha_i \qquad\qquad \cV{F_{iV}} = \pm\,\cF{F_i}\cdot\sin\alpha_i \]
+    \[ \cH{F_{RH}} = \cH{F_{1H}} + \cH{F_{2H}} + \cH{F_{3H}} + \dots \qquad\qquad \cV{F_{RV}} = \cV{F_{1V}} + \cV{F_{2V}} + \cV{F_{3V}} + \dots \]
+    \[ \cR{F_R} = \sqrt{\cH{F_{RH}}^{\,2} + \cV{F_{RV}}^{\,2}} \qquad\qquad \alpha_R = \tan^{-1}\!\left(\frac{|\cV{F_{RV}}|}{|\cH{F_{RH}}|}\right) \]
+    <p>\(\alpha_i\) = spitzer Winkel der Kraft \(\cF{F_i}\) zur <b>Waagerechten</b>. Vorzeichen: rechts +, links −, oben +, unten −. Die senkrechten Striche \(|\;|\) bedeuten
+      „<b>Betrag</b>“: Vorzeichen weglassen, z. B. \(|-4{,}07| = 4{,}07\).</p>
+  </div>
+  <p>Am übersichtlichsten schreibt man die Rechnung als <b>Tabelle</b> — eine Zeile pro Kraft, unten die Summen:</p>
+  <table>
+    <tr><th>Kraft</th><th>Betrag \(F_i\)</th><th>Winkel \(\alpha_i\)</th><th>zeigt nach</th><th>\(\cH{F_{iH}} = \pm F_i\cdot\cos\alpha_i\)</th><th>\(\cV{F_{iV}} = \pm F_i\cdot\sin\alpha_i\)</th></tr>
+    <tr><td>\(\cF{F_1}\)</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+    <tr><td>\(\cF{F_2}\)</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+    <tr><th colspan="4">Summe</th><th>\(\cH{F_{RH}} = \dots\)</th><th>\(\cV{F_{RV}} = \dots\)</th></tr>
+  </table>
+
+  <h3 id="r-zerlegen">Schritt 2 genauer: Warum cos für waagerecht und sin für senkrecht?</h3>
+  <p>Jede schräge Kraft bildet mit ihren beiden Anteilen ein <b>rechtwinkliges Dreieck</b> (Bild 14). Wir stellen uns an den Winkel \(\alpha_i\) zwischen Kraft und Waagerechter:</p>
+  <figure class="fig">
+<svg viewBox="-42 -144 380 200" width="426" role="img" aria-label="Rechtwinkliges Kräftedreieck einer einzelnen Kraft mit Hypotenuse, Ankathete und Gegenkathete">
+<path d="M0,0 L188.4,0 L188.4,-131.9 z" class="fillF"/>
+<line x1="-30" y1="0" x2="228.4" y2="0" class="help"/>
+<line x1="0" y1="0" x2="185.4" y2="0" class="aH dash"/>
+<line x1="188.4" y1="0" x2="188.4" y2="-128.9" class="aV dash"/>
+<line x1="0" y1="0" x2="185.9" y2="-130.2" class="aF"/>
+<path d="M188.4,-11 L177.4,-11 L177.4,0" class="thin"/>
+<circle cx="182.9" cy="-5.5" r="1.6" class="dot"/>
+<path d="M50,0 A50,50 0 0 0 41,-28.7" class="arc"/>
+<text x="61" y="-14.2" class="tx tK" text-anchor="middle">α<tspan dy="4" font-size="74%">i</tspan></text>
+<text x="78.2" y="-79" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">i</tspan></text>
+<text x="78.2" y="-66" class="ts tF" text-anchor="end">Hypotenuse</text>
+<text x="94.2" y="23" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">iH</tspan></text>
+<text x="94.2" y="38" class="ts tH" text-anchor="middle">Ankathete von α<tspan dy="4" font-size="74%">i</tspan></text>
+<text x="198.4" y="-70" class="tx tV">F<tspan dy="4" font-size="74%">iV</tspan></text>
+<text x="198.4" y="-53" class="ts tV">Gegenkathete von α<tspan dy="4" font-size="74%">i</tspan></text>
+<circle cx="0" cy="0" r="3.2" class="dot"/>
+</svg>
+<figcaption>Bild 14: Das Kräftedreieck einer einzelnen Kraft. Vom Winkel \(\alpha_i\) aus gesehen liegt \(\cH{F_{iH}}\) <b>an</b>,
+    \(\cV{F_{iV}}\) liegt <b>gegenüber</b>, und \(\cF{F_i}\) ist die Hypotenuse.</figcaption></figure>
+  <ul>
+    <li>\(\cF{F_i}\) liegt dem rechten Winkel gegenüber → <b>Hypotenuse</b>.</li>
+    <li>\(|\cH{F_{iH}}|\) ist ein Schenkel des Winkels \(\alpha_i\), sie <b>liegt am Winkel an</b> → <b>Ankathete</b>.</li>
+    <li>\(|\cV{F_{iV}}|\) liegt dem Winkel \(\alpha_i\) <b>gegenüber</b> → <b>Gegenkathete</b>.</li>
+  </ul>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \cos\alpha_i = \frac{\text{Ankathete}}{\text{Hypotenuse}} = \frac{|\cH{F_{iH}}|}{\cF{F_i}} \]</div><div class="o">\(\cdot\,\cF{F_i}\)</div>
+      <div class="w">Ankathete und Hypotenuse gehören zum <b>Kosinus</b>. Gesucht ist \(|\cH{F_{iH}}|\); es steht im Zähler eines Bruchs mit \(\cF{F_i}\) im Nenner.
+        Multipliziert man beide Seiten mit \(\cF{F_i}\), kürzt sich rechts das \(\cF{F_i}\) weg.</div></div>
+    <div class="r res"><div class="e">\[ |\cH{F_{iH}}| = \cF{F_i}\cdot\cos\alpha_i \]</div><div class="o"></div></div>
+    <div class="r"><div class="e">\[ \sin\alpha_i = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} = \frac{|\cV{F_{iV}}|}{\cF{F_i}} \]</div><div class="o">\(\cdot\,\cF{F_i}\)</div>
+      <div class="w">Gegenkathete und Hypotenuse gehören zum <b>Sinus</b>. Wieder beide Seiten mal \(\cF{F_i}\).</div></div>
+    <div class="r res"><div class="e">\[ |\cV{F_{iV}}| = \cF{F_i}\cdot\sin\alpha_i \]</div><div class="o"></div></div>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle: Winkel zur Senkrechten</div><p>Die Formeln gelten nur, wenn \(\alpha_i\) zur <b>Waagerechten</b> gemessen ist.
+    Ist ein Winkel \(\gamma\) zur <b>Senkrechten</b> gegeben, rechnest du erst \(\alpha = 90^\circ - \gamma\) aus — oder du vertauschst sin und cos.
+    Genaueres in <a href="#/thema/zerlegung">Thema 1 · Kräfte zerlegen</a>.</p></div>
+
+  <h3 id="r-vorzeichen">Vorzeichen aus der Zeichnung</h3>
+  <p>Für Winkel zwischen \(0^\circ\) und \(90^\circ\) liefert der Taschenrechner bei \(\cos\) und \(\sin\) <b>immer positive</b> Zahlen. Er rechnet also nur die
+    <b>Länge</b> der Anteile aus. Ob ein Anteil nach links oder rechts (oben oder unten) zeigt, musst <b>du</b> aus der Zeichnung ablesen und als Vorzeichen davorschreiben:</p>
+  <table>
+    <tr><th>Kraft zeigt nach …</th><th>\(\cH{F_{iH}}\)</th><th>\(\cV{F_{iV}}\)</th></tr>
+    <tr><td>rechts oben</td><td>\(+F_i\cos\alpha_i\)</td><td>\(+F_i\sin\alpha_i\)</td></tr>
+    <tr><td>links oben</td><td>\(-F_i\cos\alpha_i\)</td><td>\(+F_i\sin\alpha_i\)</td></tr>
+    <tr><td>links unten</td><td>\(-F_i\cos\alpha_i\)</td><td>\(-F_i\sin\alpha_i\)</td></tr>
+    <tr><td>rechts unten</td><td>\(+F_i\cos\alpha_i\)</td><td>\(-F_i\sin\alpha_i\)</td></tr>
+    <tr><td>genau nach rechts / links (\(\alpha_i = 0^\circ\))</td><td>\(+F_i\) / \(-F_i\)</td><td>\(0\)</td></tr>
+    <tr><td>genau nach oben / unten (\(\alpha_i = 90^\circ\))</td><td>\(0\)</td><td>\(+F_i\) / \(-F_i\)</td></tr>
+  </table>
+  <div class="box warum"><div class="lbl">❓ Warum ist bei 90° der waagerechte Anteil null?</div><p>Eine senkrechte Kraft zieht überhaupt nicht zur Seite. Rechnerisch passt das:
+    \(\cos 90^\circ = 0\), also \(F\cdot\cos 90^\circ = 0\), und \(\sin 90^\circ = 1\), also \(F\cdot\sin 90^\circ = F\). Bei \(0^\circ\) ist es genau umgekehrt:
+    \(\cos 0^\circ = 1\), \(\sin 0^\circ = 0\). Waagerechte und senkrechte Kräfte muss man also gar nicht zerlegen — man trägt sie direkt in die Tabelle ein.</p></div>
+
+  <h3 id="r-betrag">Schritte 3 und 4: Addieren und Betrag</h3>
+  <p>Alle waagerechten Anteile liegen auf <b>einer</b> Linie, der Waagerechten. Darum darf man sie wie in Abschnitt 2 einfach mit Vorzeichen addieren — das Ergebnis heißt
+    \(\cH{F_{RH}}\) („waagerechter Anteil der Resultierenden“). Genauso ergeben alle senkrechten Anteile zusammen \(\cV{F_{RV}}\).</p>
+  <p>\(\cH{F_{RH}}\) und \(\cV{F_{RV}}\) stehen rechtwinklig aufeinander. Wir sind also wieder bei Abschnitt 3: \(\cR{F_R}\) ist die Hypotenuse des Dreiecks aus \(\cH{F_{RH}}\) und \(\cV{F_{RV}}\).</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \cR{F_R}^{\,2} = \cH{F_{RH}}^{\,2} + \cV{F_{RV}}^{\,2} \]</div><div class="o">\(\sqrt{\phantom{x}}\)</div>
+      <div class="w">Pythagoras: Katheten \(\cH{F_{RH}}\) und \(\cV{F_{RV}}\), Hypotenuse \(\cR{F_R}\). Wurzel ziehen, um \(\cR{F_R}\) allein zu bekommen.</div></div>
+    <div class="r res"><div class="e">\[ \cR{F_R} = \sqrt{\cH{F_{RH}}^{\,2} + \cV{F_{RV}}^{\,2}} \]</div><div class="o"></div>
+      <div class="w">Ein Minus bei \(\cH{F_{RH}}\) oder \(\cV{F_{RV}}\) stört hier nicht: Das Quadrat einer negativen Zahl ist positiv, z. B. \((-4)^2 = (-4)\cdot(-4) = +16\).
+        Der Betrag \(\cR{F_R}\) ist darum immer positiv.</div></div>
+  </div>
+  <div class="box tr"><div class="lbl">🧮 Taschenrechner: Klammern bei negativen Zahlen!</div><p>Tippst du <b>−4,0714 x²</b>, rechnet der Rechner zuerst \(4{,}0714^2\) und setzt dann das Minus davor:
+    Ergebnis \(-16{,}58\) — falsch! Richtig ist <b>( −4,0714 ) x²</b> \(= +16{,}58\). Noch einfacher: Für das Quadrat das Minus einfach weglassen — \((-4{,}0714)^2 = 4{,}0714^2\).</p></div>
+
+  <h3 id="r-viertel">Schritt 5: Der Winkel — und warum tan⁻¹ allein nicht reicht</h3>
+  <p>Im Dreieck aus \(\cH{F_{RH}}\), \(\cV{F_{RV}}\) und \(\cR{F_R}\) stellen wir uns an den Winkel \(\alpha_R\) zwischen \(\cR{F_R}\) und der Waagerechten.
+    \(|\cH{F_{RH}}|\) liegt am Winkel an (Ankathete), \(|\cV{F_{RV}}|\) liegt gegenüber (Gegenkathete). Beide kennen wir — also Tangens:</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \tan\alpha_R = \frac{\text{Gegenkathete}}{\text{Ankathete}} = \frac{|\cV{F_{RV}}|}{|\cH{F_{RH}}|} \]</div><div class="o">\(\tan^{-1}\)</div>
+      <div class="w">Umkehrfunktion anwenden, um \(\alpha_R\) allein zu bekommen.</div></div>
+    <div class="r res"><div class="e">\[ \alpha_R = \tan^{-1}\!\left(\frac{|\cV{F_{RV}}|}{|\cH{F_{RH}}|}\right) \]</div><div class="o"></div></div>
+  </div>
+  <p><b>Das Problem:</b> Der Winkel \(\alpha_R\) liegt immer zwischen \(0^\circ\) und \(90^\circ\). Er sagt nur, wie <b>steil</b> \(\cR{F_R}\) ist — aber nicht,
+    <b>in welches Viertel</b> sie zeigt. Schau dir Bild 15 an: Alle vier Pfeile haben waagerechte Anteile der Länge 3 und senkrechte Anteile der Länge 4.
+    Für alle vier liefert der Taschenrechner \(\tan^{-1}(4/3) \approx 53{,}13^\circ\). Trotzdem zeigen sie in völlig verschiedene Richtungen!</p>
+  <figure class="fig">
+<svg viewBox="-192 -148 384 294" width="430" role="img" aria-label="Vier Resultierende mit gleichem Winkel zur Waagerechten in den vier Vierteln">
+<line x1="-185" y1="0" x2="185" y2="0" class="axis"/>
+<line x1="0" y1="-140" x2="0" y2="140" class="axis"/>
+<line x1="72" y1="-96" x2="72" y2="0" class="help"/>
+<line x1="72" y1="-96" x2="0" y2="-96" class="help"/>
+<line x1="-72" y1="-96" x2="-72" y2="0" class="help"/>
+<line x1="-72" y1="-96" x2="0" y2="-96" class="help"/>
+<line x1="-72" y1="96" x2="-72" y2="0" class="help"/>
+<line x1="-72" y1="96" x2="0" y2="96" class="help"/>
+<line x1="72" y1="96" x2="72" y2="0" class="help"/>
+<line x1="72" y1="96" x2="0" y2="96" class="help"/>
+<text x="183" y="-6" class="ts tG" text-anchor="end">rechts +</text>
+<text x="6" y="-130" class="ts tG">oben +</text>
+<line x1="0" y1="0" x2="70.2" y2="-93.6" class="aR"/>
+<path d="M30,0 A30,30 0 0 0 18,-24" class="arc"/>
+<text x="36.7" y="-13.8" class="tv tK" text-anchor="middle">α</text>
+<line x1="0" y1="0" x2="-70.2" y2="-93.6" class="aR"/>
+<path d="M-30,0 A30,30 0 0 1 -18,-24" class="arc"/>
+<text x="-36.7" y="-13.8" class="tv tK" text-anchor="middle">α</text>
+<line x1="0" y1="0" x2="-70.2" y2="93.6" class="aR"/>
+<path d="M-30,0 A30,30 0 0 0 -18,24" class="arc"/>
+<text x="-36.7" y="22.8" class="tv tK" text-anchor="middle">α</text>
+<line x1="0" y1="0" x2="70.2" y2="93.6" class="aR"/>
+<path d="M30,0 A30,30 0 0 1 18,24" class="arc"/>
+<text x="36.7" y="22.8" class="tv tK" text-anchor="middle">α</text>
+<text x="176" y="-122" class="ts tK" text-anchor="end">1. Viertel: rechts oben</text>
+<text x="176" y="-106" class="ts tG" text-anchor="end">H +, V +</text>
+<text x="-176" y="-122" class="ts tK">2. Viertel: links oben</text>
+<text x="-176" y="-106" class="ts tG">H −, V +</text>
+<text x="-176" y="116" class="ts tK">3. Viertel: links unten</text>
+<text x="-176" y="132" class="ts tG">H −, V −</text>
+<text x="176" y="116" class="ts tK" text-anchor="end">4. Viertel: rechts unten</text>
+<text x="176" y="132" class="ts tG" text-anchor="end">H +, V −</text>
+<circle cx="0" cy="0" r="3.2" class="dot"/>
+</svg>
+<figcaption>Bild 15: Vier verschiedene Resultierende mit demselben Winkel \(\alpha_R \approx 53{,}13^\circ\) zur Waagerechten.
+    Nur die <b>Vorzeichen</b> von \(\cH{F_{RH}}\) und \(\cV{F_{RV}}\) verraten, welche gemeint ist.</figcaption></figure>
+  <table>
+    <tr><th>\(\cH{F_{RH}}\)</th><th>\(\cV{F_{RV}}\)</th><th>Viertel</th><th>\(\cR{F_R}\) zeigt nach …</th><th>Winkel ab „nach rechts“, gegen den Uhrzeigersinn (für Profis)</th></tr>
+    <tr><td>\(+\)</td><td>\(+\)</td><td>1.</td><td>rechts oben</td><td>\(\varphi = \alpha_R\)</td></tr>
+    <tr><td>\(-\)</td><td>\(+\)</td><td>2.</td><td>links oben</td><td>\(\varphi = 180^\circ - \alpha_R\)</td></tr>
+    <tr><td>\(-\)</td><td>\(-\)</td><td>3.</td><td>links unten</td><td>\(\varphi = 180^\circ + \alpha_R\)</td></tr>
+    <tr><td>\(+\)</td><td>\(-\)</td><td>4.</td><td>rechts unten</td><td>\(\varphi = 360^\circ - \alpha_R\)</td></tr>
+  </table>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle: Vorzeichen in den tan⁻¹ stecken</div><p>Tippt man \(\tan^{-1}\!\left(\frac{-4}{-3}\right)\) ein, rechnet der Rechner
+    \(\frac{-4}{-3} = +1{,}333\) (minus durch minus gibt plus!) und zeigt \(53{,}13^\circ\) — genau wie für „rechts oben“. Gemeint ist aber „links unten“.
+    Bei \(\tan^{-1}\!\left(\frac{4}{-3}\right)\) kommt sogar \(-53{,}13^\circ\) heraus. Darum: <b>Beträge</b> in den \(\tan^{-1}\) einsetzen und die Richtung
+    <b>immer</b> aus den Vorzeichen von \(\cH{F_{RH}}\) und \(\cV{F_{RV}}\) bestimmen.</p></div>
+  <div class="box merke"><div class="lbl">🧠 Merke: Sonderfälle</div><ul>
+    <li>\(\cH{F_{RH}} = 0\): \(\cR{F_R}\) zeigt genau senkrecht nach oben oder unten, \(\alpha_R = 90^\circ\). (Der Taschenrechner meldet beim Teilen durch null „Math ERROR“ — das ist hier normal.)</li>
+    <li>\(\cV{F_{RV}} = 0\): \(\cR{F_R}\) zeigt genau waagerecht nach rechts oder links, \(\alpha_R = 0^\circ\).</li>
+    <li>\(\cH{F_{RH}} = 0\) <b>und</b> \(\cV{F_{RV}} = 0\): Es gibt gar keine Resultierende — die Kräfte sind im <b>Gleichgewicht</b> (Abschnitt 7).</li>
+  </ul></div>
+
+  <div class="bsp" id="r-bsp6">
+    <div class="bsp-h">Beispiel 6 · Beispiel 5 noch einmal — jetzt rechnerisch</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cF{F_1} = 5\,\text{kN}\), \(\alpha_1 = 0^\circ\) (nach rechts); \(\cF{F_2} = 3\,\text{kN}\), \(\alpha_2 = 60^\circ\) (rechts oben)</div>
+        <div><b>Gesucht:</b> \(\cR{F_R}\) und \(\alpha_R\) — und der Vergleich mit der Zeichnung aus Beispiel 5</div></div>
+      <p><b>Schritt 1 — Skizze:</b> der Lageplan aus Bild 11.</p>
+      <p><b>Schritt 2 — Zerlegen.</b> \(\cF{F_1}\) liegt schon waagerecht: \(\cH{F_{1H}} = +5\,\text{kN}\), \(\cV{F_{1V}} = 0\). Für \(\cF{F_2}\) brauchen wir das Dreieck aus Bild 14:
+        Hypotenuse \(\cF{F_2}\), Ankathete von \(\alpha_2\) ist \(|\cH{F_{2H}}|\), Gegenkathete ist \(|\cV{F_{2V}}|\).</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ |\cH{F_{2H}}| = \cF{F_2}\cdot\cos\alpha_2 = 3\,\text{kN}\cdot\cos 60^\circ = 3\,\text{kN}\cdot 0{,}5 = 1{,}5\,\text{kN} \]</div><div class="o">Ankathete → cos</div>
+          <div class="w">\(\cF{F_2}\) zeigt nach <b>rechts</b> → Vorzeichen plus: \(\cH{F_{2H}} = +1{,}5\,\text{kN}\).</div></div>
+        <div class="r"><div class="e">\[ |\cV{F_{2V}}| = \cF{F_2}\cdot\sin\alpha_2 = 3\,\text{kN}\cdot\sin 60^\circ \approx 2{,}5981\,\text{kN} \]</div><div class="o">Gegenkathete → sin</div>
+          <div class="w">\(\cF{F_2}\) zeigt nach <b>oben</b> → plus: \(\cV{F_{2V}} = +2{,}5981\,\text{kN}\). Zwischenergebnisse runden wir auf 4 Nachkommastellen,
+            damit das Endergebnis auf 2 Stellen genau stimmt.</div></div>
+      </div>
+      <table>
+        <tr><th>Kraft</th><th>\(F_i\)</th><th>\(\alpha_i\)</th><th>zeigt nach</th><th>\(\cH{F_{iH}}\) in kN</th><th>\(\cV{F_{iV}}\) in kN</th></tr>
+        <tr><td>\(\cF{F_1}\)</td><td>\(5\,\text{kN}\)</td><td>\(0^\circ\)</td><td>rechts</td><td>\(+5\cdot\cos 0^\circ = +5\)</td><td>\(5\cdot\sin 0^\circ = 0\)</td></tr>
+        <tr><td>\(\cF{F_2}\)</td><td>\(3\,\text{kN}\)</td><td>\(60^\circ\)</td><td>rechts oben</td><td>\(+3\cdot\cos 60^\circ = +1{,}5\)</td><td>\(+3\cdot\sin 60^\circ = +2{,}5981\)</td></tr>
+        <tr><th colspan="4">Summe</th><th>\(\cH{F_{RH}} = +6{,}5\)</th><th>\(\cV{F_{RV}} = +2{,}5981\)</th></tr>
+      </table>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cR{F_R} = \sqrt{\cH{F_{RH}}^{\,2} + \cV{F_{RV}}^{\,2}} = \sqrt{6{,}5^2 + 2{,}5981^2}\,\text{kN} = \sqrt{42{,}25 + 6{,}7501}\,\text{kN} = \sqrt{49{,}0001}\,\text{kN} \]</div><div class="o">Pythagoras</div>
+          <div class="w">Die Einheit kN schreiben wir hinter die Wurzel; innen rechnen wir nur mit den Zahlen.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cR{F_R} \approx 7{,}00\,\text{kN}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \alpha_R = \tan^{-1}\!\left(\frac{|\cV{F_{RV}}|}{|\cH{F_{RH}}|}\right) = \tan^{-1}\!\left(\frac{2{,}5981}{6{,}5}\right) = \tan^{-1}(0{,}3997) \]</div><div class="o">einsetzen</div>
+          <div class="w">Gegenkathete durch Ankathete — beide Werte ohne Vorzeichen.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\alpha_R \approx 21{,}79^\circ}} \;\text{ zur Waagerechten, nach rechts oben} \]</div><div class="o"></div>
+          <div class="w">Viertel: \(\cH{F_{RH}} > 0\) (rechts) und \(\cV{F_{RV}} > 0\) (oben) → <b>rechts oben</b>.</div></div>
+      </div>
+      <div class="box fazit"><div class="lbl">✅ Vergleich</div><p>Zeichnerisch hatten wir \(7{,}0\,\text{kN}\) und etwa \(22^\circ\) gemessen — rechnerisch kommen \(7{,}00\,\text{kN}\) und
+        \(21{,}79^\circ\) heraus. Beide Wege passen zusammen; die Rechnung ist nur genauer.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="r-beispiele">
+  <h2>6 · Durchgerechnete Beispiele</h2>
+  <p>Alle Beispiele laufen nach demselben Rezept (Abschnitt 5). Zu jedem gibt es links den Lageplan und rechts das Krafteck als Kontrolle.
+    Die gestrichelten Pfeile im Krafteck sind \(\cH{F_{RH}}\) (magenta) und \(\cV{F_{RV}}\) (grün).</p>
+
+  <div class="bsp" id="r-bsp7">
+    <div class="bsp-h">Beispiel 7 · Zwei schräge Kräfte</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cF{F_1} = 8\,\text{kN}\) unter \(30^\circ\) zur Waagerechten nach rechts oben,
+        \(\cF{F_2} = 5\,\text{kN}\) unter \(45^\circ\) zur Waagerechten nach links oben</div>
+        <div><b>Gesucht:</b> Resultierende \(\cR{F_R}\) nach Betrag und Richtung</div></div>
+      <div class="figs">
+        <figure class="fig">
+<svg viewBox="-186 -101 414 118" width="464" role="img" aria-label="Lageplan Beispiel 7">
+<line x1="-174" y1="0" x2="174" y2="0" class="help"/>
+<line x1="0" y1="0" x2="129" y2="-74.5" class="aF"/>
+<text x="142.3" y="-76" class="tx tF">F<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> = 8 kN</tspan></text>
+<path d="M46,0 A46,46 0 0 0 39.8,-23" class="arc"/>
+<text x="58" y="-11" class="tv tK" text-anchor="middle">30°</text>
+<line x1="0" y1="0" x2="-65.1" y2="-65.1" class="aF"/>
+<text x="-76.2" y="-69.2" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = 5 kN</tspan></text>
+<path d="M-30,0 A30,30 0 0 1 -21.2,-21.2" class="arc"/>
+<text x="-40.7" y="-12.3" class="tv tK" text-anchor="middle">45°</text>
+<circle cx="0" cy="0" r="4.5" class="pin"/>
+</svg>
+<figcaption>Bild 16: Lageplan. Beide Winkel sind zur Waagerechten gemessen.</figcaption></figure>
+        <figure class="fig">
+<svg viewBox="-16 -193 194 209" width="217" role="img" aria-label="Krafteck Beispiel 7">
+<line x1="0" y1="0" x2="78.4" y2="0" class="aH dash"/>
+<line x1="81.4" y1="0" x2="81.4" y2="-177.9" class="aV dash"/>
+<line x1="0" y1="0" x2="163.7" y2="-94.5" class="aF"/>
+<text x="89.6" y="-31.7" class="tx tF">F<tspan dy="4" font-size="74%">1</tspan></text>
+<line x1="166.3" y1="-96" x2="83.5" y2="-178.7" class="aF"/>
+<text x="133" y="-142.6" class="tx tF">F<tspan dy="4" font-size="74%">2</tspan></text>
+<line x1="0" y1="0" x2="80.2" y2="-178.1" class="aR"/>
+<text x="28.9" y="-90.8" class="tx tR" text-anchor="end">F<tspan dy="4" font-size="74%">R</tspan></text>
+<path d="M40,0 A40,40 0 0 0 16.4,-36.5" class="arc"/>
+<text x="34.1" y="-34.2" class="tx tK" text-anchor="middle">α<tspan dy="4" font-size="74%">R</tspan></text>
+<circle cx="0" cy="0" r="3.2" class="dot"/>
+</svg>
+<figcaption>Bild 17: Krafteck: erst \(\cF{F_1}\), dann \(\cF{F_2}\) angehängt; \(\cR{F_R}\) vom Anfang zum Ende.</figcaption></figure>
+      </div>
+      <p><b>Schritt 1 — Winkel und Richtungen:</b> \(\alpha_1 = 30^\circ\), \(\cF{F_1}\) zeigt nach rechts oben. \(\alpha_2 = 45^\circ\), \(\cF{F_2}\) zeigt nach links oben.
+        Beide Winkel sind schon spitze Winkel zur Waagerechten — wir können direkt weiterrechnen.</p>
+      <p><b>Schritt 2 — Zerlegen.</b> Für jede Kraft gilt das Dreieck aus Bild 14: Kraft = Hypotenuse, waagerechter Anteil = Ankathete (→ cos),
+        senkrechter Anteil = Gegenkathete (→ sin).</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ |\cH{F_{1H}}| = \cF{F_1}\cdot\cos\alpha_1 = 8\,\text{kN}\cdot\cos 30^\circ \approx 6{,}9282\,\text{kN} \quad\Rightarrow\quad \cH{F_{1H}} = +6{,}9282\,\text{kN} \]</div><div class="o">rechts → +</div>
+          <div class="w">\(\cos 30^\circ \approx 0{,}8660\). Taschenrechner: 8 × cos(30) = 6,9282… \(\cF{F_1}\) zeigt nach rechts, also plus.</div></div>
+        <div class="r"><div class="e">\[ |\cV{F_{1V}}| = \cF{F_1}\cdot\sin\alpha_1 = 8\,\text{kN}\cdot\sin 30^\circ = 8\,\text{kN}\cdot 0{,}5 = 4\,\text{kN} \quad\Rightarrow\quad \cV{F_{1V}} = +4\,\text{kN} \]</div><div class="o">oben → +</div>
+          <div class="w">\(\sin 30^\circ\) ist genau \(0{,}5\). \(\cF{F_1}\) zeigt nach oben, also plus.</div></div>
+        <div class="r"><div class="e">\[ |\cH{F_{2H}}| = \cF{F_2}\cdot\cos\alpha_2 = 5\,\text{kN}\cdot\cos 45^\circ \approx 3{,}5355\,\text{kN} \quad\Rightarrow\quad \cH{F_{2H}} = -3{,}5355\,\text{kN} \]</div><div class="o">links → −</div>
+          <div class="w">\(\cF{F_2}\) zeigt nach <b>links</b>, darum bekommt der waagerechte Anteil ein <b>Minus</b>.</div></div>
+        <div class="r"><div class="e">\[ |\cV{F_{2V}}| = \cF{F_2}\cdot\sin\alpha_2 = 5\,\text{kN}\cdot\sin 45^\circ \approx 3{,}5355\,\text{kN} \quad\Rightarrow\quad \cV{F_{2V}} = +3{,}5355\,\text{kN} \]</div><div class="o">oben → +</div>
+          <div class="w">Bei \(45^\circ\) sind \(\sin\) und \(\cos\) gleich groß (\(\approx 0{,}7071\)) — beide Anteile sind gleich lang. Das Dreieck ist dann gleichschenklig.</div></div>
+      </div>
+      <table>
+        <tr><th>Kraft</th><th>\(F_i\)</th><th>\(\alpha_i\)</th><th>zeigt nach</th><th>\(\cH{F_{iH}}\) in kN</th><th>\(\cV{F_{iV}}\) in kN</th></tr>
+        <tr><td>\(\cF{F_1}\)</td><td>\(8\,\text{kN}\)</td><td>\(30^\circ\)</td><td>rechts oben</td><td>\(+8\cdot\cos 30^\circ = +6{,}9282\)</td><td>\(+8\cdot\sin 30^\circ = +4{,}0000\)</td></tr>
+        <tr><td>\(\cF{F_2}\)</td><td>\(5\,\text{kN}\)</td><td>\(45^\circ\)</td><td>links oben</td><td>\(-5\cdot\cos 45^\circ = -3{,}5355\)</td><td>\(+5\cdot\sin 45^\circ = +3{,}5355\)</td></tr>
+        <tr><th colspan="4">Summe</th><th>\(\cH{F_{RH}} = +3{,}3927\)</th><th>\(\cV{F_{RV}} = +7{,}5355\)</th></tr>
+      </table>
+      <p><b>Schritt 3 — Addieren:</b></p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sumH:\quad \cH{F_{RH}} = \cH{F_{1H}} + \cH{F_{2H}} = 6{,}9282\,\text{kN} + (-3{,}5355\,\text{kN}) = 3{,}3927\,\text{kN} \]</div><div class="o">einsetzen</div>
+          <div class="w">„Plus eine negative Zahl“ ist dasselbe wie „minus“: \(6{,}9282 + (-3{,}5355) = 6{,}9282 - 3{,}5355\). Der Anteil nach links macht den Anteil nach rechts kleiner.</div></div>
+        <div class="r"><div class="e">\[ \sumV:\quad \cV{F_{RV}} = \cV{F_{1V}} + \cV{F_{2V}} = 4\,\text{kN} + 3{,}5355\,\text{kN} = 7{,}5355\,\text{kN} \]</div><div class="o">einsetzen</div>
+          <div class="w">Beide Kräfte ziehen nach oben — die senkrechten Anteile verstärken sich.</div></div>
+      </div>
+      <p><b>Schritt 4 — Betrag:</b></p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cR{F_R} = \sqrt{\cH{F_{RH}}^{\,2} + \cV{F_{RV}}^{\,2}} = \sqrt{3{,}3927^2 + 7{,}5355^2}\,\text{kN} = \sqrt{11{,}5104 + 56{,}7838}\,\text{kN} = \sqrt{68{,}2942}\,\text{kN} \]</div><div class="o">Pythagoras</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cR{F_R} \approx 8{,}26\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+      <p><b>Schritt 5 — Richtung:</b></p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \alpha_R = \tan^{-1}\!\left(\frac{|\cV{F_{RV}}|}{|\cH{F_{RH}}|}\right) = \tan^{-1}\!\left(\frac{7{,}5355}{3{,}3927}\right) = \tan^{-1}(2{,}2211) \]</div><div class="o">einsetzen</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\alpha_R \approx 65{,}76^\circ}} \;\text{ zur Waagerechten, nach rechts oben} \]</div><div class="o"></div>
+          <div class="w">\(\cH{F_{RH}} > 0\) → rechts, \(\cV{F_{RV}} > 0\) → oben: 1. Viertel.</div></div>
+      </div>
+      <div class="box fazit"><div class="lbl">✅ Passt das?</div><p>\(\cF{F_2}\) zieht nach links und „klaut“ \(\cF{F_1}\) einen Teil des Zugs nach rechts. Deshalb zeigt \(\cR{F_R}\)
+        deutlich steiler nach oben als \(\cF{F_1}\) (\(65{,}76^\circ\) statt \(30^\circ\)) — genau das zeigt das Krafteck in Bild 17.
+        Und: \(\cR{F_R} = 8{,}26\,\text{kN}\) ist <b>weniger</b> als \(8 + 5 = 13\,\text{kN}\), weil die Kräfte nicht in dieselbe Richtung ziehen.</p></div>
+    </div>
+  </div>
+
+  <div class="bsp" id="r-bsp8">
+    <div class="bsp-h">Beispiel 8 · Drei Kräfte mit Tabelle</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cF{F_1} = 12\,\text{kN}\) unter \(30^\circ\) nach rechts oben, \(\cF{F_2} = 8\,\text{kN}\) unter \(45^\circ\) nach links oben,
+        \(\cF{F_3} = 6\,\text{kN}\) senkrecht nach unten (alle Winkel zur Waagerechten)</div>
+        <div><b>Gesucht:</b> \(\cR{F_R}\) und \(\alpha_R\)</div></div>
+      <div class="figs">
+        <figure class="fig">
+<svg viewBox="-202 -109 452 236" width="506" role="img" aria-label="Lageplan Beispiel 8">
+<line x1="-190" y1="0" x2="190" y2="0" class="help"/>
+<line x1="0" y1="0" x2="142.9" y2="-82.5" class="aF"/>
+<text x="156.2" y="-84" class="tx tF">F<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> = 12 kN</tspan></text>
+<path d="M44,0 A44,44 0 0 0 38.1,-22" class="arc"/>
+<text x="57" y="-10.8" class="tv tK" text-anchor="middle">30°</text>
+<line x1="0" y1="0" x2="-77.1" y2="-77.1" class="aF"/>
+<text x="-88.3" y="-81.3" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = 8 kN</tspan></text>
+<path d="M-30,0 A30,30 0 0 1 -21.2,-21.2" class="arc"/>
+<text x="-40.7" y="-12.3" class="tv tK" text-anchor="middle">45°</text>
+<line x1="0" y1="0" x2="0" y2="81" class="aF"/>
+<text x="0" y="108" class="tx tF" text-anchor="middle">F<tspan dy="4" font-size="74%">3</tspan><tspan dy="-4"> = 6 kN</tspan></text>
+<circle cx="0" cy="0" r="4.5" class="pin"/>
+</svg>
+<figcaption>Bild 18: Lageplan mit drei Kräften.</figcaption></figure>
+        <figure class="fig">
+<svg viewBox="-16 -246 236 261" width="264" role="img" aria-label="Krafteck Beispiel 8">
+<line x1="0" y1="0" x2="205.2" y2="-118.5" class="aF"/>
+<text x="110.4" y="-43.7" class="tx tF">F<tspan dy="4" font-size="74%">1</tspan></text>
+<line x1="207.8" y1="-120" x2="96.8" y2="-231" class="aF"/>
+<text x="160.5" y="-180.8" class="tx tF">F<tspan dy="4" font-size="74%">2</tspan></text>
+<line x1="94.7" y1="-233.1" x2="94.7" y2="-116.1" class="aF"/>
+<text x="81.7" y="-168.1" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">3</tspan></text>
+<line x1="0" y1="0" x2="92.8" y2="-110.8" class="aR"/>
+<text x="37.4" y="-59.9" class="tx tR" text-anchor="end">F<tspan dy="4" font-size="74%">R</tspan></text>
+<path d="M40,0 A40,40 0 0 0 25.7,-30.7" class="arc"/>
+<text x="39.2" y="-29.1" class="tx tK" text-anchor="middle">α<tspan dy="4" font-size="74%">R</tspan></text>
+<circle cx="0" cy="0" r="3.2" class="dot"/>
+</svg>
+<figcaption>Bild 19: Krafteck in der Reihenfolge \(\cF{F_1}\), \(\cF{F_2}\), \(\cF{F_3}\).</figcaption></figure>
+      </div>
+      <p><b>Schritte 1 und 2 — Tabelle.</b> \(\cF{F_3}\) ist senkrecht (\(\alpha_3 = 90^\circ\)): Sie hat keinen waagerechten Anteil und zeigt nach unten → \(\cV{F_{3V}} = -6\,\text{kN}\).</p>
+      <table>
+        <tr><th>Kraft</th><th>\(F_i\)</th><th>\(\alpha_i\)</th><th>zeigt nach</th><th>\(\cH{F_{iH}}\) in kN</th><th>\(\cV{F_{iV}}\) in kN</th></tr>
+        <tr><td>\(\cF{F_1}\)</td><td>\(12\,\text{kN}\)</td><td>\(30^\circ\)</td><td>rechts oben</td><td>\(+12\cdot\cos 30^\circ = +10{,}3923\)</td><td>\(+12\cdot\sin 30^\circ = +6{,}0000\)</td></tr>
+        <tr><td>\(\cF{F_2}\)</td><td>\(8\,\text{kN}\)</td><td>\(45^\circ\)</td><td>links oben</td><td>\(-8\cdot\cos 45^\circ = -5{,}6569\)</td><td>\(+8\cdot\sin 45^\circ = +5{,}6569\)</td></tr>
+        <tr><td>\(\cF{F_3}\)</td><td>\(6\,\text{kN}\)</td><td>\(90^\circ\)</td><td>unten</td><td>\(6\cdot\cos 90^\circ = 0\)</td><td>\(-6\cdot\sin 90^\circ = -6{,}0000\)</td></tr>
+        <tr><th colspan="4">Summe</th><th>\(\cH{F_{RH}} = +4{,}7354\)</th><th>\(\cV{F_{RV}} = +5{,}6569\)</th></tr>
+      </table>
+      <p><b>Schritt 3 — Addieren:</b></p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sumH:\quad \cH{F_{RH}} = 10{,}3923\,\text{kN} - 5{,}6569\,\text{kN} + 0 = 4{,}7354\,\text{kN} \]</div><div class="o">einsetzen</div>
+          <div class="w">Die Werte aus der Spalte \(\cH{F_{iH}}\) mit ihren Vorzeichen untereinander zusammenzählen.</div></div>
+        <div class="r"><div class="e">\[ \sumV:\quad \cV{F_{RV}} = 6\,\text{kN} + 5{,}6569\,\text{kN} - 6\,\text{kN} = 5{,}6569\,\text{kN} \]</div><div class="o">einsetzen</div>
+          <div class="w">Interessant: \(\cV{F_{1V}} = +6\,\text{kN}\) und \(\cF{F_3} = -6\,\text{kN}\) heben sich genau auf. Übrig bleibt nur der senkrechte Anteil von \(\cF{F_2}\).</div></div>
+      </div>
+      <p><b>Schritte 4 und 5 — Betrag und Richtung:</b></p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cR{F_R} = \sqrt{4{,}7354^2 + 5{,}6569^2}\,\text{kN} = \sqrt{22{,}4240 + 32{,}0005}\,\text{kN} = \sqrt{54{,}4245}\,\text{kN} \]</div><div class="o">Pythagoras</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cR{F_R} \approx 7{,}38\,\text{kN}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \alpha_R = \tan^{-1}\!\left(\frac{5{,}6569}{4{,}7354}\right) = \tan^{-1}(1{,}1946) \]</div><div class="o">einsetzen</div>
+          <div class="w">Gegenkathete \(|\cV{F_{RV}}|\) durch Ankathete \(|\cH{F_{RH}}|\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\alpha_R \approx 50{,}07^\circ}} \;\text{ zur Waagerechten, nach rechts oben} \]</div><div class="o"></div>
+          <div class="w">Beide Summen positiv → 1. Viertel, rechts oben.</div></div>
+      </div>
+      <p>Im <a href="#/tool/resultierende/drei">Werkzeug (Beispiel „drei Kräfte“)</a> kannst du die drei Kräfte verändern und zuschauen, wie sich Tabelle und Krafteck mitbewegen.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="r-bsp9">
+    <div class="bsp-h">Beispiel 9 · Vier Kräfte — Resultierende links unten</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cF{F_1} = 4\,\text{kN}\) unter \(30^\circ\) nach rechts oben, \(\cF{F_2} = 7\,\text{kN}\) waagerecht nach links,
+        \(\cF{F_3} = 5\,\text{kN}\) unter \(45^\circ\) nach links unten, \(\cF{F_4} = 6\,\text{kN}\) unter \(60^\circ\) nach rechts unten</div>
+        <div><b>Gesucht:</b> \(\cR{F_R}\) und \(\alpha_R\) — mit Richtung!</div></div>
+      <div class="figs">
+        <figure class="fig">
+<svg viewBox="-223 -61 381 187" width="427" role="img" aria-label="Lageplan Beispiel 9">
+<line x1="0" y1="0" x2="112" y2="0" class="help"/>
+<line x1="0" y1="0" x2="59.8" y2="-34.5" class="aF"/>
+<text x="73" y="-36" class="tx tF">F<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> = 4 kN</tspan></text>
+<path d="M48,0 A48,48 0 0 0 41.6,-24" class="arc"/>
+<text x="61.8" y="-12.1" class="tv tK" text-anchor="middle">30°</text>
+<line x1="0" y1="0" x2="-123" y2="0" class="aF"/>
+<text x="-138" y="5" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = 7 kN</tspan></text>
+<line x1="0" y1="0" x2="-61.5" y2="61.5" class="aF"/>
+<text x="-72.7" y="75.7" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">3</tspan><tspan dy="-4"> = 5 kN</tspan></text>
+<path d="M-32,0 A32,32 0 0 0 -22.6,22.6" class="arc"/>
+<text x="-44.3" y="22.9" class="tv tK" text-anchor="middle">45°</text>
+<line x1="0" y1="0" x2="52.5" y2="90.9" class="aF"/>
+<text x="61" y="107.2" class="tx tF">F<tspan dy="4" font-size="74%">4</tspan><tspan dy="-4"> = 6 kN</tspan></text>
+<path d="M40,0 A40,40 0 0 1 20,34.6" class="arc"/>
+<text x="46.8" y="31.5" class="tv tK" text-anchor="middle">60°</text>
+<circle cx="0" cy="0" r="4.5" class="pin"/>
+</svg>
+<figcaption>Bild 20: Lageplan mit vier Kräften.</figcaption></figure>
+        <figure class="fig">
+<svg viewBox="-168 -81 256 241" width="287" role="img" aria-label="Krafteck Beispiel 9">
+<line x1="0" y1="0" x2="-86.6" y2="0" class="aH dash"/>
+<line x1="-89.6" y1="0" x2="-89.6" y2="145.1" class="aV dash"/>
+<line x1="0" y1="0" x2="73.6" y2="-42.5" class="aF"/>
+<text x="44.6" y="-5.7" class="tx tF">F<tspan dy="4" font-size="74%">1</tspan></text>
+<line x1="76.2" y1="-44" x2="-74.8" y2="-44" class="aF"/>
+<text x="-0.8" y="-56" class="tx tF" text-anchor="middle">F<tspan dy="4" font-size="74%">2</tspan></text>
+<line x1="-77.8" y1="-44" x2="-153.5" y2="31.7" class="aF"/>
+<text x="-125.9" y="-9.3" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">3</tspan></text>
+<line x1="-155.6" y1="33.8" x2="-91.1" y2="145.5" class="aF"/>
+<text x="-133.8" y="102.4" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">4</tspan></text>
+<line x1="0" y1="0" x2="-88" y2="145.5" class="aR"/>
+<text x="-33.7" y="85.8" class="tx tR">F<tspan dy="4" font-size="74%">R</tspan></text>
+<path d="M-34,0 A34,34 0 0 0 -17.6,29.1" class="arc"/>
+<text x="-40.1" y="27.6" class="tx tK" text-anchor="middle">α<tspan dy="4" font-size="74%">R</tspan></text>
+<circle cx="0" cy="0" r="3.2" class="dot"/>
+</svg>
+<figcaption>Bild 21: Krafteck \(\cF{F_1} \to \cF{F_2} \to \cF{F_3} \to \cF{F_4}\). \(\cR{F_R}\) zeigt nach links unten.</figcaption></figure>
+      </div>
+      <table>
+        <tr><th>Kraft</th><th>\(F_i\)</th><th>\(\alpha_i\)</th><th>zeigt nach</th><th>\(\cH{F_{iH}}\) in kN</th><th>\(\cV{F_{iV}}\) in kN</th></tr>
+        <tr><td>\(\cF{F_1}\)</td><td>\(4\,\text{kN}\)</td><td>\(30^\circ\)</td><td>rechts oben</td><td>\(+4\cdot\cos 30^\circ = +3{,}4641\)</td><td>\(+4\cdot\sin 30^\circ = +2{,}0000\)</td></tr>
+        <tr><td>\(\cF{F_2}\)</td><td>\(7\,\text{kN}\)</td><td>\(0^\circ\)</td><td>links</td><td>\(-7{,}0000\)</td><td>\(0\)</td></tr>
+        <tr><td>\(\cF{F_3}\)</td><td>\(5\,\text{kN}\)</td><td>\(45^\circ\)</td><td>links unten</td><td>\(-5\cdot\cos 45^\circ = -3{,}5355\)</td><td>\(-5\cdot\sin 45^\circ = -3{,}5355\)</td></tr>
+        <tr><td>\(\cF{F_4}\)</td><td>\(6\,\text{kN}\)</td><td>\(60^\circ\)</td><td>rechts unten</td><td>\(+6\cdot\cos 60^\circ = +3{,}0000\)</td><td>\(-6\cdot\sin 60^\circ = -5{,}1962\)</td></tr>
+        <tr><th colspan="4">Summe</th><th>\(\cH{F_{RH}} = -4{,}0714\)</th><th>\(\cV{F_{RV}} = -6{,}7317\)</th></tr>
+      </table>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sumH:\quad \cH{F_{RH}} = 3{,}4641 - 7 - 3{,}5355 + 3 = -4{,}0714\,\text{kN} \]</div><div class="o">addieren</div>
+          <div class="w">Tipp: erst alles mit Plus zusammenzählen (\(3{,}4641 + 3 = 6{,}4641\)), dann alles mit Minus (\(7 + 3{,}5355 = 10{,}5355\)), dann abziehen:
+            \(6{,}4641 - 10{,}5355 = -4{,}0714\). Nach links wird stärker gezogen → das Ergebnis ist negativ.</div></div>
+        <div class="r"><div class="e">\[ \sumV:\quad \cV{F_{RV}} = 2 + 0 - 3{,}5355 - 5{,}1962 = -6{,}7317\,\text{kN} \]</div><div class="o">addieren</div>
+          <div class="w">Nach unten wird stärker gezogen als nach oben → negativ.</div></div>
+        <div class="r"><div class="e">\[ \cR{F_R} = \sqrt{(-4{,}0714)^2 + (-6{,}7317)^2}\,\text{kN} = \sqrt{16{,}5763 + 45{,}3158}\,\text{kN} = \sqrt{61{,}8921}\,\text{kN} \]</div><div class="o">Pythagoras</div>
+          <div class="w">Beim Quadrieren verschwinden die Minuszeichen (Klammern im Taschenrechner!).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cR{F_R} \approx 7{,}87\,\text{kN}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \alpha_R = \tan^{-1}\!\left(\frac{|\cV{F_{RV}}|}{|\cH{F_{RH}}|}\right) = \tan^{-1}\!\left(\frac{6{,}7317}{4{,}0714}\right) = \tan^{-1}(1{,}6534) \]</div><div class="o">Beträge</div>
+          <div class="w">Hier setzen wir bewusst die Zahlen <b>ohne</b> Minus ein.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\alpha_R \approx 58{,}83^\circ}} \;\text{ zur Waagerechten, nach links unten} \]</div><div class="o"></div>
+          <div class="w">\(\cH{F_{RH}} < 0\) → nach <b>links</b>; \(\cV{F_{RV}} < 0\) → nach <b>unten</b>: 3. Viertel. (Für Profis: \(\varphi = 180^\circ + 58{,}83^\circ = 238{,}83^\circ\).)</div></div>
+      </div>
+      <div class="box falle"><div class="lbl">⚠️ Genau hier passiert der Fehler</div><p>Wer \(\tan^{-1}\!\left(\frac{-6{,}7317}{-4{,}0714}\right)\) eintippt, bekommt ebenfalls \(58{,}83^\circ\) und schreibt
+        dann leicht „nach rechts oben“ — das wäre genau die <b>Gegenrichtung</b>. Ein Blick auf das Krafteck (Bild 21) zeigt sofort: \(\cR{F_R}\) zeigt nach links unten.</p></div>
+      <p>Zum Nachrechnen: <a href="#/tool/resultierende/vier">Werkzeug (Beispiel „vier Kräfte“)</a>.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="r-bsp10">
+    <div class="bsp-h">Beispiel 10 · Kranhaken mit zwei Seilen</div>
+    <div class="bsp-b">
+      <p>Ein Maschinenteil hängt mit zwei Seilen am Kranhaken (ähnlich wie in <a href="#/aufgaben/a-57">Aufgabe B 57</a>, aber unsymmetrisch).
+        Die Seile ziehen am Haken schräg nach unten — jedes in Richtung seines Befestigungspunkts am Maschinenteil.</p>
+      <div class="gg"><div><b>Gegeben:</b> Seilkraft \(\cF{F_{S1}} = 25\,\text{kN}\) unter \(60^\circ\) zur Waagerechten nach links unten,
+        Seilkraft \(\cF{F_{S2}} = 30\,\text{kN}\) unter \(50^\circ\) zur Waagerechten nach rechts unten</div>
+        <div><b>Gesucht:</b> Mit welcher Kraft und in welche Richtung wird der Haken insgesamt gezogen?</div></div>
+      <div class="figs">
+        <figure class="fig">
+<svg viewBox="-150 -107 319 307" width="357" role="img" aria-label="Lageplan Beispiel 10: Kranhaken mit zwei Seilen an einem Maschinenteil">
+<line x1="-105" y1="0" x2="130" y2="0" class="help"/>
+<line x1="0" y1="-95" x2="0" y2="-5" class="ln"/>
+<text x="8" y="-70" class="ts tG">Kranseil</text>
+<line x1="0" y1="0" x2="-85" y2="147.2" class="ln"/>
+<line x1="0" y1="0" x2="123.5" y2="147.2" class="ln"/>
+<rect x="-118" y="147.2" width="272" height="40" class="body"/>
+<text x="18" y="171.7" class="ts tG" text-anchor="middle">Maschinenteil</text>
+<circle cx="-85" cy="147.2" r="4" class="pin"/>
+<circle cx="123.5" cy="147.2" r="4" class="pin"/>
+<line x1="0" y1="0" x2="-43.5" y2="75.3" class="aF"/>
+<text x="-50.4" y="64.3" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">S1</tspan><tspan dy="-4"> = 25 kN</tspan></text>
+<line x1="0" y1="0" x2="67.5" y2="80.4" class="aF"/>
+<text x="69.7" y="66.3" class="tx tF">F<tspan dy="4" font-size="74%">S2</tspan><tspan dy="-4"> = 30 kN</tspan></text>
+<path d="M-36,0 A36,36 0 0 0 -18,31.2" class="arc"/>
+<text x="-43.3" y="29.5" class="tv tK" text-anchor="middle">60°</text>
+<path d="M36,0 A36,36 0 0 1 23.1,27.6" class="arc"/>
+<text x="45.3" y="25.6" class="tv tK" text-anchor="middle">50°</text>
+<circle cx="0" cy="0" r="5" class="pin"/>
+<text x="-10" y="-14" class="ts tG" text-anchor="end">Haken</text>
+</svg>
+<figcaption>Bild 22: Lageplan. Die Seilkräfte wirken am Haken <b>entlang der Seile</b> (ein Seil kann nur ziehen).</figcaption></figure>
+        <figure class="fig">
+<svg viewBox="-74 -16 129 242" width="144" role="img" aria-label="Krafteck Beispiel 10">
+<line x1="0" y1="0" x2="29.6" y2="0" class="aH dash"/>
+<line x1="32.6" y1="0" x2="32.6" y2="211.2" class="aV dash"/>
+<line x1="0" y1="0" x2="-58.5" y2="101.3" class="aF"/>
+<text x="-41.3" y="50.5" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">S1</tspan></text>
+<line x1="-60" y1="103.9" x2="30.6" y2="211.9" class="aF"/>
+<text x="-23.7" y="172.4" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">S2</tspan></text>
+<line x1="0" y1="0" x2="32.1" y2="211.3" class="aR"/>
+<text x="7.3" y="139.8" class="tx tR" text-anchor="end">F<tspan dy="4" font-size="74%">R</tspan></text>
+<path d="M34,0 A34,34 0 0 1 5.1,33.6" class="arc"/>
+<text x="34.9" y="35" class="tx tK" text-anchor="middle">α<tspan dy="4" font-size="74%">R</tspan></text>
+<circle cx="0" cy="0" r="3.2" class="dot"/>
+</svg>
+<figcaption>Bild 23: Krafteck. \(\cR{F_R}\) zeigt fast senkrecht nach unten, leicht nach rechts.</figcaption></figure>
+      </div>
+      <table>
+        <tr><th>Kraft</th><th>\(F_i\)</th><th>\(\alpha_i\)</th><th>zeigt nach</th><th>\(\cH{F_{iH}}\) in kN</th><th>\(\cV{F_{iV}}\) in kN</th></tr>
+        <tr><td>\(\cF{F_{S1}}\)</td><td>\(25\,\text{kN}\)</td><td>\(60^\circ\)</td><td>links unten</td><td>\(-25\cdot\cos 60^\circ = -12{,}5000\)</td><td>\(-25\cdot\sin 60^\circ = -21{,}6506\)</td></tr>
+        <tr><td>\(\cF{F_{S2}}\)</td><td>\(30\,\text{kN}\)</td><td>\(50^\circ\)</td><td>rechts unten</td><td>\(+30\cdot\cos 50^\circ = +19{,}2836\)</td><td>\(-30\cdot\sin 50^\circ = -22{,}9813\)</td></tr>
+        <tr><th colspan="4">Summe</th><th>\(\cH{F_{RH}} = +6{,}7836\)</th><th>\(\cV{F_{RV}} = -44{,}6319\)</th></tr>
+      </table>
+      <div class="calc">
+        <div class="r"><div class="e">\[ |\cH{F_{S1H}}| = \cF{F_{S1}}\cdot\cos 60^\circ = 25\,\text{kN}\cdot 0{,}5 = 12{,}5\,\text{kN} \]</div><div class="o">links → −</div>
+          <div class="w">Dreieck von \(\cF{F_{S1}}\): Hypotenuse \(\cF{F_{S1}}\), der waagerechte Anteil liegt am \(60^\circ\)-Winkel an (Ankathete → cos). Seil 1 zieht nach links → \(\cH{F_{S1H}} = -12{,}5\,\text{kN}\).</div></div>
+        <div class="r"><div class="e">\[ |\cV{F_{S1V}}| = \cF{F_{S1}}\cdot\sin 60^\circ \approx 21{,}6506\,\text{kN} \]</div><div class="o">unten → −</div>
+          <div class="w">Gegenkathete → sin. Seil 1 zieht nach unten → \(\cV{F_{S1V}} = -21{,}6506\,\text{kN}\).</div></div>
+        <div class="r"><div class="e">\[ |\cH{F_{S2H}}| = 30\,\text{kN}\cdot\cos 50^\circ \approx 19{,}2836\,\text{kN}, \qquad |\cV{F_{S2V}}| = 30\,\text{kN}\cdot\sin 50^\circ \approx 22{,}9813\,\text{kN} \]</div><div class="o">rechts +, unten −</div>
+          <div class="w">Gleiches Dreieck für Seil 2 mit \(\alpha = 50^\circ\). \(\cos 50^\circ \approx 0{,}6428\), \(\sin 50^\circ \approx 0{,}7660\).</div></div>
+        <div class="r"><div class="e">\[ \sumH:\; \cH{F_{RH}} = -12{,}5 + 19{,}2836 = 6{,}7836\,\text{kN}; \qquad \sumV:\; \cV{F_{RV}} = -21{,}6506 - 22{,}9813 = -44{,}6319\,\text{kN} \]</div><div class="o">addieren</div></div>
+        <div class="r"><div class="e">\[ \cR{F_R} = \sqrt{6{,}7836^2 + 44{,}6319^2}\,\text{kN} = \sqrt{46{,}0172 + 1992{,}0065}\,\text{kN} = \sqrt{2038{,}0237}\,\text{kN} \]</div><div class="o">Pythagoras</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cR{F_R} \approx 45{,}14\,\text{kN}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \alpha_R = \tan^{-1}\!\left(\frac{44{,}6319}{6{,}7836}\right) = \tan^{-1}(6{,}5794) \]</div><div class="o">einsetzen</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\alpha_R \approx 81{,}36^\circ}} \;\text{ zur Waagerechten, nach rechts unten} \]</div><div class="o"></div>
+          <div class="w">\(\cH{F_{RH}} > 0\) → rechts, \(\cV{F_{RV}} < 0\) → unten: 4. Viertel.</div></div>
+      </div>
+      <div class="box alltag"><div class="lbl">🌍 Was bedeutet das am Kran?</div><p>Der Haken wird mit \(45{,}14\,\text{kN}\) fast senkrecht nach unten gezogen — aber eben nur <b>fast</b>
+        (\(90^\circ - 81{,}36^\circ = 8{,}64^\circ\) neben der Senkrechten). Das Kranseil hängt senkrecht. Darum würde die Last beim Anheben etwas zur Seite pendeln, bis der
+        Haken genau über dem Schwerpunkt sitzt. Deshalb schlägt man Lasten so an, dass die Resultierende der Seilkräfte <b>senkrecht</b> ist.</p></div>
+    </div>
+  </div>
+
+  <div class="bsp" id="r-bsp11">
+    <div class="bsp-h">Beispiel 11 · Zwei Schlepper ziehen ein Schiff</div>
+    <div class="bsp-b">
+      <p>Zwei Schlepper ziehen ein großes Schiff aus dem Hafen. Das Bild ist eine <b>Draufsicht</b> (von oben). „Oben“ und „unten“ im Bild bedeuten hier also
+        „links“ und „rechts“ vom Kurs des Schiffs — die Vorzeichen-Regel für das Bild gilt trotzdem genauso.</p>
+      <div class="gg"><div><b>Gegeben:</b> Schlepper 1: \(\cF{F_1} = 50\,\text{kN}\) unter \(20^\circ\) zur Schiffsachse (im Bild nach rechts oben);
+        Schlepper 2: \(\cF{F_2} = 40\,\text{kN}\) unter \(30^\circ\) zur Schiffsachse (im Bild nach rechts unten)</div>
+        <div><b>Gesucht:</b> resultierende Zugkraft \(\cR{F_R}\) und ihre Richtung — fährt das Schiff geradeaus?</div></div>
+      <div class="figs">
+        <figure class="fig">
+<svg viewBox="-274 -119 521 255" width="584" role="img" aria-label="Lageplan Beispiel 11: zwei Schlepper ziehen ein Schiff, Draufsicht">
+<line x1="-262" y1="0" x2="235" y2="0" class="help"/>
+<path d="M0,0 L-45,-28 L-250,-28 L-250,28 L-45,28 z" class="body"/>
+<text x="-150" y="4.5" class="ts tG" text-anchor="middle">Schiff</text>
+<line x1="0" y1="0" x2="167.3" y2="-60.9" class="thin"/>
+<path d="M163.8,-70.3 L199.6,-83.3 L218,-79.3 L206.4,-64.5 L170.7,-51.5 z" class="body"/>
+<text x="192.6" y="-96.1" class="ts tG" text-anchor="middle">Schlepper 1</text>
+<line x1="0" y1="0" x2="91.2" y2="-33.2" class="aF"/>
+<text x="37.2" y="-28.5" class="tx tF" text-anchor="middle">F<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> = 50 kN</tspan></text>
+<line x1="0" y1="0" x2="129.9" y2="75" class="thin"/>
+<path d="M134.9,66.3 L167.8,85.3 L176.7,102 L157.8,102.7 L124.9,83.7 z" class="body"/>
+<text x="153.3" y="118.5" class="ts tG" text-anchor="middle">Schlepper 2</text>
+<line x1="0" y1="0" x2="66.7" y2="38.5" class="aF"/>
+<text x="47.9" y="50" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = 40 kN</tspan></text>
+<path d="M52,0 A52,52 0 0 0 48.9,-17.8" class="arc"/>
+<text x="65" y="-7" class="tv tK" text-anchor="middle">20°</text>
+<path d="M44,0 A44,44 0 0 1 38.1,22" class="arc"/>
+<text x="56" y="19.5" class="tv tK" text-anchor="middle">30°</text>
+</svg>
+<figcaption>Bild 24: Draufsicht. Die Schiffsachse (gestrichelt) ist unsere Waagerechte.</figcaption></figure>
+        <figure class="fig">
+<svg viewBox="-16 -60 332 107" width="372" role="img" aria-label="Krafteck Beispiel 11">
+<line x1="0" y1="0" x2="128.7" y2="-46.9" class="aF"/>
+<text x="61.3" y="-35.2" class="tx tF" text-anchor="middle">F<tspan dy="4" font-size="74%">1</tspan></text>
+<line x1="131.6" y1="-47.9" x2="226" y2="6.6" class="aF"/>
+<text x="186.6" y="-26.1" class="tx tF">F<tspan dy="4" font-size="74%">2</tspan></text>
+<line x1="0" y1="0" x2="225.6" y2="8" class="aR"/>
+<text x="113.8" y="28.1" class="tx tR" text-anchor="middle">F<tspan dy="4" font-size="74%">R</tspan></text>
+<circle cx="0" cy="0" r="3.2" class="dot"/>
+<text x="238.6" y="-3.9" class="ts tK">α<tspan dy="4" font-size="74%">R</tspan><tspan dy="-4"> ≈ 2,03°</tspan></text>
+</svg>
+<figcaption>Bild 25: Krafteck. \(\cR{F_R}\) liegt fast genau auf der Schiffsachse.</figcaption></figure>
+      </div>
+      <table>
+        <tr><th>Kraft</th><th>\(F_i\)</th><th>\(\alpha_i\)</th><th>zeigt nach</th><th>\(\cH{F_{iH}}\) in kN</th><th>\(\cV{F_{iV}}\) in kN</th></tr>
+        <tr><td>\(\cF{F_1}\)</td><td>\(50\,\text{kN}\)</td><td>\(20^\circ\)</td><td>rechts oben</td><td>\(+50\cdot\cos 20^\circ = +46{,}9846\)</td><td>\(+50\cdot\sin 20^\circ = +17{,}1010\)</td></tr>
+        <tr><td>\(\cF{F_2}\)</td><td>\(40\,\text{kN}\)</td><td>\(30^\circ\)</td><td>rechts unten</td><td>\(+40\cdot\cos 30^\circ = +34{,}6410\)</td><td>\(-40\cdot\sin 30^\circ = -20{,}0000\)</td></tr>
+        <tr><th colspan="4">Summe</th><th>\(\cH{F_{RH}} = +81{,}6256\)</th><th>\(\cV{F_{RV}} = -2{,}8990\)</th></tr>
+      </table>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cR{F_R} = \sqrt{81{,}6256^2 + 2{,}8990^2}\,\text{kN} = \sqrt{6662{,}7386 + 8{,}4042}\,\text{kN} = \sqrt{6671{,}1428}\,\text{kN} \]</div><div class="o">Pythagoras</div>
+          <div class="w">Die beiden Anteile kommen aus der Tabelle. Beide Schlepper ziehen nach vorn (rechts), darum addieren sich die waagerechten Anteile fast vollständig.
+            Die seitlichen (senkrechten) Anteile heben sich dagegen fast auf: \(17{,}1010 - 20 = -2{,}8990\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cR{F_R} \approx 81{,}68\,\text{kN}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \alpha_R = \tan^{-1}\!\left(\frac{2{,}8990}{81{,}6256}\right) = \tan^{-1}(0{,}0355) \]</div><div class="o">einsetzen</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\alpha_R \approx 2{,}03^\circ}} \;\text{ zur Schiffsachse, im Bild nach rechts unten} \]</div><div class="o"></div>
+          <div class="w">\(\cH{F_{RH}} > 0\), \(\cV{F_{RV}} < 0\) → 4. Viertel. Das Schiff fährt also <b>fast</b> geradeaus und dreht ganz leicht zur Seite von Schlepper 2.</div></div>
+      </div>
+      <details class="probe"><summary>Probier selbst: Wie stark müsste Schlepper 2 ziehen, damit das Schiff genau geradeaus fährt?</summary>
+        <div class="pb"><p>Geradeaus heißt: kein seitlicher Anteil, also \(\cV{F_{RV}} = 0\). \(\cF{F_2}\) ist jetzt die Unbekannte.</p>
+          <div class="calc">
+            <div class="r"><div class="e">\[ \sumV:\quad \cF{F_1}\cdot\sin 20^\circ - \cU{F_2}\cdot\sin 30^\circ \soll 0 \]</div><div class="o">\(+\cU{F_2}\cdot\sin 30^\circ\)</div>
+              <div class="w">Senkrechte Anteile mit Vorzeichen: \(\cF{F_1}\) nach oben (+), \(\cU{F_2}\) nach unten (−). Das Minus-Glied auf die andere Seite bringen.</div></div>
+            <div class="r"><div class="e">\[ 50\,\text{kN}\cdot\sin 20^\circ = \cU{F_2}\cdot\sin 30^\circ \quad\Rightarrow\quad 17{,}1010\,\text{kN} = \cU{F_2}\cdot 0{,}5 \]</div><div class="o">\(:0{,}5\)</div>
+              <div class="w">\(\cU{F_2}\) wird mit \(0{,}5\) malgenommen. Das Gegenteil ist „geteilt durch \(0{,}5\)“ — auf beiden Seiten.</div></div>
+            <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_2} \approx 34{,}20\,\text{kN}}} \]</div><div class="o"></div></div>
+          </div>
+          <p>Dann ist \(\cR{F_R} = \cH{F_{RH}} = 46{,}9846 + 34{,}2020\cdot\cos 30^\circ \approx 46{,}9846 + 29{,}6198 \approx 76{,}60\,\text{kN}\) genau nach vorn.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="r-gleichgewicht">
+  <h2>7 · Wenn die Resultierende null ist: Gleichgewicht</h2>
+  <p>Manchmal heben sich alle Kräfte <b>genau</b> gegenseitig auf. Dann ist \(\cR{F_R} = 0\): Es bleibt keine Kraft übrig, die den Körper verschieben könnte.
+    Man sagt, der Körper ist im <b>Gleichgewicht</b>. Ein ruhender Körper bleibt dann in Ruhe — so wie die Last in <a href="#/thema/resultierende/r-bsp2">Beispiel 2</a>,
+    als das Seil genau \(12\,\text{kN}\) hielt.</p>
+  <p>Wann ist \(\cR{F_R} = \sqrt{\cH{F_{RH}}^{\,2} + \cV{F_{RV}}^{\,2}}\) gleich null? Quadrate sind nie negativ. Eine Summe aus zwei nicht-negativen Zahlen ist nur dann null,
+    wenn <b>beide</b> null sind. Also muss \(\cH{F_{RH}} = 0\) <b>und</b> \(\cV{F_{RV}} = 0\) sein.</p>
+  <div class="formel"><div class="lbl">Gleichgewichtsbedingungen (zentrales Kräftesystem)</div>
+    \[ \sumH F_{iH} = \cH{F_{RH}} \soll 0 \qquad\qquad \sumV F_{iV} = \cV{F_{RV}} \soll 0 \]
+    <p>Zeichnerisch heißt das: Das Krafteck ist <b>geschlossen</b> — die Spitze der letzten Kraft trifft genau auf den Anfang der ersten. Für \(\cR{F_R}\) bleibt keine Lücke.</p>
+  </div>
+  <p>Diese zwei Gleichungen sind das wichtigste Werkzeug in <a href="#/thema/seilkraefte">Thema 3 · Seilkräfte &amp; Gleichgewicht</a>: Dort sind einzelne Kräfte
+    <b>unbekannt</b>, und man berechnet sie so, dass die Summen null werden. Hier drehen wir es um und <b>prüfen</b> ein fertiges Ergebnis.</p>
+
+  <div class="bsp" id="r-bsp12">
+    <div class="bsp-h">Beispiel 12 · Probe zu B 49: Ist der Knoten im Gleichgewicht?</div>
+    <div class="bsp-b">
+      <p>In <a href="#/aufgaben/a-49">Aufgabe B 49</a> soll eine senkrechte Kraft \(F = 17\,\text{kN}\) durch zwei schräge Kräfte \(F_1\) und \(F_2\) im Gleichgewicht gehalten werden.
+        Herausgekommen sind \(F_1 = 8{,}5\,\text{kN}\) und \(F_2 \approx 14{,}72\,\text{kN}\). Wir prüfen mit der Komponentenmethode, ob die Resultierende wirklich null ist.</p>
+      <div class="gg"><div><b>Gegeben:</b> \(\cF{F} = 17\,\text{kN}\) senkrecht nach oben; \(\cF{F_1} = 8{,}5\,\text{kN}\) unter \(\beta_1 = 30^\circ\) zur Waagerechten nach links unten;
+        \(\cF{F_2} = 14{,}72\,\text{kN}\) unter \(\beta_2 = 60^\circ\) zur Waagerechten nach rechts unten</div>
+        <div><b>Gesucht:</b> \(\cH{F_{RH}}\), \(\cV{F_{RV}}\) und \(\cR{F_R}\) — sind sie (fast) null?</div></div>
+      <div class="figs">
+        <figure class="fig">
+<svg viewBox="-187 -189 379 336" width="424" role="img" aria-label="Lageplan B 49">
+<line x1="-175" y1="0" x2="175" y2="0" class="help"/>
+<line x1="0" y1="0" x2="0" y2="-150" class="aF"/>
+<text x="0" y="-164" class="tx tF" text-anchor="middle">F = 17 kN</text>
+<line x1="0" y1="0" x2="-63.7" y2="36.8" class="aF"/>
+<text x="-76.9" y="48.3" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> = 8,5 kN</tspan></text>
+<path d="M-36,0 A36,36 0 0 0 -31.2,18" class="arc"/>
+<text x="-48.3" y="17.4" class="tv tK" text-anchor="middle">30°</text>
+<line x1="0" y1="0" x2="64.8" y2="112.2" class="aF"/>
+<text x="73.3" y="128.4" class="tx tF">F<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = 14,72 kN</tspan></text>
+<path d="M46,0 A46,46 0 0 1 23,39.8" class="arc"/>
+<text x="52" y="34.5" class="tv tK" text-anchor="middle">60°</text>
+<circle cx="0" cy="0" r="4.5" class="pin"/>
+</svg>
+<figcaption>Bild 26: Lageplan von B 49 (die Winkel heißen auf dem Blatt \(\beta_1\) und \(\beta_2\)).</figcaption></figure>
+        <figure class="fig">
+<svg viewBox="-101 -216 213 252" width="239" role="img" aria-label="Geschlossenes Krafteck B 49">
+<line x1="0" y1="0" x2="0" y2="-201" class="aF"/>
+<text x="13" y="-97" class="tx tF">F</text>
+<line x1="0" y1="-204" x2="-85.7" y2="-154.5" class="aF"/>
+<text x="-50.7" y="-184.8" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">1</tspan></text>
+<line x1="-88.3" y1="-153" x2="-1.5" y2="-2.6" class="aF"/>
+<text x="-55.4" y="-65" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">2</tspan></text>
+<circle cx="0" cy="0" r="3.2" class="dot"/>
+<circle cx="0" cy="0" r="5" class="pin"/>
+<text x="12" y="18" class="ts tG">Anfang = Ende</text>
+</svg>
+<figcaption>Bild 27: Das Krafteck ist <b>geschlossen</b>: Die Spitze von \(\cF{F_2}\) landet wieder am Anfang von \(\cF{F}\).</figcaption></figure>
+      </div>
+      <table>
+        <tr><th>Kraft</th><th>\(F_i\)</th><th>Winkel</th><th>zeigt nach</th><th>\(\cH{F_{iH}}\) in kN</th><th>\(\cV{F_{iV}}\) in kN</th></tr>
+        <tr><td>\(\cF{F}\)</td><td>\(17\,\text{kN}\)</td><td>\(90^\circ\)</td><td>oben</td><td>\(0\)</td><td>\(+17{,}0000\)</td></tr>
+        <tr><td>\(\cF{F_1}\)</td><td>\(8{,}5\,\text{kN}\)</td><td>\(\beta_1 = 30^\circ\)</td><td>links unten</td><td>\(-8{,}5\cdot\cos 30^\circ = -7{,}3612\)</td><td>\(-8{,}5\cdot\sin 30^\circ = -4{,}2500\)</td></tr>
+        <tr><td>\(\cF{F_2}\)</td><td>\(14{,}72\,\text{kN}\)</td><td>\(\beta_2 = 60^\circ\)</td><td>rechts unten</td><td>\(+14{,}72\cdot\cos 60^\circ = +7{,}3600\)</td><td>\(-14{,}72\cdot\sin 60^\circ = -12{,}7479\)</td></tr>
+        <tr><th colspan="4">Summe</th><th>\(\cH{F_{RH}} = -0{,}0012\)</th><th>\(\cV{F_{RV}} = +0{,}0021\)</th></tr>
+      </table>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sumH:\quad \cH{F_{RH}} = 0 - 7{,}3612\,\text{kN} + 7{,}3600\,\text{kN} = -0{,}0012\,\text{kN} \]</div><div class="o">addieren</div>
+          <div class="w">\(\cF{F_1}\) zieht nach links (−), \(\cF{F_2}\) nach rechts (+). Die beiden waagerechten Anteile sind fast gleich groß.</div></div>
+        <div class="r"><div class="e">\[ \sumV:\quad \cV{F_{RV}} = 17\,\text{kN} - 4{,}25\,\text{kN} - 12{,}7479\,\text{kN} = 0{,}0021\,\text{kN} \]</div><div class="o">addieren</div>
+          <div class="w">\(\cF{F}\) zieht nach oben (+), die senkrechten Anteile von \(\cF{F_1}\) und \(\cF{F_2}\) nach unten (−). <b>Beide</b> Minuszeichen sind wichtig!</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cR{F_R} = \sqrt{0{,}0012^2 + 0{,}0021^2}\,\text{kN} \approx 0{,}0024\,\text{kN} \approx 0}} \]</div><div class="o"></div>
+          <div class="w">\(0{,}0024\,\text{kN} = 2{,}4\,\text{N}\) — verglichen mit \(17\,\text{kN} = 17\,000\,\text{N}\) ist das winzig (etwa \(0{,}01\,\%\)). Der Knoten ist im Gleichgewicht.</div></div>
+      </div>
+      <div class="box warum"><div class="lbl">❓ Warum kommt nicht genau 0 heraus?</div><p>Weil \(F_2 = 14{,}72\,\text{kN}\) gerundet ist. Genau ist \(F_2 = \frac{17\sqrt3}{2}\,\text{kN} \approx 14{,}7224\,\text{kN}\).
+        Dann wird \(\cV{F_{2V}} = 14{,}7224\cdot\sin 60^\circ = 12{,}75\,\text{kN}\) und \(\cH{F_{2H}} = 7{,}3612\,\text{kN}\), und es gilt genau
+        \(17 - 4{,}25 - 12{,}75 = 0\) sowie \(-7{,}3612 + 7{,}3612 = 0\). Kleine Reste in der 3. oder 4. Nachkommastelle sind also nur <b>Rundungsfehler</b>.</p></div>
+      <div class="box falle"><div class="lbl">⚠️ Typische Falle (aus dem Aufschrieb)</div><p>Im Aufschrieb ging beim Einsetzen einmal das Minus vor \(\cV{F_{2V}}\) verloren:
+        \(0 = -\cV{F_{1V}} + 17 + \cV{F_{2V}}\). Dann geht die Summe nicht auf, und am Ende kommt ein unsinniges, negatives Ergebnis heraus. Mit der Tabelle passiert das seltener,
+        weil jedes Vorzeichen in seiner eigenen Spalte steht und man es aus der Zeichnung abliest.</p></div>
+      <p>Im <a href="#/tool/resultierende/gleichgewicht">Werkzeug (Beispiel „Gleichgewicht“)</a> siehst du, wie sich das Krafteck schließt.</p>
+    </div>
+  </div>
+
+  <h3 id="r-gegenkraft">Die Gleichgewichtskraft</h3>
+  <p>Ist \(\cR{F_R}\) <b>nicht</b> null, kann man fragen: Welche <b>eine</b> zusätzliche Kraft muss man anbringen, damit Gleichgewicht herrscht? Diese Kraft heißt
+    <b>Gleichgewichtskraft</b> \(\cU{F_{Gl}}\). Sie ist die <b>Gegenkraft</b> der Resultierenden:</p>
+  <ul>
+    <li>gleicher <b>Betrag</b> wie \(\cR{F_R}\),</li>
+    <li>gleiche <b>Wirkungslinie</b>,</li>
+    <li><b>entgegengesetzte</b> Richtung (die Pfeilspitze zeigt genau andersherum).</li>
+  </ul>
+  <div class="formel"><div class="lbl">Gleichgewichtskraft</div>
+    \[ \cU{F_{Gl}} = \cR{F_R} \qquad \cU{F_{Gl,H}} = -\cH{F_{RH}} \qquad \cU{F_{Gl,V}} = -\cV{F_{RV}} \qquad \alpha_{Gl} = \alpha_R \]
+    <p>Aus „rechts oben“ wird „links unten“, aus „links oben“ wird „rechts unten“ (und umgekehrt).</p>
+  </div>
+  <div class="bsp" id="r-bsp13">
+    <div class="bsp-h">Beispiel 13 · Gleichgewichtskraft zu Beispiel 8</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> die drei Kräfte aus <a href="#/thema/resultierende/r-bsp8">Beispiel 8</a> mit \(\cH{F_{RH}} = +4{,}7354\,\text{kN}\),
+        \(\cV{F_{RV}} = +5{,}6569\,\text{kN}\), \(\cR{F_R} \approx 7{,}38\,\text{kN}\), \(\alpha_R \approx 50{,}07^\circ\) nach rechts oben</div>
+        <div><b>Gesucht:</b> die Gleichgewichtskraft \(\cU{F_{Gl}}\)</div></div>
+      <div class="figs">
+        <figure class="fig">
+<svg viewBox="-176 -112 345 224" width="386" role="img" aria-label="Resultierende und Gleichgewichtskraft auf derselben Wirkungslinie">
+<line x1="-83.4" y1="99.7" x2="83.4" y2="-99.7" class="help"/>
+<line x1="-125.3" y1="0" x2="125.3" y2="0" class="help"/>
+<line x1="0" y1="0" x2="64.4" y2="-76.9" class="aR"/>
+<path d="M34,0 A34,34 0 0 0 21.8,-26.1" class="arc"/>
+<text x="50.7" y="-19.2" class="tv tK" text-anchor="middle">50,07°</text>
+<line x1="0" y1="0" x2="-64.4" y2="76.9" class="aU"/>
+<path d="M-34,0 A34,34 0 0 0 -21.8,26.1" class="arc"/>
+<text x="-50.7" y="28.2" class="tv tK" text-anchor="middle">50,07°</text>
+<circle cx="0" cy="0" r="4.5" class="pin"/>
+<text x="59.7" y="-46.1" class="tx tR">F<tspan dy="4" font-size="74%">R</tspan><tspan dy="-4"> = 7,38 kN</tspan></text>
+<text x="-59.7" y="56.1" class="tx tU" text-anchor="end">F<tspan dy="4" font-size="74%">Gl</tspan><tspan dy="-4"> = 7,38 kN</tspan></text>
+</svg>
+<figcaption>Bild 28: \(\cR{F_R}\) und \(\cU{F_{Gl}}\) liegen auf derselben Wirkungslinie und zeigen in entgegengesetzte Richtungen.</figcaption></figure>
+        <figure class="fig">
+<svg viewBox="-16 -246 236 261" width="264" role="img" aria-label="Krafteck von Beispiel 8, geschlossen durch die Gleichgewichtskraft">
+<line x1="0" y1="0" x2="205.2" y2="-118.5" class="aF"/>
+<text x="110.4" y="-43.7" class="tx tF">F<tspan dy="4" font-size="74%">1</tspan></text>
+<line x1="207.8" y1="-120" x2="96.8" y2="-231" class="aF"/>
+<text x="160.5" y="-180.8" class="tx tF">F<tspan dy="4" font-size="74%">2</tspan></text>
+<line x1="94.7" y1="-233.1" x2="94.7" y2="-116.1" class="aF"/>
+<text x="107.7" y="-168.1" class="tx tF">F<tspan dy="4" font-size="74%">3</tspan></text>
+<line x1="94.7" y1="-113.1" x2="1.9" y2="-2.3" class="aU"/>
+<text x="37.4" y="-59.9" class="tx tU" text-anchor="end">F<tspan dy="4" font-size="74%">Gl</tspan></text>
+<circle cx="0" cy="0" r="3.2" class="dot"/>
+</svg>
+<figcaption>Bild 29: Hängt man \(\cU{F_{Gl}}\) als vierte Kraft an, schließt sich das Krafteck.</figcaption></figure>
+      </div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{F_{Gl,H}} = -\cH{F_{RH}} = -4{,}7354\,\text{kN}, \qquad \cU{F_{Gl,V}} = -\cV{F_{RV}} = -5{,}6569\,\text{kN} \]</div><div class="o">Vorzeichen umdrehen</div>
+          <div class="w">Damit die Summen null werden, muss die neue Kraft waagerecht \(-4{,}7354\) und senkrecht \(-5{,}6569\) beitragen. Probe: \(4{,}7354 + (-4{,}7354) = 0\) ✓.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_{Gl}} \approx 7{,}38\,\text{kN} \;\text{ unter } 50{,}07^\circ \text{ zur Waagerechten, nach links unten}}} \]</div><div class="o"></div>
+          <div class="w">Betrag und Winkel bleiben gleich (dieselben Zahlen unter der Wurzel und im \(\tan^{-1}\)), nur die Richtung dreht sich: beide Anteile negativ → links unten.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="box merke"><div class="lbl">🧠 Merke</div><p>\(\cR{F_R}\) <b>ersetzt</b> alle Kräfte (gleiche Wirkung). \(\cU{F_{Gl}}\) <b>hebt</b> alle Kräfte <b>auf</b> (Gegenwirkung).
+    Beide sind gleich groß und liegen auf derselben Linie — sie zeigen nur in entgegengesetzte Richtungen.</p></div>
+</section>
+
+<section class="sec" id="r-allgemein">
+  <h2>8 · Ausblick: Parallele Kräfte am Balken (allgemeines Kräftesystem)</h2>
+  <p>Greifen Kräfte an <b>verschiedenen Stellen</b> eines Balkens an, treffen sich ihre Wirkungslinien nicht in einem Punkt. Bei <b>parallelen</b> Kräften
+    (z. B. alle senkrecht nach unten) ist der <b>Betrag</b> der Resultierenden wieder leicht — alle Kräfte liegen in derselben Richtung, man addiert sie wie in Abschnitt 2.
+    Neu ist die Frage: <b>Wo</b> liegt die Wirkungslinie von \(\cR{F_R}\)?</p>
+  <p>Dazu braucht man das <b>Drehmoment</b> \(\cM{M} = F\cdot l\) (Kraft mal <b>Hebelarm</b>; der Hebelarm ist der senkrechte Abstand der Wirkungslinie vom Drehpunkt).
+    Die Regel heißt <b>Momentensatz</b>: Die Resultierende muss den Balken um jeden beliebigen Punkt <b>genauso stark drehen</b> wie alle Einzelkräfte zusammen —
+    sonst hätte sie ja nicht dieselbe Wirkung.</p>
+  <div class="formel"><div class="lbl">Resultierende paralleler Kräfte</div>
+    \[ \cR{F_R} = \cF{F_1} + \cF{F_2} + \dots \qquad\qquad \cR{F_R}\cdot x_R = \cF{F_1}\cdot x_1 + \cF{F_2}\cdot x_2 + \dots \;\;\Rightarrow\;\; x_R = \frac{\cF{F_1}\cdot x_1 + \cF{F_2}\cdot x_2 + \dots}{\cR{F_R}} \]
+    <p>\(x_1, x_2, \dots\) = Abstände der Kräfte vom gewählten Bezugspunkt, \(x_R\) = Abstand der Resultierenden vom selben Punkt.</p>
+  </div>
+  <div class="bsp" id="r-bsp14">
+    <div class="bsp-h">Beispiel 14 · Zwei Lasten auf einem Balken</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cF{F_1} = 3\,\text{kN}\) im Abstand \(x_1 = 1\,\text{m}\) vom linken Ende A, \(\cF{F_2} = 6\,\text{kN}\) bei \(x_2 = 4\,\text{m}\); beide senkrecht nach unten</div>
+        <div><b>Gesucht:</b> Betrag von \(\cR{F_R}\) und Lage \(x_R\)</div></div>
+      <figure class="fig">
+<svg viewBox="-30 -127 403 222" width="451" role="img" aria-label="Balken mit zwei parallelen Lasten und ihrer Resultierenden">
+<line x1="70" y1="9" x2="70" y2="35" class="help"/>
+<line x1="210" y1="9" x2="210" y2="59" class="help"/>
+<line x1="280" y1="9" x2="280" y2="83" class="help"/>
+<line x1="0" y1="9" x2="0" y2="83" class="help"/>
+<rect x="0" y="-7" width="350" height="14" class="body"/>
+<circle cx="0" cy="0" r="3.5" class="dot"/>
+<text x="-9" y="5" class="tx tK" text-anchor="end">A</text>
+<line x1="70" y1="-43" x2="70" y2="-10" class="aF"/>
+<text x="78" y="-26" class="tx tF">F<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> = 3 kN</tspan></text>
+<line x1="280" y1="-79" x2="280" y2="-10" class="aF"/>
+<text x="288" y="-62" class="tx tF">F<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = 6 kN</tspan></text>
+<line x1="210" y1="-115" x2="210" y2="-10" class="aR dash"/>
+<text x="218" y="-98" class="tx tR">F<tspan dy="4" font-size="74%">R</tspan><tspan dy="-4"> = 9 kN</tspan></text>
+<line x1="0" y1="30" x2="70" y2="30" class="dim"/>
+<text x="35" y="25.5" class="tv tG" text-anchor="middle">1 m</text>
+<line x1="0" y1="54" x2="210" y2="54" class="dim"/>
+<text x="105" y="49.5" class="tv tG" text-anchor="middle">x<tspan dy="4" font-size="74%">R</tspan><tspan dy="-4"> = 3 m</tspan></text>
+<line x1="0" y1="78" x2="280" y2="78" class="dim"/>
+<text x="140" y="73.5" class="tv tG" text-anchor="middle">4 m</text>
+</svg>
+<figcaption>Bild 30: Die Resultierende (blau gestrichelt) ersetzt beide Lasten. Sie sitzt näher an der größeren Last.</figcaption></figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sumV:\quad \cR{F_R} = -\cF{F_1} - \cF{F_2} = -3\,\text{kN} - 6\,\text{kN} = -9\,\text{kN} \]</div><div class="o">addieren</div>
+          <div class="w">Beide Kräfte zeigen nach unten (−). Das Ergebnis: \(9\,\text{kN}\) senkrecht nach <b>unten</b>.</div></div>
+        <div class="r"><div class="e">\[ \sumM \cM{M_{(A)}}:\quad 9\,\text{kN}\cdot x_R = 3\,\text{kN}\cdot 1\,\text{m} + 6\,\text{kN}\cdot 4\,\text{m} \]</div><div class="o">\(:9\,\text{kN}\)</div>
+          <div class="w">Momentensatz um den Punkt A: Jede Kraft, die rechts von A nach unten zieht, dreht den Balken um A im <b>Uhrzeigersinn</b> (+). Links das Moment der Ersatzkraft,
+            rechts die Momente der Einzelkräfte. \(x_R\) wird mit \(9\,\text{kN}\) malgenommen → beide Seiten durch \(9\,\text{kN}\) teilen.</div></div>
+        <div class="r"><div class="e">\[ x_R = \frac{3\,\text{kNm} + 24\,\text{kNm}}{9\,\text{kN}} = \frac{27\,\text{kNm}}{9\,\text{kN}} \]</div><div class="o">ausrechnen</div>
+          <div class="w">kN · m = kNm (Kilonewtonmeter, die Einheit des Moments). Beim Teilen kürzt sich kN weg, übrig bleibt m — passt, denn \(x_R\) ist eine Länge.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{x_R = 3\,\text{m}}} \;\text{ rechts von A} \]</div><div class="o"></div></div>
+      </div>
+      <div class="box fazit"><div class="lbl">✅ Plausibel?</div><p>\(\cR{F_R}\) liegt \(1\,\text{m}\) neben \(\cF{F_2}\) und \(2\,\text{m}\) neben \(\cF{F_1}\) — näher an der <b>größeren</b> Last,
+        wie bei einer Wippe, bei der ein schweres Kind näher am Drehpunkt sitzen muss. Mehr zu Momenten und Hebeln in <a href="#/thema/auflager">Thema 4 · Momente &amp; Auflagerkräfte</a>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="r-fallen">
+  <h2>9 · Typische Fallen</h2>
+  <h3 id="r-falle-betraege">Beträge statt Anteile addieren</h3>
+  <p>Der häufigste Fehler überhaupt: Man zählt einfach die Kräfte zusammen. Das stimmt <b>nur</b>, wenn alle in dieselbe Richtung zeigen. Ein extremes Beispiel:</p>
+  <figure class="fig">
+<svg viewBox="-200 -157 399 173" width="447" role="img" aria-label="Zwei Kräfte von je 5 kN mit 120 Grad dazwischen ergeben nur 5 kN">
+<path d="M0,0 L103.9,-60 L0,-120 L-103.9,-60 z" class="fillR"/>
+<line x1="-150" y1="0" x2="150" y2="0" class="help"/>
+<line x1="103.9" y1="-60" x2="0" y2="-120" class="help"/>
+<line x1="-103.9" y1="-60" x2="0" y2="-120" class="help"/>
+<line x1="0" y1="0" x2="101.3" y2="-58.5" class="aF"/>
+<line x1="0" y1="0" x2="-101.3" y2="-58.5" class="aF"/>
+<line x1="0" y1="0" x2="0" y2="-117" class="aR"/>
+<path d="M22.5,-13 A26,26 0 0 0 -22.5,-13" class="arc"/>
+<text x="26" y="-31.5" class="tv tK" text-anchor="middle">120°</text>
+<text x="114.6" y="-60" class="tx tF">F<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> = 5 kN</tspan></text>
+<text x="-114.6" y="-60" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = 5 kN</tspan></text>
+<text x="0" y="-132" class="tx tR" text-anchor="middle">F<tspan dy="4" font-size="74%">R</tspan><tspan dy="-4"> = 5 kN (nicht 10 kN!)</tspan></text>
+<circle cx="0" cy="0" r="4" class="pin"/>
+</svg>
+<figcaption>Bild 31: Zwei Kräfte von je \(5\,\text{kN}\), zwischen denen \(120^\circ\) liegen. Die Resultierende ist <b>nur \(5\,\text{kN}\)</b> groß — nicht \(10\,\text{kN}\)!</figcaption></figure>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \sumH:\quad \cH{F_{RH}} = +5\cdot\cos 30^\circ - 5\cdot\cos 30^\circ = 0 \]</div><div class="o">addieren</div>
+      <div class="w">\(\cF{F_1}\) zeigt unter \(30^\circ\) nach rechts oben, \(\cF{F_2}\) unter \(30^\circ\) nach links oben. Die waagerechten Anteile sind gleich groß, zeigen aber
+        in entgegengesetzte Richtungen → sie heben sich auf.</div></div>
+    <div class="r"><div class="e">\[ \sumV:\quad \cV{F_{RV}} = +5\cdot\sin 30^\circ + 5\cdot\sin 30^\circ = 2{,}5 + 2{,}5 = 5\,\text{kN} \]</div><div class="o">addieren</div>
+      <div class="w">Nur die senkrechten Anteile arbeiten zusammen — und die sind jeweils nur halb so groß wie die Kraft (\(\sin 30^\circ = 0{,}5\)).</div></div>
+    <div class="r res"><div class="e">\[ \underline{\underline{\cR{F_R} = \sqrt{0^2 + 5^2}\,\text{kN} = 5\,\text{kN}}} \;\text{ senkrecht nach oben} \]</div><div class="o"></div></div>
+  </div>
+  <div class="box merke"><div class="lbl">🧠 Merke</div><p>Die Resultierende zweier Kräfte liegt immer zwischen \(|F_1 - F_2|\) (Kräfte genau gegeneinander) und \(F_1 + F_2\) (Kräfte genau miteinander).
+    Bei \(5\,\text{kN}\) und \(5\,\text{kN}\) also irgendwo zwischen \(0\) und \(10\,\text{kN}\) — je nach Winkel.</p></div>
+
+  <h3 id="r-falle-deg">Taschenrechner im falschen Winkelmodus</h3>
+  <p>Taschenrechner kennen drei Winkeleinheiten: <b>DEG</b> (Grad, ein Vollkreis = \(360^\circ\)), <b>RAD</b> (Bogenmaß) und <b>GRAD</b> (Neugrad, ein Vollkreis = 400).
+    In der Mechanik rechnen wir <b>immer in DEG</b>. Steht der Rechner falsch, kommen Unsinnszahlen heraus — ohne Fehlermeldung:</p>
+  <table>
+    <tr><th>Modus</th><th>\(\cos 30\)</th><th>\(10\,\text{kN}\cdot\cos 30\)</th><th></th></tr>
+    <tr><td><b>DEG</b> (D)</td><td>\(0{,}8660\)</td><td>\(8{,}66\,\text{kN}\)</td><td>richtig ✓</td></tr>
+    <tr><td>RAD (R)</td><td>\(0{,}1543\)</td><td>\(1{,}54\,\text{kN}\)</td><td>falsch</td></tr>
+    <tr><td>GRAD (G)</td><td>\(0{,}8910\)</td><td>\(8{,}91\,\text{kN}\)</td><td>falsch (und schwer zu bemerken!)</td></tr>
+  </table>
+  <div class="box tr"><div class="lbl">🧮 Schnelltest</div><p>Tippe <b>cos 60</b>. Kommt genau <b>0,5</b> heraus, steht der Rechner auf DEG. Sonst: im Menü (oft SHIFT → SETUP) auf „Deg“ umstellen.</p></div>
+
+  <div class="box falle"><div class="lbl">⚠️ Alle Fallen auf einen Blick</div><ul>
+    <li><b>Beträge addieren statt Anteile:</b> \(\cR{F_R} \neq F_1 + F_2\), wenn die Kräfte in verschiedene Richtungen zeigen. Immer erst zerlegen, dann addieren.</li>
+    <li><b>Viertel vergessen:</b> \(\tan^{-1}\) liefert nur einen Winkel zwischen \(0^\circ\) und \(90^\circ\). Die Richtung (rechts/links, oben/unten) kommt aus den Vorzeichen
+      von \(\cH{F_{RH}}\) und \(\cV{F_{RV}}\) (<a href="#/thema/resultierende/r-viertel">Abschnitt 5</a>).</li>
+    <li><b>DEG:</b> Rechner nicht auf Grad gestellt → falsche sin-/cos-Werte.</li>
+    <li><b>Winkel zur Senkrechten:</b> Dann gehört der cos zum senkrechten Anteil und der sin zum waagerechten — oder erst \(\alpha = 90^\circ - \gamma\) rechnen.</li>
+    <li><b>Vorzeichen vergessen:</b> Eine Kraft nach links oder unten bekommt ein Minus. Jedes Vorzeichen aus der Zeichnung ablesen und in die Tabelle schreiben.</li>
+    <li><b>Minus beim Quadrieren:</b> \((-4)^2 = +16\), aber „−4 x²“ im Rechner ergibt \(-16\). Klammern setzen!</li>
+    <li><b>Zu früh runden:</b> Zwischenergebnisse mit 4 Nachkommastellen (oder ungerundet im Speicher) weiterverwenden, erst das Endergebnis auf 2 Stellen runden.</li>
+    <li><b>Richtung nur als Zahl:</b> Immer dazuschreiben, wohin \(\cR{F_R}\) zeigt („nach links unten“).</li>
+    <li><b>Krafteck falsch herum:</b> \(\cR{F_R}\) läuft vom <b>Anfang der ersten</b> zur <b>Spitze der letzten</b> Kraft — nicht umgekehrt.</li>
+  </ul></div>
+</section>
+
+<section class="sec" id="r-ueben">
+  <h2>10 · Zum Üben</h2>
+  <p>Erst selbst rechnen, dann aufklappen. Zum Kontrollieren eignet sich das <a href="#/tool/resultierende">Werkzeug „Resultierende“</a>.</p>
+  <details class="probe"><summary>Probier selbst 1: \(\cF{F_1} = 10\,\text{kN}\) nach rechts und \(\cF{F_2} = 10\,\text{kN}\) unter \(60^\circ\) nach rechts oben</summary>
+    <div class="pb">
+      <table>
+        <tr><th>Kraft</th><th>\(\cH{F_{iH}}\) in kN</th><th>\(\cV{F_{iV}}\) in kN</th></tr>
+        <tr><td>\(\cF{F_1}\)</td><td>\(+10\)</td><td>\(0\)</td></tr>
+        <tr><td>\(\cF{F_2}\)</td><td>\(+10\cdot\cos 60^\circ = +5\)</td><td>\(+10\cdot\sin 60^\circ = +8{,}6603\)</td></tr>
+        <tr><th>Summe</th><th>\(+15\)</th><th>\(+8{,}6603\)</th></tr>
+      </table>
+      \[ \cR{F_R} = \sqrt{15^2 + 8{,}6603^2}\,\text{kN} = \sqrt{225 + 75{,}0008}\,\text{kN} \approx \underline{\underline{17{,}32\,\text{kN}}}, \qquad
+         \alpha_R = \tan^{-1}\!\left(\frac{8{,}6603}{15}\right) \approx \underline{\underline{30^\circ}} \text{ nach rechts oben} \]
+      <p>Schön zu sehen: Bei zwei <b>gleich großen</b> Kräften liegt \(\cR{F_R}\) genau in der Mitte zwischen ihnen (\(30^\circ\) ist die Hälfte von \(60^\circ\)).</p></div>
+  </details>
+  <details class="probe"><summary>Probier selbst 2: \(\cF{F_1} = 6\,\text{kN}\) nach rechts, \(\cF{F_2} = 8\,\text{kN}\) unter \(60^\circ\) nach links oben, \(\cF{F_3} = 5\,\text{kN}\) unter \(45^\circ\) nach links unten</summary>
+    <div class="pb">
+      <table>
+        <tr><th>Kraft</th><th>\(\cH{F_{iH}}\) in kN</th><th>\(\cV{F_{iV}}\) in kN</th></tr>
+        <tr><td>\(\cF{F_1}\)</td><td>\(+6{,}0000\)</td><td>\(0\)</td></tr>
+        <tr><td>\(\cF{F_2}\)</td><td>\(-8\cdot\cos 60^\circ = -4{,}0000\)</td><td>\(+8\cdot\sin 60^\circ = +6{,}9282\)</td></tr>
+        <tr><td>\(\cF{F_3}\)</td><td>\(-5\cdot\cos 45^\circ = -3{,}5355\)</td><td>\(-5\cdot\sin 45^\circ = -3{,}5355\)</td></tr>
+        <tr><th>Summe</th><th>\(\cH{F_{RH}} = -1{,}5355\)</th><th>\(\cV{F_{RV}} = +3{,}3927\)</th></tr>
+      </table>
+      \[ \cR{F_R} = \sqrt{1{,}5355^2 + 3{,}3927^2}\,\text{kN} = \sqrt{2{,}3578 + 11{,}5104}\,\text{kN} = \sqrt{13{,}8682}\,\text{kN} \approx \underline{\underline{3{,}72\,\text{kN}}} \]
+      \[ \alpha_R = \tan^{-1}\!\left(\frac{3{,}3927}{1{,}5355}\right) = \tan^{-1}(2{,}2095) \approx \underline{\underline{65{,}65^\circ}} \text{ nach links oben} \]
+      <p>\(\cH{F_{RH}} < 0\) → links, \(\cV{F_{RV}} > 0\) → oben: 2. Viertel.</p></div>
+  </details>
+  <details class="probe"><summary>Probier selbst 3: Symmetrischer Kranhaken — zwei Seile mit je \(20\,\text{kN}\) unter \(60^\circ\) nach links unten und nach rechts unten</summary>
+    <div class="pb">\[ \cH{F_{RH}} = -20\cdot\cos 60^\circ + 20\cdot\cos 60^\circ = -10 + 10 = 0 \]
+      \[ \cV{F_{RV}} = -20\cdot\sin 60^\circ - 20\cdot\sin 60^\circ = -17{,}3205 - 17{,}3205 = -34{,}6410\,\text{kN} \]
+      <p>\(\cH{F_{RH}} = 0\) → Sonderfall: \(\cR{F_R} = |\cV{F_{RV}}| \approx \underline{\underline{34{,}64\,\text{kN}}}\), genau <b>senkrecht nach unten</b>.
+        Bei symmetrischen Seilen ist die Resultierende senkrecht — so soll es beim Anschlagen einer Last sein (vergleiche <a href="#/thema/resultierende/r-bsp10">Beispiel 10</a>).</p></div>
+  </details>
+  <details class="probe"><summary>Probier selbst 4: Gleichgewichtskraft zu Beispiel 7</summary>
+    <div class="pb"><p>In <a href="#/thema/resultierende/r-bsp7">Beispiel 7</a> war \(\cR{F_R} \approx 8{,}26\,\text{kN}\) unter \(65{,}76^\circ\) nach rechts oben.
+      Die Gleichgewichtskraft ist gleich groß, liegt auf derselben Linie und zeigt andersherum:
+      \(\cU{F_{Gl}} \approx \underline{\underline{8{,}26\,\text{kN} \text{ unter } 65{,}76^\circ \text{ nach links unten}}}\)
+      (Anteile: \(\cU{F_{Gl,H}} = -3{,}3927\,\text{kN}\), \(\cU{F_{Gl,V}} = -7{,}5355\,\text{kN}\)).</p></div>
+  </details>
+  <details class="probe"><summary>Probier selbst 5: Zeichnerisch mit Maßstab — \(4\,\text{kN}\) nach rechts und \(3\,\text{kN}\) nach oben, Maßstab \(1\,\text{cm} \mathrel{\widehat{=}} 0{,}5\,\text{kN}\)</summary>
+    <div class="pb"><p>Pfeillängen: \(4\,\text{kN} : 0{,}5\,\tfrac{\text{kN}}{\text{cm}} = 8\,\text{cm}\) und \(3\,\text{kN} : 0{,}5\,\tfrac{\text{kN}}{\text{cm}} = 6\,\text{cm}\).
+      Im Krafteck misst man für \(\cR{F_R}\) genau \(10\,\text{cm}\) → \(10\,\text{cm}\cdot 0{,}5\,\tfrac{\text{kN}}{\text{cm}} = \underline{\underline{5\,\text{kN}}}\).
+      Kontrolle mit Pythagoras: \(\sqrt{4^2 + 3^2} = \sqrt{25} = 5\) ✓. Winkel: \(\tan^{-1}(3/4) \approx 36{,}87^\circ\) nach rechts oben.</p></div>
+  </details>
+
+  <h3 id="r-werkzeug">Mit dem Werkzeug weiterüben</h3>
+  <ul>
+    <li><a href="#/tool/resultierende/linie">Kräfte auf einer Linie</a> — Tauziehen mit Vorzeichen (Abschnitt 2)</li>
+    <li><a href="#/tool/resultierende/zwei">Zwei Kräfte</a> — Parallelogramm, Krafteck und Rechnung (Beispiele 5 bis 7)</li>
+    <li><a href="#/tool/resultierende/drei">Drei Kräfte</a> — Tabelle mit Vorzeichen (Beispiel 8)</li>
+    <li><a href="#/tool/resultierende/vier">Vier Kräfte</a> — Resultierende in anderen Vierteln (Beispiel 9)</li>
+    <li><a href="#/tool/resultierende/gleichgewicht">Gleichgewicht</a> — das geschlossene Krafteck von B 49 (Beispiel 12)</li>
+  </ul>
+
+  <div class="box kern"><div class="lbl">🎯 Das Wichtigste auf einen Blick</div><ul>
+    <li>Die <b>Resultierende</b> \(\cR{F_R}\) ersetzt alle Kräfte durch eine einzige mit derselben Wirkung.</li>
+    <li>Auf einer Linie: <b>mit Vorzeichen addieren</b> (rechts/oben +, links/unten −).</li>
+    <li>Zwei rechtwinklige Kräfte: \(\cR{F_R} = \sqrt{\cF{F_1}^{\,2} + \cF{F_2}^{\,2}}\), \(\alpha = \tan^{-1}(\cF{F_2}/\cF{F_1})\).</li>
+    <li>Zeichnerisch: Pfeile maßstäblich <b>aneinanderhängen</b> (Reihenfolge egal), \(\cR{F_R}\) vom Anfang zur letzten Spitze.</li>
+    <li>Rechnerisch: <b>zerlegen</b> (\(\pm F_i\cos\alpha_i\), \(\pm F_i\sin\alpha_i\)) → <b>addieren</b> → <b>Pythagoras</b> → \(\tan^{-1}\) mit Beträgen → <b>Viertel aus den Vorzeichen</b>.</li>
+    <li>\(\cR{F_R} = 0\) (also \(\cH{F_{RH}} = 0\) und \(\cV{F_{RV}} = 0\)) bedeutet <b>Gleichgewicht</b> → <a href="#/thema/seilkraefte">Thema 3</a>.</li>
+  </ul></div>
+</section>

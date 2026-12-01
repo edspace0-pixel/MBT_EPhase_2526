@@ -1,0 +1,769 @@
+<div class="auftext"><div class="lbl">📋 AUFGABE B 55 (Wortlaut des Blattes)</div>
+  <p>Der skizzierte Drehkran mit den Abmessungen \(l_1 = 3\,\text{m}\), \(l_2 = 1{,}5\,\text{m}\), \(l_3 = 4\,\text{m}\)
+    wird durch die Kraft \(F = 20\,\text{kN}\) belastet.</p>
+  <p>a) Machen Sie die Stelle A frei.<br>
+    b) Berechnen Sie unter Verwendung der Gleichgewichtsbedingungen die Kräfte im Zugstab Z und im Druckstab D.</p>
+</div>
+
+<div class="gg">
+  <div><b>Gegeben:</b> \(l_1 = 3\,\text{m}\), \(l_2 = 1{,}5\,\text{m}\), \(l_3 = 4\,\text{m}\);
+    Last \(\cF{F} = 20\,\text{kN}\), hängt bei A senkrecht nach unten</div>
+  <div><b>Gesucht:</b> a) Freikörperbild der Stelle A · b) die Stabkräfte \(\cU{Z}\) (Zugstab) und \(\cU{D}\) (Druckstab)</div>
+</div>
+
+<div class="figs">
+  <figure class="fig"><svg viewBox="0 0 450 400" width="420" role="img" aria-label="Skizze des Drehkrans mit Maßen">
+    <line x1="64" y1="116" x2="372" y2="116" class="thin"/>
+    <line x1="64" y1="194" x2="126" y2="194" class="thin"/>
+    <line x1="64" y1="350" x2="152" y2="350" class="thin"/>
+    <line x1="70" y1="116" x2="70" y2="194" class="dim"/>
+    <line x1="70" y1="194" x2="70" y2="350" class="dim"/>
+    <text x="58" y="155" class="tv" text-anchor="middle" transform="rotate(-90 58 155)"><tspan font-style="italic">l</tspan><tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = 1,5 m</tspan></text>
+    <text x="58" y="272" class="tv" text-anchor="middle" transform="rotate(-90 58 272)"><tspan font-style="italic">l</tspan><tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> = 3 m</tspan></text>
+    <line x1="170" y1="182" x2="170" y2="64" class="thin"/>
+    <line x1="378" y1="110" x2="378" y2="64" class="thin"/>
+    <line x1="170" y1="70" x2="378" y2="70" class="dim"/>
+    <text x="274" y="62" class="tv" text-anchor="middle"><tspan font-style="italic">l</tspan><tspan dy="4" font-size="74%">3</tspan><tspan dy="-4"> = 4 m</tspan></text>
+    <rect x="126" y="176" width="12" height="36" class="gnd"/>
+    <line x1="138" y1="176" x2="138" y2="212" class="ln"/>
+    <line x1="138" y1="194" x2="161" y2="194" class="ln"/>
+    <line x1="161" y1="183" x2="161" y2="205" class="ln"/>
+    <line x1="179" y1="183" x2="179" y2="205" class="ln"/>
+    <path d="M170,350 L155,374 L185,374 z" class="body"/>
+    <rect x="142" y="374" width="56" height="10" class="gnd"/>
+    <line x1="142" y1="374" x2="198" y2="374" class="ln"/>
+    <line x1="170" y1="350" x2="170" y2="194" class="ln3"/>
+    <line x1="170" y1="194" x2="378" y2="116" class="ln3"/>
+    <line x1="170" y1="350" x2="378" y2="116" class="ln3"/>
+    <circle cx="170" cy="350" r="4.5" class="pin"/>
+    <circle cx="170" cy="194" r="4" class="pin"/>
+    <circle cx="378" cy="116" r="5.5" class="pin"/>
+    <line x1="378" y1="116" x2="378" y2="208" class="aF"/>
+    <text x="388" y="186" class="tx tF">F</text>
+    <text x="388" y="204" class="tv tF">20 kN</text>
+    <text x="268" y="143" class="tx">Z</text>
+    <text x="288" y="249" class="tx">D</text>
+    <text x="388" y="108" class="tx">A</text>
+    <text x="183" y="220" class="tx">B</text>
+    <text x="197" y="220" class="ts">(Halslager)</text>
+    <text x="190" y="370" class="tx">C</text>
+    <text x="204" y="370" class="ts">(Festlager)</text>
+  </svg>
+    <figcaption>Bild 1: Der Drehkran, nach dem Blatt nachgezeichnet. Die Säule steht unten im Festlager C und wird
+      in 3 m Höhe vom Halslager B an der Wand gehalten. Die Last F hängt an der Stelle A.</figcaption></figure>
+  <div class="box warum"><div class="lbl">❓ Was bedeuten die Wörter?</div>
+    <ul>
+      <li><b>Drehkran:</b> ein Kran, der sich um seine senkrechte <b>Säule</b> drehen kann (wie ein Schwenkkran in der Werkstatt).</li>
+      <li><b>Stelle A</b> (auch <b>Knoten</b>): der Punkt, an dem sich die beiden Stäbe treffen und an dem die Last hängt.</li>
+      <li><b>Zugstab Z:</b> ein Stab, der an seinen Enden <b>zieht</b> — er arbeitet wie ein straff gespanntes Seil.</li>
+      <li><b>Druckstab D:</b> ein Stab, der an seinen Enden <b>drückt</b> — er arbeitet wie eine Stütze.</li>
+      <li><b>Halslager B:</b> ein Ring an der Wand, durch den die Säule geht. Er hält die Säule <b>seitlich</b> fest.
+        Nach oben und unten könnte die Säule durchrutschen → das Lager nimmt <b>nur eine waagerechte Kraft</b> auf.</li>
+      <li><b>Festlager C:</b> hält in <b>alle</b> Richtungen fest → waagerechte <b>und</b> senkrechte Kraft.</li>
+      <li><b>Freimachen:</b> ein Bauteil gedanklich herausschneiden und alles, was man abgeschnitten hat, durch Kraftpfeile ersetzen.</li>
+    </ul></div>
+</div>
+
+<div class="box idee"><div class="lbl">💡 Fahrplan</div>
+  <p>So gehen wir vor — genau in dieser Reihenfolge:</p>
+  <ol>
+    <li><b>Teil a:</b> Stelle A freimachen: Welche Kräfte wirken auf A, und in welche Richtung zeigen sie?</li>
+    <li>Die <b>Winkel</b> der beiden Stäbe aus den Maßen \(l_1\), \(l_2\), \(l_3\) ausrechnen.</li>
+    <li><b>Teil b:</b> Die schrägen Kräfte \(\cU{Z}\) und \(\cU{D}\) in waagerechte und senkrechte Anteile <b>zerlegen</b>.</li>
+    <li><b>Gleichgewicht:</b> Alle waagerechten Anteile zusammen ergeben 0, alle senkrechten Anteile zusammen ergeben 0 → zwei Gleichungen.</li>
+    <li>Die zwei Gleichungen nach den zwei Unbekannten \(\cU{Z}\) und \(\cU{D}\) auflösen und eine <b>Probe</b> machen.</li>
+    <li><b>Zusatz:</b> die Kräfte in den Lagern B und C des ganzen Krans.</li>
+  </ol>
+  <p>Grundwissen dazu: <a href="#/thema/grundlagen">Thema 0 · Mathe-Werkzeugkasten</a> (sin, cos, tan, Gleichungen umformen),
+    <a href="#/thema/zerlegung">Thema 1 · Kräfte zerlegen</a>, <a href="#/thema/seilkraefte">Thema 3 · Seilkräfte &amp; Gleichgewicht</a>
+    und für den Zusatz <a href="#/thema/auflager">Thema 4 · Momente &amp; Auflagerkräfte</a>.</p>
+</div>
+
+<!-- ============================================================ Teil a -->
+<div class="loes" id="a55-l1"><div class="lh"><span class="lbl">LÖSUNG</span> · Teil a) Die Stelle A freimachen</div><div class="lb">
+  <div class="box idee"><div class="lbl">💡 Idee</div>
+    <p>Wir schneiden den Punkt A gedanklich aus dem Kran heraus — so, als würdest du mit einer Schere einen kleinen Kreis um A schneiden.
+      Alles, was der Schnitt durchtrennt, wird durch einen <b>Kraftpfeil</b> ersetzt. Am Ende bleibt nur noch der Punkt A mit seinen Pfeilen übrig.
+      Diese Zeichnung heißt <b>Freikörperbild</b>.</p></div>
+  <ol class="steps">
+    <li class="st"><div class="sh">Was berührt den Punkt A?</div><div class="sb rv">
+      <p>Schau dir Bild 1 an und zähle alles, was den Punkt A berührt. Es sind genau <b>drei</b> Dinge:</p>
+      <ol>
+        <li>die <b>Last</b> (sie hängt am Haken) → sie wird zur Kraft \(\cF{F} = 20\,\text{kN}\),</li>
+        <li>der <b>Zugstab</b> → er wird zur Kraft \(\cU{Z}\),</li>
+        <li>der <b>Druckstab</b> → er wird zur Kraft \(\cU{D}\).</li>
+      </ol>
+      <p>Alle drei Kräfte greifen im selben Punkt A an. Ihre Wirkungslinien (die Linien, auf denen die Pfeile liegen) schneiden sich alle in A.
+        So etwas nennt man ein <b>zentrales Kräftesystem</b> — genau das steht auch oben auf dem Aufgabenblatt.
+        Bei einem zentralen Kräftesystem kann sich nichts um A drehen. Darum reichen <b>zwei</b> Gleichgewichtsbedingungen:
+        eine für waagerecht und eine für senkrecht.</p>
+    </div></li>
+
+    <li class="st"><div class="sh">Stäbe übertragen Kräfte nur in Stabrichtung</div><div class="sb rv">
+      <p>Beide Stäbe sind an ihren Enden mit einem <b>Gelenk</b> (einem Bolzen, gezeichnet als kleiner Kreis) befestigt und
+        werden nur an den Enden belastet. So einen Stab nennt man <b>Pendelstab</b>.</p>
+      <p>Ein Pendelstab kann eine Kraft nur <b>entlang seiner eigenen Längsachse</b> weitergeben. Warum?
+        Würde die Kraft schräg zum Stab zeigen, dann würde sie den Stab im Gelenk verdrehen — er würde wegklappen wie ein Pendel.
+        Der Stab bleibt nur dann in Ruhe, wenn die Kraft genau in Stabrichtung zeigt.</p>
+      <p>Das ist eine große Hilfe: Die <b>Richtung</b> von \(\cU{Z}\) und \(\cU{D}\) kennen wir schon aus der Zeichnung.
+        Unbekannt ist nur noch, <b>wie groß</b> die beiden Kräfte sind. Zwei Unbekannte — und wir bekommen zwei Gleichungen. Das passt.</p>
+    </div></li>
+
+    <li class="st"><div class="sh">Zug oder Druck: Wohin zeigen die Pfeile?</div><div class="sb rv">
+      <figure class="fig"><svg viewBox="0 0 380 192" width="380" role="img" aria-label="Zugstab und Druckstab: Richtung der Kräfte auf die Knoten">
+    <line x1="110" y1="62" x2="290" y2="62" class="ln3"/>
+    <circle cx="110" cy="62" r="4.5" class="pin"/>
+    <circle cx="290" cy="62" r="4.5" class="pin"/>
+    <line x1="110" y1="42" x2="162" y2="42" class="aU"/>
+    <line x1="290" y1="42" x2="238" y2="42" class="aU"/>
+    <text x="18" y="67" class="tx">Zugstab</text>
+    <text x="200" y="88" class="ts" text-anchor="middle">zieht die Knoten zu sich hin</text>
+    <text x="200" y="30" class="ts" text-anchor="middle">Kraft auf den Knoten zeigt zum Stab hin</text>
+    <line x1="110" y1="152" x2="290" y2="152" class="ln3"/>
+    <circle cx="110" cy="152" r="4.5" class="pin"/>
+    <circle cx="290" cy="152" r="4.5" class="pin"/>
+    <line x1="110" y1="132" x2="58" y2="132" class="aU"/>
+    <line x1="290" y1="132" x2="342" y2="132" class="aU"/>
+    <text x="18" y="157" class="tx">Druckstab</text>
+    <text x="200" y="178" class="ts" text-anchor="middle">drückt die Knoten von sich weg</text>
+    <text x="200" y="120" class="ts" text-anchor="middle">Kraft auf den Knoten zeigt vom Stab weg</text>
+  </svg>
+        <figcaption>Bild 2: Was ein Stab mit den Knoten an seinen Enden macht. Oben zieht der Stab, unten drückt er.</figcaption></figure>
+      <div class="box alltag"><div class="lbl">🌍 Aus dem Alltag</div>
+        <p>Ein <b>Seil</b> kann nur <b>ziehen</b>: Wenn du ein Seil an einem Wagen festmachst und ziehst, zieht das Seil den Wagen zu dir hin.
+          Schieben kannst du mit einem Seil nicht. Ein Zugstab verhält sich genauso.</p>
+        <p>Mit einem <b>Besenstiel</b> kannst du eine Tür <b>aufdrücken</b>: Der Stiel drückt die Tür von dir weg.
+          Ein Druckstab verhält sich genauso.</p></div>
+      <p><b>Zugstab \(\cU{Z}\):</b> Er zieht an A. Die Kraft auf A zeigt darum von A aus <b>in den Stab hinein</b>,
+        also entlang des Stabes zur Säule hin: nach <b>links unten</b>.</p>
+      <p><b>Druckstab \(\cU{D}\):</b> Er drückt gegen A. Die Kraft auf A zeigt darum <b>vom Stab weg</b>.
+        Der Stab kommt von links unten (vom Fußpunkt C) — also schiebt er A nach <b>rechts oben</b>, in der Verlängerung des Stabes.</p>
+      <p><b>Last \(\cF{F}\):</b> Die Last hängt nach unten. Die Kraft auf A zeigt <b>senkrecht nach unten</b>.</p>
+      <div class="box warum"><div class="lbl">❓ Warum wird Z gezogen und D gedrückt?</div>
+        <p>Mach zwei Gedankenexperimente:</p>
+        <ul>
+          <li><b>Nimm den Stab D weg.</b> Dann würde der Punkt A mit der Last nach unten fallen und um den oberen Punkt B herunterklappen.
+            D muss A also nach oben stemmen — er wird zusammengedrückt → <b>Druck</b>.</li>
+          <li><b>Nimm den Stab Z weg.</b> Dann würde der Stab D mit der Last um seinen Fußpunkt C nach rechts umkippen.
+            Z hält A zurück und zieht A zur Säule hin — er wird auseinandergezogen → <b>Zug</b>.</li>
+        </ul></div>
+    </div></li>
+
+    <li class="st"><div class="sh">Die Winkel aus den Maßen</div><div class="sb rv">
+      <p>Für die Rechnung brauchen wir von jedem Stab den Winkel zur <b>Waagerechten</b>. Der Winkel steht nicht auf dem Blatt —
+        aber die Maße stehen da. Darum suchen wir zu jedem Stab ein <b>rechtwinkliges Dreieck</b>, dessen Seiten wir kennen.</p>
+      <p>Der Trick: In Bild 1 geht durch A eine dünne <b>waagerechte Hilfslinie</b> nach links bis über die Säule (dort beginnt das Maß \(l_2\)).
+        Sie liegt genau auf der Höhe von A. Wo sie die Säule trifft, entsteht oben links ein <b>rechter Winkel</b> (waagerecht trifft senkrecht).
+        Von dort aus misst man senkrecht nach unten: bis zum oberen Ende des Zugstabs (Punkt B) sind es \(l_2\),
+        bis zum Fußpunkt des Druckstabs (Punkt C) sind es \(l_2 + l_1\). Waagerecht bis A sind es in beiden Fällen \(l_3\).</p>
+      <div class="figs">
+        <figure class="fig"><svg viewBox="0 0 370 180" width="370" role="img" aria-label="Steigungsdreieck des Zugstabs">
+    <path d="M334,66 L110,66 L110,150 z" class="fillR"/>
+    <line x1="110" y1="66" x2="334" y2="66" class="thin"/>
+    <line x1="110" y1="66" x2="110" y2="150" class="thin"/>
+    <line x1="110" y1="150" x2="334" y2="66" class="ln3"/>
+    <path d="M121,66 L121,77 L110,77" class="thin"/>
+    <path d="M272,66 A62,62 0 0 0 275.9,87.8" class="arc"/>
+    <text x="251.3" y="86.3" class="tx" text-anchor="middle">α<tspan dy="4" font-size="74%">Z</tspan></text>
+    <text x="222" y="56" class="tx" text-anchor="middle">l<tspan dy="4" font-size="74%">3</tspan><tspan dy="-4"> = 4 m</tspan></text>
+    <text x="222" y="36" class="ts" text-anchor="middle">Ankathete von α<tspan dy="4" font-size="74%">Z</tspan></text>
+    <text x="102" y="110" class="tx" text-anchor="end">l<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = 1,5 m</tspan></text>
+    <text x="102" y="128" class="ts" text-anchor="end">Gegenkathete</text>
+    <text x="244" y="136" class="ts" text-anchor="middle">Stab Z = Hypotenuse</text>
+    <circle cx="334" cy="66" r="4.5" class="pin"/>
+    <circle cx="110" cy="150" r="4" class="pin"/>
+    <text x="343" y="60" class="tx">A</text>
+    <text x="118" y="170" class="tx">B</text>
+  </svg>
+          <figcaption>Bild 3: Dreieck zum Zugstab Z. Waagerecht 4 m, senkrecht nur \(l_2 = 1{,}5\) m.</figcaption></figure>
+        <figure class="fig"><svg viewBox="0 0 400 310" width="370" role="img" aria-label="Steigungsdreieck des Druckstabs">
+    <path d="M330,62 L130,62 L130,287 z" class="fillR"/>
+    <line x1="130" y1="62" x2="330" y2="62" class="thin"/>
+    <line x1="130" y1="62" x2="130" y2="287" class="thin"/>
+    <line x1="130" y1="287" x2="330" y2="62" class="ln3"/>
+    <path d="M141,62 L141,73 L130,73" class="thin"/>
+    <line x1="124" y1="137" x2="136" y2="137" class="thin"/>
+    <text x="140" y="121.5" class="ts">l<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = 1,5 m</tspan></text>
+    <text x="140" y="177" class="ts">l<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> = 3 m</tspan></text>
+    <path d="M278,62 A52,52 0 0 0 295.5,100.9" class="arc"/>
+    <text x="266.1" y="96.7" class="tx" text-anchor="middle">α<tspan dy="4" font-size="74%">D</tspan></text>
+    <text x="230" y="52" class="tx" text-anchor="middle">l<tspan dy="4" font-size="74%">3</tspan><tspan dy="-4"> = 4 m</tspan></text>
+    <text x="230" y="32" class="ts" text-anchor="middle">Ankathete von α<tspan dy="4" font-size="74%">D</tspan></text>
+    <text x="120" y="168.5" class="tx" text-anchor="end">l<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> + </tspan>l<tspan dy="4" font-size="74%">2</tspan></text>
+    <text x="120" y="188.5" class="tx" text-anchor="end">= 4,5 m</text>
+    <text x="120" y="208.5" class="ts" text-anchor="end">Gegenkathete</text>
+    <text x="260" y="198.5" class="ts" text-anchor="start">Stab D = Hypotenuse</text>
+    <circle cx="330" cy="62" r="4.5" class="pin"/>
+    <circle cx="130" cy="287" r="4" class="pin"/>
+    <text x="339" y="56" class="tx">A</text>
+    <text x="140" y="291" class="tx">C</text>
+  </svg>
+          <figcaption>Bild 4: Dreieck zum Druckstab D. Waagerecht 4 m, senkrecht \(l_1 + l_2 = 4{,}5\) m (die ganze Höhe von C bis A).</figcaption></figure>
+      </div>
+
+      <h4>Winkel des Zugstabs \(\alpha_Z\)</h4>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \tan\alpha_Z = \frac{\text{Gegenkathete}}{\text{Ankathete}} = \frac{l_2}{l_3} = \frac{1{,}5\,\text{m}}{4\,\text{m}} = 0{,}375 \]</div><div class="o">\(\tan^{-1}\)</div>
+          <div class="w">Im Dreieck aus Bild 3 liegt der rechte Winkel oben links. Wir schauen vom Winkel \(\alpha_Z\) bei A aus:
+            Die waagerechte Seite \(l_3 = 4\,\text{m}\) <b>liegt am Winkel an</b> → <b>Ankathete</b>.
+            Die senkrechte Seite \(l_2 = 1{,}5\,\text{m}\) <b>liegt dem Winkel gegenüber</b> → <b>Gegenkathete</b>.
+            Der Stab Z liegt gegenüber dem rechten Winkel → <b>Hypotenuse</b>.
+            Wir kennen beide Katheten, aber nicht die Hypotenuse (die Länge des Stabes steht nicht auf dem Blatt).
+            Die Winkelfunktion, die genau mit den <b>beiden Katheten</b> arbeitet, ist der <b>Tangens</b>. Die Einheit m kürzt sich weg (m durch m).</div></div>
+        <div class="r res"><div class="e">\[ \alpha_Z = \tan^{-1}(0{,}375) \approx \underline{\underline{20{,}56^\circ}} \]</div><div class="o"></div>
+          <div class="w">\(\tan^{-1}\) ist die <b>Umkehrung</b> von \(\tan\). Sie beantwortet die Frage: „Bei welchem Winkel hat der Tangens den Wert 0,375?“
+            So wie das Wurzelziehen das Quadrieren rückgängig macht, macht \(\tan^{-1}\) den Tangens rückgängig.</div></div>
+      </div>
+
+      <h4>Winkel des Druckstabs \(\alpha_D\)</h4>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \tan\alpha_D = \frac{\text{Gegenkathete}}{\text{Ankathete}} = \frac{l_1 + l_2}{l_3} \]</div><div class="o">einsetzen</div>
+          <div class="w">Dreieck aus Bild 4, rechter Winkel wieder oben links. Vom Winkel \(\alpha_D\) bei A aus:
+            waagerecht \(l_3 = 4\,\text{m}\) liegt am Winkel an → <b>Ankathete</b>; senkrecht geht es diesmal ganz hinunter bis zum Fußpunkt C,
+            also \(l_1 + l_2 = 4{,}5\,\text{m}\) → <b>Gegenkathete</b>; der Stab D ist die <b>Hypotenuse</b>.
+            Wieder kennen wir nur die beiden Katheten → wieder der <b>Tangens</b>.</div></div>
+        <div class="r"><div class="e">\[ \tan\alpha_D = \frac{3\,\text{m} + 1{,}5\,\text{m}}{4\,\text{m}} = \frac{4{,}5\,\text{m}}{4\,\text{m}} = 1{,}125 \]</div><div class="o">\(\tan^{-1}\)</div>
+          <div class="w">Zahlen einsetzen und die beiden Höhen zusammenzählen: \(3\,\text{m} + 1{,}5\,\text{m} = 4{,}5\,\text{m}\). Die Einheit m kürzt sich weg. Ein Tangens größer als 1 ist kein Fehler:
+            Er bedeutet nur, dass die Gegenkathete länger ist als die Ankathete — der Winkel ist dann größer als 45°.</div></div>
+        <div class="r res"><div class="e">\[ \alpha_D = \tan^{-1}(1{,}125) \approx \underline{\underline{48{,}37^\circ}} \]</div><div class="o"></div>
+          <div class="w">Der Druckstab ist viel steiler als der Zugstab — das sieht man auch in Bild 1.</div></div>
+      </div>
+      <div class="box tr"><div class="lbl">🧮 Taschenrechner</div>
+        <p>Zuerst prüfen, ob oben im Display <b>D</b> (bzw. DEG) steht — sonst rechnet der Rechner im Bogenmaß und alle Winkel sind falsch.
+          Dann: <b>SHIFT</b> + <b>tan</b> (das ist \(\tan^{-1}\)), <b>1,5 ÷ 4</b>, <b>=</b> → 20,556… </p>
+        <p>Rechne später mit dem <b>ungerundeten</b> Wert weiter. Am einfachsten speicherst du ihn: bei vielen Casio-Rechnern
+          <b>SHIFT</b> + <b>RCL</b> (STO) und dann einen Buchstaben, z. B. A.</p></div>
+      <div class="box falle"><div class="lbl">⚠️ Achtung</div>
+        <p>Beim Druckstab ist die senkrechte Seite <b>\(l_1 + l_2 = 4{,}5\,\text{m}\)</b> und nicht nur \(l_1 = 3\,\text{m}\):
+          Der Stab geht vom Boden (Höhe 0) bis ganz hinauf zu A (Höhe 4,5 m). Beim Zugstab ist es nur \(l_2\), weil er erst in 3 m Höhe an der Säule beginnt.</p></div>
+      <p>Zum Ausprobieren: Im <a href="#/tool/dreieck/a55">🛠 Werkzeug „Rechtwinkliges Dreieck“ mit B 55</a> ist das Dreieck des Zugstabs
+        (Katheten 1,5 m und 4 m) gespeichert. Dort siehst du, wie sich der Winkel ändert, wenn du die Seiten veränderst.</p>
+    </div></li>
+
+    <li class="st"><div class="sh">Das fertige Freikörperbild</div><div class="sb rv">
+      <figure class="fig"><svg viewBox="0 0 400 260" width="400" role="img" aria-label="Freikörperbild der Stelle A mit F, Z und D">
+    <circle cx="210" cy="150" r="32" class="help"/>
+    <line x1="70" y1="150" x2="350" y2="150" class="help"/>
+    <line x1="210" y1="150" x2="210" y2="238" class="aF"/>
+    <line x1="210" y1="150" x2="97.6" y2="192.1" class="aU"/>
+    <line x1="210" y1="150" x2="289.7" y2="60.3" class="aU"/>
+    <path d="M154,150 A56,56 0 0 0 157.6,169.7" class="arc"/>
+    <path d="M256,150 A46,46 0 0 0 240.6,115.6" class="arc"/>
+    <text x="129.2" y="170.6" class="tx" text-anchor="middle">α<tspan dy="4" font-size="74%">Z</tspan></text>
+    <text x="274.4" y="129.8" class="tx" text-anchor="middle">α<tspan dy="4" font-size="74%">D</tspan></text>
+    <circle cx="210" cy="150" r="5" class="pin"/>
+    <text x="196" y="138" class="tx" text-anchor="end">A</text>
+    <text x="220" y="232" class="tx tF">F</text>
+    <text x="232" y="232" class="tv tF">= 20 kN</text>
+    <text x="101.6" y="218.1" class="tx tU">Z</text>
+    <text x="115.6" y="218.1" class="ts">(Zug)</text>
+    <text x="301.7" y="74.3" class="tx tU">D</text>
+    <text x="315.7" y="74.3" class="ts">(Druck)</text>
+    <text x="16" y="26" class="ts">Vorzeichen:  → +   ↑ +</text>
+  </svg>
+        <figcaption>Bild 5: Freikörperbild der Stelle A. Der gestrichelte Kreis ist der „Schnitt“. Rot: gegebene Last F. Orange: die gesuchten Stabkräfte Z und D
+          (Länge der orangen Pfeile noch beliebig — ihre Größe kennen wir ja noch nicht).</figcaption></figure>
+      <p>Ins Freikörperbild gehören:</p>
+      <ul>
+        <li>\(\cF{F} = 20\,\text{kN}\) senkrecht nach unten,</li>
+        <li>\(\cU{Z}\) nach links unten, Winkel \(\alpha_Z \approx 20{,}56^\circ\) unter der Waagerechten,</li>
+        <li>\(\cU{D}\) nach rechts oben, Winkel \(\alpha_D \approx 48{,}37^\circ\) über der Waagerechten.</li>
+      </ul>
+      <p>Wir zeichnen alle drei Pfeile so, dass sie in A <b>beginnen</b>. Das ist bei einem zentralen Kräftesystem üblich und macht das Zerlegen leichter.</p>
+      <p><b>Warum ist der Winkel von D rechts oben genauso groß wie im Dreieck links unten?</b> Im Dreieck (Bild 4) lag \(\alpha_D\) zwischen der
+        Waagerechten nach <b>links</b> und dem Stab, der nach links unten geht. Der Pfeil \(\cU{D}\) liegt auf derselben Geraden, zeigt aber nach rechts oben.
+        Wo sich zwei Geraden kreuzen, sind die gegenüberliegenden Winkel gleich groß. Man nennt sie <b>Scheitelwinkel</b>.</p>
+      <figure class="fig"><svg viewBox="0 0 320 190" width="320" role="img" aria-label="Scheitelwinkel: Der Winkel von D zur Waagerechten ist auf beiden Seiten von A gleich">
+    <line x1="30" y1="92" x2="300" y2="92" class="help"/>
+    <line x1="81.6" y1="180.2" x2="160" y2="92" class="ln3"/>
+    <line x1="160" y1="92" x2="199.9" y2="47.2" class="help"/>
+    <line x1="160" y1="92" x2="217.1" y2="27.7" class="aU"/>
+    <path d="M120,92 A40,40 0 0 0 133.4,121.9" class="arc"/>
+    <path d="M200,92 A40,40 0 0 0 186.6,62.1" class="arc"/>
+    <text x="105.1" y="121.8" class="tx" text-anchor="middle">α<tspan dy="4" font-size="74%">D</tspan></text>
+    <text x="216.9" y="74.2" class="tx" text-anchor="middle">α<tspan dy="4" font-size="74%">D</tspan></text>
+    <circle cx="160" cy="92" r="4.5" class="pin"/>
+    <text x="154" y="80" class="tx" text-anchor="end">A</text>
+    <text x="103.6" y="178.2" class="ts">Stab D</text>
+    <text x="227.1" y="39.7" class="tx tU">Kraft D</text>
+    <text x="34" y="84" class="ts">Waagerechte</text>
+  </svg>
+        <figcaption>Bild 6: Scheitelwinkel. Die Gerade des Stabes D kreuzt in A die Waagerechte. Die beiden gegenüberliegenden Winkel sind gleich groß.</figcaption></figure>
+    </div></li>
+  </ol>
+  <div class="box fazit rv"><div class="lbl">✅ Fazit Teil a</div>
+    <p>Auf die Stelle A wirken drei Kräfte: die Last \(\cF{F} = 20\,\text{kN}\) nach unten, die Zugstabkraft \(\cU{Z}\) nach links unten
+      (\(\alpha_Z \approx 20{,}56^\circ\) zur Waagerechten) und die Druckstabkraft \(\cU{D}\) nach rechts oben (\(\alpha_D \approx 48{,}37^\circ\) zur Waagerechten).</p></div>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p><b>Zugstab:</b> Der Pfeil am Knoten zeigt <b>zum Stab hin</b> (der Stab zieht den Knoten zu sich).<br>
+      <b>Druckstab:</b> Der Pfeil am Knoten zeigt <b>vom Stab weg</b> (der Stab schiebt den Knoten von sich weg).<br>
+      Kennst du beide Katheten und suchst den Winkel → <b>tan</b> und dann \(\tan^{-1}\).</p></div>
+</div></div>
+
+<!-- ============================================================ Teil b, Weg 1 -->
+<div class="loes" id="a55-l2"><div class="lh"><span class="lbl">LÖSUNG</span> · Teil b) Weg 1: Gleichgewicht mit den Winkeln</div><div class="lb">
+  <div class="box idee"><div class="lbl">💡 Idee</div>
+    <p>Der Punkt A bewegt sich nicht — er ist im <b>Gleichgewicht</b>. Das heißt: Alle Kräfte heben sich gegenseitig auf.
+      Weil es schräge Kräfte gibt, prüfen wir das getrennt in zwei Richtungen:</p>
+    <ul><li>Alle <b>waagerechten</b> Anteile zusammen ergeben 0.</li><li>Alle <b>senkrechten</b> Anteile zusammen ergeben 0.</li></ul>
+    <p>Dafür müssen wir \(\cU{Z}\) und \(\cU{D}\) zuerst in ihre waagerechten und senkrechten Anteile zerlegen
+      (siehe <a href="#/thema/zerlegung">Thema 1 · Kräfte zerlegen</a>).</p></div>
+  <ol class="steps">
+    <li class="st"><div class="sh">Die Kräfte zerlegen</div><div class="sb rv">
+      <div class="figs">
+        <figure class="fig"><svg viewBox="0 0 410 200" width="410" role="img" aria-label="Zugkraft Z zerlegt in waagerechten und senkrechten Anteil">
+    <path d="M380,70 L145.9,70 L145.9,157.8 z" class="fillF"/>
+    <path d="M156.9,70 L156.9,81 L145.9,81" class="thin"/>
+    <line x1="380" y1="70" x2="145.9" y2="70" class="aH dash"/>
+    <line x1="145.9" y1="70" x2="145.9" y2="157.8" class="aV dash"/>
+    <line x1="380" y1="70" x2="145.9" y2="157.8" class="aU"/>
+    <path d="M314,70 A66,66 0 0 0 318.2,93.2" class="arc"/>
+    <text x="291.4" y="92.3" class="tx" text-anchor="middle">α<tspan dy="4" font-size="74%">Z</tspan></text>
+    <text x="263" y="58" class="tx tH" text-anchor="middle">Z<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4"> = Z · cos α</tspan><tspan dy="4" font-size="74%">Z</tspan></text>
+    <text x="263" y="36" class="ts" text-anchor="middle">Ankathete · zeigt nach links → minus</text>
+    <text x="135.9" y="101.9" class="tx tV" text-anchor="end">Z<tspan dy="4" font-size="74%">V</tspan></text>
+    <text x="135.9" y="119.9" class="tx tV" text-anchor="end">= Z · sin α<tspan dy="4" font-size="74%">Z</tspan></text>
+    <text x="135.9" y="139.9" class="ts" text-anchor="end">Gegenkathete</text>
+    <text x="135.9" y="155.9" class="ts" text-anchor="end">nach unten → minus</text>
+    <text x="279" y="143.9" class="tx tU" text-anchor="end">Z</text>
+    <text x="283" y="143.9" class="ts">(Hypotenuse)</text>
+    <circle cx="380" cy="70" r="4.5" class="pin"/>
+    <text x="389" y="75" class="tx">A</text>
+  </svg>
+          <figcaption>Bild 7: Z mit seinen Anteilen. Z ist die Hypotenuse; \(Z_H\) liegt am Winkel \(\alpha_Z\) an, \(Z_V\) liegt gegenüber.</figcaption></figure>
+        <figure class="fig"><svg viewBox="0 0 370 290" width="370" role="img" aria-label="Druckkraft D zerlegt in waagerechten und senkrechten Anteil">
+    <path d="M60,236 L212.8,236 L212.8,64.1 z" class="fillF"/>
+    <path d="M201.8,236 L201.8,225 L212.8,225" class="thin"/>
+    <line x1="60" y1="236" x2="212.8" y2="236" class="aH dash"/>
+    <line x1="212.8" y1="236" x2="212.8" y2="64.1" class="aV dash"/>
+    <line x1="60" y1="236" x2="212.8" y2="64.1" class="aU"/>
+    <path d="M118,236 A58,58 0 0 0 98.5,192.7" class="arc"/>
+    <text x="135.2" y="210" class="tx" text-anchor="middle">α<tspan dy="4" font-size="74%">D</tspan></text>
+    <text x="136.4" y="258" class="tx tH" text-anchor="middle">D<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4"> = D · cos α</tspan><tspan dy="4" font-size="74%">D</tspan></text>
+    <text x="136.4" y="276" class="ts" text-anchor="middle">Ankathete · zeigt nach rechts → plus</text>
+    <text x="222.8" y="140" class="tx tV">D<tspan dy="4" font-size="74%">V</tspan></text>
+    <text x="222.8" y="158" class="tx tV">= D · sin α<tspan dy="4" font-size="74%">D</tspan></text>
+    <text x="222.8" y="178" class="ts">nach oben → plus</text>
+    <text x="120.4" y="136" class="tx tU" text-anchor="end">D</text>
+    <text x="120.4" y="154" class="ts" text-anchor="end">(Hypotenuse)</text>
+    <circle cx="60" cy="236" r="4.5" class="pin"/>
+    <text x="52" y="256" class="tx" text-anchor="end">A</text>
+  </svg>
+          <figcaption>Bild 8: D mit seinen Anteilen. D ist die Hypotenuse; \(D_H\) liegt am Winkel \(\alpha_D\) an, \(D_V\) liegt gegenüber.</figcaption></figure>
+      </div>
+      <p>Jede schräge Kraft bildet mit ihrem waagerechten und ihrem senkrechten Anteil ein rechtwinkliges Dreieck (rot getönt in Bild 7 und 8).
+        Die schräge Kraft selbst ist immer die <b>Hypotenuse</b> (sie liegt gegenüber dem rechten Winkel).
+        Weil beide Winkel zur <b>Waagerechten</b> gemessen sind, liegt der waagerechte Anteil jeweils <b>am Winkel an</b> (Ankathete → cos)
+        und der senkrechte Anteil <b>gegenüber</b> (Gegenkathete → sin).</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cos\alpha_Z = \frac{\text{Ankathete}}{\text{Hypotenuse}} = \frac{\cH{Z_H}}{\cU{Z}} \]</div><div class="o">\(\cdot\,\cU{Z}\)</div>
+          <div class="w">Dreieck aus Bild 7: \(\cH{Z_H}\) liegt am Winkel \(\alpha_Z\) an, \(\cU{Z}\) ist die Hypotenuse. Ankathete durch Hypotenuse ist der Kosinus.
+            Wir wollen \(\cH{Z_H}\) allein haben. \(\cU{Z}\) steht unter dem Bruchstrich → beide Seiten mal \(\cU{Z}\), dann kürzt sich \(\cU{Z}\) rechts weg.</div></div>
+        <div class="r"><div class="e">\[ \cH{Z_H} = \cU{Z}\cdot\cos\alpha_Z \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \sin\alpha_Z = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} = \frac{\cV{Z_V}}{\cU{Z}} \]</div><div class="o">\(\cdot\,\cU{Z}\)</div>
+          <div class="w">\(\cV{Z_V}\) liegt dem Winkel \(\alpha_Z\) gegenüber → Gegenkathete. Gegenkathete durch Hypotenuse ist der Sinus. Wieder mal \(\cU{Z}\).</div></div>
+        <div class="r"><div class="e">\[ \cV{Z_V} = \cU{Z}\cdot\sin\alpha_Z \]</div><div class="o"></div></div>
+      </div>
+      <p>Beim Druckstab ist es genau dasselbe (Bild 8), nur mit \(\alpha_D\):</p>
+      \[ \cH{D_H} = \cU{D}\cdot\cos\alpha_D \qquad\qquad \cV{D_V} = \cU{D}\cdot\sin\alpha_D \]
+      <p>Weil wir \(\cU{Z}\) und \(\cU{D}\) noch nicht kennen, bleiben die Anteile vorerst Formeln. Jetzt kommen die <b>Vorzeichen</b>
+        (wie im Aufschrieb: nach rechts +, nach oben +):</p>
+      <div class="doc"><table>
+        <tr><th>Kraft</th><th>zeigt nach …</th><th>waagerecht (→ +)</th><th>senkrecht (↑ +)</th></tr>
+        <tr><td>\(\cF{F}\)</td><td>unten</td><td>\(0\)</td><td>\(-\cF{F} = -20\,\text{kN}\)</td></tr>
+        <tr><td>\(\cU{Z}\)</td><td>links unten</td><td>\(-\cU{Z}\cdot\cos\alpha_Z\)</td><td>\(-\cU{Z}\cdot\sin\alpha_Z\)</td></tr>
+        <tr><td>\(\cU{D}\)</td><td>rechts oben</td><td>\(+\cU{D}\cdot\cos\alpha_D\)</td><td>\(+\cU{D}\cdot\sin\alpha_D\)</td></tr>
+      </table></div>
+      <p>Die Formeln mit sin und cos liefern immer nur die <b>Länge</b> des Anteils (eine positive Zahl). Das Vorzeichen holen wir uns aus der Zeichnung:
+        Z zeigt nach links → Minus; Z zeigt nach unten → Minus. D zeigt nach rechts und nach oben → zweimal Plus. F hat keinen waagerechten Anteil.</p>
+    </div></li>
+
+    <li class="st"><div class="sh">Gleichgewicht waagerecht (I)</div><div class="sb rv">
+      <p>Wir zählen alle waagerechten Anteile aus der Tabelle zusammen. Das Ergebnis <b>soll</b> 0 sein (Ausrufezeichen über dem Gleichheitszeichen):</p>
+      \[ \text{(I)}\qquad \sumH F_H = -\cU{Z}\cdot\cos\alpha_Z + \cU{D}\cdot\cos\alpha_D \soll 0 \]
+      <p>Anschaulich: Z zieht A nach links, D schiebt A nach rechts. Beides muss sich genau aufheben.</p>
+    </div></li>
+
+    <li class="st"><div class="sh">Gleichgewicht senkrecht (II)</div><div class="sb rv">
+      <p>Jetzt alle senkrechten Anteile. Die Last \(\cF{F}\) nicht vergessen!</p>
+      \[ \text{(II)}\qquad \sumV F_V = -\cU{Z}\cdot\sin\alpha_Z + \cU{D}\cdot\sin\alpha_D - \cF{F} \soll 0 \]
+      <p>Anschaulich: Nach unten ziehen die Last und der senkrechte Anteil von Z. Nach oben stemmt nur D. D muss also beides zusammen tragen.</p>
+      <p>Jetzt haben wir <b>zwei Gleichungen</b> mit <b>zwei Unbekannten</b> (\(\cU{Z}\) und \(\cU{D}\)). Das kann man lösen.
+        Wir nehmen das <b>Einsetzungsverfahren</b>: eine Gleichung nach einer Unbekannten umstellen und in die andere einsetzen.</p>
+    </div></li>
+
+    <li class="st"><div class="sh">(I) nach Z umstellen</div><div class="sb rv">
+      <div class="calc">
+        <div class="r"><div class="e">\[ -\cU{Z}\cdot\cos\alpha_Z + \cU{D}\cdot\cos\alpha_D = 0 \]</div><div class="o">\(+\,\cU{Z}\cdot\cos\alpha_Z\)</div>
+          <div class="w">Ziel: \(\cU{Z}\) soll allein auf einer Seite stehen. Der Z-Term hat ein Minus. Wir addieren ihn auf <b>beiden</b> Seiten.
+            Links heben sich \(-\cU{Z}\cos\alpha_Z\) und \(+\cU{Z}\cos\alpha_Z\) auf; rechts wird aus \(0\) einfach \(\cU{Z}\cos\alpha_Z\).</div></div>
+        <div class="r"><div class="e">\[ \cU{D}\cdot\cos\alpha_D = \cU{Z}\cdot\cos\alpha_Z \]</div><div class="o">\(:\cos\alpha_Z\)</div>
+          <div class="w">\(\cU{Z}\) wird noch mit \(\cos\alpha_Z\) malgenommen. Das Gegenteil von „mal“ ist „geteilt“ → beide Seiten durch \(\cos\alpha_Z\).
+            Rechts kürzt sich \(\cos\alpha_Z\) dann weg.</div></div>
+        <div class="r"><div class="e">\[ \frac{\cU{D}\cdot\cos\alpha_D}{\cos\alpha_Z} = \cU{Z} \]</div><div class="o">Seiten tauschen</div>
+          <div class="w">Die beiden Seiten einer Gleichung darf man immer vertauschen (aus \(a = b\) wird \(b = a\)). So steht \(\cU{Z}\) links, wie gewohnt.</div></div>
+        <div class="r"><div class="e">\[ \cU{Z} = \cU{D}\cdot\frac{\cos 48{,}37^\circ}{\cos 20{,}56^\circ} = \cU{D}\cdot\frac{0{,}66436}{0{,}93633} \]</div><div class="o">ausrechnen</div>
+          <div class="w">Winkel einsetzen (mit den ungerundeten Werten aus dem Speicher): \(\cos\alpha_D \approx 0{,}66436\) und \(\cos\alpha_Z \approx 0{,}93633\).
+            Der Bruch ergibt eine feste Zahl.</div></div>
+        <div class="r res"><div class="e">\[ \text{(III)}\qquad \cU{Z} \approx 0{,}70954\cdot\cU{D} \]</div><div class="o"></div>
+          <div class="w">Das heißt: Die Zugkraft ist etwa 71 % der Druckkraft. Diese Gleichung (III) setzen wir jetzt in (II) ein.</div></div>
+      </div>
+    </div></li>
+
+    <li class="st"><div class="sh">In (II) einsetzen und D ausrechnen</div><div class="sb rv">
+      <div class="calc">
+        <div class="r"><div class="e">\[ -\cU{Z}\cdot\sin\alpha_Z + \cU{D}\cdot\sin\alpha_D - \cF{F} = 0 \]</div><div class="o">\(\cU{Z}\) aus (III) einsetzen</div>
+          <div class="w">In (II) stecken zwei Unbekannte. Wenn wir für \(\cU{Z}\) den Ausdruck \(0{,}70954\cdot\cU{D}\) einsetzen, bleibt nur noch \(\cU{D}\) übrig —
+            und eine Gleichung mit <b>einer</b> Unbekannten kann man lösen. Gleichzeitig setzen wir die bekannten Zahlen ein:
+            \(\cF{F} = 20\,\text{kN}\), \(\alpha_Z \approx 20{,}56^\circ\) und \(\alpha_D \approx 48{,}37^\circ\).</div></div>
+        <div class="r"><div class="e">\[ -0{,}70954\cdot\cU{D}\cdot\sin 20{,}56^\circ + \cU{D}\cdot\sin 48{,}37^\circ - 20\,\text{kN} = 0 \]</div><div class="o">sin ausrechnen</div>
+          <div class="w">\(\sin\alpha_Z \approx 0{,}35112\) und \(\sin\alpha_D \approx 0{,}74741\) (wieder mit den ungerundeten Winkeln).</div></div>
+        <div class="r"><div class="e">\[ -0{,}70954\cdot 0{,}35112\cdot\cU{D} + 0{,}74741\cdot\cU{D} - 20\,\text{kN} = 0 \]</div><div class="o">multiplizieren</div>
+          <div class="w">Bei „mal“ darf man die Reihenfolge der Faktoren tauschen. Darum können wir die beiden Zahlen vor dem \(\cU{D}\) zuerst malnehmen:
+            \(0{,}70954\cdot 0{,}35112 \approx 0{,}24914\).</div></div>
+        <div class="r"><div class="e">\[ -0{,}24914\cdot\cU{D} + 0{,}74741\cdot\cU{D} - 20\,\text{kN} = 0 \]</div><div class="o">zusammenfassen</div>
+          <div class="w">Beide Terme enthalten \(\cU{D}\) — gleichartige Terme darf man zusammenfassen: \(-0{,}24914 + 0{,}74741 = 0{,}49827\).
+            Das ist wie bei Äpfeln: \(-0{,}25\) Äpfel \(+\,0{,}75\) Äpfel \(=0{,}5\) Äpfel.</div></div>
+        <div class="r"><div class="e">\[ 0{,}49827\cdot\cU{D} - 20\,\text{kN} = 0 \]</div><div class="o">\(+\,20\,\text{kN}\)</div>
+          <div class="w">Die \(-20\,\text{kN}\) sollen weg von der Seite mit \(\cU{D}\). Das Gegenteil von „minus 20“ ist „plus 20“ → auf beiden Seiten \(+20\,\text{kN}\).</div></div>
+        <div class="r"><div class="e">\[ 0{,}49827\cdot\cU{D} = 20\,\text{kN} \]</div><div class="o">\(:0{,}49827\)</div>
+          <div class="w">\(\cU{D}\) wird mit \(0{,}49827\) malgenommen → beide Seiten durch \(0{,}49827\).</div></div>
+        <div class="r res"><div class="e">\[ \cU{D} = \frac{20\,\text{kN}}{0{,}49827} \approx \underline{\underline{40{,}14\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+    </div></li>
+
+    <li class="st"><div class="sh">Z ausrechnen</div><div class="sb rv">
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{Z} = 0{,}70954\cdot\cU{D} = 0{,}70954\cdot 40{,}139\,\text{kN} \]</div><div class="o">ausrechnen</div>
+          <div class="w">Den jetzt bekannten Wert für \(\cU{D}\) setzen wir in Gleichung (III) ein. Nimm den ungerundeten Wert aus dem Taschenrechner (Ans).</div></div>
+        <div class="r res"><div class="e">\[ \cU{Z} \approx \underline{\underline{28{,}48\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+      <div class="box tr"><div class="lbl">🧮 Für Profis: alles in einer Formel</div>
+        <p>Setzt man (III) allgemein in (II) ein und klammert \(\cU{D}\) aus, bekommt man
+          \[ \cU{D} = \frac{\cF{F}}{\sin\alpha_D - \cos\alpha_D\cdot\tan\alpha_Z} = \frac{20\,\text{kN}}{0{,}74741 - 0{,}66436\cdot 0{,}375} \approx 40{,}14\,\text{kN} \]
+          (denn \(\frac{\sin\alpha_Z}{\cos\alpha_Z} = \tan\alpha_Z = 0{,}375\)). Das ist dieselbe Rechnung, nur in einem Zug.</p></div>
+    </div></li>
+
+    <li class="st"><div class="sh">Probe</div><div class="sb rv">
+      <p>Wir setzen beide Ergebnisse in die <b>ursprünglichen</b> Gleichungen (I) und (II) ein. Kommt jeweils 0 heraus, stimmt die Rechnung.</p>
+      \[ \text{(I)}\quad -28{,}48\,\text{kN}\cdot 0{,}93633 + 40{,}14\,\text{kN}\cdot 0{,}66436 \approx -\cH{26{,}67\,\text{kN}} + \cH{26{,}67\,\text{kN}} = 0 \;\checkmark \]
+      \[ \text{(II)}\quad -28{,}48\,\text{kN}\cdot 0{,}35112 + 40{,}14\,\text{kN}\cdot 0{,}74741 - 20\,\text{kN} \approx -\cV{10{,}00\,\text{kN}} + \cV{30{,}00\,\text{kN}} - 20\,\text{kN} = 0 \;\checkmark \]
+      <p>Schöne Nebenbeobachtung: Die Anteile sind „glatte“ Zahlen: \(\cH{Z_H} = \cH{D_H} \approx 26{,}67\,\text{kN}\), \(\cV{Z_V} = 10\,\text{kN}\), \(\cV{D_V} = 30\,\text{kN}\).
+        Warum das so ist, zeigt Weg 2.</p>
+      <p>Zum Nachrechnen mit eigenen Zahlen: <a href="#/tool/knoten/a55">🛠 Werkzeug „Knotenpunkt“ mit B 55</a>.</p>
+    </div></li>
+
+    <li class="st"><div class="sh">Ergebnis deuten: Zug oder Druck?</div><div class="sb rv">
+      <p>Beide Ergebnisse sind <b>positiv</b>. Das bedeutet: Die Pfeilrichtungen, die wir in Teil a eingezeichnet haben, waren richtig.</p>
+      <ul>
+        <li>\(\cU{Z} \approx 28{,}48\,\text{kN}\) zieht an A → der Stab wird auseinandergezogen → <b>Zugkraft</b>.</li>
+        <li>\(\cU{D} \approx 40{,}14\,\text{kN}\) drückt gegen A → der Stab wird zusammengedrückt → <b>Druckkraft</b>.</li>
+      </ul>
+      <p>Wäre ein Ergebnis negativ herausgekommen, hätte der Pfeil in Wirklichkeit in die <b>andere</b> Richtung gezeigt
+        (dann wäre aus „Zug“ „Druck“ geworden und umgekehrt).</p>
+    </div></li>
+  </ol>
+  <div class="box fazit rv"><div class="lbl">✅ Fazit Weg 1</div>
+    <p>\(\cU{Z} \approx 28{,}48\,\text{kN}\) (Zug) und \(\cU{D} \approx 40{,}14\,\text{kN}\) (Druck).
+      Der Druckstab trägt mehr als die Last selbst (20 kN), weil er schräg steht und zusätzlich den nach unten ziehenden Anteil von Z ausgleichen muss.</p></div>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p>Gleichgewicht am Knoten: \(\sumH F_H \soll 0\) und \(\sumV F_V \soll 0\). Zwei Gleichungen → zwei Unbekannte.
+      Lösen: eine Gleichung nach einer Unbekannten umstellen, in die andere einsetzen.</p></div>
+</div></div>
+
+<!-- ============================================================ Teil b, Weg 2 -->
+<div class="loes" id="a55-l3"><div class="lh"><span class="lbl">LÖSUNG</span> · Teil b) Weg 2: Ohne Winkel — mit den Stablängen</div><div class="lb">
+  <div class="box idee"><div class="lbl">💡 Idee</div>
+    <p>Eigentlich brauchen wir die Winkel gar nicht. Denn \(\sin\) und \(\cos\) sind nichts anderes als <b>Seitenverhältnisse</b> im Dreieck —
+      und die Seiten kennen wir aus den Maßen. Fehlt nur die Länge der Stäbe (die Hypotenuse). Die holen wir mit dem <b>Satz des Pythagoras</b>.
+      Dieser Weg kommt ohne Runden der Winkel aus und liefert ein sehr schönes Ergebnis.</p></div>
+  <ol class="steps">
+    <li class="st"><div class="sh">Stablängen mit Pythagoras</div><div class="sb rv">
+      <p>Im rechtwinkligen Dreieck gilt: Kathete² + Kathete² = Hypotenuse². Für den Zugstab (Bild 3) sind die Katheten 4 m und 1,5 m:</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ L_Z^2 = l_3^2 + l_2^2 = (4\,\text{m})^2 + (1{,}5\,\text{m})^2 = 16\,\text{m}^2 + 2{,}25\,\text{m}^2 = 18{,}25\,\text{m}^2 \]</div><div class="o">\(\sqrt{\phantom{x}}\)</div>
+          <div class="w">\(L_Z\) ist die Länge des Zugstabs. Um vom Quadrat \(L_Z^2\) zu \(L_Z\) zu kommen, zieht man auf beiden Seiten die Wurzel.</div></div>
+        <div class="r res"><div class="e">\[ L_Z = \sqrt{18{,}25}\,\text{m} \approx 4{,}272\,\text{m} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ L_D^2 = l_3^2 + (l_1 + l_2)^2 = (4\,\text{m})^2 + (4{,}5\,\text{m})^2 = 16\,\text{m}^2 + 20{,}25\,\text{m}^2 = 36{,}25\,\text{m}^2 \]</div><div class="o">\(\sqrt{\phantom{x}}\)</div>
+          <div class="w">Dasselbe für den Druckstab (Bild 4) mit den Katheten 4 m und 4,5 m.</div></div>
+        <div class="r res"><div class="e">\[ L_D = \sqrt{36{,}25}\,\text{m} \approx 6{,}021\,\text{m} \]</div><div class="o"></div></div>
+      </div>
+    </div></li>
+
+    <li class="st"><div class="sh">sin und cos als Längenverhältnisse</div><div class="sb rv">
+      <p>Die Kraft \(\cU{Z}\) liegt auf dem Stab Z. Darum hat das Kräftedreieck aus Bild 7 dieselbe Form wie das Längendreieck aus Bild 3 —
+        mit demselben Winkel \(\alpha_Z\). Wir können \(\sin\) und \(\cos\) also direkt aus den Längen ablesen:</p>
+      \[ \cos\alpha_Z = \frac{\text{Ankathete}}{\text{Hypotenuse}} = \frac{4}{\sqrt{18{,}25}} \qquad \sin\alpha_Z = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} = \frac{1{,}5}{\sqrt{18{,}25}} \]
+      \[ \cos\alpha_D = \frac{4}{\sqrt{36{,}25}} \qquad\qquad \sin\alpha_D = \frac{4{,}5}{\sqrt{36{,}25}} \]
+      <p>(Die Einheit m kürzt sich in jedem Bruch weg.) Zur Kontrolle: \(\frac{4}{\sqrt{18{,}25}} \approx 0{,}93633\) — genau der Wert von \(\cos\alpha_Z\) aus Weg 1 (dort mit dem ungerundeten Winkel \(20{,}556\ldots^\circ\) gerechnet).</p>
+    </div></li>
+
+    <li class="st"><div class="sh">(I) mit den Längen</div><div class="sb rv">
+      <div class="calc">
+        <div class="r"><div class="e">\[ -\cU{Z}\cdot\frac{4}{\sqrt{18{,}25}} + \cU{D}\cdot\frac{4}{\sqrt{36{,}25}} = 0 \]</div><div class="o">\(:4\)</div>
+          <div class="w">Das ist Gleichung (I), nur mit den Brüchen statt \(\cos\). Beide Terme enthalten den Faktor 4 → wir teilen beide Seiten durch 4 (0 durch 4 bleibt 0).</div></div>
+        <div class="r"><div class="e">\[ -\frac{\cU{Z}}{\sqrt{18{,}25}} + \frac{\cU{D}}{\sqrt{36{,}25}} = 0 \]</div><div class="o">\(+\,\dfrac{\cU{Z}}{\sqrt{18{,}25}}\)</div>
+          <div class="w">Den Z-Term mit Minus auf die andere Seite bringen: auf beiden Seiten addieren.</div></div>
+        <div class="r res"><div class="e">\[ \frac{\cU{D}}{\sqrt{36{,}25}} = \frac{\cU{Z}}{\sqrt{18{,}25}} = k \]</div><div class="o"></div>
+          <div class="w">Die beiden Brüche sind gleich groß. Wir geben diesem gemeinsamen Wert einen Namen: \(k\).
+            Anschaulich: Teilt man die Stabkraft durch die Maßzahl der Stablänge (4,272 bzw. 6,021), kommt bei <b>beiden</b> Stäben dasselbe \(k\) heraus.
+            Weil \(\sqrt{18{,}25}\) eine reine Zahl ist, hat \(k\) die Einheit kN.</div></div>
+      </div>
+    </div></li>
+
+    <li class="st"><div class="sh">(II) mit k — und k ausrechnen</div><div class="sb rv">
+      <div class="calc">
+        <div class="r"><div class="e">\[ -\cU{Z}\cdot\frac{1{,}5}{\sqrt{18{,}25}} + \cU{D}\cdot\frac{4{,}5}{\sqrt{36{,}25}} - 20\,\text{kN} = 0 \]</div><div class="o">umsortieren</div>
+          <div class="w">Das ist Gleichung (II) mit den Brüchen statt \(\sin\). Den Bruch kann man auseinanderziehen:
+            \(\cU{Z}\cdot\frac{1{,}5}{\sqrt{18{,}25}} = 1{,}5\cdot\frac{\cU{Z}}{\sqrt{18{,}25}} = 1{,}5\cdot k\). Genauso ist der D-Term \(4{,}5\cdot k\).</div></div>
+        <div class="r"><div class="e">\[ -1{,}5\cdot k + 4{,}5\cdot k - 20\,\text{kN} = 0 \]</div><div class="o">zusammenfassen</div>
+          <div class="w">\(-1{,}5\,k + 4{,}5\,k = 3\,k\) (gleichartige Terme).</div></div>
+        <div class="r"><div class="e">\[ 3\cdot k - 20\,\text{kN} = 0 \]</div><div class="o">\(+\,20\,\text{kN}\)</div>
+          <div class="w">Die \(-20\,\text{kN}\) auf die andere Seite bringen.</div></div>
+        <div class="r"><div class="e">\[ 3\cdot k = 20\,\text{kN} \]</div><div class="o">\(:3\)</div>
+          <div class="w">\(k\) wird mit 3 malgenommen → beide Seiten durch 3. (Die 3 ist übrigens kein Zufall: \(4{,}5 - 1{,}5 = 3\) ist genau \(l_1\), die Länge der Säule zwischen den Lagern.)</div></div>
+        <div class="r res"><div class="e">\[ k = \frac{20}{3}\,\text{kN} \approx 6{,}667\,\text{kN} \]</div><div class="o"></div>
+          <div class="w">Als Bruch stehen lassen — so bleibt der Wert ganz genau.</div></div>
+      </div>
+    </div></li>
+
+    <li class="st"><div class="sh">Z und D aus k</div><div class="sb rv">
+      <div class="calc">
+        <div class="r"><div class="e">\[ \frac{\cU{Z}}{\sqrt{18{,}25}} = k \]</div><div class="o">\(\cdot\sqrt{18{,}25}\)</div>
+          <div class="w">\(\cU{Z}\) wird durch \(\sqrt{18{,}25}\) geteilt. Das Gegenteil von „geteilt“ ist „mal“ → beide Seiten mal \(\sqrt{18{,}25}\).</div></div>
+        <div class="r res"><div class="e">\[ \cU{Z} = k\cdot\sqrt{18{,}25} = \frac{20}{3}\,\text{kN}\cdot 4{,}272 \approx \underline{\underline{28{,}48\,\text{kN}}} \]</div><div class="o"></div>
+          <div class="w">\(\sqrt{18{,}25} \approx 4{,}272\) (die Maßzahl der Stablänge aus Schritt 1).</div></div>
+        <div class="r"><div class="e">\[ \frac{\cU{D}}{\sqrt{36{,}25}} = k \]</div><div class="o">\(\cdot\sqrt{36{,}25}\)</div>
+          <div class="w">Genauso für D: beide Seiten mal \(\sqrt{36{,}25}\).</div></div>
+        <div class="r res"><div class="e">\[ \cU{D} = k\cdot\sqrt{36{,}25} = \frac{20}{3}\,\text{kN}\cdot 6{,}021 \approx \underline{\underline{40{,}14\,\text{kN}}} \]</div><div class="o"></div>
+          <div class="w">Beide Ergebnisse stimmen mit Weg 1 überein. ✓</div></div>
+      </div>
+      <p>Und die Anteile? Wegen \(\cos\alpha_Z = \frac{4}{\sqrt{18{,}25}}\) gilt \(\cH{Z_H} = \cU{Z}\cdot\frac{4}{\sqrt{18{,}25}} = 4\cdot k\). So bekommt man alle vier Anteile ohne Taschenrechner:</p>
+      \[ \cH{Z_H} = 4\cdot k \approx 26{,}67\,\text{kN} \qquad \cV{Z_V} = 1{,}5\cdot k = 10\,\text{kN} \qquad \cH{D_H} = 4\cdot k \approx 26{,}67\,\text{kN} \qquad \cV{D_V} = 4{,}5\cdot k = 30\,\text{kN} \]
+      <p>Jeder Anteil ist also \(k\) mal die passende Länge. Daher kommen die glatten Zahlen aus der Probe.</p>
+    </div></li>
+
+    <li class="st"><div class="sh">Warum gerade 20/3? (Krafteck)</div><div class="sb rv">
+      <figure class="fig"><svg viewBox="0 0 580 270" width="540" role="img" aria-label="Kran-Dreieck und Krafteck haben dieselbe Form">
+    <path d="M70,232 L70,124 L214,70 z" class="fillR"/>
+    <line x1="70" y1="232" x2="70" y2="124" class="ln3"/>
+    <line x1="70" y1="124" x2="214" y2="70" class="ln3"/>
+    <line x1="70" y1="232" x2="214" y2="70" class="ln3"/>
+    <circle cx="70" cy="232" r="3.5" class="pin"/>
+    <circle cx="70" cy="124" r="3.5" class="pin"/>
+    <circle cx="214" cy="70" r="3.5" class="pin"/>
+    <text x="62" y="183" class="tv" text-anchor="end">3 m</text>
+    <text x="62" y="200" class="ts" text-anchor="end">Säule</text>
+    <text x="134" y="85" class="tv" text-anchor="middle">4,27 m</text>
+    <text x="154" y="173" class="tv" text-anchor="start">6,02 m</text>
+    <text x="220" y="64" class="tx">A</text>
+    <text x="60" y="120" class="tx" text-anchor="end">B</text>
+    <text x="60" y="236" class="tx" text-anchor="end">C</text>
+    <text x="110" y="26" class="ts" text-anchor="middle">Kran (Längen)</text>
+    <path d="M470,48 L470,132 L358,174 z" class="fillR"/>
+    <line x1="470" y1="48" x2="470" y2="132" class="aF"/>
+    <line x1="470" y1="132" x2="358" y2="174" class="aU"/>
+    <line x1="358" y1="174" x2="470" y2="48" class="aU"/>
+    <text x="480" y="95" class="tv tF">F = 20 kN</text>
+    <text x="428" y="179" class="tv tU" text-anchor="middle">Z ≈ 28,48 kN</text>
+    <text x="402" y="103" class="tv tU" text-anchor="end">D ≈ 40,14 kN</text>
+    <text x="430" y="26" class="ts" text-anchor="middle">Krafteck (Kräfte)</text>
+  </svg>
+        <figcaption>Bild 9: Links das Dreieck aus Säule, Zugstab und Druckstab (Längen). Rechts die drei Kräfte hintereinander gezeichnet (Krafteck).
+          Beide Dreiecke haben dieselbe Form — das Krafteck ist nur um 180° gedreht und im Maßstab 20/3 kN pro Meter.</figcaption></figure>
+      <p>Zeichnet man die drei Kräfte \(\cF{F}\), \(\cU{Z}\) und \(\cU{D}\) maßstäblich <b>hintereinander</b> (Spitze an Anfang), dann schließt sich das Bild
+        zu einem Dreieck. Das ist das Zeichen für Gleichgewicht: Man kommt wieder am Anfang an, es bleibt keine Kraft übrig. Dieses Dreieck heißt <b>Krafteck</b>.</p>
+      <p>Die Seiten des Kraftecks sind parallel zu Säule, Zugstab und Druckstab. Darum ist das Krafteck <b>ähnlich</b> zum Kran-Dreieck (gleiche Winkel, gleiche Form).
+        Die Last F liegt dort, wo im Kran die Säule mit \(l_1 = 3\,\text{m}\) liegt: 20 kN gehören zu 3 m. Also gilt für <b>jede</b> Seite:
+        Kraft in kN \(= \frac{20}{3}\,\cdot\) Länge in m. Die Zahl \(\frac{20}{3}\) ist genau unser \(k\).</p>
+    </div></li>
+  </ol>
+  <div class="box fazit rv"><div class="lbl">✅ Fazit Weg 2</div>
+    <p>Mit den Stablängen \(L_Z = \sqrt{18{,}25}\,\text{m}\) und \(L_D = \sqrt{36{,}25}\,\text{m}\) wird die Rechnung sehr kurz:
+      \(k = \frac{20}{3}\,\text{kN}\), \(\cU{Z} = k\cdot\sqrt{18{,}25} \approx 28{,}48\,\text{kN}\), \(\cU{D} = k\cdot\sqrt{36{,}25} \approx 40{,}14\,\text{kN}\).
+      (Ganz genau: \(\cU{Z} = \frac{10}{3}\sqrt{73}\,\text{kN}\) und \(\cU{D} = \frac{10}{3}\sqrt{145}\,\text{kN}\).)</p></div>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p>\(\sin\) und \(\cos\) sind Seitenverhältnisse. Kennst du alle Längen eines Dreiecks, brauchst du den Winkel gar nicht auszurechnen:
+      \(\cos\alpha\) = Ankathete durch Hypotenuse, \(\sin\alpha\) = Gegenkathete durch Hypotenuse.</p></div>
+</div></div>
+
+<!-- ============================================================ Zusatz -->
+<div class="loes" id="a55-l4"><div class="lh"><span class="lbl">ZUSATZ</span> · Die Lagerkräfte des ganzen Krans</div><div class="lb">
+  <div class="box idee"><div class="lbl">💡 Idee</div>
+    <p>Jetzt schneiden wir nicht nur den Punkt A frei, sondern den <b>ganzen Kran</b>: Wir trennen ihn von der Wand (Lager B) und vom Boden (Lager C)
+      und ersetzen die Lager durch Kräfte. Die Stabkräfte Z und D sind jetzt <b>innere</b> Kräfte — sie tauchen im Freikörperbild nicht auf.
+      Weil die Kräfte jetzt <b>nicht</b> mehr alle durch einen Punkt gehen, kann sich der Kran drehen wollen. Darum brauchen wir zusätzlich das
+      <b>Momentengleichgewicht</b> (siehe <a href="#/thema/auflager">Thema 4 · Momente &amp; Auflagerkräfte</a>).</p></div>
+  <ol class="steps">
+    <li class="st"><div class="sh">Welche Kräfte können die Lager aufnehmen?</div><div class="sb rv">
+      <ul>
+        <li><b>Halslager B</b> (in 3 m Höhe): Die Säule steckt in einem Ring. Seitlich kann sie nicht weg, aber nach oben und unten könnte sie durchrutschen.
+          → nur eine <b>waagerechte</b> Kraft \(\cU{B_H}\).</li>
+        <li><b>Festlager C</b> (am Boden): hält in alle Richtungen fest → eine waagerechte Kraft \(\cU{C_H}\) und eine senkrechte Kraft \(\cU{C_V}\).</li>
+      </ul>
+      <p>Das sind drei Unbekannte. Wir haben auch drei Gleichungen: waagerecht, senkrecht und Momente.
+        Wir nehmen zuerst alle Lagerkräfte in <b>positiver</b> Richtung an (nach rechts, nach oben). Ein Minus im Ergebnis sagt uns später, dass der Pfeil andersherum zeigt.</p>
+    </div></li>
+
+    <li class="st"><div class="sh">Momentengleichgewicht um C</div><div class="sb rv">
+      <figure class="fig"><svg viewBox="0 0 440 420" width="400" role="img" aria-label="Ganzer Kran freigemacht: angenommene Lagerkräfte und Hebelarme">
+    <line x1="170" y1="336" x2="170" y2="192" class="ln3"/>
+    <line x1="170" y1="192" x2="362" y2="120" class="ln3"/>
+    <line x1="170" y1="336" x2="362" y2="120" class="ln3"/>
+    <circle cx="170" cy="336" r="4.5" class="pin"/>
+    <circle cx="170" cy="192" r="4" class="pin"/>
+    <circle cx="362" cy="120" r="5" class="pin"/>
+    <line x1="362" y1="120" x2="362" y2="206" class="aF"/>
+    <text x="372" y="186" class="tx tF">F</text>
+    <text x="372" y="204" class="tv tF">20 kN</text>
+    <line x1="84" y1="192" x2="165" y2="192" class="aU"/>
+    <text x="112" y="182" class="tx tU" text-anchor="middle">B<tspan dy="4" font-size="74%">H</tspan></text>
+    <line x1="84" y1="336" x2="164" y2="336" class="aU"/>
+    <text x="112" y="326" class="tx tU" text-anchor="middle">C<tspan dy="4" font-size="74%">H</tspan></text>
+    <line x1="170" y1="406" x2="170" y2="342" class="aU"/>
+    <text x="180" y="394" class="tx tU">C<tspan dy="4" font-size="74%">V</tspan></text>
+    <line x1="34" y1="192" x2="80" y2="192" class="thin"/>
+    <line x1="34" y1="336" x2="80" y2="336" class="thin"/>
+    <line x1="42" y1="192" x2="42" y2="336" class="dim"/>
+    <text x="34" y="264" class="tv" text-anchor="middle" transform="rotate(-90 34 264)">Hebelarm 3 m</text>
+    <line x1="170" y1="182" x2="170" y2="58" class="help"/>
+    <line x1="362" y1="114" x2="362" y2="58" class="thin"/>
+    <line x1="170" y1="66" x2="362" y2="66" class="dim"/>
+    <text x="266" y="58" class="tv" text-anchor="middle">Hebelarm 4 m</text>
+    <text x="16" y="24" class="ts">Vorzeichen:  → +   ↑ +   ↻ +</text>
+    <text x="184" y="358" class="ts">C = Drehpunkt</text>
+    <text x="182" y="214" class="tx">B</text>
+    <text x="372" y="112" class="tx">A</text>
+  </svg>
+        <figcaption>Bild 10: Der ganze Kran freigemacht. Lagerkräfte in positiver Richtung angenommen. Die Maßlinien zeigen die Hebelarme bezogen auf den Drehpunkt C.</figcaption></figure>
+      <p><b>Warum gerade um C?</b> Durch den Punkt C gehen die Wirkungslinien von \(\cU{C_H}\) <b>und</b> \(\cU{C_V}\). Ihr Hebelarm ist 0, also ist auch ihr Moment 0.
+        So fallen zwei Unbekannte auf einmal heraus, und nur \(\cU{B_H}\) bleibt übrig.</p>
+      <p><b>Hebelarm</b> = der <b>senkrechte</b> (kürzeste) Abstand zwischen der Wirkungslinie der Kraft und dem Drehpunkt:</p>
+      <ul>
+        <li>\(\cU{B_H}\) ist waagerecht und wirkt in 3 m Höhe → Hebelarm \(3\,\text{m}\). Ein Pfeil nach rechts <b>oberhalb</b> von C dreht den Kran im Uhrzeigersinn → Plus.</li>
+        <li>\(\cF{F}\) ist senkrecht und wirkt 4 m rechts von C → Hebelarm \(4\,\text{m}\). Eine Kraft nach unten <b>rechts</b> von C dreht im Uhrzeigersinn → Plus.</li>
+      </ul>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sumM M_C = \cU{B_H}\cdot 3\,\text{m} + \cF{20\,\text{kN}}\cdot 4\,\text{m} \soll 0 \]</div><div class="o">ausrechnen</div>
+          <div class="w">Moment = Kraft mal Hebelarm. Im Uhrzeigersinn ist positiv (Pfeil ↻ + über dem Summenzeichen).</div></div>
+        <div class="r"><div class="e">\[ \cU{B_H}\cdot 3\,\text{m} + 80\,\text{kNm} = 0 \]</div><div class="o">\(-\,80\,\text{kNm}\)</div>
+          <div class="w">\(20\,\text{kN}\cdot 4\,\text{m} = 80\,\text{kNm}\) (Kilonewtonmeter). Dann die 80 kNm auf die andere Seite bringen.</div></div>
+        <div class="r"><div class="e">\[ \cU{B_H}\cdot 3\,\text{m} = -80\,\text{kNm} \]</div><div class="o">\(:3\,\text{m}\)</div>
+          <div class="w">\(\cU{B_H}\) wird mit 3 m malgenommen → beide Seiten durch 3 m. Dabei kürzt sich m weg: kNm durch m ergibt kN.</div></div>
+        <div class="r res"><div class="e">\[ \cU{B_H} = -\frac{80}{3}\,\text{kN} \approx \underline{\underline{-26{,}67\,\text{kN}}} \]</div><div class="o"></div>
+          <div class="w">Das Minus heißt: \(\cU{B_H}\) zeigt in Wirklichkeit <b>nach links</b>. Das passt: Die Last will den Kran nach rechts umkippen,
+            das Halslager muss die Säule oben nach links zurückhalten.</div></div>
+      </div>
+    </div></li>
+
+    <li class="st"><div class="sh">Gleichgewicht waagerecht und senkrecht</div><div class="sb rv">
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sumH F_H = \cU{B_H} + \cU{C_H} \soll 0 \]</div><div class="o">\(-\,\cU{B_H}\)</div>
+          <div class="w">Waagerecht wirken nur die beiden Lagerkräfte (F ist senkrecht). \(\cU{B_H}\) auf die andere Seite bringen.</div></div>
+        <div class="r"><div class="e">\[ \cU{C_H} = -\cU{B_H} = -\left(-26{,}67\,\text{kN}\right) \]</div><div class="o"></div>
+          <div class="w">Den Wert <b>mit</b> seinem Minus in Klammern einsetzen. Minus mal Minus ergibt Plus.</div></div>
+        <div class="r res"><div class="e">\[ \cU{C_H} \approx \underline{\underline{26{,}67\,\text{kN}}} \]</div><div class="o"></div>
+          <div class="w">Positiv → zeigt nach rechts, wie angenommen.</div></div>
+        <div class="r"><div class="e">\[ \sumV F_V = \cU{C_V} - \cF{20\,\text{kN}} \soll 0 \]</div><div class="o">\(+\,20\,\text{kN}\)</div>
+          <div class="w">Senkrecht wirken \(\cU{C_V}\) (nach oben, +) und die Last (nach unten, −). B kann ja keine senkrechte Kraft aufnehmen.</div></div>
+        <div class="r res"><div class="e">\[ \cU{C_V} = \underline{\underline{20\,\text{kN}}} \]</div><div class="o"></div>
+          <div class="w">Das Festlager trägt das ganze Gewicht der Last.</div></div>
+      </div>
+    </div></li>
+
+    <li class="st"><div class="sh">Ergebnis und Probe mit den Stabkräften</div><div class="sb rv">
+      <div class="figs">
+        <figure class="fig"><svg viewBox="0 90 440 330" width="400" role="img" aria-label="Ganzer Kran: Lagerkräfte mit tatsächlichen Richtungen">
+    <line x1="170" y1="336" x2="170" y2="192" class="ln3"/>
+    <line x1="170" y1="192" x2="362" y2="120" class="ln3"/>
+    <line x1="170" y1="336" x2="362" y2="120" class="ln3"/>
+    <circle cx="170" cy="336" r="4.5" class="pin"/>
+    <circle cx="170" cy="192" r="4" class="pin"/>
+    <circle cx="362" cy="120" r="5" class="pin"/>
+    <line x1="362" y1="120" x2="362" y2="206" class="aF"/>
+    <text x="372" y="186" class="tx tF">F</text>
+    <text x="372" y="204" class="tv tF">20 kN</text>
+    <line x1="165" y1="192" x2="92" y2="192" class="aU"/>
+    <text x="110" y="180" class="tx tU" text-anchor="middle">B<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4"> ≈ 26,67 kN</tspan></text>
+    <line x1="84" y1="336" x2="164" y2="336" class="aU"/>
+    <text x="110" y="324" class="tx tU" text-anchor="middle">C<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4"> ≈ 26,67 kN</tspan></text>
+    <line x1="170" y1="406" x2="170" y2="342" class="aU"/>
+    <text x="180" y="394" class="tx tU">C<tspan dy="4" font-size="74%">V</tspan><tspan dy="-4"> = 20 kN</tspan></text>
+    <text x="184" y="358" class="tx">C</text>
+    <text x="182" y="214" class="tx">B</text>
+    <text x="16" y="114" class="ts">tatsächliche Richtungen</text>
+    <text x="372" y="112" class="tx">A</text>
+  </svg>
+          <figcaption>Bild 11: Die Lagerkräfte mit ihren tatsächlichen Richtungen. Weil der Pfeil von \(B_H\) jetzt schon nach links zeigt,
+            steht daran nur noch der Betrag 26,67 kN (ohne Minus). Das Minus aus der Rechnung und der umgedrehte Pfeil sagen dasselbe — beides zusammen wäre doppelt.</figcaption></figure>
+        <div>
+          <p>Die Ergebnisse passen genau zu den Stabkräften aus Teil b:</p>
+          <ul>
+            <li>Oben bei B zieht der Zugstab die Säule mit \(\cH{Z_H} \approx 26{,}67\,\text{kN}\) nach rechts. Das Halslager hält mit
+              \(26{,}67\,\text{kN}\) nach links dagegen → \(\cU{B_H} \approx -26{,}67\,\text{kN}\). ✓</li>
+            <li>Unten bei C schiebt der Druckstab den Fuß mit \(\cH{D_H} \approx 26{,}67\,\text{kN}\) nach links. Das Festlager hält mit
+              \(26{,}67\,\text{kN}\) nach rechts dagegen → \(\cU{C_H} \approx 26{,}67\,\text{kN}\). ✓</li>
+            <li>Senkrecht: Am Ende muss der Boden die ganze Last tragen → \(\cU{C_V} = 20\,\text{kN}\). ✓</li>
+          </ul>
+          <p>Zum Nachrechnen: <a href="#/tool/auflager/a55">🛠 Werkzeug „Auflagerkräfte“ mit B 55</a>.</p>
+        </div>
+      </div>
+    </div></li>
+  </ol>
+  <div class="box alltag"><div class="lbl">📝 Vergleich mit dem Aufschrieb vom 01.12.</div>
+    <p>In der Nachhilfe am 01.12. war der Kran vereinfacht gezeichnet: Dort saß das obere Lager B nicht in 3 m, sondern in <b>4,5 m</b> Höhe.
+      Dann ist der Hebelarm von \(\cU{B_H}\) größer:</p>
+    \[ \cU{B_H}\cdot 4{,}5\,\text{m} + 20\,\text{kN}\cdot 4\,\text{m} = 0 \quad\Longrightarrow\quad \cU{B_H} = -\frac{80\,\text{kNm}}{4{,}5\,\text{m}} = -\frac{160}{9}\,\text{kN} \approx -17{,}78\,\text{kN} \]
+    <p>Größerer Hebelarm → kleinere Kraft (wie beim Hebel: mit einem längeren Hebel brauchst du weniger Kraft).
+      Auf dem Blatt sitzt das Lager aber in 3 m Höhe — dann gilt \(\cU{B_H} \approx -26{,}67\,\text{kN}\).
+      Die Rechnung aus dem Aufschrieb findest du hier: <a href="#/aufgaben/a-m1201">Aufschrieb 01.12. · Drehmoment und Lagerkräfte</a>.</p></div>
+  <details class="probe"><summary>Für Neugierige: Was macht eigentlich die Säule?</summary>
+    <div class="pb"><p>Oben bei B zieht der Zugstab die Säule mit \(\cV{Z_V} = 10\,\text{kN}\) nach <b>oben</b> (er zieht ja schräg nach rechts oben zu A).
+      Unten bei C drückt der Druckstab den Fuß mit \(\cV{D_V} = 30\,\text{kN}\) nach <b>unten</b>. Das Festlager drückt mit \(20\,\text{kN}\) nach oben.
+      Am Fuß bleiben also \(30 - 20 = 10\,\text{kN}\) nach unten übrig, oben ziehen \(10\,\text{kN}\) nach oben:
+      Die Säule wird mit 10 kN <b>auseinandergezogen</b> — sie ist in diesem Kran auf Zug belastet.</p></div>
+  </details>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p>Momentengleichung um den Punkt, durch den die <b>meisten Unbekannten</b> gehen — dann fallen sie heraus.
+      Hebelarm = senkrechter Abstand von der Wirkungslinie zum Drehpunkt.</p></div>
+</div></div>
+
+<div class="box kern"><div class="lbl">🎯 Kernidee</div>
+  <p>Stäbe mit Gelenken an beiden Enden übertragen Kräfte nur <b>in Stabrichtung</b>. Damit ist die Richtung von Z und D bekannt —
+    die Winkel holt man mit \(\tan\) aus den Maßen. Am freigemachten Knoten gilt \(\sumH F_H \soll 0\) und \(\sumV F_V \soll 0\):
+    zwei Gleichungen für die zwei unbekannten Stabkräfte.</p></div>
+
+<div class="erg"><div class="lbl">📌 ERGEBNIS AUF EINEN BLICK</div>
+  <p>a) Freikörperbild von A: \(\cF{F} = 20\,\text{kN}\) nach unten; \(\cU{Z}\) nach links unten unter \(\alpha_Z \approx 20{,}56^\circ\);
+    \(\cU{D}\) nach rechts oben unter \(\alpha_D \approx 48{,}37^\circ\) (beide Winkel zur Waagerechten).</p>
+  <p>b) \(\cU{Z} \approx 28{,}48\,\text{kN}\) (<b>Zug</b>) · \(\cU{D} \approx 40{,}14\,\text{kN}\) (<b>Druck</b>)</p>
+  <p>Zusatz: \(\cU{B_H} \approx -26{,}67\,\text{kN}\) (nach links) · \(\cU{C_H} \approx 26{,}67\,\text{kN}\) · \(\cU{C_V} = 20\,\text{kN}\)</p>
+</div>
+
+<div class="box falle"><div class="lbl">⚠️ Typische Fallen</div>
+  <ul>
+    <li><b>Zug und Druck vertauscht:</b> Zeigt der D-Pfeil zur Säule hin (nach links unten), kommt für D eine negative Zahl heraus.
+      Das ist kein Rechenfehler, aber man muss es dann richtig deuten. Merke: Zugstab → Pfeil zum Stab hin, Druckstab → Pfeil vom Stab weg.</li>
+    <li><b>Winkel aus den falschen Maßen:</b> Für den Druckstab ist die Höhe \(l_1 + l_2 = 4{,}5\,\text{m}\) (vom Boden bis A), nicht nur \(l_1\) oder \(l_2\).
+      Für den Zugstab ist die Höhe nur \(l_2 = 1{,}5\,\text{m}\). Mit \(l_1 = 3\,\text{m}\) beim Druckstab käme \(36{,}87^\circ\) heraus — und völlig falsche Kräfte.</li>
+    <li><b>sin statt tan:</b> \(\sin\alpha_Z = \frac{1{,}5}{4}\) ist falsch, denn 4 m ist <b>nicht</b> die Hypotenuse, sondern die Ankathete.
+      Kennt man nur die beiden Katheten, ist es immer der \(\tan\). (Mit sin käme \(22{,}02^\circ\) statt \(20{,}56^\circ\) heraus.)</li>
+    <li><b>Taschenrechner im Bogenmaß</b> (RAD statt DEG): Dann sind alle sin- und cos-Werte falsch. Oben im Display muss D stehen.</li>
+    <li><b>Last F in (II) vergessen</b> oder mit falschem Vorzeichen eingesetzt: F zeigt nach unten → \(-\cF{F}\).</li>
+    <li><b>Zu früh gerundet:</b> Rechnet man mit \(20^\circ\) und \(48^\circ\) statt \(20{,}56^\circ\) und \(48{,}37^\circ\) weiter, kommt z. B. \(\cU{D} \approx 40{,}03\,\text{kN}\) statt \(40{,}14\,\text{kN}\) heraus.
+      Bei längeren Rechnungen werden solche Fehler immer größer. Ungerundete Werte speichern!</li>
+    <li><b>Zusatz — falscher Hebelarm:</b> Auf dem Blatt sitzt das Halslager in 3 m Höhe, also Hebelarm 3 m (nicht 4,5 m wie in der vereinfachten Skizze vom 01.12.).</li>
+  </ul></div>
+
+<details class="probe"><summary>Probier selbst: Was ändert sich bei einer Last von F = 30 kN?</summary>
+  <div class="pb"><p>Alle Kräfte wachsen im selben Verhältnis wie die Last (30 : 20 = 1,5). Mit Weg 2:</p>
+    \[ 3\cdot k = 30\,\text{kN} \;\Rightarrow\; k = 10\,\text{kN} \qquad \cU{Z} = 10\cdot 4{,}272 \approx 42{,}72\,\text{kN} \qquad \cU{D} = 10\cdot 6{,}021 \approx 60{,}21\,\text{kN} \]
+    <p>Lager: \(\cU{B_H} = -\frac{30\,\text{kN}\cdot 4\,\text{m}}{3\,\text{m}} = -40\,\text{kN}\). Die Winkel bleiben gleich, denn die Maße haben sich nicht geändert.</p></div>
+</details>
+<details class="probe"><summary>Probier selbst: Der Zugstab wird steiler — \(l_2 = 3\,\text{m}\) statt 1,5 m (alles andere bleibt)</summary>
+  <div class="pb"><p>Jetzt liegt A in \(3 + 3 = 6\,\text{m}\) Höhe. Winkel: \(\tan\alpha_Z = \frac{3}{4} \Rightarrow \alpha_Z \approx 36{,}87^\circ\);
+      \(\tan\alpha_D = \frac{6}{4} = 1{,}5 \Rightarrow \alpha_D \approx 56{,}31^\circ\).</p>
+    <p>Stablängen: \(L_Z = \sqrt{4^2 + 3^2}\,\text{m} = \sqrt{25}\,\text{m} = 5\,\text{m}\); \(L_D = \sqrt{4^2 + 6^2}\,\text{m} = \sqrt{52}\,\text{m} \approx 7{,}211\,\text{m}\).</p>
+    \[ -3\cdot k + 6\cdot k = 20\,\text{kN} \;\Rightarrow\; k = \frac{20}{3}\,\text{kN} \qquad \cU{Z} = \frac{20}{3}\cdot 5 \approx 33{,}33\,\text{kN} \qquad \cU{D} = \frac{20}{3}\cdot 7{,}211 \approx 48{,}07\,\text{kN} \]
+    <p>Interessant: \(k\) ist gleich geblieben, weil die Säule (\(l_1 = 3\,\text{m}\)) gleich geblieben ist — siehe Krafteck in Weg 2.</p></div>
+</details>

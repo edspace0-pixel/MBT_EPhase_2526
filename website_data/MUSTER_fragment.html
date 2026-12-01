@@ -1,0 +1,102 @@
+<!-- =====================================================================
+  MUSTER für Inhalts-Fragmente (thema_*.html, seite_*.html, aufgabe_*.html).
+  Diese Datei wird NICHT gebaut — sie zeigt nur alle Bausteine. Kopieren, anpassen.
+  Regeln: website_data/WORKFLOW.md, Abschnitt „Inhalts-Bausteine“.
+  ===================================================================== -->
+
+<!-- 1) „In einem Satz“ ganz oben (Alltagssprache) -->
+<p class="kurz">Eine schräge Kraft schiebt gleichzeitig ein bisschen <b>zur Seite</b> und ein bisschen <b>nach oben</b> —
+  wie viel genau, rechnen wir mit \(\sin\) und \(\cos\) aus.</p>
+
+<!-- 2) Abschnitt: section.sec mit h2 (id mit Präfix der Einheit, hier „z-“) -->
+<section class="sec" id="z-idee">
+  <h2>1 · Warum zerlegt man Kräfte?</h2>
+  <p>Fließtext. Fachbegriffe beim ersten Auftreten <b>fett</b> und sofort erklärt: Die <b>Komponente</b> (= der Anteil) …</p>
+
+  <h3 id="z-dreieck">Das rechtwinklige Dreieck</h3>
+
+  <!-- Formelkasten (eingerahmt) für die wichtigsten Formeln -->
+  <div class="formel"><div class="lbl">Formel</div>
+    \[ \cH{F_H} = \cF{F}\cdot\cos\alpha \qquad\qquad \cV{F_V} = \cF{F}\cdot\sin\alpha \]
+    <p>gilt, wenn \(\alpha\) der Winkel zwischen \(\cF{F}\) und der <b>Waagerechten</b> ist.</p>
+  </div>
+
+  <!-- Kästen: idee · merke · falle · warum · alltag · tr (Taschenrechner) · fazit · kern -->
+  <div class="box merke"><div class="lbl">🧠 Merke</div><p>Ankathete ↔ cos, Gegenkathete ↔ sin.</p></div>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle</div><p>Winkel zur Senkrechten gegeben? Dann tauschen sin und cos!</p></div>
+  <div class="box warum"><div class="lbl">❓ Warum?</div><p>Weil …</p></div>
+  <div class="box alltag"><div class="lbl">🌍 Aus dem Alltag</div><p>Beim Ziehen eines Schlittens …</p></div>
+  <div class="box tr"><div class="lbl">🧮 Taschenrechner</div><p>Modus <b>DEG</b> einstellen: …</p></div>
+  <div class="box idee"><div class="lbl">💡 Idee</div><p>…</p></div>
+
+  <!-- 3) Durchgerechnetes Beispiel -->
+  <div class="bsp" id="z-bsp1">
+    <div class="bsp-h">Beispiel 1 · Kraft unter 30° zerlegen</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cF{F} = 20\,\text{kN}\), \(\alpha = 30^\circ\) zur Waagerechten</div>
+        <div><b>Gesucht:</b> \(\cH{F_H}\), \(\cV{F_V}\)</div></div>
+
+      <!-- Grafik: inline-SVG, nur Klassen (keine festen Farben, keine id, kein defs) -->
+      <figure class="fig">
+        <svg viewBox="0 0 360 220" width="360" role="img" aria-label="Kraft F unter 30 Grad mit Anteilen">
+          <line x1="40" y1="180" x2="330" y2="180" class="axis"/>
+          <path d="M60,180 L268,180 L268,60 z" class="fillF"/>
+          <line x1="60" y1="180" x2="268" y2="180" class="aH dash"/>
+          <line x1="268" y1="180" x2="268" y2="60" class="aV dash"/>
+          <line x1="60" y1="180" x2="268" y2="60" class="aF"/>
+          <path d="M110,180 A50,50 0 0 0 103.3,155" class="arc"/>
+          <text x="122" y="168" class="tx">α</text>
+          <text x="150" y="105" class="tx tF">F</text>
+          <text x="160" y="200" class="tx tH">F<tspan dy="4" font-size="74%">H</tspan></text>
+          <text x="278" y="125" class="tx tV">F<tspan dy="4" font-size="74%">V</tspan></text>
+        </svg>
+        <figcaption>Bild 1: F ist die Hypotenuse; F<sub>H</sub> liegt am Winkel α an, F<sub>V</sub> liegt gegenüber.</figcaption>
+      </figure>
+
+      <!-- Rechnung: jede Zeile = Gleichung (.e) | Rechenschritt (.o) | Begründung (.w) -->
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cos\alpha = \frac{\text{Ankathete}}{\text{Hypotenuse}} = \frac{\cH{F_H}}{\cF{F}} \]</div><div class="o">\(\cdot\, \cF{F}\)</div>
+          <div class="w">Im Dreieck aus Bild 1 liegt \(\cH{F_H}\) am Winkel \(\alpha\) an (Ankathete), \(\cF{F}\) ist die längste Seite (Hypotenuse).
+            Ankathete durch Hypotenuse ist der Kosinus. Wir wollen \(\cH{F_H}\) allein haben → beide Seiten mal \(\cF{F}\).</div></div>
+        <div class="r"><div class="e">\[ \cH{F_H} = \cF{F}\cdot\cos\alpha = 20\,\text{kN}\cdot\cos 30^\circ \]</div><div class="o">einsetzen</div>
+          <div class="w">Zahlen einsetzen. Taschenrechner auf DEG: \(\cos 30^\circ \approx 0{,}8660\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cH{F_H} \approx 17{,}32\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+
+      <!-- kurze Umformungskette (ohne Begründung pro Zeile) als aligned mit Rechenschritt rechts -->
+      \[ \begin{aligned} -\cH{F_{1H}} + \cH{F_{2H}} &\soll 0 &&\big|\; +\cH{F_{1H}} \\ \cH{F_{2H}} &= \cH{F_{1H}} \end{aligned} \]
+
+      <!-- Gleichgewicht mit Vorzeichen-Pfeil wie im Aufschrieb: \sumH (→+), \sumV (↑+), \sumM (↻+), \soll (!=) -->
+      \[ \sumV F_V = -\cV{F_{1V}} + 17\,\text{kN} - \cV{F_{2V}} \soll 0 \]
+    </div>
+  </div>
+
+  <!-- 4) Selbst probieren (Lösung aufklappbar) -->
+  <details class="probe"><summary>Probier selbst: Zerlege \(F = 10\,\text{kN}\) unter \(60^\circ\)</summary>
+    <div class="pb"><p>\(\cH{F_H} = 10\,\text{kN}\cdot\cos 60^\circ = 5\,\text{kN}\), \(\cV{F_V} = 10\,\text{kN}\cdot\sin 60^\circ \approx 8{,}66\,\text{kN}\)</p></div>
+  </details>
+
+  <!-- Tabelle -->
+  <table><tr><th>Winkel</th><th>sin</th><th>cos</th></tr><tr><td>\(30^\circ\)</td><td>\(0{,}5\)</td><td>\(0{,}866\)</td></tr></table>
+
+  <!-- Querverweise: Hash-Links -->
+  <p>Mehr dazu in <a href="#/thema/grundlagen/g-trig">Thema 0 · sin, cos, tan</a> und im <a href="#/tool/zerlegung">Werkzeug „Kraft zerlegen“</a>.</p>
+</section>
+
+<!-- AUFGABEN-Fragment (aufgabe_*.html) — Aufbau:
+<div class="auftext"><div class="lbl">📋 AUFGABE (Wortlaut des Blattes)</div><p>…</p></div>
+<div class="gg"><div><b>Gegeben:</b> …</div><div><b>Gesucht:</b> …</div></div>
+<div class="figs"><figure class="fig">…Skizze…</figure><figure class="fig">…Freikörperbild…</figure></div>
+<div class="loes" id="a49-l1"><div class="lh"><span class="lbl">LÖSUNG</span> · Weg 1: …</div><div class="lb">
+  <div class="box idee"><div class="lbl">💡 Idee</div><p>…</p></div>
+  <ol class="steps">
+    <li class="st"><div class="sh">Freimachen</div><div class="sb rv">… Text, Formeln, .calc, Grafiken …</div></li>
+    <li class="st"><div class="sh">Gleichgewicht waagerecht</div><div class="sb rv">…</div></li>
+  </ol>
+  <div class="box fazit rv"><div class="lbl">✅ Fazit</div><p>…</p></div>
+  <div class="box merke"><div class="lbl">🧠 Merke</div><p>…</p></div>
+</div></div>
+<div class="box kern"><div class="lbl">🎯 Kernidee</div><p>…</p></div>
+<div class="erg"><div class="lbl">📌 ERGEBNIS AUF EINEN BLICK</div><p>…</p></div>
+<div class="box falle"><div class="lbl">⚠️ Typische Fallen</div><ul><li>…</li></ul></div>
+  Klasse rv = wird im Abfrage-Modus verdeckt (Lösungsinhalte). -->

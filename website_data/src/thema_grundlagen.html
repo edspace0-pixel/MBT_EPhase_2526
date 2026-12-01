@@ -1,0 +1,1902 @@
+<p class="kurz">Hier liegt das ganze Mathe-Werkzeug, das du in der Mechanik immer wieder brauchst: Gleichungen umstellen,
+  das rechtwinklige Dreieck mit \(\sin\), \(\cos\) und \(\tan\), Pythagoras, Winkel, Einheiten und Vorzeichen —
+  langsam, Schritt für Schritt und mit vielen Beispielen.</p>
+
+<div class="box idee"><div class="lbl">💡 So arbeitest du mit dieser Seite</div>
+  <ul>
+    <li>Du musst nicht alles auf einmal lesen. Nimm dir <b>einen Abschnitt</b> vor, rechne die Beispiele mit Stift und Papier mit
+      und probiere danach die Aufgaben „Probier selbst“ (Lösung zum Aufklappen).</li>
+    <li>Jede Rechnung steht in drei Teilen: links die <b>Gleichung</b>, rechts hinter dem senkrechten Strich der <b>Rechenschritt</b>
+      (so wie im Nachhilfe-Aufschrieb: „| :4,5“) und darunter in Grau, <b>was</b> gemacht wird und <b>warum</b>.</li>
+    <li>Farben in Formeln und Bildern: \(\cF{\text{rot}}\) = gegebene Kraft, \(\cH{\text{magenta}}\) = waagerechter Anteil,
+      \(\cV{\text{grün}}\) = senkrechter Anteil, \(\cU{\text{orange}}\) = gesuchte Kraft.
+      Nur in den Dreiecks-Abschnitten (3 bis 6) gilt zusätzlich: \(\cR{\text{blau}}\) = Ankathete, \(\cU{\text{orange}}\) = Gegenkathete.</li>
+    <li>Zum Ausprobieren gibt es das <a href="#/tool/dreieck">Dreieck-Werkzeug</a>: Dort ziehst du an einem rechtwinkligen Dreieck,
+      und rechts läuft die Rechnung mit \(\sin\), \(\cos\), \(\tan\) und Pythagoras mit.</li>
+  </ul>
+</div>
+
+<!-- ================================================================== 1 -->
+<section class="sec">
+  <h2 id="g-umformen">1 · Gleichungen umformen</h2>
+  <p>Eine <b>Gleichung</b> ist eine Aussage mit einem Gleichheitszeichen: Was links steht, ist genauso viel wie das, was rechts steht.
+    Die <b>Unbekannte</b> (zum Beispiel \(x\) oder eine Kraft wie \(B_H\)) ist die Zahl, die wir noch nicht kennen.
+    <b>Umformen</b> heißt: Wir verändern die Gleichung Schritt für Schritt so, dass am Ende die Unbekannte <b>allein</b> auf einer Seite steht.
+    Man sagt dazu auch „nach \(x\) <b>auflösen</b>“ oder „nach \(x\) <b>umstellen</b>“.</p>
+
+  <h3 id="g-waage">Das Bild der Balkenwaage</h3>
+  <p>Stell dir eine Gleichung als <b>Balkenwaage</b> vor, die genau im Gleichgewicht ist. Links liegt eine Kiste mit unbekanntem Gewicht \(x\)
+    und 5 kleine Gewichte, rechts liegen 12 kleine Gewichte. Die Waage ist gerade, also gilt \(x + 5 = 12\).</p>
+  <figure class="fig"><svg viewBox="0 0 720 275" width="720" role="img" aria-label="Balkenwaage: links x plus 5, rechts 12; nach Wegnehmen von 5 auf beiden Seiten links x, rechts 7">
+  <path d="M115,236 L215,236 L187,222 L143,222 z" class="body"/>
+  <line x1="165" y1="222" x2="165" y2="160" class="ln3"/>
+  <line x1="47" y1="155" x2="283" y2="155" class="ln3"/>
+  <circle cx="165" cy="155" r="6" class="pin"/>
+  <line x1="65" y1="153" x2="65" y2="138" class="ln"/>
+  <line x1="5" y1="136" x2="125" y2="136" class="ln3"/>
+  <line x1="265" y1="153" x2="265" y2="138" class="ln"/>
+  <line x1="205" y1="136" x2="325" y2="136" class="ln3"/>
+  <rect x="9" y="104" width="30" height="30" class="body"/>
+  <text x="24" y="125" class="tx" text-anchor="middle">x</text>
+  <rect x="43" y="120" width="14" height="14" class="body"/>
+  <rect x="43" y="120" width="14" height="14" class="fillF"/>
+  <g class="ar gF"><rect class="arl" x="43" y="120" width="14" height="14" stroke-width="2"/></g>
+  <rect x="59" y="120" width="14" height="14" class="body"/>
+  <rect x="59" y="120" width="14" height="14" class="fillF"/>
+  <g class="ar gF"><rect class="arl" x="59" y="120" width="14" height="14" stroke-width="2"/></g>
+  <rect x="75" y="120" width="14" height="14" class="body"/>
+  <rect x="75" y="120" width="14" height="14" class="fillF"/>
+  <g class="ar gF"><rect class="arl" x="75" y="120" width="14" height="14" stroke-width="2"/></g>
+  <rect x="91" y="120" width="14" height="14" class="body"/>
+  <rect x="91" y="120" width="14" height="14" class="fillF"/>
+  <g class="ar gF"><rect class="arl" x="91" y="120" width="14" height="14" stroke-width="2"/></g>
+  <rect x="107" y="120" width="14" height="14" class="body"/>
+  <rect x="107" y="120" width="14" height="14" class="fillF"/>
+  <g class="ar gF"><rect class="arl" x="107" y="120" width="14" height="14" stroke-width="2"/></g>
+  <rect x="218" y="120" width="14" height="14" class="body"/>
+  <rect x="218" y="120" width="14" height="14" class="fillF"/>
+  <g class="ar gF"><rect class="arl" x="218" y="120" width="14" height="14" stroke-width="2"/></g>
+  <rect x="234" y="120" width="14" height="14" class="body"/>
+  <rect x="234" y="120" width="14" height="14" class="fillF"/>
+  <g class="ar gF"><rect class="arl" x="234" y="120" width="14" height="14" stroke-width="2"/></g>
+  <rect x="250" y="120" width="14" height="14" class="body"/>
+  <rect x="250" y="120" width="14" height="14" class="fillF"/>
+  <g class="ar gF"><rect class="arl" x="250" y="120" width="14" height="14" stroke-width="2"/></g>
+  <rect x="266" y="120" width="14" height="14" class="body"/>
+  <rect x="266" y="120" width="14" height="14" class="fillF"/>
+  <g class="ar gF"><rect class="arl" x="266" y="120" width="14" height="14" stroke-width="2"/></g>
+  <rect x="282" y="120" width="14" height="14" class="body"/>
+  <rect x="282" y="120" width="14" height="14" class="fillF"/>
+  <g class="ar gF"><rect class="arl" x="282" y="120" width="14" height="14" stroke-width="2"/></g>
+  <rect x="298" y="120" width="14" height="14" class="body"/>
+  <rect x="218" y="104" width="14" height="14" class="body"/>
+  <rect x="234" y="104" width="14" height="14" class="body"/>
+  <rect x="250" y="104" width="14" height="14" class="body"/>
+  <rect x="266" y="104" width="14" height="14" class="body"/>
+  <rect x="282" y="104" width="14" height="14" class="body"/>
+  <rect x="298" y="104" width="14" height="14" class="body"/>
+  <text x="65" y="88" class="tx" text-anchor="middle">x + 5</text>
+  <text x="265" y="88" class="tx" text-anchor="middle">12</text>
+  <text x="165" y="262" class="tv" text-anchor="middle">x + 5 = 12</text>
+  <path d="M505,236 L605,236 L577,222 L533,222 z" class="body"/>
+  <line x1="555" y1="222" x2="555" y2="160" class="ln3"/>
+  <line x1="437" y1="155" x2="673" y2="155" class="ln3"/>
+  <circle cx="555" cy="155" r="6" class="pin"/>
+  <line x1="455" y1="153" x2="455" y2="138" class="ln"/>
+  <line x1="395" y1="136" x2="515" y2="136" class="ln3"/>
+  <line x1="655" y1="153" x2="655" y2="138" class="ln"/>
+  <line x1="595" y1="136" x2="715" y2="136" class="ln3"/>
+  <rect x="399" y="104" width="30" height="30" class="body"/>
+  <text x="414" y="125" class="tx" text-anchor="middle">x</text>
+  <rect x="608" y="120" width="14" height="14" class="body"/>
+  <rect x="624" y="120" width="14" height="14" class="body"/>
+  <rect x="640" y="120" width="14" height="14" class="body"/>
+  <rect x="656" y="120" width="14" height="14" class="body"/>
+  <rect x="672" y="120" width="14" height="14" class="body"/>
+  <rect x="688" y="120" width="14" height="14" class="body"/>
+  <rect x="648" y="104" width="14" height="14" class="body"/>
+  <text x="455" y="88" class="tx" text-anchor="middle">x</text>
+  <text x="655" y="88" class="tx" text-anchor="middle">7</text>
+  <text x="555" y="262" class="tv" text-anchor="middle">x = 7</text>
+  <line x1="330" y1="42" x2="388" y2="42" class="aK"/>
+  <text x="360" y="30" class="tv" text-anchor="middle">| −5</text>
+  <text x="360" y="62" class="ts" text-anchor="middle">auf beiden Seiten</text>
+</svg>
+    <figcaption>Bild: Links \(x + 5\), rechts \(12\). Nimmt man auf <b>beiden</b> Seiten die 5 rot markierten Gewichte weg, bleibt die Waage gerade: \(x = 7\).</figcaption></figure>
+  <p>Wenn du links 5 Gewichte wegnimmst, kippt die Waage — außer du nimmst <b>rechts auch 5</b> weg. Dann ist sie wieder gerade,
+    und links liegt nur noch die Kiste: \(x = 7\). Genau so funktioniert jedes Umformen.</p>
+  <div class="box merke"><div class="lbl">🧠 Merke — die Grundregel</div>
+    <p>Was du mit der linken Seite machst, musst du <b>genauso</b> mit der rechten Seite machen — und zwar immer mit der <b>ganzen</b> Seite.
+      Dann bleibt die Gleichung richtig („die Waage bleibt gerade“).</p></div>
+
+  <h3 id="g-strich">Die Schreibweise mit dem Strich: „| −80“</h3>
+  <p>Damit man später nachvollziehen kann, was gemacht wurde, schreibt man den Rechenschritt <b>rechts hinter einen senkrechten Strich</b>.
+    Das kennst du aus dem Nachhilfe-Aufschrieb:</p>
+  <ul>
+    <li>\(\big|\; -80\) &nbsp;heißt: Ziehe auf <b>beiden</b> Seiten 80 ab.</li>
+    <li>\(\big|\; :4{,}5\) &nbsp;heißt: Teile <b>beide</b> Seiten durch 4,5.</li>
+    <li>\(\big|\; \cdot F\) &nbsp;heißt: Nimm <b>beide</b> Seiten mal \(F\).</li>
+  </ul>
+  <p>Der Strich mit dem Rechenschritt gehört <b>nicht</b> zur Gleichung. Er ist eine Notiz: „Das mache ich als Nächstes.“
+    Die nächste Zeile zeigt dann das Ergebnis dieses Schrittes:</p>
+  \[ \begin{aligned} x + 5 &= 12 &&\big|\; -5 \\ x &= 7 \end{aligned} \]
+  <p>Auf dieser Seite sieht eine Rechnung meistens so aus wie unten: links die Gleichung, rechts der Schritt, darunter grau die Begründung.</p>
+
+  <h3 id="g-erlaubt">Welche Schritte sind erlaubt?</h3>
+  <table>
+    <tr><th>Schritt</th><th>Schreibweise</th><th>Beispiel</th><th>Achtung</th></tr>
+    <tr><td>auf beiden Seiten dasselbe <b>addieren</b></td><td>\(\big|\; +7\)</td><td>\(3x - 7 = 11\;\Rightarrow\; 3x = 18\)</td><td>—</td></tr>
+    <tr><td>auf beiden Seiten dasselbe <b>abziehen</b></td><td>\(\big|\; -80\)</td><td>\(4{,}5\,B_H + 80 = 0 \;\Rightarrow\; 4{,}5\,B_H = -80\)</td><td>—</td></tr>
+    <tr><td>beide Seiten mit derselben Zahl <b>malnehmen</b></td><td>\(\big|\; \cdot F\)</td><td>\(\cos\alpha = \frac{F_H}{F} \;\Rightarrow\; F\cdot\cos\alpha = F_H\)</td><td>nie mit 0 malnehmen (dann steht nur noch \(0 = 0\) da)</td></tr>
+    <tr><td>beide Seiten durch dieselbe Zahl <b>teilen</b></td><td>\(\big|\; :4{,}5\)</td><td>\(4{,}5\,B_H = -80 \;\Rightarrow\; B_H = \frac{-80}{4{,}5}\)</td><td><b>nie durch 0 teilen</b> — das ist nicht erlaubt</td></tr>
+    <tr><td>beide Seiten „umdrehen“ (<b>Kehrwert</b>)</td><td>\(\big|\; \text{Kehrwert}\)</td><td>\(\frac{2}{x} = \frac{1}{3} \;\Rightarrow\; \frac{x}{2} = \frac{3}{1}\)</td><td>nur wenn auf jeder Seite <b>ein einziger</b> Bruch steht, nicht bei Summen</td></tr>
+    <tr><td>auf beiden Seiten die <b>Wurzel</b> ziehen</td><td>\(\big|\; \sqrt{\phantom{x}}\)</td><td>\(c^2 = 25 \;\Rightarrow\; c = 5\)</td><td>bei Längen und Beträgen nur das positive Ergebnis</td></tr>
+    <tr><td><b>Seiten tauschen</b></td><td>\(\big|\; \text{Seiten tauschen}\)</td><td>\(0 = 4{,}5\,B_H + 80 \;\Rightarrow\; 4{,}5\,B_H + 80 = 0\)</td><td>immer erlaubt: \(a = b\) sagt dasselbe wie \(b = a\)</td></tr>
+  </table>
+  <p>Später (Abschnitt 6) kommen noch die Schritte \(\big|\;\sin^{-1}\), \(\big|\;\cos^{-1}\) und \(\big|\;\tan^{-1}\) dazu — damit holt man einen Winkel aus \(\sin\), \(\cos\) oder \(\tan\) heraus.</p>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle: nur einen Teil verändern</div>
+    <p>Aus \(2x + 6 = 10\) wird mit dem Schritt \(\big|\; :2\) die Gleichung \(x + 3 = 5\) — und <b>nicht</b> \(x + 6 = 5\).
+      „Die ganze Seite durch 2 teilen“ heißt: <b>jeden Summanden</b> durch 2 teilen (\(2x : 2 = x\) und \(6 : 2 = 3\)).
+      Sicherer ist deshalb meistens: erst die 6 wegschaffen, dann teilen.</p></div>
+
+  <h3 id="g-reihenfolge">In welcher Reihenfolge löst man auf?</h3>
+  <p>Beim <b>Ausrechnen</b> gilt „Punkt vor Strich“: erst Mal und Geteilt, dann Plus und Minus.
+    Beim <b>Auflösen</b> gehst du genau <b>rückwärts</b> — wie beim Auspacken eines Geschenks: Was zuletzt drumgewickelt wurde, kommt zuerst ab.</p>
+  <ol>
+    <li><b>Klammern auflösen</b>, falls welche da sind (Abschnitt „Minus vor der Klammer“ unten).</li>
+    <li><b>Plus/Minus-Teile wegschaffen</b>, die nicht zur Unbekannten gehören (mit \(+\) oder \(-\)).</li>
+    <li>Kommt die Unbekannte mehrmals vor: <b>zusammenfassen oder ausklammern</b>.</li>
+    <li><b>Den Faktor vor der Unbekannten wegschaffen</b> (durch ihn teilen).</li>
+    <li><b>Probe:</b> Ergebnis in die Anfangsgleichung einsetzen. Kommt links und rechts dasselbe heraus, stimmt es.</li>
+  </ol>
+  <p>Für jeden Schritt fragst du dich: <b>„Was stört gerade an der Unbekannten?“</b> und dann: <b>„Was ist das Gegenteil davon?“</b>
+    Das Gegenteil von \(+5\) ist \(-5\), das Gegenteil von „mal 3“ ist „durch 3“, das Gegenteil von „durch \(F\)“ ist „mal \(F\)“.</p>
+
+  <div class="bsp" id="g-bsp1">
+    <div class="bsp-h">Beispiel 1 · Die Waage als Rechnung: \(x + 5 = 12\)</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(x + 5 = 12\)</div><div><b>Gesucht:</b> \(x\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ x + 5 = 12 \]</div><div class="o">\(-5\)</div>
+          <div class="w">Am \(x\) stört das „\(+5\)“. Das Gegenteil von \(+5\) ist \(-5\). Also ziehen wir auf <b>beiden</b> Seiten 5 ab — genau wie bei der Waage.</div></div>
+        <div class="r"><div class="e">\[ x + 5 - 5 = 12 - 5 \]</div><div class="o">zusammenfassen</div>
+          <div class="w">Links ergibt \(+5-5\) zusammen \(0\), das fällt weg. Rechts ist \(12 - 5 = 7\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{x = 7}} \]</div><div class="o"></div></div>
+      </div>
+      <p><b>Probe:</b> \(7 + 5 = 12\) ✓ — links und rechts kommt dasselbe heraus.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="g-bsp2">
+    <div class="bsp-h">Beispiel 2 · Zwei Schritte in der richtigen Reihenfolge: \(3x - 7 = 11\)</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(3x - 7 = 11\)</div><div><b>Gesucht:</b> \(x\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ 3x - 7 = 11 \]</div><div class="o">\(+7\)</div>
+          <div class="w">Am \(x\) stören zwei Dinge: das „mal 3“ und das „\(-7\)“. Rückwärts-Regel: zuerst der Strich-Teil. Das Gegenteil von \(-7\) ist \(+7\).</div></div>
+        <div class="r"><div class="e">\[ 3x = 18 \]</div><div class="o">\(:3\)</div>
+          <div class="w">\(3x\) bedeutet \(3\cdot x\). Das Gegenteil von „mal 3“ ist „durch 3“. Beide Seiten durch 3: \(3x : 3 = x\) und \(18 : 3 = 6\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{x = 6}} \]</div><div class="o"></div></div>
+      </div>
+      <p><b>Probe:</b> \(3\cdot 6 - 7 = 18 - 7 = 11\) ✓</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="g-bsp-bh">
+    <div class="bsp-h">Beispiel 3 · Aus dem Aufschrieb: \(0 = 4{,}5\cdot B_H + 80\)</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(0 = 4{,}5\cdot B_H + 80\) (Momentengleichung am Drehkran, Aufschrieb vom 01.12.)</div>
+        <div><b>Gesucht:</b> die Lagerkraft \(B_H\) in kN</div></div>
+      <p>Woher die Gleichung kommt, lernst du in <a href="#/thema/auflager">Thema 4 (Momente &amp; Auflagerkräfte)</a>: 4,5 m ist ein Hebelarm,
+        und 80 kNm ist das Moment der Last (\(20\,\text{kN}\cdot 4\,\text{m}\)). Hier geht es nur ums <b>Umformen</b>.</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ 0 = 4{,}5\cdot B_H + 80 \]</div><div class="o">Seiten tauschen</div>
+          <div class="w">Die Unbekannte steht rechts. Viele finden es leichter, wenn sie links steht. „\(a = b\)“ heißt dasselbe wie „\(b = a\)“, also dürfen wir die Seiten tauschen.</div></div>
+        <div class="r"><div class="e">\[ 4{,}5\cdot B_H + 80 = 0 \]</div><div class="o">\(-80\)</div>
+          <div class="w">Die \(+80\) gehört nicht zu \(B_H\) (sie wird addiert, nicht malgenommen). Gegenteil von \(+80\) ist \(-80\) — auf beiden Seiten. Rechts: \(0 - 80 = -80\).</div></div>
+        <div class="r"><div class="e">\[ 4{,}5\cdot B_H = -80 \]</div><div class="o">\(:4{,}5\)</div>
+          <div class="w">Jetzt steht links \(4{,}5\) <b>mal</b> \(B_H\). Gegenteil von „mal 4,5“ ist „durch 4,5“.</div></div>
+        <div class="r"><div class="e">\[ B_H = \frac{-80}{4{,}5} \]</div><div class="o">\(:4{,}5 = \cdot\frac{2}{9}\)</div>
+          <div class="w">So hat es auch im Aufschrieb gestanden: Durch 4,5 teilen ist dasselbe wie mal \(\frac{2}{9}\) nehmen (Erklärung im Kasten darunter).
+            Das ist praktisch, weil dann kein Komma mehr im Bruch steht.</div></div>
+        <div class="r"><div class="e">\[ B_H = -80\cdot\frac{2}{9} = -\frac{160}{9} \]</div><div class="o">ausrechnen</div>
+          <div class="w">\(80\cdot 2 = 160\). Das Minus bleibt stehen. \(160 : 9 = 17{,}777\ldots\)</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{B_H = -\tfrac{160}{9}\,\text{kN} \approx -17{,}78\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+      <div class="box warum"><div class="lbl">❓ Warum ist „durch 4,5“ dasselbe wie „mal 2/9“?</div>
+        <p><b>Schritt 1:</b> \(4{,}5\) als Bruch: \(4{,}5 = \frac{9}{2}\), denn \(9 : 2 = 4{,}5\).</p>
+        <p><b>Schritt 2:</b> Durch einen Bruch teilt man, indem man mit seinem <b>Kehrwert</b> malnimmt (Kehrwert = Bruch auf den Kopf gestellt):
+          \(:\frac{9}{2} = \cdot\frac{2}{9}\).</p>
+        <p><b>Warum das stimmt</b>, siehst du an einem leichten Fall: Wie viele halbe Pizzen passen in 3 Pizzen? 6 Stück. Also ist \(3 : \frac{1}{2} = 3\cdot 2 = 6\).
+          Teilen durch \(\frac12\) ist dasselbe wie mal \(2\) — mal dem Kehrwert.</p>
+        <p><b>Anderer Weg ohne Kehrwert:</b> Komma wegschaffen, indem man oben und unten mit 10 malnimmt (erweitern), dann durch 5 kürzen:
+          \(\frac{-80}{4{,}5} = \frac{-800}{45} = \frac{-160}{9}\). Gleiches Ergebnis.</p></div>
+      <p>Es geht auch <b>ohne</b> Seitentausch — so wie im Aufschrieb:</p>
+      \[ \begin{aligned} 0 &= 4{,}5\cdot B_H + 80 &&\big|\; -80 \\ -80 &= 4{,}5\cdot B_H &&\big|\; :4{,}5 \\ -17{,}78 &\approx B_H \end{aligned} \]
+      <p>Dass \(B_H\) <b>negativ</b> ist, bedeutet: Die Kraft zeigt andersherum, als man sie eingezeichnet hat. Das erklärt
+        <a href="#/thema/grundlagen/g-negativ">Abschnitt 10</a>.</p>
+      <p><b>Probe:</b> \(4{,}5\cdot\left(-\frac{160}{9}\right) + 80 = -80 + 80 = 0\) ✓ (\(4{,}5\cdot 160 = 720\) und \(720 : 9 = 80\)).</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="g-bsp-cos">
+    <div class="bsp-h">Beispiel 4 · \(\cos\alpha = \frac{F_H}{F}\) nach \(F_H\) und nach \(F\) umstellen</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> die Formel \(\cos\alpha = \dfrac{\cH{F_H}}{\cF{F}}\) (sie kommt aus dem Dreieck im Bild, siehe Abschnitt 5)</div>
+        <div><b>Gesucht:</b> a) eine Formel für \(\cH{F_H}\) &nbsp; b) eine Formel für \(\cF{F}\)</div></div>
+      <figure class="fig"><svg viewBox="0 0 430 245" width="430" role="img" aria-label="Rechtwinkliges Kraftdreieck: F ist Hypotenuse, F_H Ankathete, F_V Gegenkathete von alpha">
+  <path d="M50,205 L266.5,205 L266.5,80 z" class="fillF"/>
+  <path d="M253.5,205 L253.5,192 L266.5,192" class="arc"/><circle cx="260" cy="198.5" r="1.6" class="dot"/>
+  <line x1="50" y1="205" x2="266.5" y2="205" class="aH dash"/>
+  <line x1="266.5" y1="205" x2="266.5" y2="80" class="aV dash"/>
+  <line x1="50" y1="205" x2="266.5" y2="80" class="aF"/>
+  <path d="M105,205 A55,55 0 0 0 97.6,177.5" class="arc"/>
+  <text x="117.6" y="191.9" class="tx" text-anchor="middle">α</text>
+  <text x="150.3" y="128.6" class="tx tF" text-anchor="end">F  (Hypotenuse)</text>
+  <text x="158.3" y="229" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4">  (Ankathete von α)</tspan></text>
+  <text x="278.5" y="140.5" class="tx tV" text-anchor="start">F<tspan dy="4" font-size="74%">V</tspan></text>
+  <text x="278.5" y="159.5" class="ts" text-anchor="start">(Gegenkathete von α)</text>
+</svg>
+        <figcaption>Bild: Kraft \(F\) unter dem Winkel \(\alpha\) zur Waagerechten mit ihrem waagerechten Anteil \(F_H\) und senkrechten Anteil \(F_V\).</figcaption></figure>
+      <p><b>a) nach \(\cH{F_H}\) umstellen</b></p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cos\alpha = \frac{\cH{F_H}}{\cF{F}} \]</div><div class="o">\(\cdot\,\cF{F}\)</div>
+          <div class="w">\(\cH{F_H}\) steht oben im Bruch (im <b>Zähler</b>). Unten (im <b>Nenner</b>) steht \(\cF{F}\) — das heißt „geteilt durch \(F\)“.
+            Das Gegenteil von „geteilt durch \(F\)“ ist „mal \(F\)“. Also beide Seiten mal \(\cF{F}\).</div></div>
+        <div class="r"><div class="e">\[ \cF{F}\cdot\cos\alpha = \frac{\cH{F_H}}{\cancel{\cF{F}}}\cdot\cancel{\cF{F}} \]</div><div class="o">kürzen</div>
+          <div class="w">Rechts steht „durch \(F\)“ und „mal \(F\)“ — das hebt sich auf (kürzt sich weg), so wie \(:2\) und \(\cdot 2\).</div></div>
+        <div class="r"><div class="e">\[ \cF{F}\cdot\cos\alpha = \cH{F_H} \]</div><div class="o">Seiten tauschen</div>
+          <div class="w">Wir wollen \(\cH{F_H}\) links stehen haben. Seiten tauschen ist erlaubt.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cH{F_H} = \cF{F}\cdot\cos\alpha}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Mit Zahlen, zum Beispiel \(\cF{F} = 20\,\text{kN}\) und \(\alpha = 30^\circ\): \(\cH{F_H} = 20\,\text{kN}\cdot\cos 30^\circ \approx 20\,\text{kN}\cdot 0{,}8660 \approx 17{,}32\,\text{kN}\).</p>
+      <p><b>b) nach \(\cF{F}\) umstellen</b> — jetzt steht die Gesuchte im Nenner. Trick: erst aus dem Nenner herausholen, dann teilen.</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cos\alpha = \frac{\cH{F_H}}{\cF{F}} \]</div><div class="o">\(\cdot\,\cF{F}\)</div>
+          <div class="w">\(\cF{F}\) steht unten im Bruch. Mit „mal \(F\)“ holen wir es aus dem Nenner heraus (rechts kürzt es sich weg, wie in a).</div></div>
+        <div class="r"><div class="e">\[ \cF{F}\cdot\cos\alpha = \cH{F_H} \]</div><div class="o">\(:\cos\alpha\)</div>
+          <div class="w">Jetzt steht links \(\cF{F}\) <b>mal</b> \(\cos\alpha\). \(\cos\alpha\) ist einfach eine Zahl (zum Beispiel \(0{,}866\)). Gegenteil von „mal \(\cos\alpha\)“ ist „durch \(\cos\alpha\)“.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cF{F} = \frac{\cH{F_H}}{\cos\alpha}}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Mit Zahlen, zum Beispiel \(\cH{F_H} = 15\,\text{kN}\) und \(\alpha = 30^\circ\):
+        \(\cF{F} = \dfrac{15\,\text{kN}}{\cos 30^\circ} \approx \dfrac{15\,\text{kN}}{0{,}8660} \approx 17{,}32\,\text{kN}\).
+        <b>Kontrolle:</b> Die schräge Kraft muss größer sein als ihr Anteil — \(17{,}32 > 15\) ✓.</p>
+      <div class="box merke"><div class="lbl">🧠 Merke</div>
+        <p>Steht die Gesuchte <b>im Nenner</b> (unter dem Bruchstrich): <b>erst mit ihr malnehmen</b> (dann steht sie oben), <b>danach teilen</b>.</p></div>
+    </div>
+  </div>
+
+  <div class="bsp" id="g-bsp-nenner">
+    <div class="bsp-h">Beispiel 5 · Die Unbekannte steht unter dem Bruchstrich: \(2{,}4 = \frac{12}{x}\)</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(2{,}4 = \dfrac{12}{x}\)</div><div><b>Gesucht:</b> \(x\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ 2{,}4 = \frac{12}{x} \]</div><div class="o">\(\cdot\, x\)</div>
+          <div class="w">\(x\) steht im Nenner. Mal \(x\) auf beiden Seiten — rechts kürzt sich \(x\) weg, und es bleibt \(12\).</div></div>
+        <div class="r"><div class="e">\[ 2{,}4\cdot x = 12 \]</div><div class="o">\(:2{,}4\)</div>
+          <div class="w">Jetzt steht \(x\) oben, malgenommen mit \(2{,}4\). Gegenteil: durch \(2{,}4\).</div></div>
+        <div class="r"><div class="e">\[ x = \frac{12}{2{,}4} \]</div><div class="o">ausrechnen</div>
+          <div class="w">\(12 : 2{,}4 = 5\) (Kontrolle: \(2{,}4\cdot 5 = 12\)).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{x = 5}} \]</div><div class="o"></div></div>
+      </div>
+      <p><b>Probe:</b> \(\frac{12}{5} = 2{,}4\) ✓</p>
+      <p><b>Kurzer Weg mit dem Kehrwert:</b> Auf jeder Seite steht genau ein Bruch (\(2{,}4 = \frac{2{,}4}{1}\)). Also darf man beide Seiten umdrehen:</p>
+      \[ \begin{aligned} \frac{2{,}4}{1} &= \frac{12}{x} &&\big|\; \text{Kehrwert} \\ \frac{1}{2{,}4} &= \frac{x}{12} &&\big|\; \cdot 12 \\ \frac{12}{2{,}4} &= x \quad\Rightarrow\quad x = 5 \end{aligned} \]
+      <p><b>So sieht das in der Mechanik aus:</b> \(\sin 30^\circ = \dfrac{10\,\text{kN}}{\cF{F}}\) — die schräge Kraft \(\cF{F}\) ist gesucht:</p>
+      \[ \begin{aligned} \sin 30^\circ &= \frac{10\,\text{kN}}{\cF{F}} &&\big|\; \cdot \cF{F} \\ \cF{F}\cdot\sin 30^\circ &= 10\,\text{kN} &&\big|\; :\sin 30^\circ \\ \cF{F} &= \frac{10\,\text{kN}}{\sin 30^\circ} = \frac{10\,\text{kN}}{0{,}5} = 20\,\text{kN} \end{aligned} \]
+      <div class="box falle"><div class="lbl">⚠️ Typische Falle</div>
+        <p>Aus \(2{,}4 = \frac{12}{x}\) wird <b>nicht</b> \(x = \frac{2{,}4}{12}\). Das wäre \(0{,}2\) — und \(\frac{12}{0{,}2} = 60\), nicht \(2{,}4\).
+          Mach im Zweifel immer die zwei sicheren Schritte „mal \(x\)“ und „durch die Zahl“.</p></div>
+    </div>
+  </div>
+
+  <h3 id="g-klammer">Minus vor der Klammer</h3>
+  <p>Steht ein <b>Minus vor einer Klammer</b>, dann gilt es für <b>alles</b> in der Klammer. Beim Weglassen der Klammer dreht sich jedes Vorzeichen darin um:</p>
+  <div class="formel"><div class="lbl">Regel</div>
+    \[ -(a + b) = -a - b \qquad\qquad -(a - b) = -a + b \]
+    <p>Warum? \(-(\ldots)\) bedeutet \((-1)\cdot(\ldots)\). Jeder Summand in der Klammer wird mit \(-1\) malgenommen — und „mal \(-1\)“ dreht das Vorzeichen um.</p>
+  </div>
+  <p>Ein Plus vor der Klammer ändert nichts: \(+(a - b) = a - b\).</p>
+
+  <div class="bsp" id="g-bsp-klammer">
+    <div class="bsp-h">Beispiel 6 · Minus vor der Klammer: \(30 - (x - 6) = 20\)</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(30 - (x - 6) = 20\)</div><div><b>Gesucht:</b> \(x\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ 30 - (x - 6) = 20 \]</div><div class="o">Klammer auflösen</div>
+          <div class="w">Vor der Klammer steht ein Minus. Es gilt für beide Teile in der Klammer: Aus \(x\) wird \(-x\), aus \(-6\) wird \(+6\).</div></div>
+        <div class="r"><div class="e">\[ 30 - x + 6 = 20 \]</div><div class="o">zusammenfassen</div>
+          <div class="w">Die Zahlen ohne \(x\) zusammenrechnen: \(30 + 6 = 36\).</div></div>
+        <div class="r"><div class="e">\[ 36 - x = 20 \]</div><div class="o">\(-36\)</div>
+          <div class="w">Die 36 gehört nicht zum \(x\). Auf beiden Seiten 36 abziehen: \(20 - 36 = -16\).</div></div>
+        <div class="r"><div class="e">\[ -x = -16 \]</div><div class="o">\(\cdot(-1)\)</div>
+          <div class="w">Wir wollen \(x\), nicht \(-x\). Mal \((-1)\) auf beiden Seiten dreht beide Vorzeichen um.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{x = 16}} \]</div><div class="o"></div></div>
+      </div>
+      <p><b>Probe:</b> \(30 - (16 - 6) = 30 - 10 = 20\) ✓</p>
+      <div class="box falle"><div class="lbl">⚠️ Typische Falle beim Einsetzen (B 49)</div>
+        <p>Setzt du für eine Größe, vor der ein Minus steht, einen längeren Ausdruck ein, dann schreib ihn <b>in Klammern</b>.
+          Beispiel: In \(-\cV{F_{2V}}\) soll \(\cV{F_{2V}} = \cH{F_{2H}}\cdot\tan 60^\circ\) eingesetzt werden. Richtig ist
+          \(-\big(\cH{F_{2H}}\cdot\tan 60^\circ\big)\). Genau an so einer Stelle ist im Aufschrieb zu
+          <a href="#/aufgaben/a-49">B 49</a> einmal das Minus verloren gegangen — und das Ergebnis wurde falsch.</p></div>
+    </div>
+  </div>
+
+  <h3 id="g-ausklammern">Ausklammern — wenn die Unbekannte mehrmals vorkommt</h3>
+  <p>Manchmal steht die Unbekannte zweimal in der Gleichung, jedes Mal mit etwas anderem malgenommen. Dann holt man sie mit dem
+    <b>Ausklammern</b> nach vorne. Das ist das „Ausmultiplizieren rückwärts“:</p>
+  <div class="formel"><div class="lbl">Regel</div>
+    \[ a\cdot b + a\cdot c = a\cdot(b + c) \]
+    <p>Zahlenprobe: \(3\cdot 2 + 3\cdot 5 = 6 + 15 = 21\) und \(3\cdot(2 + 5) = 3\cdot 7 = 21\) ✓</p>
+  </div>
+
+  <div class="bsp" id="g-bsp-aus">
+    <div class="bsp-h">Beispiel 7 · Ausklammern (aus B 49): \(F_{1H}\cdot\tan 30^\circ + F_{1H}\cdot\tan 60^\circ = 17\)</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cH{F_{1H}}\cdot\tan 30^\circ + \cH{F_{1H}}\cdot\tan 60^\circ = 17\,\text{kN}\)</div>
+        <div><b>Gesucht:</b> \(\cH{F_{1H}}\)</div></div>
+      <p>Diese Gleichung entsteht bei <a href="#/aufgaben/a-49">B 49</a> aus dem senkrechten Gleichgewicht, wenn man
+        \(\cV{F_{1V}} = \cH{F_{1H}}\cdot\tan 30^\circ\), \(\cV{F_{2V}} = \cH{F_{2H}}\cdot\tan 60^\circ\) und \(\cH{F_{2H}} = \cH{F_{1H}}\) einsetzt.
+        Hier geht es nur um das Auflösen.</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cH{F_{1H}}\cdot\tan 30^\circ + \cH{F_{1H}}\cdot\tan 60^\circ = 17 \]</div><div class="o">ausklammern</div>
+          <div class="w">\(\cH{F_{1H}}\) steckt in <b>beiden</b> Summanden als Faktor. Wir ziehen es nach vorne vor eine Klammer; in die Klammer kommt, was übrig bleibt.</div></div>
+        <div class="r"><div class="e">\[ \cH{F_{1H}}\cdot\big(\tan 30^\circ + \tan 60^\circ\big) = 17 \]</div><div class="o">\(:\big(\tan 30^\circ + \tan 60^\circ\big)\)</div>
+          <div class="w">Jetzt steht \(\cH{F_{1H}}\) nur noch <b>einmal</b> da, malgenommen mit der ganzen Klammer. Gegenteil: durch die <b>ganze</b> Klammer teilen.</div></div>
+        <div class="r"><div class="e">\[ \cH{F_{1H}} = \frac{17}{\tan 30^\circ + \tan 60^\circ} \]</div><div class="o">Werte einsetzen</div>
+          <div class="w">\(\tan 30^\circ \approx 0{,}5774\) und \(\tan 60^\circ \approx 1{,}7321\) (Tabelle in <a href="#/thema/grundlagen/g-trig-tabelle">Abschnitt 5</a>).</div></div>
+        <div class="r"><div class="e">\[ \cH{F_{1H}} \approx \frac{17}{0{,}5774 + 1{,}7321} = \frac{17}{2{,}3094} \]</div><div class="o">ausrechnen</div>
+          <div class="w">Erst den Nenner zusammenrechnen, dann teilen.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cH{F_{1H}} \approx 7{,}36\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+      <div class="box idee"><div class="lbl">💡 Für Profis: der genaue Wert</div>
+        <p>Es gilt \(\tan 30^\circ = \frac{1}{\sqrt3}\) und \(\tan 60^\circ = \sqrt3\). Mit \(\sqrt3 = \frac{3}{\sqrt3}\) (denn \(\sqrt3\cdot\sqrt3 = 3\)) wird der Nenner
+          \(\frac{1}{\sqrt3} + \frac{3}{\sqrt3} = \frac{4}{\sqrt3}\). Durch \(\frac{4}{\sqrt3}\) teilen heißt mal \(\frac{\sqrt3}{4}\):
+          \(\cH{F_{1H}} = \frac{17\sqrt3}{4} \approx 7{,}36\,\text{kN}\).</p></div>
+      <div class="box tr"><div class="lbl">🧮 Taschenrechner</div>
+        <p>Tippe den Nenner <b>in Klammern</b>: <code>17 ÷ ( tan(30) + tan(60) )</code>. Ohne Klammer rechnet der Rechner
+          \(17 : \tan 30^\circ\) und zählt \(\tan 60^\circ\) erst danach dazu — Ergebnis \(\approx 31{,}18\), völlig falsch (siehe <a href="#/thema/grundlagen/g-tr-klammern">Abschnitt 7</a>).</p></div>
+    </div>
+  </div>
+
+  <details class="probe"><summary>Probier selbst: sechs Gleichungen zum Umformen</summary>
+    <div class="pb">
+      <p>a) \(4x + 3 = 23\) &nbsp; b) \(0 = 2{,}5\cdot A + 50\) &nbsp; c) \(\sin\alpha = \frac{F_V}{F}\) nach \(F\) &nbsp; d) \(7 = \frac{35}{x}\) &nbsp; e) \(3x + 2x = 40\) &nbsp; f) \(50 - (x + 10) = 15\)</p>
+      <p><b>Lösungen:</b></p>
+      <ul>
+        <li>a) \(\big|\,-3\): \(4x = 20\); \(\big|\,:4\): \(x = 5\).</li>
+        <li>b) \(\big|\,-50\): \(-50 = 2{,}5\cdot A\); \(\big|\,:2{,}5\): \(A = -20\).</li>
+        <li>c) \(\big|\,\cdot F\): \(F\cdot\sin\alpha = F_V\); \(\big|\,:\sin\alpha\): \(F = \frac{F_V}{\sin\alpha}\).</li>
+        <li>d) \(\big|\,\cdot x\): \(7x = 35\); \(\big|\,:7\): \(x = 5\).</li>
+        <li>e) ausklammern: \(x\cdot(3 + 2) = 40\), also \(5x = 40\); \(\big|\,:5\): \(x = 8\).</li>
+        <li>f) Klammer auflösen: \(50 - x - 10 = 15\), zusammenfassen: \(40 - x = 15\); \(\big|\,-40\): \(-x = -25\); \(\big|\cdot(-1)\): \(x = 25\).</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 2 -->
+<section class="sec">
+  <h2 id="g-lgs">2 · Zwei Gleichungen mit zwei Unbekannten</h2>
+  <p>In der Statik hast du fast immer <b>zwei unbekannte Kräfte</b> und <b>zwei Gleichungen</b>: eine für das Gleichgewicht waagerecht
+    (\(\sumH F = 0\)) und eine für senkrecht (\(\sumV F = 0\)). Jede Gleichung allein hat zu viele Unbekannte — erst <b>zusammen</b>
+    kann man sie lösen. So ein Paar heißt <b>Gleichungssystem</b>. Man nummeriert die Gleichungen mit (I) und (II), damit man sagen kann, mit welcher man gerade rechnet.</p>
+  <div class="box idee"><div class="lbl">💡 Idee</div>
+    <p>Mit einer Gleichung bekommt man genau <b>eine</b> Unbekannte heraus. Bei zwei Unbekannten macht man deshalb aus den zwei Gleichungen
+      zuerst <b>eine</b> Gleichung mit nur <b>einer</b> Unbekannten. Das geht, indem man eine Unbekannte durch die andere ausdrückt.</p></div>
+
+  <h3 id="g-einsetzen">Das Einsetzungsverfahren — so lösen wir alle Kräfte-Aufgaben</h3>
+  <figure class="fig"><svg viewBox="0 0 560 402" width="560" role="img" aria-label="Ablaufschema Einsetzungsverfahren in fünf Schritten">
+  <rect x="20" y="14" width="520" height="54" class="body"/>
+  <rect x="32" y="29" width="24" height="24" class="pin"/>
+  <text x="44" y="46" class="tv" text-anchor="middle">1</text>
+  <text x="70" y="38" class="tv" text-anchor="start">Eine Gleichung nach einer Unbekannten auflösen</text>
+  <text x="70" y="57" class="ts" text-anchor="start">Beispiel: (I) nach y auflösen:  y = 9 − x</text>
+  <line x1="280" y1="70" x2="280" y2="90" class="aK"/>
+  <rect x="20" y="94" width="520" height="54" class="body"/>
+  <rect x="32" y="109" width="24" height="24" class="pin"/>
+  <text x="44" y="126" class="tv" text-anchor="middle">2</text>
+  <text x="70" y="118" class="tv" text-anchor="start">Das Ergebnis in die ANDERE Gleichung einsetzen</text>
+  <text x="70" y="137" class="ts" text-anchor="start">(II):  2x − (9 − x) = 3</text>
+  <line x1="280" y1="150" x2="280" y2="170" class="aK"/>
+  <rect x="20" y="174" width="520" height="54" class="body"/>
+  <rect x="32" y="189" width="24" height="24" class="pin"/>
+  <text x="44" y="206" class="tv" text-anchor="middle">3</text>
+  <text x="70" y="198" class="tv" text-anchor="start">Jetzt gibt es nur noch eine Unbekannte → ganz normal auflösen</text>
+  <text x="70" y="217" class="ts" text-anchor="start">x = 4</text>
+  <line x1="280" y1="230" x2="280" y2="250" class="aK"/>
+  <rect x="20" y="254" width="520" height="54" class="body"/>
+  <rect x="32" y="269" width="24" height="24" class="pin"/>
+  <text x="44" y="286" class="tv" text-anchor="middle">4</text>
+  <text x="70" y="278" class="tv" text-anchor="start">Zurück einsetzen → die zweite Unbekannte ausrechnen</text>
+  <text x="70" y="297" class="ts" text-anchor="start">y = 9 − 4 = 5</text>
+  <line x1="280" y1="310" x2="280" y2="330" class="aK"/>
+  <rect x="20" y="334" width="520" height="54" class="body"/>
+  <rect x="32" y="349" width="24" height="24" class="pin"/>
+  <text x="44" y="366" class="tv" text-anchor="middle">5</text>
+  <text x="70" y="358" class="tv" text-anchor="start">Probe in der Gleichung, die du noch nicht benutzt hast</text>
+  <text x="70" y="377" class="ts" text-anchor="start">(II):  2 · 4 − 5 = 3  ✓</text>
+</svg>
+    <figcaption>Ablauf des Einsetzungsverfahrens. Rechts unten jeweils grau das Beispiel 8.</figcaption></figure>
+
+  <div class="bsp" id="g-bsp-lgs1">
+    <div class="bsp-h">Beispiel 8 · Einsetzungsverfahren mit Zahlen</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> (I) \(\;x + y = 9\) &nbsp; und &nbsp; (II) \(\;2x - y = 3\)</div><div><b>Gesucht:</b> \(x\) und \(y\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \text{(I)}\quad x + y = 9 \]</div><div class="o">\(-x\)</div>
+          <div class="w"><b>Schritt 1:</b> Eine Gleichung nach einer Unbekannten auflösen. (I) ist leicht nach \(y\) aufzulösen: das \(x\) stört, also auf beiden Seiten \(x\) abziehen.</div></div>
+        <div class="r"><div class="e">\[ y = 9 - x \]</div><div class="o">in (II) einsetzen</div>
+          <div class="w"><b>Schritt 2:</b> Jetzt wissen wir: „\(y\) ist dasselbe wie \(9 - x\).“ Also schreiben wir in (II) überall statt \(y\) den Ausdruck \((9 - x)\) —
+            <b>mit Klammer</b>, weil vor dem \(y\) ein Minus steht.</div></div>
+        <div class="r"><div class="e">\[ 2x - (9 - x) = 3 \]</div><div class="o">Klammer auflösen</div>
+          <div class="w"><b>Schritt 3:</b> Jetzt kommt nur noch \(x\) vor. Minus vor der Klammer dreht beide Vorzeichen: \(-9 + x\).</div></div>
+        <div class="r"><div class="e">\[ 2x - 9 + x = 3 \]</div><div class="o">zusammenfassen</div>
+          <div class="w">\(2x + x = 3x\) (zwei \(x\) plus ein \(x\) sind drei \(x\)).</div></div>
+        <div class="r"><div class="e">\[ 3x - 9 = 3 \]</div><div class="o">\(+9\)</div>
+          <div class="w">Erst den Strich-Teil wegschaffen.</div></div>
+        <div class="r"><div class="e">\[ 3x = 12 \]</div><div class="o">\(:3\)</div>
+          <div class="w">Dann den Faktor vor dem \(x\).</div></div>
+        <div class="r"><div class="e">\[ x = 4 \]</div><div class="o">zurück einsetzen</div>
+          <div class="w"><b>Schritt 4:</b> \(x = 4\) in die Formel aus Schritt 1 einsetzen: \(y = 9 - x = 9 - 4 = 5\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{x = 4,\qquad y = 5}} \]</div><div class="o"></div></div>
+      </div>
+      <p><b>Schritt 5 — Probe</b> in der Gleichung, die wir noch nicht zum Auflösen benutzt haben, also (II): \(2\cdot 4 - 5 = 8 - 5 = 3\) ✓.
+        Und zur Sicherheit (I): \(4 + 5 = 9\) ✓.</p>
+    </div>
+  </div>
+
+  <h3 id="g-gleichsetzen">Das Gleichsetzungsverfahren (kurz)</h3>
+  <p>Sind <b>beide</b> Gleichungen schon nach derselben Unbekannten aufgelöst, geht es noch schneller: Wenn \(y = A\) und \(y = B\) ist,
+    dann muss auch \(A = B\) sein — man setzt die rechten Seiten <b>gleich</b>.</p>
+  <div class="bsp" id="g-bsp-lgs2">
+    <div class="bsp-h">Beispiel 9 · Gleichsetzen</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> (I) \(\;y = 2x + 1\) &nbsp; und &nbsp; (II) \(\;y = -x + 7\)</div><div><b>Gesucht:</b> \(x\) und \(y\)</div></div>
+      \[ \begin{aligned} 2x + 1 &= -x + 7 &&\big|\; +x \quad(\text{alle } x \text{ nach links}) \\ 3x + 1 &= 7 &&\big|\; -1 \\ 3x &= 6 &&\big|\; :3 \\ x &= 2 \end{aligned} \]
+      <p>Zurück in (I): \(y = 2\cdot 2 + 1 = 5\). <b>Probe</b> in (II): \(-2 + 7 = 5\) ✓. Ergebnis: \(\underline{\underline{x = 2,\; y = 5}}\).</p>
+      <p>Eigentlich ist das auch nur Einsetzen: Man setzt das \(y\) aus (I) in (II) ein.</p>
+    </div>
+  </div>
+  <div class="box merke"><div class="lbl">🧠 Merke — so läuft es in der Mechanik</div>
+    <p>Aus der <b>waagerechten</b> Gleichung bekommt man meistens eine einfache Beziehung, z. B. „\(F_2 = \sqrt3\cdot F_1\)“ (eine Kraft durch die andere ausgedrückt).
+      Die setzt man in die <b>senkrechte</b> Gleichung ein. Dann bleibt nur noch eine Unbekannte übrig.</p></div>
+
+  <div class="bsp" id="g-bsp-lgs3">
+    <div class="bsp-h">Beispiel 10 · Ein Kräfte-Beispiel (B 49)</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cF{F} = 17\,\text{kN}\) nach oben; \(\cU{F_1}\) unter \(30^\circ\), \(\cU{F_2}\) unter \(60^\circ\) zur Waagerechten (Bild)</div>
+        <div><b>Gesucht:</b> \(\cU{F_1}\) und \(\cU{F_2}\)</div></div>
+      <figure class="fig"><svg viewBox="0 0 400 280" width="400" role="img" aria-label="Aufgabe B 49: F nach oben, F1 nach links unten unter 30 Grad, F2 nach rechts unten unter 60 Grad">
+  <line x1="95" y1="135" x2="345" y2="135" class="help"/>
+  <line x1="220" y1="135" x2="220" y2="28" class="aF"/>
+  <text x="232" y="42" class="tx tF" text-anchor="start">F = 17 kN</text>
+  <path d="M168,135 A52,52 0 0 0 175,161" class="arc"/>
+  <path d="M246,180 A52,52 0 0 0 272,135" class="arc"/>
+  <line x1="220" y1="135" x2="129.1" y2="187.5" class="aU"/>
+  <line x1="220" y1="135" x2="287.5" y2="251.9" class="aU"/>
+  <circle cx="220" cy="135" r="5" class="pin"/>
+  <text x="123.1" y="209.5" class="tx tU" text-anchor="end">F<tspan dy="4" font-size="74%">1</tspan></text>
+  <text x="299.5" y="253.9" class="tx tU" text-anchor="start">F<tspan dy="4" font-size="74%">2</tspan></text>
+  <text x="128.2" y="164.6" class="tv" text-anchor="middle">β<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> = 30°</tspan></text>
+  <text x="305.7" y="186" class="tv" text-anchor="middle">β<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = 60°</tspan></text>
+</svg>
+        <figcaption>Bild: Aufgabe B 49 (nicht maßstäblich). Die gesuchten Kräfte sind orange.</figcaption></figure>
+      <p><b>Woher kommen die beiden Gleichungen?</b> (Genau erklärt in <a href="#/thema/seilkraefte">Thema 3</a>.) Mit \(\cos 30^\circ = \frac{\sqrt3}{2}\),
+        \(\cos 60^\circ = \frac12\), \(\sin 30^\circ = \frac12\), \(\sin 60^\circ = \frac{\sqrt3}{2}\) (Tabelle in Abschnitt 5):</p>
+      \[ \sumH F = -\cU{F_1}\cdot\tfrac{\sqrt3}{2} + \cU{F_2}\cdot\tfrac{1}{2} \soll 0 \qquad\qquad \sumV F = 17 - \cU{F_1}\cdot\tfrac12 - \cU{F_2}\cdot\tfrac{\sqrt3}{2} \soll 0 \]
+      <p>Aus der ersten Gleichung wird mit \(\big|\cdot 2\) und \(\big|+\sqrt3\,F_1\) die Gleichung (I), aus der zweiten mit \(\big|+\tfrac12 F_1 + \tfrac{\sqrt3}{2}F_2\) und Seitentausch die Gleichung (II):</p>
+      \[ \text{(I)}\quad \cU{F_2} = \sqrt3\cdot\cU{F_1} \qquad\qquad \text{(II)}\quad \frac{\cU{F_1}}{2} + \frac{\sqrt3\cdot\cU{F_2}}{2} = 17 \]
+      <div class="calc">
+        <div class="r"><div class="e">\[ \frac{\cU{F_1}}{2} + \frac{\sqrt3\cdot\cU{F_2}}{2} = 17 \]</div><div class="o">(I) einsetzen</div>
+          <div class="w">(I) ist schon nach \(F_2\) aufgelöst (Schritt 1 ist geschenkt). In (II) schreiben wir für \(\cU{F_2}\) den Ausdruck \(\big(\sqrt3\cdot\cU{F_1}\big)\).</div></div>
+        <div class="r"><div class="e">\[ \frac{\cU{F_1}}{2} + \frac{\sqrt3\cdot\sqrt3\cdot\cU{F_1}}{2} = 17 \]</div><div class="o">\(\sqrt3\cdot\sqrt3 = 3\)</div>
+          <div class="w">Eine Wurzel mal sich selbst ergibt die Zahl unter der Wurzel: \(\sqrt3\cdot\sqrt3 = \big(\sqrt3\big)^2 = 3\). (Zahlenprobe: \(1{,}7321\cdot 1{,}7321 \approx 3{,}0000\).)</div></div>
+        <div class="r"><div class="e">\[ \frac{1}{2}\,\cU{F_1} + \frac{3}{2}\,\cU{F_1} = 17 \]</div><div class="o">zusammenfassen</div>
+          <div class="w">Beide Brüche haben den Nenner 2: ein halbes \(F_1\) plus drei halbe \(F_1\) sind vier halbe \(F_1\), also \(\frac42 F_1 = 2F_1\).</div></div>
+        <div class="r"><div class="e">\[ 2\cdot\cU{F_1} = 17 \]</div><div class="o">\(:2\)</div>
+          <div class="w">Gegenteil von „mal 2“ ist „durch 2“.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_1} = 8{,}5\,\text{kN}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \cU{F_2} = \sqrt3\cdot\cU{F_1} = \sqrt3\cdot 8{,}5\,\text{kN} \]</div><div class="o">zurück in (I)</div>
+          <div class="w">Schritt 4: Jetzt ist \(F_1\) bekannt, (I) liefert sofort \(F_2\). \(\sqrt3\approx 1{,}7321\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_2} \approx 14{,}72\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+      <p><b>Probe</b> in (II): \(\frac{8{,}5}{2} + \frac{\sqrt3\cdot 14{,}722}{2} \approx 4{,}25 + 12{,}75 = 17\) ✓.
+        Die ganze Aufgabe mit Freimachen und Bild findest du bei <a href="#/aufgaben/a-49">B 49</a>, zum Nachrechnen im <a href="#/tool/knoten/a49">Knoten-Werkzeug</a>.</p>
+    </div>
+  </div>
+
+  <details class="probe"><summary>Probier selbst: zwei Gleichungssysteme</summary>
+    <div class="pb">
+      <p>a) (I) \(x + y = 10\), (II) \(x - y = 4\) &nbsp;&nbsp; b) (I) \(F_2 = 2\cdot F_1\), (II) \(F_1 + F_2 = 30\,\text{kN}\)</p>
+      <p><b>a)</b> (I) nach \(x\): \(x = 10 - y\). In (II): \(10 - y - y = 4\), also \(10 - 2y = 4\); \(\big|-10\): \(-2y = -6\); \(\big|:(-2)\): \(y = 3\). Zurück: \(x = 10 - 3 = 7\).
+        Probe (II): \(7 - 3 = 4\) ✓.</p>
+      <p><b>b)</b> (I) in (II): \(F_1 + 2F_1 = 30\), also \(3F_1 = 30\); \(\big|:3\): \(F_1 = 10\,\text{kN}\). Zurück: \(F_2 = 2\cdot 10 = 20\,\text{kN}\). Probe: \(10 + 20 = 30\) ✓.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 3 -->
+<section class="sec">
+  <h2 id="g-dreieck">3 · Das rechtwinklige Dreieck</h2>
+  <p>Fast jede Rechnung in der Mechanik läuft über ein <b>rechtwinkliges Dreieck</b>. Das ist ein Dreieck, in dem ein Winkel genau
+    \(90^\circ\) groß ist (ein <b>rechter Winkel</b>, wie die Ecke eines Blatts Papier). Man zeichnet ihn mit einem kleinen Viertelkreis
+    oder Quadrat mit Punkt. Solche Dreiecke findest du überall:</p>
+  <ul>
+    <li>Ein <b>schräger Kraftpfeil</b> bildet mit seinem waagerechten und seinem senkrechten Anteil ein rechtwinkliges Dreieck
+      (waagerecht und senkrecht stehen im \(90^\circ\)-Winkel aufeinander).</li>
+    <li>Ein <b>schräges Seil</b> oder ein schräger Stab bildet mit den waagerechten und senkrechten Maßen der Zeichnung eins (B 55, B 57).</li>
+  </ul>
+  <figure class="fig"><svg viewBox="0 0 480 280" width="480" role="img" aria-label="Rechtwinkliges Dreieck mit Hypotenuse c gegenüber dem rechten Winkel und den Katheten a und b">
+  <path d="M60,240 L380,240 L380,40 z" class="fillR"/>
+  <line x1="60" y1="240" x2="380" y2="240" class="ln"/>
+  <line x1="380" y1="240" x2="380" y2="40" class="ln"/>
+  <line x1="60" y1="240" x2="380" y2="40" class="ln3"/>
+  <path d="M364,240 L364,224 L380,224" class="arc"/><circle cx="372" cy="232" r="1.6" class="dot"/>
+  <path d="M112,240 A52,52 0 0 0 104.1,212.4" class="arc"/>
+  <text x="125.4" y="226.3" class="tx" text-anchor="middle">α</text>
+  <path d="M342.7,63.3 A44,44 0 0 0 380,84" class="arc"/>
+  <text x="350.9" y="97.5" class="tx" text-anchor="middle">β</text>
+  <text x="46" y="258" class="tx" text-anchor="middle">A</text>
+  <text x="394" y="36" class="tx" text-anchor="middle">B</text>
+  <text x="394" y="260" class="tx" text-anchor="middle">C</text>
+  <text x="209.4" y="123" class="tx" text-anchor="end">Hypotenuse c</text>
+  <text x="205.4" y="103" class="ts" text-anchor="end">(längste Seite)</text>
+  <text x="220" y="264" class="tx" text-anchor="middle">Kathete b</text>
+  <text x="392" y="140" class="tx" text-anchor="start">Kathete a</text>
+  <text x="356" y="228" class="ts" text-anchor="end">90°</text>
+</svg>
+    <figcaption>Bild: Rechtwinkliges Dreieck. Der rechte Winkel liegt bei \(C\). Die Hypotenuse \(c\) liegt ihm gegenüber; \(a\) und \(b\) sind die Katheten.</figcaption></figure>
+
+  <h3 id="g-hypotenuse">Hypotenuse und Katheten</h3>
+  <ul>
+    <li>Die <b>Hypotenuse</b> ist die Seite, die dem rechten Winkel <b>gegenüber</b> liegt. Sie berührt den rechten Winkel nicht.
+      Sie ist immer die <b>längste</b> Seite des Dreiecks.</li>
+    <li>Die beiden anderen Seiten heißen <b>Katheten</b>. Sie bilden zusammen den rechten Winkel (sie sind seine „Schenkel“).</li>
+  </ul>
+  <p>Die üblichen Buchstaben: Die Ecken heißen \(A\), \(B\), \(C\). Die Seite <b>gegenüber</b> einer Ecke bekommt den kleinen Buchstaben dieser Ecke
+    (Seite \(a\) liegt gegenüber von \(A\)). Der Winkel bei \(A\) heißt \(\alpha\) (alpha), bei \(B\) heißt er \(\beta\) (beta), bei \(C\) heißt er \(\gamma\) (gamma).
+    Diese griechischen Buchstaben sind nur Namen für Winkel — mehr steckt nicht dahinter.</p>
+  <div class="box merke"><div class="lbl">🧠 Merke — so findest du die Hypotenuse</div>
+    <p>1. Suche den rechten Winkel (das Quadrat mit Punkt). 2. Schau ihm „gegenüber“: Die Seite, die ihn <b>nicht berührt</b>, ist die Hypotenuse.
+      In einem Kräftedreieck ist das immer die <b>schräge</b> Kraft.</p></div>
+  <div class="box alltag"><div class="lbl">🌍 Aus dem Alltag</div>
+    <p>Eine Leiter lehnt an einer Wand. Boden und Wand bilden den rechten Winkel. Die Leiter ist die Hypotenuse, der Abstand ihres Fußes von der Wand
+      und die Höhe, an der sie anlehnt, sind die Katheten. Die Leiter ist immer länger als jede der beiden Katheten.</p></div>
+
+  <h3 id="g-ankathete">Ankathete und Gegenkathete hängen vom Winkel ab</h3>
+  <p>Für \(\sin\), \(\cos\) und \(\tan\) bekommen die beiden Katheten noch genauere Namen. Diese Namen hängen davon ab, <b>von welchem
+    spitzen Winkel</b> aus du schaust (spitz = kleiner als \(90^\circ\)):</p>
+  <ul>
+    <li><b>Ankathete</b> = die Kathete, die <b>am Winkel anliegt</b> (sie bildet zusammen mit der Hypotenuse den Winkel).</li>
+    <li><b>Gegenkathete</b> = die Kathete, die dem Winkel <b>gegenüber</b> liegt (sie berührt den Winkel nicht).</li>
+  </ul>
+  <div class="figs">
+    <figure class="fig"><svg viewBox="0 0 340 240" width="340" role="img" aria-label="Dasselbe Dreieck vom Winkel alpha aus beschriftet">
+  <line x1="40" y1="200" x2="290" y2="44" class="ln3"/>
+  <g class="ar gR"><line class="arl" x1="40" y1="200" x2="290" y2="200" stroke-width="5"/></g>
+  <g class="ar gU"><line class="arl" x1="290" y1="200" x2="290" y2="44" stroke-width="5"/></g>
+  <g class="ar gK"><path class="arl" d="M88,200 A48,48 0 0 0 80.7,174.6" stroke-width="2"/></g>
+  <text x="101.5" y="187.4" class="tx" text-anchor="middle">α</text>
+  <text x="165" y="225" class="tx tR" text-anchor="middle">Ankathete von α</text>
+  <text x="302" y="122" class="tx tU" text-anchor="middle" transform="rotate(90 302 122)">Gegenkathete von α</text>
+  <path d="M277,200 L277,187 L290,187" class="arc"/><circle cx="283.5" cy="193.5" r="1.6" class="dot"/>
+  <text x="157.6" y="110.1" class="tx" text-anchor="end">Hypotenuse</text>
+</svg><figcaption>Vom Winkel \(\alpha\) aus: unten = Ankathete, rechts = Gegenkathete.</figcaption></figure>
+    <figure class="fig"><svg viewBox="0 0 340 240" width="340" role="img" aria-label="Dasselbe Dreieck vom Winkel beta aus beschriftet">
+  <line x1="40" y1="200" x2="290" y2="44" class="ln3"/>
+  <g class="ar gU"><line class="arl" x1="40" y1="200" x2="290" y2="200" stroke-width="5"/></g>
+  <g class="ar gR"><line class="arl" x1="290" y1="200" x2="290" y2="44" stroke-width="5"/></g>
+  <g class="ar gK"><path class="arl" d="M254.4,66.2 A42,42 0 0 0 290,86" stroke-width="2"/></g>
+  <text x="261.9" y="99.7" class="tx" text-anchor="middle">β</text>
+  <text x="165" y="225" class="tx tU" text-anchor="middle">Gegenkathete von β</text>
+  <text x="302" y="122" class="tx tR" text-anchor="middle" transform="rotate(90 302 122)">Ankathete von β</text>
+  <path d="M277,200 L277,187 L290,187" class="arc"/><circle cx="283.5" cy="193.5" r="1.6" class="dot"/>
+  <text x="157.6" y="110.1" class="tx" text-anchor="end">Hypotenuse</text>
+</svg><figcaption>Dasselbe Dreieck vom Winkel \(\beta\) aus: Jetzt ist es genau umgekehrt!</figcaption></figure>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle</div>
+    <p>„Die Ankathete“ ist <b>keine feste Seite</b>. Dieselbe Seite ist vom einen Winkel aus die Ankathete und vom anderen Winkel aus die Gegenkathete.
+      Frage dich deshalb immer zuerst: <b>„Von welchem Winkel aus rechne ich?“</b> Nur die Hypotenuse bleibt immer dieselbe.</p></div>
+  <div class="box idee"><div class="lbl">💡 Farben in den Abschnitten 3 bis 6</div>
+    <p>In den Bildern dieser Abschnitte ist die Ankathete immer \(\cR{\text{blau}}\) und die Gegenkathete immer \(\cU{\text{orange}}\), die Hypotenuse dick und dunkel.</p></div>
+
+  <h3 id="g-winkelsumme">Die Winkelsumme: \(\alpha + \beta = 90^\circ\)</h3>
+  <p>In <b>jedem</b> Dreieck ergeben die drei Winkel zusammen \(180^\circ\). Das Bild zeigt, warum: Zeichnet man durch die obere Ecke \(B\) eine Linie
+    parallel zur unteren Seite, dann tauchen oben an \(B\) alle drei Winkel nebeneinander auf (\(\alpha\) wandert als <b>Wechselwinkel</b> nach oben,
+    der rechte Winkel auch — mehr dazu in <a href="#/thema/grundlagen/g-stufen">Abschnitt 8</a>). Nebeneinander auf einer geraden Linie ergeben sie
+    zusammen einen <b>gestreckten Winkel</b> von \(180^\circ\).</p>
+  <figure class="fig"><svg viewBox="0 0 480 270" width="480" role="img" aria-label="Winkelsumme: an der Parallelen durch B liegen alpha, beta und 90 Grad nebeneinander und ergeben 180 Grad">
+  <line x1="150" y1="30" x2="470" y2="30" class="help"/>
+  <path d="M60,240 L360,240 L360,30 z" class="fillR"/>
+  <line x1="60" y1="240" x2="360" y2="240" class="ln"/>
+  <line x1="360" y1="240" x2="360" y2="30" class="ln"/>
+  <line x1="60" y1="240" x2="360" y2="30" class="ln"/>
+  <path d="M346,240 L346,226 L360,226" class="arc"/><circle cx="353" cy="233" r="1.6" class="dot"/>
+  <g class="ar gR"><path class="arl" d="M110,240 A50,50 0 0 0 101,211.3" stroke-width="2.2"/></g>
+  <text x="122.9" y="225.2" class="tx tR" text-anchor="middle">α</text>
+  <g class="ar gR"><path class="arl" d="M308,30 A52,52 0 0 0 317.4,59.8" stroke-width="2.2"/></g>
+  <text x="293.2" y="56" class="tx tR" text-anchor="middle">α</text>
+  <g class="ar gU"><path class="arl" d="M332.1,49.5 A34,34 0 0 0 360,64" stroke-width="2.2"/></g>
+  <text x="336.9" y="79.3" class="tx tU" text-anchor="middle">β</text>
+  <path d="M360,44 L374,44 L374,30" class="arc"/><circle cx="367" cy="37" r="1.6" class="dot"/>
+  <text x="384" y="58" class="ts" text-anchor="start">90°</text>
+  <text x="342" y="228" class="ts" text-anchor="end">90°</text>
+  <text x="462" y="22" class="ts" text-anchor="end">Parallele zu AC</text>
+  <text x="46" y="258" class="tx" text-anchor="middle">A</text>
+  <text x="372" y="258" class="tx" text-anchor="middle">C</text>
+  <text x="352" y="22" class="tx" text-anchor="middle">B</text>
+</svg>
+    <figcaption>Bild: An der Parallelen durch \(B\) liegen \(\alpha\), \(\beta\) und \(90^\circ\) nebeneinander auf einer Geraden — zusammen \(180^\circ\).</figcaption></figure>
+  <p>Im rechtwinkligen Dreieck ist einer der Winkel schon \(90^\circ\). Für die beiden anderen bleibt:</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \alpha + \beta + 90^\circ = 180^\circ \]</div><div class="o">\(-90^\circ\)</div>
+      <div class="w">Winkelsumme im Dreieck. Der rechte Winkel ist bekannt, also ziehen wir ihn auf beiden Seiten ab.</div></div>
+    <div class="r"><div class="e">\[ \alpha + \beta = 90^\circ \]</div><div class="o">\(-\alpha\)</div>
+      <div class="w">Die beiden spitzen Winkel ergänzen sich zu \(90^\circ\). Will man \(\beta\) allein, zieht man noch \(\alpha\) ab.</div></div>
+    <div class="r res"><div class="e">\[ \beta = 90^\circ - \alpha \]</div><div class="o"></div></div>
+  </div>
+
+  <div class="bsp" id="g-bsp-winkel">
+    <div class="bsp-h">Beispiel 11 · Fehlender Winkel und Seitennamen</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> rechtwinkliges Dreieck wie im Bild oben, \(\alpha = 35^\circ\)</div>
+        <div><b>Gesucht:</b> \(\beta\); Namen der Seiten von \(\beta\) aus</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \beta = 90^\circ - \alpha = 90^\circ - 35^\circ \]</div><div class="o">ausrechnen</div>
+          <div class="w">Die beiden spitzen Winkel ergänzen sich zu \(90^\circ\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\beta = 55^\circ}} \]</div><div class="o"></div></div>
+      </div>
+      <p><b>Seitennamen von \(\beta\) aus</b> (\(\beta\) sitzt oben an der Ecke \(B\)): Die Hypotenuse ist und bleibt \(c\).
+        Die senkrechte Seite \(a\) berührt \(\beta\) → <b>Ankathete von \(\beta\)</b>. Die untere Seite \(b\) liegt \(\beta\) gegenüber → <b>Gegenkathete von \(\beta\)</b>.</p>
+      <p><b>So kommt das in der Mechanik vor:</b> Eine Kraft wirkt unter \(25^\circ\) zur <b>Waagerechten</b>. Dann wirkt sie unter
+        \(90^\circ - 25^\circ = 65^\circ\) zur <b>Senkrechten</b> — denn Waagerechte und Senkrechte stehen im rechten Winkel aufeinander.</p>
+    </div>
+  </div>
+  <details class="probe"><summary>Probier selbst: Winkel und Seitennamen</summary>
+    <div class="pb">
+      <p>a) In einem rechtwinkligen Dreieck ist \(\alpha = 62^\circ\). Wie groß ist \(\beta\)? &nbsp; b) Ein Kraftpfeil \(F\) mit den Anteilen \(F_H\) (waagerecht) und \(F_V\) (senkrecht),
+        Winkel \(\alpha\) zwischen \(F\) und der Waagerechten. Welche Seite ist die Hypotenuse, welche die Ankathete, welche die Gegenkathete von \(\alpha\)?</p>
+      <p><b>a)</b> \(\beta = 90^\circ - 62^\circ = 28^\circ\).</p>
+      <p><b>b)</b> Hypotenuse = \(F\) (die schräge Seite, gegenüber dem rechten Winkel zwischen \(F_H\) und \(F_V\)). \(F_H\) liegt am Winkel \(\alpha\) an → Ankathete.
+        \(F_V\) liegt \(\alpha\) gegenüber → Gegenkathete. (Siehe Bild in <a href="#/thema/grundlagen/g-bsp-cos">Beispiel 4</a>.)</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 4 -->
+<section class="sec">
+  <h2 id="g-pythagoras">4 · Der Satz des Pythagoras</h2>
+  <p>Der <b>Satz des Pythagoras</b> verbindet die drei <b>Seiten</b> eines rechtwinkligen Dreiecks. Kennst du zwei Seiten, kannst du die dritte ausrechnen —
+    ganz ohne Winkel.</p>
+  <div class="formel"><div class="lbl">Satz des Pythagoras</div>
+    \[ a^2 + b^2 = c^2 \qquad\text{in Worten:}\qquad \text{Kathete}^2 + \text{Kathete}^2 = \text{Hypotenuse}^2 \]
+    <p>Gilt <b>nur</b> im rechtwinkligen Dreieck, und \(c\) muss die <b>Hypotenuse</b> sein (die Seite gegenüber dem rechten Winkel).</p>
+  </div>
+  <p>\(a^2\) (gesprochen „a Quadrat“) heißt \(a\cdot a\). Geometrisch ist das die Fläche eines Quadrats mit der Seitenlänge \(a\). Der Satz sagt also:
+    Die zwei kleinen Quadrate an den Katheten haben zusammen <b>genau so viel Fläche</b> wie das große Quadrat an der Hypotenuse.</p>
+  <figure class="fig"><svg viewBox="0 0 360 352" width="360" role="img" aria-label="Satz des Pythagoras mit Kästchen: 9 plus 16 gleich 25">
+  <path d="M124,226 L236,226 L236,338 L124,338 z" class="fillH"/>
+  <path d="M236,226 L236,142 L320,142 L320,226 z" class="fillV"/>
+  <path d="M124,226 L236,142 L152,30 L40,114 z" class="fillR"/>
+  <line x1="152" y1="226" x2="152" y2="338" class="thin"/>
+  <line x1="124" y1="254" x2="236" y2="254" class="thin"/>
+  <line x1="180" y1="226" x2="180" y2="338" class="thin"/>
+  <line x1="124" y1="282" x2="236" y2="282" class="thin"/>
+  <line x1="208" y1="226" x2="208" y2="338" class="thin"/>
+  <line x1="124" y1="310" x2="236" y2="310" class="thin"/>
+  <line x1="264" y1="142" x2="264" y2="226" class="thin"/>
+  <line x1="236" y1="170" x2="320" y2="170" class="thin"/>
+  <line x1="292" y1="142" x2="292" y2="226" class="thin"/>
+  <line x1="236" y1="198" x2="320" y2="198" class="thin"/>
+  <line x1="146.4" y1="209.2" x2="62.4" y2="97.2" class="thin"/>
+  <line x1="107.2" y1="203.6" x2="219.2" y2="119.6" class="thin"/>
+  <line x1="168.8" y1="192.4" x2="84.8" y2="80.4" class="thin"/>
+  <line x1="90.4" y1="181.2" x2="202.4" y2="97.2" class="thin"/>
+  <line x1="191.2" y1="175.6" x2="107.2" y2="63.6" class="thin"/>
+  <line x1="73.6" y1="158.8" x2="185.6" y2="74.8" class="thin"/>
+  <line x1="213.6" y1="158.8" x2="129.6" y2="46.8" class="thin"/>
+  <line x1="56.8" y1="136.4" x2="168.8" y2="52.4" class="thin"/>
+  <path d="M124,226 L236,226 L236,338 L124,338 z" class="ln"/>
+  <path d="M236,226 L236,142 L320,142 L320,226 z" class="ln"/>
+  <path d="M124,226 L236,142 L152,30 L40,114 z" class="ln"/>
+  <path d="M124,226 L236,226 L236,142 z" class="body"/>
+  <path d="M226,226 L226,216 L236,216" class="arc"/><circle cx="231" cy="221" r="1.6" class="dot"/>
+  <text x="229" y="196" class="tx" text-anchor="end">a</text>
+  <text x="168" y="221" class="tx" text-anchor="middle">b</text>
+  <text x="176" y="196" class="tx" text-anchor="middle">c</text>
+  <text x="180" y="280" class="tx tH" text-anchor="middle">b² = 4²</text>
+  <text x="180" y="299" class="ts" text-anchor="middle">= 16 Kästchen</text>
+  <text x="278" y="182" class="tx tV" text-anchor="middle">a² = 3²</text>
+  <text x="278" y="199" class="ts" text-anchor="middle">= 9</text>
+  <text x="138" y="126" class="tx tR" text-anchor="middle">c² = 5²</text>
+  <text x="138" y="145" class="ts" text-anchor="middle">= 25 Kästchen</text>
+</svg>
+    <figcaption>Bild: Dreieck mit den Seiten 3, 4 und 5 Kästchen. Kleine Quadrate: \(9 + 16 = 25\) Kästchen — genau so viele wie im großen Quadrat.</figcaption></figure>
+
+  <h3 id="g-pyth-um">Umstellen: Hypotenuse gesucht oder Kathete gesucht</h3>
+  <p><b>Hypotenuse gesucht</b> (beide Katheten bekannt):</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ c^2 = a^2 + b^2 \]</div><div class="o">\(\sqrt{\phantom{x}}\)</div>
+      <div class="w">Links steht \(c\cdot c\). Das Gegenteil von „hoch 2“ ist die <b>Wurzel</b>. Wir ziehen auf beiden Seiten die Wurzel — rechts aus der <b>ganzen Summe</b>.
+        Ein negatives Ergebnis ergibt bei einer Länge keinen Sinn, also nur das positive.</div></div>
+    <div class="r res"><div class="e">\[ c = \sqrt{a^2 + b^2} \]</div><div class="o"></div></div>
+  </div>
+  <p><b>Kathete gesucht</b> (Hypotenuse und eine Kathete bekannt):</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ a^2 + b^2 = c^2 \]</div><div class="o">\(-b^2\)</div>
+      <div class="w">\(a\) ist gesucht. Das \(+b^2\) stört, also auf beiden Seiten \(b^2\) abziehen.</div></div>
+    <div class="r"><div class="e">\[ a^2 = c^2 - b^2 \]</div><div class="o">\(\sqrt{\phantom{x}}\)</div>
+      <div class="w">Jetzt die Wurzel aus der ganzen rechten Seite.</div></div>
+    <div class="r res"><div class="e">\[ a = \sqrt{c^2 - b^2} \]</div><div class="o"></div></div>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Typische Fallen</div>
+    <ul>
+      <li>\(\sqrt{a^2 + b^2}\) ist <b>nicht</b> \(a + b\)! Zahlenprobe: \(\sqrt{3^2 + 4^2} = \sqrt{9 + 16} = \sqrt{25} = 5\), aber \(3 + 4 = 7\).
+        Die Wurzel darf man <b>nicht</b> auf die einzelnen Summanden verteilen.</li>
+      <li>Bei der Kathete wird <b>abgezogen</b>, nicht addiert. Kontrolle: Jede Kathete muss <b>kürzer</b> als die Hypotenuse sein.</li>
+      <li>Im Taschenrechner die Wurzel über die <b>ganze</b> Summe ziehen: <code>√( 1,2² + 0,95² )</code> — Klammer zu erst am Ende.</li>
+    </ul></div>
+
+  <div class="bsp" id="g-bsp-345">
+    <div class="bsp-h">Beispiel 12 · Das 3-4-5-Dreieck</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Katheten \(a = 3\,\text{cm}\), \(b = 4\,\text{cm}\)</div><div><b>Gesucht:</b> Hypotenuse \(c\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ c = \sqrt{a^2 + b^2} = \sqrt{(3\,\text{cm})^2 + (4\,\text{cm})^2} \]</div><div class="o">Quadrate</div>
+          <div class="w">Formel für die Hypotenuse (oben hergeleitet), Werte einsetzen. \(3^2 = 3\cdot 3 = 9\) und \(4^2 = 4\cdot 4 = 16\).</div></div>
+        <div class="r"><div class="e">\[ c = \sqrt{9\,\text{cm}^2 + 16\,\text{cm}^2} = \sqrt{25\,\text{cm}^2} \]</div><div class="o">Wurzel</div>
+          <div class="w">Erst addieren, dann die Wurzel ziehen. \(\sqrt{25} = 5\), weil \(5\cdot 5 = 25\); \(\sqrt{\text{cm}^2} = \text{cm}\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{c = 5\,\text{cm}}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Das ist genau das Dreieck aus dem Kästchen-Bild. Kontrolle: \(5\,\text{cm}\) ist länger als jede Kathete ✓.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="g-bsp-seil">
+    <div class="bsp-h">Beispiel 13 · Seillänge in B 57</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(l_1 = 1{,}2\,\text{m}\) (waagerecht vom Haken bis zur linken Öse), \(l_3 = 0{,}95\,\text{m}\) (Höhe des Hakens über den Ösen)</div>
+        <div><b>Gesucht:</b> Länge des linken Seils</div></div>
+      <figure class="fig"><svg viewBox="0 0 610 300" width="610" role="img" aria-label="Aufgabe B 57: Kranhaken mit zwei Seilen, linkes Teildreieck 1,2 m mal 0,95 m hervorgehoben">
+  <rect x="30" y="188.8" width="450" height="56" class="body"/>
+  <path d="M205,70 L55,188.8 L205,188.8 z" class="fillR"/>
+  <line x1="205" y1="70" x2="205" y2="188.8" class="help"/>
+  <path d="M194,188.8 L194,177.8 L205,177.8" class="arc"/><circle cx="199.5" cy="183.2" r="1.6" class="dot"/>
+  <line x1="205" y1="70" x2="55" y2="188.8" class="ln"/>
+  <line x1="205" y1="70" x2="455" y2="188.8" class="ln"/>
+  <line x1="205" y1="70" x2="205" y2="46" class="ln3"/>
+  <circle cx="205" cy="70" r="5" class="pin"/>
+  <circle cx="55" cy="188.8" r="5" class="pin"/>
+  <circle cx="455" cy="188.8" r="5" class="pin"/>
+  <path d="M95,188.8 A40,40 0 0 0 86.4,163.9" class="arc"/>
+  <text x="106" y="176" class="tx" text-anchor="middle">α</text>
+  <line x1="55" y1="180.8" x2="55" y2="22" class="thin"/>
+  <line x1="205" y1="42" x2="205" y2="22" class="thin"/>
+  <line x1="455" y1="180.8" x2="455" y2="22" class="thin"/>
+  <line x1="55" y1="30" x2="205" y2="30" class="dim"/>
+  <line x1="205" y1="30" x2="455" y2="30" class="dim"/>
+  <text x="130" y="24" class="tv" text-anchor="middle">l<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> = 1,2 m</tspan></text>
+  <text x="330" y="24" class="tv" text-anchor="middle">l<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = 2 m</tspan></text>
+  <line x1="213" y1="70" x2="500" y2="70" class="thin"/>
+  <line x1="486" y1="188.8" x2="500" y2="188.8" class="thin"/>
+  <line x1="494" y1="70" x2="494" y2="188.8" class="dim"/>
+  <text x="502" y="134.4" class="tv" text-anchor="start">l<tspan dy="4" font-size="74%">3</tspan><tspan dy="-4"> = 0,95 m</tspan></text>
+  <text x="123.8" y="121.5" class="tx" text-anchor="middle" transform="rotate(-38.4 123.8 121.5)">Seil ≈ 1,53 m</text>
+  <text x="130" y="208.8" class="tv tR" text-anchor="middle">1,2 m</text>
+  <text x="197" y="151.4" class="tv tU" text-anchor="end">0,95 m</text>
+  <line x1="205" y1="244.8" x2="205" y2="292.8" class="aF"/>
+  <text x="215" y="284.8" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">G</tspan><tspan dy="-4"> = 50 kN</tspan></text>
+</svg>
+        <figcaption>Bild: Aufgabe <a href="#/aufgaben/a-57">B 57</a>. Das linke Seil, die senkrechte Linie unter dem Haken und die waagerechte Strecke \(l_1\) bilden ein rechtwinkliges Dreieck (blau getönt).</figcaption></figure>
+      <p><b>Welches Dreieck?</b> Vom Haken geht man senkrecht nach unten bis auf die Höhe der Ösen (0,95 m) und dann waagerecht bis zur linken Öse (1,2 m).
+        Senkrecht und waagerecht stehen im rechten Winkel aufeinander → rechtwinkliges Dreieck. Das <b>Seil</b> liegt dem rechten Winkel gegenüber → es ist die <b>Hypotenuse</b>.
+        Beide Katheten sind bekannt → Pythagoras, nach der Hypotenuse aufgelöst.</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ l_{\text{Seil}} = \sqrt{l_1^2 + l_3^2} = \sqrt{(1{,}2\,\text{m})^2 + (0{,}95\,\text{m})^2} \]</div><div class="o">Quadrate</div>
+          <div class="w">\(1{,}2^2 = 1{,}2\cdot 1{,}2 = 1{,}44\) und \(0{,}95^2 = 0{,}95\cdot 0{,}95 = 0{,}9025\).</div></div>
+        <div class="r"><div class="e">\[ l_{\text{Seil}} = \sqrt{1{,}44\,\text{m}^2 + 0{,}9025\,\text{m}^2} = \sqrt{2{,}3425\,\text{m}^2} \]</div><div class="o">Wurzel</div>
+          <div class="w">Erst addieren, dann Wurzel: \(\sqrt{2{,}3425} \approx 1{,}5305\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{l_{\text{Seil}} \approx 1{,}53\,\text{m}}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Kontrolle: \(1{,}53\,\text{m}\) ist länger als \(1{,}2\,\text{m}\) und als \(0{,}95\,\text{m}\) ✓. Den <b>Winkel</b> des Seils rechnen wir in
+        <a href="#/thema/grundlagen/g-bsp-b57w">Beispiel 19</a> aus. Im <a href="#/tool/dreieck/a57">Dreieck-Werkzeug</a> kannst du dieses Dreieck nachbauen.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="g-bsp-kathete">
+    <div class="bsp-h">Beispiel 14 · Eine Kathete gesucht: senkrechter Anteil einer Kraft</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> schräge Kraft \(\cF{F} = 20\,\text{kN}\), ihr waagerechter Anteil \(\cH{F_H} = 16\,\text{kN}\)</div>
+        <div><b>Gesucht:</b> senkrechter Anteil \(\cV{F_V}\) (Betrag)</div></div>
+      <p><b>Welches Dreieck?</b> \(\cF{F}\), \(\cH{F_H}\) und \(\cV{F_V}\) bilden ein rechtwinkliges Dreieck (wie im Bild von Beispiel 4).
+        \(\cF{F}\) ist die schräge Seite → Hypotenuse. \(\cH{F_H}\) und \(\cV{F_V}\) sind die Katheten. Gesucht ist eine Kathete → Formel mit Minus.</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cH{F_H}^2 + \cV{F_V}^2 = \cF{F}^2 \]</div><div class="o">\(-\cH{F_H}^2\)</div>
+          <div class="w">Pythagoras: Kathete² + Kathete² = Hypotenuse². \(\cV{F_V}\) soll allein stehen, also \(\cH{F_H}^2\) abziehen.</div></div>
+        <div class="r"><div class="e">\[ \cV{F_V}^2 = \cF{F}^2 - \cH{F_H}^2 \]</div><div class="o">\(\sqrt{\phantom{x}}\)</div>
+          <div class="w">Wurzel aus der ganzen rechten Seite.</div></div>
+        <div class="r"><div class="e">\[ \cV{F_V} = \sqrt{(20\,\text{kN})^2 - (16\,\text{kN})^2} = \sqrt{400\,\text{kN}^2 - 256\,\text{kN}^2} = \sqrt{144\,\text{kN}^2} \]</div><div class="o">Wurzel</div>
+          <div class="w">\(20^2 = 400\), \(16^2 = 256\), \(400 - 256 = 144\), und \(\sqrt{144} = 12\), weil \(12\cdot 12 = 144\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cV{F_V} = 12\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Pythagoras liefert nur den <b>Betrag</b> (die Größe). Ob \(\cV{F_V}\) nach oben oder unten zeigt, siehst du in der Zeichnung (<a href="#/thema/grundlagen/g-vorzeichen">Abschnitt 10</a>).</p>
+      <div class="box idee"><div class="lbl">💡 Pythagoras als Probe</div>
+        <p>In den Werkzeugen steht am Ende jeder Zerlegung eine „Probe mit Pythagoras“: Hat man \(\cH{F_H}\) und \(\cV{F_V}\) mit \(\sin\) und \(\cos\) ausgerechnet,
+          muss \(\sqrt{\cH{F_H}^2 + \cV{F_V}^2}\) wieder \(\cF{F}\) ergeben. Beispiel: \(\sqrt{17{,}32^2 + 10^2} = \sqrt{300 + 100} = \sqrt{400} = 20\) ✓.</p></div>
+    </div>
+  </div>
+  <details class="probe"><summary>Probier selbst: drei Pythagoras-Aufgaben</summary>
+    <div class="pb">
+      <p>a) Katheten 6 cm und 8 cm, Hypotenuse? &nbsp; b) Hypotenuse 13 m, eine Kathete 5 m, andere Kathete? &nbsp; c) Länge des <b>rechten</b> Seils in B 57 (\(l_2 = 2\,\text{m}\), \(l_3 = 0{,}95\,\text{m}\))?</p>
+      <p><b>a)</b> \(c = \sqrt{36 + 64} = \sqrt{100} = 10\,\text{cm}\). &nbsp; <b>b)</b> \(b = \sqrt{169 - 25} = \sqrt{144} = 12\,\text{m}\). &nbsp;
+        <b>c)</b> \(\sqrt{2^2 + 0{,}95^2} = \sqrt{4 + 0{,}9025} = \sqrt{4{,}9025} \approx 2{,}21\,\text{m}\).</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 5 -->
+<section class="sec">
+  <h2 id="g-trig">5 · sin, cos und tan</h2>
+  <p>Pythagoras verbindet drei <b>Seiten</b>. In der Mechanik kennt man aber oft einen <b>Winkel</b> („die Kraft wirkt unter \(30^\circ\)“) und eine Seite.
+    Die Verbindung zwischen einem Winkel und den Seiten stellen die drei <b>Winkelfunktionen</b> her: <b>Sinus</b> (\(\sin\)), <b>Kosinus</b> (\(\cos\)) und <b>Tangens</b> (\(\tan\)).
+    Sie gelten nur im <b>rechtwinkligen</b> Dreieck, und der Winkel muss einer der beiden <b>spitzen</b> Winkel sein.</p>
+
+  <h3 id="g-trig-def">Die drei Definitionen</h3>
+  <figure class="fig"><svg viewBox="0 0 500 268" width="500" role="img" aria-label="Dreieck mit Hypotenuse H, Ankathete A und Gegenkathete G vom Winkel alpha aus">
+  <path d="M70,215 L350,215 L350,40 z" class="fillR"/>
+  <g class="ar gR"><line class="arl" x1="70" y1="215" x2="350" y2="215" stroke-width="5"/></g>
+  <g class="ar gU"><line class="arl" x1="350" y1="215" x2="350" y2="40" stroke-width="5"/></g>
+  <line x1="70" y1="215" x2="350" y2="40" class="ln3"/>
+  <path d="M336,215 L336,201 L350,201" class="arc"/><circle cx="343" cy="208" r="1.6" class="dot"/>
+  <path d="M124,215 A54,54 0 0 0 115.8,186.4" class="arc"/>
+  <text x="137.3" y="200.7" class="tx" text-anchor="middle">α</text>
+  <text x="210" y="240" class="tx tR" text-anchor="middle">Ankathete A</text>
+  <text x="210" y="257" class="ts" text-anchor="middle">(liegt am Winkel α an)</text>
+  <text x="362" y="122" class="tx tU" text-anchor="start">Gegenkathete G</text>
+  <text x="362" y="140" class="ts" text-anchor="start">(liegt α gegenüber)</text>
+  <text x="201.5" y="113.9" class="tx" text-anchor="end">Hypotenuse H</text>
+  <text x="207.5" y="94.9" class="ts" text-anchor="end">(gegenüber vom 90°-Winkel)</text>
+</svg>
+    <figcaption>Bild: Vom Winkel \(\alpha\) aus gesehen: Hypotenuse \(H\), Ankathete \(A\) (blau), Gegenkathete \(G\) (orange).</figcaption></figure>
+  <div class="formel"><div class="lbl">Definitionen (vom Winkel \(\alpha\) aus)</div>
+    \[ \sin\alpha = \frac{\cU{\text{Gegenkathete}}}{\text{Hypotenuse}} = \frac{\cU{G}}{H} \qquad
+       \cos\alpha = \frac{\cR{\text{Ankathete}}}{\text{Hypotenuse}} = \frac{\cR{A}}{H} \qquad
+       \tan\alpha = \frac{\cU{\text{Gegenkathete}}}{\cR{\text{Ankathete}}} = \frac{\cU{G}}{\cR{A}} \]
+  </div>
+  <p>Jede Funktion ist also ein <b>Seitenverhältnis</b>: eine Seitenlänge geteilt durch eine andere. Das Ergebnis ist eine reine Zahl ohne Einheit
+    (Meter durch Meter oder kN durch kN kürzt sich weg).</p>
+  <div class="box merke"><div class="lbl">🧠 Merkhilfe „GAGA HHAG“</div>
+    <table>
+      <tr><th></th><th>\(\sin\)</th><th>\(\cos\)</th><th>\(\tan\)</th><th>(\(\cot\))</th></tr>
+      <tr><td>oben (Zähler)</td><td>G</td><td>A</td><td>G</td><td>A</td></tr>
+      <tr><td>unten (Nenner)</td><td>H</td><td>H</td><td>A</td><td>G</td></tr>
+    </table>
+    <p>Die obere Zeile liest sich „GAGA“, die untere „HHAG“ (wie „<b>H</b>ühner<b>h</b>of <b>AG</b>“). Spalte für Spalte: \(\sin = \frac{G}{H}\), \(\cos = \frac{A}{H}\),
+      \(\tan = \frac{G}{A}\). Die vierte Spalte (\(\cot\), Kotangens) brauchen wir nicht.</p></div>
+  <div class="box idee"><div class="lbl">💡 Noch eine Eselsbrücke</div>
+    <p><b>Co</b>sinus gehört zur Seite, die <b>mit</b> am Winkel liegt (Ankathete, lateinisch „co“ = „mit“). Sinus gehört zur gegenüberliegenden Seite.
+      In der Mechanik heißt das (Winkel zur <b>Waagerechten</b>): waagerechter Anteil mit \(\cos\), senkrechter Anteil mit \(\sin\).</p></div>
+
+  <h3 id="g-trig-warum">Warum hängt das Verhältnis nur vom Winkel ab?</h3>
+  <p>Der Taschenrechner kennt dein Dreieck nicht — trotzdem sagt er dir \(\sin 30^\circ = 0{,}5\). Wie kann das gehen?
+    Schau dir drei verschieden große Dreiecke an, die alle einen \(30^\circ\)-Winkel und einen rechten Winkel haben:</p>
+  <figure class="fig"><svg viewBox="0 0 640 194" width="640" role="img" aria-label="Drei verschieden große Dreiecke mit 30 Grad: Gegenkathete durch Hypotenuse ist immer 0,5">
+  <path d="M45,160 L114.3,160 L114.3,120 z" class="fillR"/>
+  <line x1="45" y1="160" x2="114.3" y2="160" class="ln"/>
+  <g class="ar gU"><line class="arl" x1="114.3" y1="160" x2="114.3" y2="120" stroke-width="4"/></g>
+  <line x1="45" y1="160" x2="114.3" y2="120" class="ln3"/>
+  <path d="M106.3,160 L106.3,152 L114.3,152" class="arc"/><circle cx="110.3" cy="156" r="1.6" class="dot"/>
+  <path d="M67,160 A22,22 0 0 0 64.1,149" class="arc"/>
+  <text x="80.1" y="156.9" class="ts" text-anchor="middle">30°</text>
+  <text x="120.3" y="145" class="tv tU" text-anchor="start">G = 1 cm</text>
+  <text x="73.6" y="129.6" class="tv" text-anchor="end">H = 2 cm</text>
+  <text x="89.6" y="184" class="ts" text-anchor="middle">G : H = 1 : 2 = 0,5</text>
+  <path d="M169.3,160 L307.8,160 L307.8,80 z" class="fillR"/>
+  <line x1="169.3" y1="160" x2="307.8" y2="160" class="ln"/>
+  <g class="ar gU"><line class="arl" x1="307.8" y1="160" x2="307.8" y2="80" stroke-width="4"/></g>
+  <line x1="169.3" y1="160" x2="307.8" y2="80" class="ln3"/>
+  <path d="M299.8,160 L299.8,152 L307.8,152" class="arc"/><circle cx="303.8" cy="156" r="1.6" class="dot"/>
+  <path d="M195.3,160 A26,26 0 0 0 191.8,147" class="arc"/>
+  <text x="212.2" y="155.1" class="ts" text-anchor="middle">30°</text>
+  <text x="313.8" y="125" class="tv tU" text-anchor="start">G = 2 cm</text>
+  <text x="232.6" y="109.6" class="tv" text-anchor="end">H = 4 cm</text>
+  <text x="248.6" y="184" class="ts" text-anchor="middle">G : H = 2 : 4 = 0,5</text>
+  <path d="M362.8,160 L570.7,160 L570.7,40 z" class="fillR"/>
+  <line x1="362.8" y1="160" x2="570.7" y2="160" class="ln"/>
+  <g class="ar gU"><line class="arl" x1="570.7" y1="160" x2="570.7" y2="40" stroke-width="4"/></g>
+  <line x1="362.8" y1="160" x2="570.7" y2="40" class="ln3"/>
+  <path d="M562.7,160 L562.7,152 L570.7,152" class="arc"/><circle cx="566.7" cy="156" r="1.6" class="dot"/>
+  <path d="M392.8,160 A30,30 0 0 0 388.8,145" class="arc"/>
+  <text x="413.5" y="153.3" class="ts" text-anchor="middle">30°</text>
+  <text x="576.7" y="105" class="tv tU" text-anchor="start">G = 3 cm</text>
+  <text x="460.8" y="89.6" class="tv" text-anchor="end">H = 6 cm</text>
+  <text x="476.8" y="184" class="ts" text-anchor="middle">G : H = 3 : 6 = 0,5</text>
+</svg>
+    <figcaption>Bild: Drei Dreiecke mit \(30^\circ\) — gleiche Form, andere Größe. Gegenkathete durch Hypotenuse ist jedes Mal \(0{,}5\).</figcaption></figure>
+  <p>Haben zwei Dreiecke dieselben Winkel, dann haben sie dieselbe <b>Form</b>. Das größere ist nur eine <b>Vergrößerung</b> des kleineren — wie ein
+    vergrößertes Foto. Man nennt solche Dreiecke <b>ähnlich</b>. Beim Vergrößern werden <b>alle</b> Seiten mit derselben Zahl malgenommen
+    (hier mal 2 und mal 3). Im Bruch steht diese Zahl dann oben und unten und kürzt sich weg:</p>
+  \[ \frac{G}{H} = \frac{1\,\text{cm}}{2\,\text{cm}} = \frac{2\cdot 1\,\text{cm}}{2\cdot 2\,\text{cm}} = \frac{3\cdot 1\,\text{cm}}{3\cdot 2\,\text{cm}} = 0{,}5 \]
+  <p>Das Verhältnis hängt also <b>nur vom Winkel</b> ab, nicht von der Größe des Dreiecks. Darum kann man es ein für alle Mal ausrechnen und im
+    Taschenrechner speichern: \(\sin 30^\circ = 0{,}5\) gilt für jedes rechtwinklige Dreieck mit \(30^\circ\).</p>
+
+  <h3 id="g-trig-tabelle">Wichtige Werte</h3>
+  <table>
+    <tr><th>Winkel</th><th>\(0^\circ\)</th><th>\(30^\circ\)</th><th>\(45^\circ\)</th><th>\(60^\circ\)</th><th>\(90^\circ\)</th></tr>
+    <tr><th>\(\sin\)</th><td>\(0\)</td><td>\(\frac12 = 0{,}5\)</td><td>\(\frac{\sqrt2}{2} \approx 0{,}7071\)</td><td>\(\frac{\sqrt3}{2} \approx 0{,}8660\)</td><td>\(1\)</td></tr>
+    <tr><th>\(\cos\)</th><td>\(1\)</td><td>\(\frac{\sqrt3}{2} \approx 0{,}8660\)</td><td>\(\frac{\sqrt2}{2} \approx 0{,}7071\)</td><td>\(\frac12 = 0{,}5\)</td><td>\(0\)</td></tr>
+    <tr><th>\(\tan\)</th><td>\(0\)</td><td>\(\frac{1}{\sqrt3} = \frac{\sqrt3}{3} \approx 0{,}5774\)</td><td>\(1\)</td><td>\(\sqrt3 \approx 1{,}7321\)</td><td>gibt es nicht</td></tr>
+  </table>
+  <div class="box merke"><div class="lbl">🧠 Merke — die Sinus-Reihe</div>
+    <p>Für \(0^\circ, 30^\circ, 45^\circ, 60^\circ, 90^\circ\) ist der Sinus \(\frac{\sqrt0}{2}, \frac{\sqrt1}{2}, \frac{\sqrt2}{2}, \frac{\sqrt3}{2}, \frac{\sqrt4}{2}\),
+      also \(0;\ 0{,}5;\ 0{,}7071;\ 0{,}8660;\ 1\). Der Kosinus ist dieselbe Reihe <b>rückwärts</b>.
+      \(\tan 90^\circ\) gibt es nicht, weil man dafür durch \(\cos 90^\circ = 0\) teilen müsste.</p></div>
+  <p>Ein besonders schönes Bild bekommt man, wenn die Hypotenuse genau <b>1</b> lang ist. Dann ist \(\sin\alpha = \frac{G}{1} = G\) einfach die <b>Höhe</b>
+    und \(\cos\alpha = \frac{A}{1} = A\) einfach die <b>Breite</b> des Dreiecks:</p>
+  <figure class="fig"><svg viewBox="0 0 400 285" width="400" role="img" aria-label="Viertelkreis mit Radius 1: Höhe ist sin alpha, Breite ist cos alpha">
+  <line x1="40" y1="250" x2="300" y2="250" class="axis"/>
+  <line x1="60" y1="270" x2="60" y2="32" class="axis"/>
+  <path d="M260,250 A200,200 0 0 0 60,50" class="help"/>
+  <path d="M60,250 L233.2,250 L233.2,150 z" class="fillR"/>
+  <g class="ar gR"><line class="arl" x1="60" y1="250" x2="233.2" y2="250" stroke-width="5"/></g>
+  <g class="ar gU"><line class="arl" x1="233.2" y1="250" x2="233.2" y2="150" stroke-width="5"/></g>
+  <line x1="60" y1="250" x2="233.2" y2="150" class="ln3"/>
+  <path d="M221.2,250 L221.2,238 L233.2,238" class="arc"/><circle cx="227.2" cy="244" r="1.6" class="dot"/>
+  <circle cx="233.2" cy="150" r="4" class="dot"/>
+  <path d="M106,250 A46,46 0 0 0 99.8,227" class="arc"/>
+  <text x="119.9" y="239" class="tv" text-anchor="middle">α = 30°</text>
+  <text x="140.6" y="189.6" class="tx" text-anchor="middle" transform="rotate(-30 140.6 189.6)">Hypotenuse = 1</text>
+  <text x="146.6" y="272" class="tx tR" text-anchor="middle">cos α ≈ 0,866</text>
+  <line x1="238.2" y1="205" x2="262" y2="205" class="thin"/>
+  <text x="268" y="202" class="tx tU" text-anchor="start">sin α = 0,5</text>
+  <text x="268" y="219" class="ts" text-anchor="start">(Höhe)</text>
+  <text x="66" y="44" class="ts" text-anchor="start">Radius 1</text>
+</svg>
+    <figcaption>Bild: Hypotenuse = 1 (Radius des Viertelkreises). Wird \(\alpha\) größer, wird die Höhe (\(\sin\)) größer und die Breite (\(\cos\)) kleiner.
+      Bei \(0^\circ\): Höhe 0, Breite 1. Bei \(90^\circ\): Höhe 1, Breite 0.</figcaption></figure>
+  <p>Aus Pythagoras folgt dabei noch: \(\sin^2\alpha + \cos^2\alpha = 1\). Beispiel \(30^\circ\): \(0{,}5^2 + 0{,}8660^2 = 0{,}25 + 0{,}75 = 1\) ✓.</p>
+
+  <h3 id="g-trig-beziehungen">Zwei nützliche Beziehungen</h3>
+  <p><b>1) \(\sin\alpha = \cos(90^\circ - \alpha)\).</b> Schau noch einmal auf die zwei Bilder in <a href="#/thema/grundlagen/g-ankathete">Abschnitt 3</a>:
+    Die Gegenkathete von \(\alpha\) ist die Ankathete von \(\beta\). Darum:</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \sin\alpha = \frac{\text{Gegenkathete von }\alpha}{H} = \frac{\text{Ankathete von }\beta}{H} = \cos\beta \]</div><div class="o">\(\beta = 90^\circ - \alpha\)</div>
+      <div class="w">Gleiche Seite, nur ein anderer Name. Und \(\beta = 90^\circ - \alpha\) wegen der Winkelsumme.</div></div>
+    <div class="r res"><div class="e">\[ \sin\alpha = \cos(90^\circ - \alpha) \qquad\text{z. B.}\qquad \sin 30^\circ = \cos 60^\circ = 0{,}5 \]</div><div class="o"></div></div>
+  </div>
+  <p>Genau deshalb <b>tauschen \(\sin\) und \(\cos\)</b>, wenn der Winkel zur <b>Senkrechten</b> statt zur Waagerechten gegeben ist (Beispiel 18).</p>
+  <p><b>2) \(\tan\alpha = \dfrac{\sin\alpha}{\cos\alpha}\).</b> Herleitung:</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \frac{\sin\alpha}{\cos\alpha} = \frac{\;\frac{G}{H}\;}{\;\frac{A}{H}\;} \]</div><div class="o">mal Kehrwert</div>
+      <div class="w">Definitionen eingesetzt. Ein Bruch durch einen Bruch: Durch einen Bruch teilt man, indem man mit dem Kehrwert malnimmt (wie in Beispiel 3).</div></div>
+    <div class="r"><div class="e">\[ = \frac{G}{H}\cdot\frac{H}{A} = \frac{G\cdot\cancel{H}}{\cancel{H}\cdot A} \]</div><div class="o">kürzen</div>
+      <div class="w">\(H\) steht oben und unten und kürzt sich weg.</div></div>
+    <div class="r res"><div class="e">\[ = \frac{G}{A} = \tan\alpha \qquad\text{z. B.}\qquad \frac{\sin 30^\circ}{\cos 30^\circ} = \frac{0{,}5}{0{,}8660} \approx 0{,}5774 = \tan 30^\circ \]</div><div class="o"></div></div>
+  </div>
+
+  <h3 id="g-trig-welche">Welche Funktion nehme ich?</h3>
+  <p>Die Frage ist immer: <b>Welche zwei Seiten spielen mit?</b> Die eine kennst du, die andere suchst du. Die dritte Seite ist egal.</p>
+  <table>
+    <tr><th>Winkel \(\alpha\) bekannt und …</th><th>gesucht</th><th>Seiten im Spiel</th><th>Funktion</th><th>umgestellt</th></tr>
+    <tr><td>Hypotenuse \(H\)</td><td>Gegenkathete \(G\)</td><td>\(G\), \(H\)</td><td>\(\sin\alpha = \frac{G}{H}\)</td><td>\(G = H\cdot\sin\alpha\)</td></tr>
+    <tr><td>Hypotenuse \(H\)</td><td>Ankathete \(A\)</td><td>\(A\), \(H\)</td><td>\(\cos\alpha = \frac{A}{H}\)</td><td>\(A = H\cdot\cos\alpha\)</td></tr>
+    <tr><td>Ankathete \(A\)</td><td>Gegenkathete \(G\)</td><td>\(G\), \(A\)</td><td>\(\tan\alpha = \frac{G}{A}\)</td><td>\(G = A\cdot\tan\alpha\)</td></tr>
+    <tr><td>Gegenkathete \(G\)</td><td>Hypotenuse \(H\)</td><td>\(G\), \(H\)</td><td>\(\sin\alpha = \frac{G}{H}\)</td><td>\(H = \frac{G}{\sin\alpha}\)</td></tr>
+    <tr><td>Ankathete \(A\)</td><td>Hypotenuse \(H\)</td><td>\(A\), \(H\)</td><td>\(\cos\alpha = \frac{A}{H}\)</td><td>\(H = \frac{A}{\cos\alpha}\)</td></tr>
+    <tr><td>Gegenkathete \(G\)</td><td>Ankathete \(A\)</td><td>\(G\), \(A\)</td><td>\(\tan\alpha = \frac{G}{A}\)</td><td>\(A = \frac{G}{\tan\alpha}\)</td></tr>
+    <tr><td colspan="2">zwei Seiten bekannt, <b>Winkel</b> gesucht</td><td>je nachdem</td><td>\(\sin^{-1}\), \(\cos^{-1}\), \(\tan^{-1}\)</td><td><a href="#/thema/grundlagen/g-umkehr">Abschnitt 6</a></td></tr>
+  </table>
+  <figure class="fig"><svg viewBox="0 0 600 463" width="600" role="img" aria-label="Ablaufschema: welche Winkelfunktion nehme ich">
+  <rect x="20" y="14" width="560" height="54" class="body"/>
+  <rect x="32" y="29" width="24" height="24" class="pin"/>
+  <text x="44" y="46" class="tv" text-anchor="middle">1</text>
+  <text x="70" y="38" class="tv" text-anchor="start">Rechtwinkliges Dreieck suchen (oder einzeichnen)</text>
+  <text x="70" y="57" class="ts" text-anchor="start">Wo ist der 90°-Winkel? Kraftpfeil + Anteile bilden oft das Dreieck.</text>
+  <line x1="300" y1="70" x2="300" y2="90" class="aK"/>
+  <rect x="20" y="94" width="560" height="54" class="body"/>
+  <rect x="32" y="109" width="24" height="24" class="pin"/>
+  <text x="44" y="126" class="tv" text-anchor="middle">2</text>
+  <text x="70" y="118" class="tv" text-anchor="start">Den Winkel markieren, mit dem du rechnest</text>
+  <text x="70" y="137" class="ts" text-anchor="start">Nie den rechten Winkel! Immer einen der beiden spitzen Winkel.</text>
+  <line x1="300" y1="150" x2="300" y2="170" class="aK"/>
+  <rect x="20" y="174" width="560" height="54" class="body"/>
+  <rect x="32" y="189" width="24" height="24" class="pin"/>
+  <text x="44" y="206" class="tv" text-anchor="middle">3</text>
+  <text x="70" y="198" class="tv" text-anchor="start">Seiten benennen (vom markierten Winkel aus):</text>
+  <text x="70" y="217" class="tv" text-anchor="start">H gegenüber vom 90°-Winkel · A liegt am Winkel an · G liegt gegenüber</text>
+  <line x1="300" y1="230" x2="300" y2="250" class="aK"/>
+  <rect x="20" y="254" width="560" height="54" class="body"/>
+  <rect x="32" y="269" width="24" height="24" class="pin"/>
+  <text x="44" y="286" class="tv" text-anchor="middle">4</text>
+  <text x="70" y="278" class="tv" text-anchor="start">Welche zwei Seiten spielen mit?</text>
+  <text x="70" y="297" class="ts" text-anchor="start">Eine ist gegeben (oder ihr Verhältnis), eine ist gesucht. Die dritte ist egal.</text>
+  <line x1="300" y1="310" x2="300" y2="330" class="aK"/>
+  <rect x="20" y="334" width="560" height="35" class="body"/>
+  <rect x="32" y="339.5" width="24" height="24" class="pin"/>
+  <text x="44" y="356.5" class="tv" text-anchor="middle">5</text>
+  <text x="70" y="358" class="tv" text-anchor="start">Funktion wählen:   G und H → sin    ·    A und H → cos    ·    G und A → tan</text>
+  <line x1="300" y1="371" x2="300" y2="391" class="aK"/>
+  <rect x="20" y="395" width="560" height="54" class="body"/>
+  <rect x="32" y="410" width="24" height="24" class="pin"/>
+  <text x="44" y="427" class="tv" text-anchor="middle">6</text>
+  <text x="70" y="419" class="tv" text-anchor="start">Gleichung aufschreiben, nach der gesuchten Größe umstellen, ausrechnen</text>
+  <text x="70" y="438" class="ts" text-anchor="start">Danach: Ergebnis grob prüfen (Katheten kürzer als die Hypotenuse?)</text>
+</svg>
+    <figcaption>Bild: Ablaufschema für jede Trigonometrie-Aufgabe. So steht es auch in jeder Lösung auf dieser Seite.</figcaption></figure>
+
+  <div class="bsp" id="g-bsp-zerlegen">
+    <div class="bsp-h">Beispiel 15 · Kraft zerlegen: 20 kN unter 30° zur Waagerechten</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cF{F} = 20\,\text{kN}\), \(\alpha = 30^\circ\) zur Waagerechten, Kraft zeigt nach rechts oben</div>
+        <div><b>Gesucht:</b> waagerechter Anteil \(\cH{F_H}\), senkrechter Anteil \(\cV{F_V}\)</div></div>
+      <figure class="fig"><svg viewBox="0 0 430 245" width="430" role="img" aria-label="Rechtwinkliges Kraftdreieck: F ist Hypotenuse, F_H Ankathete, F_V Gegenkathete von alpha">
+  <path d="M50,205 L266.5,205 L266.5,80 z" class="fillF"/>
+  <path d="M253.5,205 L253.5,192 L266.5,192" class="arc"/><circle cx="260" cy="198.5" r="1.6" class="dot"/>
+  <line x1="50" y1="205" x2="266.5" y2="205" class="aH dash"/>
+  <line x1="266.5" y1="205" x2="266.5" y2="80" class="aV dash"/>
+  <line x1="50" y1="205" x2="266.5" y2="80" class="aF"/>
+  <path d="M105,205 A55,55 0 0 0 97.6,177.5" class="arc"/>
+  <text x="117.6" y="191.9" class="tx" text-anchor="middle">α</text>
+  <text x="150.3" y="128.6" class="tx tF" text-anchor="end">F  (Hypotenuse)</text>
+  <text x="158.3" y="229" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4">  (Ankathete von α)</tspan></text>
+  <text x="278.5" y="140.5" class="tx tV" text-anchor="start">F<tspan dy="4" font-size="74%">V</tspan></text>
+  <text x="278.5" y="159.5" class="ts" text-anchor="start">(Gegenkathete von α)</text>
+</svg>
+        <figcaption>Bild: \(F\) mit seinen Anteilen. Das rot getönte Dreieck ist rechtwinklig (rechter Winkel unten rechts).</figcaption></figure>
+      <p><b>Schritt 1–3 (Ablaufschema):</b> Dreieck = \(\cF{F}\), \(\cH{F_H}\), \(\cV{F_V}\). Winkel = \(\alpha\) unten links.
+        \(\cF{F}\) liegt dem rechten Winkel gegenüber → <b>Hypotenuse</b>. \(\cH{F_H}\) berührt \(\alpha\) → <b>Ankathete</b>. \(\cV{F_V}\) liegt \(\alpha\) gegenüber → <b>Gegenkathete</b>.</p>
+      <p><b>Für \(\cH{F_H}\):</b> Es spielen Ankathete (\(\cH{F_H}\), gesucht) und Hypotenuse (\(\cF{F}\), bekannt) mit → A und H → <b>cos</b>.</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cos\alpha = \frac{\text{Ankathete}}{\text{Hypotenuse}} = \frac{\cH{F_H}}{\cF{F}} \]</div><div class="o">\(\cdot\,\cF{F}\)</div>
+          <div class="w">Definition des Kosinus mit unseren Seiten. \(\cH{F_H}\) steht im Zähler, geteilt durch \(\cF{F}\) → mal \(\cF{F}\) (wie in Beispiel 4).</div></div>
+        <div class="r"><div class="e">\[ \cH{F_H} = \cF{F}\cdot\cos\alpha = 20\,\text{kN}\cdot\cos 30^\circ \]</div><div class="o">einsetzen</div>
+          <div class="w">Taschenrechner auf DEG: \(\cos 30^\circ \approx 0{,}8660\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cH{F_H} \approx 20\,\text{kN}\cdot 0{,}8660 \approx 17{,}32\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+      <p><b>Für \(\cV{F_V}\):</b> Es spielen Gegenkathete (\(\cV{F_V}\)) und Hypotenuse (\(\cF{F}\)) mit → G und H → <b>sin</b>.</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sin\alpha = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} = \frac{\cV{F_V}}{\cF{F}} \]</div><div class="o">\(\cdot\,\cF{F}\)</div>
+          <div class="w">Definition des Sinus. Wieder mal \(\cF{F}\), damit \(\cV{F_V}\) allein steht.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cV{F_V} = \cF{F}\cdot\sin\alpha = 20\,\text{kN}\cdot\sin 30^\circ = 20\,\text{kN}\cdot 0{,}5 = 10\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+      <p><b>Probe mit Pythagoras:</b> \(\sqrt{17{,}32^2 + 10^2} \approx \sqrt{300 + 100} = 20\) ✓. Beide Anteile sind positiv, weil die Kraft nach rechts und nach oben zeigt.
+        Im <a href="#/tool/zerlegung/std">Werkzeug „Kraft zerlegen“</a> kannst du an der Pfeilspitze ziehen und zusehen, wie sich die Rechnung ändert.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="g-bsp-tan">
+    <div class="bsp-h">Beispiel 16 · Höhe einer Rampe mit tan</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Rampe, waagerecht gemessen \(5\,\text{m}\) lang, Neigungswinkel \(\alpha = 12^\circ\)</div>
+        <div><b>Gesucht:</b> Höhe \(h\) der Rampe</div></div>
+      <p><b>Dreieck:</b> Boden (waagerecht, 5 m), Höhe \(h\) (senkrecht) und die schräge Rampenfläche. Der rechte Winkel liegt dort, wo die Höhe auf den Boden trifft.
+        Der Winkel \(\alpha\) liegt unten am Rampenanfang. Von \(\alpha\) aus: Der Boden berührt \(\alpha\) → <b>Ankathete</b> (bekannt). Die Höhe liegt gegenüber →
+        <b>Gegenkathete</b> (gesucht). G und A → <b>tan</b>. (Die schräge Rampenlänge — die Hypotenuse — brauchen wir gar nicht.)</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \tan\alpha = \frac{\text{Gegenkathete}}{\text{Ankathete}} = \frac{\cU{h}}{\cR{5\,\text{m}}} \]</div><div class="o">\(\cdot\, 5\,\text{m}\)</div>
+          <div class="w">\(h\) steht im Zähler, geteilt durch 5 m → beide Seiten mal 5 m.</div></div>
+        <div class="r"><div class="e">\[ \cU{h} = 5\,\text{m}\cdot\tan 12^\circ \approx 5\,\text{m}\cdot 0{,}2126 \]</div><div class="o">ausrechnen</div>
+          <div class="w">\(\tan 12^\circ \approx 0{,}21256\) (Taschenrechner, DEG).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{h} \approx 1{,}06\,\text{m}}} \]</div><div class="o"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bsp" id="g-bsp-hyp">
+    <div class="bsp-h">Beispiel 17 · Die Hypotenuse ist gesucht</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> senkrechter Anteil \(\cV{F_V} = 10\,\text{kN}\), Winkel \(\alpha = 30^\circ\) zur Waagerechten</div>
+        <div><b>Gesucht:</b> die schräge Kraft \(\cU{F}\)</div></div>
+      <p><b>Dreieck</b> wie in Beispiel 15. Von \(\alpha\) aus ist \(\cV{F_V}\) die <b>Gegenkathete</b> (bekannt), \(\cU{F}\) die <b>Hypotenuse</b> (gesucht). G und H → <b>sin</b>.</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sin\alpha = \frac{\cV{F_V}}{\cU{F}} \]</div><div class="o">\(\cdot\,\cU{F}\)</div>
+          <div class="w">Die Gesuchte steht im <b>Nenner</b>. Erst mit ihr malnehmen (Merke aus Beispiel 4).</div></div>
+        <div class="r"><div class="e">\[ \cU{F}\cdot\sin\alpha = \cV{F_V} \]</div><div class="o">\(:\sin\alpha\)</div>
+          <div class="w">Jetzt durch \(\sin\alpha\) teilen, damit \(\cU{F}\) allein steht.</div></div>
+        <div class="r"><div class="e">\[ \cU{F} = \frac{\cV{F_V}}{\sin\alpha} = \frac{10\,\text{kN}}{\sin 30^\circ} = \frac{10\,\text{kN}}{0{,}5} \]</div><div class="o">ausrechnen</div>
+          <div class="w">Durch \(0{,}5\) teilen ist dasselbe wie mal 2.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F} = 20\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Kontrolle: Die Hypotenuse (20 kN) ist größer als die Kathete (10 kN) ✓.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="g-bsp-senk">
+    <div class="bsp-h">Beispiel 18 · Winkel zur Senkrechten — hier tauschen sin und cos!</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cF{F} = 12\,\text{kN}\), Winkel \(\gamma = 60^\circ\) zwischen \(\cF{F}\) und der <b>Senkrechten</b></div>
+        <div><b>Gesucht:</b> \(\cH{F_H}\) und \(\cV{F_V}\)</div></div>
+      <p><b>Dreieck:</b> wieder \(\cF{F}\), \(\cH{F_H}\), \(\cV{F_V}\) mit \(\cF{F}\) als Hypotenuse. Aber jetzt sitzt der Winkel \(\gamma\) an der <b>Senkrechten</b>.
+        Von \(\gamma\) aus berührt der <b>senkrechte</b> Anteil \(\cV{F_V}\) den Winkel → \(\cV{F_V}\) ist jetzt die <b>Ankathete</b>; \(\cH{F_H}\) liegt gegenüber → Gegenkathete.</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cos\gamma = \frac{\cV{F_V}}{\cF{F}} \;\Rightarrow\; \cV{F_V} = \cF{F}\cdot\cos\gamma = 12\,\text{kN}\cdot\cos 60^\circ = 12\,\text{kN}\cdot 0{,}5 \]</div><div class="o">\(\cdot\,\cF{F}\)</div>
+          <div class="w">A und H → cos. Achtung: der cos gehört diesmal zum <b>senkrechten</b> Anteil.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cV{F_V} = 6\,\text{kN}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \sin\gamma = \frac{\cH{F_H}}{\cF{F}} \;\Rightarrow\; \cH{F_H} = \cF{F}\cdot\sin\gamma = 12\,\text{kN}\cdot\sin 60^\circ \approx 12\,\text{kN}\cdot 0{,}8660 \]</div><div class="o">\(\cdot\,\cF{F}\)</div>
+          <div class="w">G und H → sin, diesmal für den <b>waagerechten</b> Anteil.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cH{F_H} \approx 10{,}39\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+      <p><b>Kontrolle über den anderen Winkel:</b> Zur Waagerechten ist der Winkel \(\alpha = 90^\circ - 60^\circ = 30^\circ\). Dann
+        \(\cH{F_H} = 12\,\text{kN}\cdot\cos 30^\circ \approx 10{,}39\,\text{kN}\) ✓ — dasselbe. Probier es im <a href="#/tool/zerlegung/senkrecht">Werkzeug</a> mit dem Schalter „Senkrechte“.</p>
+      <div class="box falle"><div class="lbl">⚠️ Typische Falle</div>
+        <p>„Waagerecht immer cos“ stimmt <b>nur</b>, wenn der Winkel zur Waagerechten gemessen ist. Lerne deshalb nicht „H = cos“, sondern das Ablaufschema:
+          <b>Welche Seite liegt am Winkel an?</b></p></div>
+    </div>
+  </div>
+
+  <details class="probe"><summary>Probier selbst: drei Trigonometrie-Aufgaben</summary>
+    <div class="pb">
+      <p>a) \(F = 50\,\text{kN}\) unter \(40^\circ\) zur Waagerechten: \(F_H\) und \(F_V\)? &nbsp; b) Ankathete 3 m, \(\alpha = 50^\circ\): Gegenkathete? &nbsp;
+        c) \(F_H = 8\,\text{kN}\), \(\alpha = 40^\circ\) zur Waagerechten: \(F\)?</p>
+      <p><b>a)</b> \(F_H = 50\cdot\cos 40^\circ \approx 38{,}30\,\text{kN}\), \(F_V = 50\cdot\sin 40^\circ \approx 32{,}14\,\text{kN}\).
+        &nbsp; <b>b)</b> G und A → tan: \(G = 3\,\text{m}\cdot\tan 50^\circ \approx 3{,}58\,\text{m}\).
+        &nbsp; <b>c)</b> A und H → cos, Hypotenuse gesucht: \(F = \frac{8\,\text{kN}}{\cos 40^\circ} \approx 10{,}44\,\text{kN}\).</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 6 -->
+<section class="sec">
+  <h2 id="g-umkehr">6 · Winkel aus Seiten: \(\sin^{-1}\), \(\cos^{-1}\), \(\tan^{-1}\)</h2>
+  <p>Bisher war der Winkel bekannt und eine Seite gesucht. Oft ist es <b>umgekehrt</b>: In der Zeichnung stehen nur <b>Maße</b> (B 55, B 57), und den
+    <b>Winkel</b> müssen wir selbst ausrechnen. Dann rechnet man die Winkelfunktion <b>rückwärts</b>. Das machen die <b>Umkehrfunktionen</b>:</p>
+  <figure class="fig"><svg viewBox="0 0 520 155" width="520" role="img" aria-label="sin macht aus dem Winkel ein Seitenverhältnis, sin hoch minus 1 macht aus dem Verhältnis den Winkel">
+  <rect x="30" y="50" width="170" height="64" class="body"/>
+  <rect x="320" y="50" width="170" height="64" class="body"/>
+  <text x="115" y="78" class="ts" text-anchor="middle">Winkel</text>
+  <text x="115" y="100" class="tx" text-anchor="middle">α = 30°</text>
+  <text x="405" y="78" class="ts" text-anchor="middle">Seitenverhältnis G : H</text>
+  <text x="405" y="100" class="tx" text-anchor="middle">0,5</text>
+  <line x1="206" y1="66" x2="312" y2="66" class="aK"/>
+  <text x="259" y="56" class="tx" text-anchor="middle">sin</text>
+  <line x1="314" y1="100" x2="208" y2="100" class="aK"/>
+  <text x="259" y="124" class="tv" text-anchor="middle">sin⁻¹  (SHIFT  sin)</text>
+  <text x="115" y="140" class="ts" text-anchor="middle">das kennst du schon</text>
+  <text x="405" y="140" class="ts" text-anchor="middle">das ist neu: rückwärts</text>
+  <text x="260" y="28" class="ts" text-anchor="middle">sin: Winkel → Verhältnis   ·   sin⁻¹: Verhältnis → Winkel</text>
+</svg>
+    <figcaption>Bild: \(\sin\) macht aus einem Winkel ein Seitenverhältnis. \(\sin^{-1}\) geht den Weg zurück: aus dem Verhältnis wird wieder der Winkel.</figcaption></figure>
+  <div class="formel"><div class="lbl">Umkehrfunktionen</div>
+    \[ \sin\alpha = x \;\Longrightarrow\; \alpha = \sin^{-1}(x) \qquad \cos\alpha = x \;\Longrightarrow\; \alpha = \cos^{-1}(x) \qquad \tan\alpha = x \;\Longrightarrow\; \alpha = \tan^{-1}(x) \]
+    <p>Andere Namen: \(\sin^{-1} = \arcsin\) (Arkussinus), \(\cos^{-1} = \arccos\), \(\tan^{-1} = \arctan\). Das ist jeweils dasselbe.</p>
+  </div>
+  <p>Als Umformungsschritt schreibt man „\(\big|\;\tan^{-1}\)“: Auf beiden Seiten wird \(\tan^{-1}\) angewendet. Links hebt sich \(\tan^{-1}(\tan\alpha)\) zu \(\alpha\) auf —
+    so wie sich \(+5\) und \(-5\) aufheben.</p>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle: Das „hoch minus 1“ ist kein Kehrwert</div>
+    <p>\(\sin^{-1}(0{,}5)\) heißt „<b>der Winkel</b>, dessen Sinus \(0{,}5\) ist“ \(= 30^\circ\). Es heißt <b>nicht</b> \(\frac{1}{\sin(0{,}5)}\).
+      Das „\(-1\)“ ist hier nur ein Zeichen für „rückwärts“.</p></div>
+  <div class="box tr"><div class="lbl">🧮 Taschenrechner</div>
+    <p>\(\sin^{-1}\) steht meistens als Zweitbelegung <b>über</b> der sin-Taste: <b>SHIFT</b> (oder 2nd) drücken, dann <b>sin</b>. Genauso für \(\cos^{-1}\) und \(\tan^{-1}\).
+      Das Ergebnis ist in Grad, wenn der Rechner auf <b>DEG</b> steht (<a href="#/thema/grundlagen/g-taschenrechner">Abschnitt 7</a>).</p></div>
+
+  <div class="bsp" id="g-bsp-b57w">
+    <div class="bsp-h">Beispiel 19 · Seilwinkel in B 57 mit tan⁻¹</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> waagerecht \(1{,}2\,\text{m}\), senkrecht \(0{,}95\,\text{m}\) (Maße aus B 57)</div>
+        <div><b>Gesucht:</b> Winkel \(\alpha\) zwischen linkem Seil und Waagerechten</div></div>
+      <figure class="fig"><svg viewBox="0 0 350 270" width="350" role="img" aria-label="Teildreieck aus B 57: Ankathete 1,2 m, Gegenkathete 0,95 m, Seil als Hypotenuse">
+  <path d="M60,230 L300,230 L300,40 z" class="fillR"/>
+  <g class="ar gR"><line class="arl" x1="60" y1="230" x2="300" y2="230" stroke-width="5"/></g>
+  <g class="ar gU"><line class="arl" x1="300" y1="230" x2="300" y2="40" stroke-width="5"/></g>
+  <line x1="60" y1="230" x2="300" y2="40" class="ln3"/>
+  <path d="M287,230 L287,217 L300,217" class="arc"/><circle cx="293.5" cy="223.5" r="1.6" class="dot"/>
+  <path d="M110,230 A50,50 0 0 0 99.2,199" class="arc"/>
+  <text x="122.3" y="213.3" class="tx" text-anchor="middle">α</text>
+  <text x="180" y="254" class="tx tR" text-anchor="middle">Ankathete = 1,2 m</text>
+  <text x="312" y="135" class="tx tU" text-anchor="middle" transform="rotate(90 312 135)">Gegenkathete = 0,95 m</text>
+  <text x="171.3" y="124" class="tx" text-anchor="end">Seil = Hypotenuse</text>
+  <text x="62" y="22" class="ts" text-anchor="start">Kranhaken oben rechts, Seilöse unten links</text>
+</svg>
+        <figcaption>Bild: Das Teildreieck aus B 57, vergrößert. Der Winkel \(\alpha\) sitzt an der Öse.</figcaption></figure>
+      <p><b>Dreieck und Seiten:</b> Der Winkel \(\alpha\) sitzt unten links an der Öse. Die waagerechte Strecke (1,2 m) berührt \(\alpha\) → <b>Ankathete</b>.
+        Die senkrechte Strecke (0,95 m) liegt \(\alpha\) gegenüber → <b>Gegenkathete</b>. Bekannt sind <b>beide Katheten</b> → G und A → <b>tan</b>.
+        (Mit sin oder cos bräuchte man die Seillänge, die müsste man erst mit Pythagoras ausrechnen.)</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \tan\alpha = \frac{\cU{G}}{\cR{A}} = \frac{0{,}95\,\text{m}}{1{,}2\,\text{m}} \]</div><div class="o">ausrechnen</div>
+          <div class="w">Definition des Tangens. Meter durch Meter kürzt sich, es bleibt eine reine Zahl: \(0{,}95 : 1{,}2 \approx 0{,}7917\).</div></div>
+        <div class="r"><div class="e">\[ \tan\alpha \approx 0{,}7917 \]</div><div class="o">\(\tan^{-1}\)</div>
+          <div class="w">Wir kennen den Tangens und wollen den Winkel → rückwärts mit \(\tan^{-1}\). Links bleibt \(\alpha\) übrig.</div></div>
+        <div class="r"><div class="e">\[ \alpha = \tan^{-1}\!\left(\frac{0{,}95}{1{,}2}\right) \]</div><div class="o">Taschenrechner</div>
+          <div class="w">Tippen: <b>SHIFT tan ( 0,95 ÷ 1,2 )</b> — mit Klammer, sonst rechnet er \(\tan^{-1}(0{,}95)\) und teilt danach durch 1,2.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\alpha \approx 38{,}37^\circ}} \]</div><div class="o"></div></div>
+      </div>
+      <p><b>Zweiter Weg (zur Kontrolle) mit cos⁻¹:</b> Die Seillänge kennen wir aus <a href="#/thema/grundlagen/g-bsp-seil">Beispiel 13</a> (\(\approx 1{,}5305\,\text{m}\)).
+        A und H → cos:</p>
+      \[ \begin{aligned} \cos\alpha &= \frac{1{,}2\,\text{m}}{1{,}5305\,\text{m}} \approx 0{,}7840 &&\big|\; \cos^{-1} \\ \alpha &\approx 38{,}37^\circ \;\checkmark \end{aligned} \]
+      <p>Beide Wege liefern denselben Winkel. So kannst du dich selbst kontrollieren. Weiter geht es mit dem Winkel in der Aufgabe <a href="#/aufgaben/a-57">B 57</a>;
+        im <a href="#/tool/dreieck/a57">Dreieck-Werkzeug</a> ist dieses Dreieck als Beispiel gespeichert.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="g-bsp-b55w">
+    <div class="bsp-h">Beispiel 20 · Winkel des Zugstabs in B 55</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Drehkran mit \(l_1 = 3\,\text{m}\), \(l_2 = 1{,}5\,\text{m}\), \(l_3 = 4\,\text{m}\)</div>
+        <div><b>Gesucht:</b> Winkel \(\alpha\) des Zugstabs \(Z\) zur Waagerechten</div></div>
+      <figure class="fig"><svg viewBox="0 0 400 320" width="400" role="img" aria-label="Drehkran B 55: Zugstab steigt auf 4 m Länge um 1,5 m an">
+  <rect x="70" y="300" width="60" height="10" class="gnd"/>
+  <line x1="70" y1="300" x2="130" y2="300" class="ln"/>
+  <rect x="80" y="123" width="10" height="24" class="gnd"/>
+  <line x1="90" y1="123" x2="90" y2="147" class="ln"/>
+  <path d="M100,135 L320,135 L320,52.5 z" class="fillR"/>
+  <g class="ar gR dash"><line class="arl" x1="100" y1="135" x2="320" y2="135" stroke-width="3.5"/></g>
+  <g class="ar gU dash"><line class="arl" x1="320" y1="135" x2="320" y2="52.5" stroke-width="3.5"/></g>
+  <path d="M309,135 L309,124 L320,124" class="arc"/><circle cx="314.5" cy="129.5" r="1.6" class="dot"/>
+  <line x1="100" y1="300" x2="100" y2="119" class="ln3"/>
+  <line x1="100" y1="135" x2="320" y2="52.5" class="ln3"/>
+  <line x1="100" y1="300" x2="320" y2="52.5" class="ln3"/>
+  <circle cx="100" cy="300" r="5" class="pin"/>
+  <circle cx="100" cy="135" r="4" class="pin"/>
+  <circle cx="320" cy="52.5" r="5" class="pin"/>
+  <path d="M152,135 A52,52 0 0 0 148.7,116.7" class="arc"/>
+  <text x="168.9" y="128.5" class="tx" text-anchor="middle">α</text>
+  <text x="204.4" y="78.8" class="tx" text-anchor="middle">Zugstab Z</text>
+  <text x="223.4" y="194.2" class="tx" text-anchor="start">Druckstab D</text>
+  <text x="272" y="153" class="tv tR" text-anchor="middle">4 m</text>
+  <text x="330" y="98.8" class="tv tU" text-anchor="start">1,5 m</text>
+  <text x="330" y="44.5" class="tx" text-anchor="start">A</text>
+  <line x1="60" y1="300" x2="42" y2="300" class="thin"/>
+  <line x1="60" y1="135" x2="42" y2="135" class="thin"/>
+  <line x1="312" y1="52.5" x2="42" y2="52.5" class="thin"/>
+  <line x1="50" y1="300" x2="50" y2="135" class="dim"/>
+  <line x1="50" y1="135" x2="50" y2="52.5" class="dim"/>
+  <text x="56" y="222.5" class="tv" text-anchor="start">3 m</text>
+  <text x="56" y="98.8" class="tv" text-anchor="start">1,5 m</text>
+</svg>
+        <figcaption>Bild: Drehkran aus <a href="#/aufgaben/a-55">B 55</a> (Last \(F\) an der Stelle \(A\) hier weggelassen). Der Zugstab geht vom oberen Lager in 3 m Höhe zur Stelle \(A\) in 4,5 m Höhe.</figcaption></figure>
+      <p><b>Dreieck:</b> Vom oberen Lager geht man 4 m waagerecht nach rechts (bis unter \(A\)) und dann 1,5 m senkrecht nach oben bis \(A\) (denn \(4{,}5\,\text{m} - 3\,\text{m} = 1{,}5\,\text{m}\)).
+        Waagerecht und senkrecht → rechter Winkel. Vom Winkel \(\alpha\) am Lager aus: 4 m = <b>Ankathete</b>, 1,5 m = <b>Gegenkathete</b>, der Zugstab = Hypotenuse.
+        Beide Katheten bekannt → <b>tan</b>.</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \tan\alpha = \frac{\cU{G}}{\cR{A}} = \frac{1{,}5\,\text{m}}{4\,\text{m}} = 0{,}375 \]</div><div class="o">\(\tan^{-1}\)</div>
+          <div class="w">Seitenverhältnis ausrechnen, dann rückwärts zum Winkel.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\alpha = \tan^{-1}(0{,}375) \approx 20{,}56^\circ}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Mit diesem Winkel geht die Aufgabe in <a href="#/thema/seilkraefte">Thema 3</a> weiter. Im <a href="#/tool/dreieck/a55">Dreieck-Werkzeug</a> ist das Dreieck gespeichert.</p>
+      <details class="probe"><summary>Probier selbst: Winkel des Druckstabs D</summary>
+        <div class="pb"><p>Der Druckstab geht vom Fußpunkt (Höhe 0) zu \(A\): 4 m waagerecht, 4,5 m senkrecht. Vom Winkel \(\beta\) am Fußpunkt aus: Ankathete 4 m, Gegenkathete 4,5 m →
+          \(\tan\beta = \frac{4{,}5}{4} = 1{,}125\), also \(\beta = \tan^{-1}(1{,}125) \approx 48{,}37^\circ\).</p></div>
+      </details>
+    </div>
+  </div>
+
+  <div class="bsp" id="g-bsp-asin">
+    <div class="bsp-h">Beispiel 21 · Winkel aus Kraft und Anteil mit sin⁻¹</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> schräge Kraft \(\cF{F} = 12\,\text{kN}\), senkrechter Anteil \(\cV{F_V} = 6\,\text{kN}\)</div>
+        <div><b>Gesucht:</b> Winkel \(\alpha\) der Kraft zur Waagerechten</div></div>
+      <p><b>Dreieck:</b> \(\cF{F}\) = Hypotenuse. Von \(\alpha\) (an der Waagerechten) aus liegt \(\cV{F_V}\) gegenüber → Gegenkathete. G und H → <b>sin</b>.</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sin\alpha = \frac{\cV{F_V}}{\cF{F}} = \frac{6\,\text{kN}}{12\,\text{kN}} = 0{,}5 \]</div><div class="o">\(\sin^{-1}\)</div>
+          <div class="w">kN durch kN kürzt sich. Jetzt rückwärts: Welcher Winkel hat den Sinus 0,5?</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\alpha = \sin^{-1}(0{,}5) = 30^\circ}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Das passt zur Tabelle in Abschnitt 5: \(\sin 30^\circ = 0{,}5\).</p>
+      <div class="box falle"><div class="lbl">⚠️ „Math ERROR“ bei sin⁻¹ oder cos⁻¹</div>
+        <p>Tippst du z. B. \(\sin^{-1}(1{,}2)\), meldet der Rechner einen Fehler. Grund: Eine Kathete kann nie länger als die Hypotenuse sein, also ist
+          \(\frac{G}{H}\) und \(\frac{A}{H}\) immer höchstens 1. Kommt etwas über 1 heraus, hast du die Seiten vertauscht (Hypotenuse muss in den Nenner!).
+          Bei \(\tan^{-1}\) gibt es diese Grenze nicht.</p></div>
+    </div>
+  </div>
+  <details class="probe"><summary>Probier selbst: Leiter an der Wand</summary>
+    <div class="pb">
+      <p>Eine 5 m lange Leiter steht unten 3 m von der Wand entfernt. Unter welchem Winkel \(\alpha\) zum Boden steht sie?</p>
+      <p>Leiter = Hypotenuse (5 m). Vom Winkel am Boden aus ist der Abstand zur Wand die Ankathete (3 m). A und H → cos:
+        \(\cos\alpha = \frac{3}{5} = 0{,}6\), also \(\alpha = \cos^{-1}(0{,}6) \approx 53{,}13^\circ\).</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 7 -->
+<section class="sec">
+  <h2 id="g-taschenrechner">7 · Der Taschenrechner</h2>
+  <p>Die meisten Fehler in Mechanik-Arbeiten sind keine Denkfehler, sondern <b>Tippfehler</b>. Mit diesen Regeln vermeidest du sie.</p>
+
+  <h3 id="g-tr-deg">DEG statt RAD</h3>
+  <p>Winkel kann man in verschiedenen Einheiten messen. Wir messen immer in <b>Grad</b> (\(^\circ\), ein voller Kreis hat \(360^\circ\)). Der Taschenrechner kennt
+    aber auch das <b>Bogenmaß</b> (RAD, ein voller Kreis hat \(2\pi \approx 6{,}28\)) und <b>Neugrad</b> (GRAD oder gon, ein voller Kreis hat 400).
+    Steht er auf dem falschen Modus, rechnet er mit derselben Zahl einen ganz anderen Winkel aus:</p>
+  <figure class="fig"><svg viewBox="0 0 600 130" width="600" role="img" aria-label="Taschenrechner-Anzeige: cos 30 im Gradmodus 0,866, im Bogenmaß-Modus 0,154">
+  <text x="155" y="20" class="ts" text-anchor="middle">Modus DEG (Grad) — richtig</text>
+  <rect x="20" y="30" width="270" height="88" class="body"/>
+  <rect x="30" y="38" width="18" height="16" class="pin"/>
+  <text x="39" y="51" class="ts" text-anchor="middle">D</text>
+  <text x="34" y="78" class="tv" text-anchor="start">cos(30)</text>
+  <text x="278" y="106" class="tx" text-anchor="end">0,8660254038</text>
+  <text x="455" y="20" class="ts" text-anchor="middle">Modus RAD — falsch für uns</text>
+  <rect x="320" y="30" width="270" height="88" class="body"/>
+  <rect x="330" y="38" width="18" height="16" class="pin"/>
+  <text x="339" y="51" class="ts" text-anchor="middle">R</text>
+  <text x="334" y="78" class="tv" text-anchor="start">cos(30)</text>
+  <text x="578" y="106" class="tx" text-anchor="end">0,1542514499</text>
+</svg>
+    <figcaption>Bild: Gleiche Eingabe <code>cos(30)</code>, zwei Modi. Im Modus RAD versteht der Rechner „30 Bogenmaß“ (das sind über 1700°) und zeigt \(0{,}154\) statt \(0{,}866\).</figcaption></figure>
+  <div class="box tr"><div class="lbl">🧮 Taschenrechner — Modus einstellen und prüfen</div>
+    <ul>
+      <li>Im Display muss oben ein kleines <b>D</b> oder <b>DEG</b> stehen — nicht <b>R</b>/RAD und nicht <b>G</b>/GRAD.</li>
+      <li>Einstellen (je nach Modell): Casio <i>ClassWiz</i>: <b>SHIFT</b> → <b>MENU</b> (SETUP) → Winkeleinheit → <b>Grad</b>. Ältere Casio: <b>SHIFT</b> → <b>MODE</b> → <b>Deg</b>.
+        Texas Instruments: <b>MODE</b> → <b>DEG</b>. Wenn du unsicher bist: Bedienungsanleitung oder Lehrer fragen.</li>
+      <li><b>Schnelltest vor jeder Arbeit:</b> \(\sin 30\) tippen. Kommt \(0{,}5\) heraus, ist alles richtig. Kommt \(-0{,}988\) heraus, steht er auf RAD.</li>
+    </ul></div>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle</div>
+    <p>\(\cos 30\) im RAD-Modus \(\approx 0{,}154\), im GRAD-Modus \(\approx 0{,}891\), richtig im DEG-Modus \(\approx 0{,}866\). Wenn alle Ergebnisse einer Aufgabe „komisch“ sind,
+      prüfe zuerst den Modus. Manche Rechner springen nach einem Reset wieder auf den falschen Modus.</p></div>
+
+  <h3 id="g-tr-shift">Umkehrfunktionen mit SHIFT</h3>
+  <p>\(\sin^{-1}\), \(\cos^{-1}\) und \(\tan^{-1}\) stehen über den Tasten sin, cos, tan. Du erreichst sie mit <b>SHIFT</b> (bei manchen Rechnern <b>2nd</b>).
+    Beispiel: <b>SHIFT tan 0,375 =</b> ergibt \(20{,}556\ldots\) (Winkel aus B 55).</p>
+
+  <h3 id="g-tr-klammern">Klammern setzen</h3>
+  <p>Der Rechner hält sich streng an „Punkt vor Strich“. Was du auf dem Papier mit einem langen Bruchstrich schreibst, musst du ihm mit <b>Klammern</b> sagen.
+    Außerdem öffnet er nach sin, cos, tan oft selbst eine Klammer — die musst du an der richtigen Stelle wieder <b>schließen</b>.</p>
+  <div class="bsp" id="g-bsp-tr-klammer">
+    <div class="bsp-h">Beispiel 22 · Klammer um den Nenner: \(\frac{17}{\tan 30^\circ + \tan 60^\circ}\)</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> der Bruch aus <a href="#/thema/grundlagen/g-bsp-aus">Beispiel 7</a></div><div><b>Gesucht:</b> richtige Eingabe</div></div>
+      <table>
+        <tr><th>Eingabe</th><th>Was der Rechner rechnet</th><th>Ergebnis</th></tr>
+        <tr><td><code>17 ÷ ( tan(30) + tan(60) )</code></td><td>\(\dfrac{17}{\tan 30^\circ + \tan 60^\circ}\)</td><td>\(\approx 7{,}36\) ✓</td></tr>
+        <tr><td><code>17 ÷ tan(30) + tan(60)</code></td><td>\(\dfrac{17}{\tan 30^\circ} + \tan 60^\circ\)</td><td>\(\approx 29{,}44 + 1{,}73 \approx 31{,}18\) ✗</td></tr>
+      </table>
+      <p>Ohne Klammer teilt der Rechner zuerst (Punkt vor Strich) und zählt \(\tan 60^\circ\) erst danach dazu. Faustregel: <b>Steht unter einem Bruchstrich eine Summe, kommt sie in Klammern.</b>
+        Dasselbe gilt für Wurzeln: <code>√( 1,2² + 0,95² )</code>.</p>
+    </div>
+  </div>
+  <p>Für negative Zahlen gibt es meist eine eigene Taste <b>(−)</b>. Die Minus-Taste für „abziehen“ ist eine andere Taste.</p>
+
+  <h3 id="g-tr-runden">Nicht zu früh runden — Ans und Speicher</h3>
+  <p>Jedes Runden macht einen kleinen Fehler. Rechnet man mit gerundeten Zwischenergebnissen weiter, werden die Fehler größer.</p>
+  <div class="bsp" id="g-bsp-runden">
+    <div class="bsp-h">Beispiel 23 · Was zu frühes Runden anrichtet</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(F_2 = \sqrt3\cdot F_1\) mit \(F_1 = 8{,}5\,\text{kN}\) (B 49)</div><div><b>Gesucht:</b> \(F_2\) — einmal sauber, einmal grob gerundet</div></div>
+      \[ \begin{aligned} \text{sauber:}\quad F_2 &= \sqrt3\cdot 8{,}5\,\text{kN} = 1{,}7320508\ldots\cdot 8{,}5\,\text{kN} \approx 14{,}72\,\text{kN} \\
+         \text{zu früh gerundet } (\sqrt3 \approx 1{,}7)\text{:}\quad F_2 &\approx 1{,}7\cdot 8{,}5\,\text{kN} = 14{,}45\,\text{kN} \end{aligned} \]
+      <p>Der Unterschied ist \(0{,}27\,\text{kN}\) — fast 2 %. In einer Klassenarbeit gibt das Punktabzug, obwohl der Rechenweg stimmt.</p>
+    </div>
+  </div>
+  <div class="box tr"><div class="lbl">🧮 So rechnest du ohne Rundungsfehler</div>
+    <ul>
+      <li><b>Ans</b>-Taste: Sie enthält immer das letzte Ergebnis mit allen Stellen. Statt „7,36“ neu einzutippen, tippst du <b>Ans</b>.</li>
+      <li><b>Speicher</b>: Ein Ergebnis mit <b>STO</b> (bei Casio: SHIFT RCL) auf einen Buchstaben legen, z. B. <b>A</b>, und später mit <b>A</b> (bzw. ALPHA A) wieder abrufen.</li>
+      <li>Wenn du Zwischenergebnisse aufschreibst: mindestens <b>4 Nachkommastellen</b> (z. B. \(\cos 30^\circ \approx 0{,}8660\)).</li>
+      <li>Erst das <b>Endergebnis</b> auf 2 Nachkommastellen runden und mit \(\approx\) schreiben: \(F_2 \approx 14{,}72\,\text{kN}\).</li>
+    </ul></div>
+</section>
+
+<!-- ================================================================== 8 -->
+<section class="sec">
+  <h2 id="g-winkel">8 · Winkel an Geraden und Parallelen</h2>
+  <p>In der Mechanik verschiebt man Kraftpfeile (z. B. im Kräfteplan) und will wissen, welcher Winkel wohin „mitwandert“. Dafür reichen ein paar Regeln.</p>
+
+  <h3 id="g-nebenwinkel">Nebenwinkel und voller Winkel</h3>
+  <div class="figs">
+    <figure class="fig"><svg viewBox="0 0 320 195" width="320" role="img" aria-label="Nebenwinkel: alpha und beta ergeben zusammen 180 Grad">
+  <line x1="20" y1="150" x2="300" y2="150" class="ln"/>
+  <line x1="160" y1="150" x2="222.5" y2="41.7" class="ln"/>
+  <g class="ar gR"><path class="arl" d="M194,150 A34,34 0 0 0 177,120.6" stroke-width="2.2"/></g>
+  <text x="202.7" y="137.8" class="tv tR" text-anchor="start">α = 60°</text>
+  <g class="ar gU"><path class="arl" d="M182,111.9 A44,44 0 0 0 116,150" stroke-width="2.2"/></g>
+  <text x="129" y="101.3" class="tv tU" text-anchor="middle">β = 120°</text>
+  <text x="160" y="180" class="tv" text-anchor="middle">α + β = 180°</text>
+</svg><figcaption>Nebenwinkel: zusammen eine gerade Linie, also \(180^\circ\).</figcaption></figure>
+    <figure class="fig"><svg viewBox="0 0 320 210" width="320" role="img" aria-label="Scheitelwinkel: gegenüberliegende Winkel an einer Kreuzung sind gleich groß">
+  <line x1="276.9" y1="37.5" x2="43.1" y2="172.5" class="ln"/>
+  <line x1="56.6" y1="18.2" x2="263.4" y2="191.8" class="ln"/>
+  <g class="ar gR"><path class="arl" d="M184.5,125.6 A32,32 0 0 0 187.7,89" stroke-width="2.2"/></g>
+  <text x="211.8" y="114.5" class="tx tR" text-anchor="middle">α</text>
+  <g class="ar gR"><path class="arl" d="M135.5,84.4 A32,32 0 0 0 132.3,121" stroke-width="2.2"/></g>
+  <text x="108.2" y="105.5" class="tx tR" text-anchor="middle">α</text>
+  <g class="ar gU"><path class="arl" d="M180.8,93 A24,24 0 0 0 141.6,89.6" stroke-width="2.2"/></g>
+  <text x="163.7" y="68.2" class="tx tU" text-anchor="middle">β</text>
+  <g class="ar gU"><path class="arl" d="M139.2,117 A24,24 0 0 0 178.4,120.4" stroke-width="2.2"/></g>
+  <text x="156.3" y="151.8" class="tx tU" text-anchor="middle">β</text>
+</svg><figcaption>Scheitelwinkel: gegenüberliegende Winkel an einer Kreuzung sind gleich.</figcaption></figure>
+  </div>
+  <ul>
+    <li><b>Nebenwinkel:</b> Zwei Winkel, die nebeneinander an einer geraden Linie liegen, ergeben zusammen \(180^\circ\) (ein <b>gestreckter Winkel</b>). Also \(\beta = 180^\circ - \alpha\).
+      Beispiel: \(\alpha = 60^\circ\) → \(\beta = 120^\circ\).</li>
+    <li><b>Voller Winkel:</b> Einmal ganz herum um einen Punkt sind es \(360^\circ\). Alle Winkel rund um einen Punkt ergeben zusammen \(360^\circ\).</li>
+  </ul>
+
+  <h3 id="g-scheitel">Scheitelwinkel</h3>
+  <p>Kreuzen sich zwei Geraden, entstehen vier Winkel. Die zwei, die sich <b>gegenüberliegen</b> (nur mit der Spitze, dem „Scheitel“, berühren), sind gleich groß.
+    Warum? \(\alpha + \beta = 180^\circ\) (Nebenwinkel) und \(\beta + \alpha' = 180^\circ\) (auch Nebenwinkel). Beide Male muss zu \(\beta\) dasselbe dazukommen, also \(\alpha' = \alpha\).</p>
+
+  <h3 id="g-stufen">Stufenwinkel und Wechselwinkel an Parallelen</h3>
+  <p>Zwei Geraden sind <b>parallel</b> (Zeichen \(\parallel\)), wenn sie überall denselben Abstand haben und sich nie schneiden — wie Bahnschienen.
+    Werden zwei Parallelen von einer dritten Geraden geschnitten, gilt:</p>
+  <figure class="fig"><svg viewBox="0 0 460 226" width="460" role="img" aria-label="Zwei Parallelen g und h, geschnitten von einer schrägen Geraden: Stufenwinkel und Wechselwinkel sind gleich">
+  <line x1="20" y1="180" x2="440" y2="180" class="ln"/>
+  <line x1="20" y1="80" x2="440" y2="80" class="ln"/>
+  <line x1="135.6" y1="229.1" x2="274.4" y2="30.9" class="ln"/>
+  <g class="ar gR"><path class="arl" d="M200,180 A30,30 0 0 0 187.2,155.4" stroke-width="2.2"/></g>
+  <text x="210.8" y="163.8" class="tx tR" text-anchor="middle">α</text>
+  <g class="ar gR"><path class="arl" d="M270,80 A30,30 0 0 0 257.2,55.4" stroke-width="2.2"/></g>
+  <text x="280.8" y="63.8" class="tx tR" text-anchor="middle">α</text>
+  <g class="ar gR"><path class="arl" d="M210,80 A30,30 0 0 0 222.8,104.6" stroke-width="2.2"/></g>
+  <text x="199.2" y="106.2" class="tx tR" text-anchor="middle">α</text>
+  <circle cx="170" cy="180" r="3" class="dot"/>
+  <circle cx="240" cy="80" r="3" class="dot"/>
+  <text x="162" y="200" class="tx" text-anchor="end">P</text>
+  <text x="250" y="72" class="tx" text-anchor="start">Q</text>
+  <text x="306" y="62" class="ts" text-anchor="start">Stufenwinkel</text>
+  <text x="182" y="112" class="ts" text-anchor="end">Wechselwinkel (Z-Form)</text>
+  <text x="432" y="172" class="tx" text-anchor="end">g</text>
+  <text x="432" y="72" class="tx" text-anchor="end">h</text>
+  <text x="432" y="214" class="ts" text-anchor="end">g ∥ h  (parallel)</text>
+</svg>
+    <figcaption>Bild: \(g \parallel h\). Der Winkel \(\alpha\) bei \(P\) taucht bei \(Q\) zweimal wieder auf: als Stufenwinkel (gleiche Lage) und als Wechselwinkel (Z-Form).</figcaption></figure>
+  <ul>
+    <li><b>Stufenwinkel</b> liegen an beiden Kreuzungen an der <b>gleichen Stelle</b> (z. B. beide oben rechts). Sie sind gleich groß. Grund: Die Gerade \(h\) ist nur die nach oben
+      verschobene Gerade \(g\) — beim Verschieben ändert sich kein Winkel.</li>
+    <li><b>Wechselwinkel</b> liegen zwischen den Parallelen auf <b>verschiedenen Seiten</b> (bilden ein „Z“). Sie sind auch gleich groß: Stufenwinkel plus Scheitelwinkel.</li>
+  </ul>
+  <p>Das brauchst du, wenn du einen Kraftpfeil <b>parallel verschiebst</b> — zum Beispiel, wenn du im Kräfteplan Pfeile aneinanderhängst. Der Winkel zur Waagerechten
+    wandert unverändert mit:</p>
+  <figure class="fig"><svg viewBox="0 0 470 215" width="470" role="img" aria-label="Ein Kraftpfeil wird parallel verschoben: der Winkel zur Waagerechten bleibt gleich">
+  <line x1="50" y1="190" x2="275" y2="150" class="help"/>
+  <line x1="172.6" y1="87.2" x2="397.6" y2="47.2" class="help"/>
+  <line x1="40" y1="190" x2="225" y2="190" class="thin"/>
+  <line x1="265" y1="150" x2="450" y2="150" class="thin"/>
+  <line x1="50" y1="190" x2="172.6" y2="87.2" class="aF"/>
+  <line x1="275" y1="150" x2="397.6" y2="47.2" class="aF"/>
+  <path d="M96,190 A46,46 0 0 0 85.2,160.4" class="arc"/>
+  <text x="108.3" y="173.8" class="tx" text-anchor="middle">α</text>
+  <path d="M321,150 A46,46 0 0 0 310.2,120.4" class="arc"/>
+  <text x="333.3" y="133.8" class="tx" text-anchor="middle">α</text>
+  <text x="99.3" y="130.6" class="tx tF" text-anchor="end">F</text>
+  <text x="385.6" y="39.2" class="tx tF" text-anchor="end">F (verschoben)</text>
+  <text x="222" y="206" class="ts" text-anchor="end">Waagerechte</text>
+  <text x="447" y="166" class="ts" text-anchor="end">Waagerechte</text>
+</svg>
+    <figcaption>Bild: Derselbe Pfeil, parallel verschoben. Beide Waagerechten sind parallel → der Winkel \(\alpha\) ist ein Stufenwinkel und bleibt gleich.</figcaption></figure>
+
+  <h3 id="g-senkrecht">Winkel mit senkrechten Schenkeln (schiefe Ebene)</h3>
+  <p>Ein Winkel wird von zwei Linien gebildet, seinen <b>Schenkeln</b>. Dreht man <b>beide</b> Schenkel um \(90^\circ\), bleibt der Winkel zwischen ihnen gleich groß.
+    Man sagt: Winkel, deren Schenkel <b>paarweise senkrecht</b> aufeinander stehen, sind gleich groß. Das wichtigste Beispiel ist die <b>schiefe Ebene</b> (Rampe):</p>
+  <figure class="fig"><svg viewBox="0 0 440 292" width="440" role="img" aria-label="Schiefe Ebene: der Winkel zwischen Gewichtskraft und Normalkraft ist der Neigungswinkel alpha">
+  <rect x="20" y="270" width="410" height="10" class="gnd"/>
+  <line x1="20" y1="270" x2="430" y2="270" class="ln"/>
+  <path d="M30,270 L410,270 L410,50.6 z" class="body"/>
+  <path d="M199.9,171.9 L255.3,139.9 L235.3,105.3 L179.9,137.3 z" class="body"/>
+  <path d="M217.6,138.6 L165.6,168.6 L217.6,258.6 L269.6,228.6 z" class="fillF"/>
+  <line x1="165.6" y1="168.6" x2="217.6" y2="258.6" class="help"/>
+  <line x1="269.6" y1="228.6" x2="217.6" y2="258.6" class="help"/>
+  <path d="M218.9,160.9 L223.9,169.6 L232.6,164.6" class="arc"/><circle cx="225.8" cy="162.7" r="1.6" class="dot"/>
+  <line x1="217.6" y1="138.6" x2="165.6" y2="168.6" class="aH dash"/>
+  <line x1="217.6" y1="138.6" x2="269.6" y2="228.6" class="aV dash"/>
+  <line x1="217.6" y1="138.6" x2="217.6" y2="258.6" class="aF"/>
+  <circle cx="217.6" cy="138.6" r="3.5" class="dot"/>
+  <path d="M217.6,180.6 A42,42 0 0 0 238.6,175" class="arc"/>
+  <text x="232.4" y="198.7" class="tx" text-anchor="middle">α</text>
+  <path d="M86,270 A56,56 0 0 0 78.5,242" class="arc"/>
+  <text x="101.5" y="255.8" class="tx" text-anchor="middle">α</text>
+  <text x="207.6" y="262.6" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">G</tspan></text>
+  <text x="279.6" y="234.6" class="tx tV" text-anchor="start">F<tspan dy="4" font-size="74%">N</tspan></text>
+  <text x="157.6" y="162.6" class="tx tH" text-anchor="end">F<tspan dy="4" font-size="74%">HA</tspan></text>
+</svg>
+    <figcaption>Bild: Klotz auf einer Rampe mit Neigung \(\alpha\). Gewichtskraft \(F_G\) (rot), Normalkraft \(F_N\) (grün, senkrecht in die Rampe), Hangabtriebskraft \(F_{HA}\) (magenta, die Rampe hinunter).</figcaption></figure>
+  <ul>
+    <li>\(F_G\) zeigt senkrecht nach unten → steht <b>senkrecht auf dem Boden</b>.</li>
+    <li>\(F_N\) zeigt senkrecht in die Rampe → steht <b>senkrecht auf der Rampe</b> (kleines Quadrat im Bild).</li>
+    <li>Boden und Rampe schließen den Winkel \(\alpha\) ein. Beide Schenkel um \(90^\circ\) gedreht → auch \(F_G\) und \(F_N\) schließen den Winkel \(\alpha\) ein.</li>
+  </ul>
+  <div class="bsp" id="g-bsp-ebene">
+    <div class="bsp-h">Beispiel 24 · Kräfte an der schiefen Ebene</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Gewichtskraft \(\cF{F_G} = 10\,\text{kN}\), Neigung \(\alpha = 25^\circ\)</div>
+        <div><b>Gesucht:</b> Hangabtriebskraft \(\cH{F_{HA}}\), Normalkraft \(\cV{F_N}\)</div></div>
+      <p><b>Dreieck:</b> das rot getönte Dreieck am Klotz. \(\cF{F_G}\) liegt dem rechten Winkel gegenüber → <b>Hypotenuse</b>. Der Winkel \(\alpha\) sitzt am Klotz
+        zwischen \(\cF{F_G}\) und \(\cV{F_N}\) (senkrechte Schenkel, siehe oben). Von \(\alpha\) aus: \(\cV{F_N}\) liegt an → <b>Ankathete</b>, \(\cH{F_{HA}}\) liegt gegenüber → <b>Gegenkathete</b>.</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sin\alpha = \frac{\cH{F_{HA}}}{\cF{F_G}} \;\Rightarrow\; \cH{F_{HA}} = \cF{F_G}\cdot\sin\alpha = 10\,\text{kN}\cdot\sin 25^\circ \approx 10\,\text{kN}\cdot 0{,}4226 \]</div><div class="o">\(\cdot\,\cF{F_G}\)</div>
+          <div class="w">G und H → sin. Mal \(\cF{F_G}\), damit \(\cH{F_{HA}}\) allein steht.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cH{F_{HA}} \approx 4{,}23\,\text{kN}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \cos\alpha = \frac{\cV{F_N}}{\cF{F_G}} \;\Rightarrow\; \cV{F_N} = \cF{F_G}\cdot\cos\alpha = 10\,\text{kN}\cdot\cos 25^\circ \approx 10\,\text{kN}\cdot 0{,}9063 \]</div><div class="o">\(\cdot\,\cF{F_G}\)</div>
+          <div class="w">A und H → cos.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cV{F_N} \approx 9{,}06\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Probe: \(\sqrt{4{,}226^2 + 9{,}063^2} \approx \sqrt{17{,}86 + 82{,}14} = \sqrt{100} = 10\) ✓. Zum Ausprobieren: <a href="#/tool/zerlegung/ebene">Werkzeug „Kraft zerlegen“, schiefe Ebene</a>.</p>
+    </div>
+  </div>
+
+  <h3 id="g-richtung">Richtungswinkel φ und der spitze Winkel zur Waagerechten</h3>
+  <p>Die Richtung einer Kraft kann man auf zwei Arten angeben:</p>
+  <ul>
+    <li>mit dem <b>Richtungswinkel</b> \(\varphi\) (phi): gemessen ab „nach rechts“ (\(0^\circ\)), <b>gegen den Uhrzeigersinn</b>, einmal ganz herum bis \(360^\circ\).
+      „Nach oben“ ist dann \(90^\circ\), „nach links“ \(180^\circ\), „nach unten“ \(270^\circ\);</li>
+    <li>mit dem <b>spitzen Winkel</b> \(\alpha\) zur Waagerechten (zwischen \(0^\circ\) und \(90^\circ\)) plus einer Angabe wie „nach links unten“. So steht es meist in den Aufgaben.</li>
+  </ul>
+  <p>Für die Rechnung mit dem rechtwinkligen Dreieck brauchst du den <b>spitzen</b> Winkel. So kommst du von \(\varphi\) zu \(\alpha\):</p>
+  <figure class="fig"><svg viewBox="0 0 620 400" width="620" role="img" aria-label="Richtungswinkel phi in den vier Vierteln und der spitze Winkel alpha zur Waagerechten">
+  <line x1="310" y1="6" x2="310" y2="394" class="grid"/>
+  <line x1="6" y1="200" x2="614" y2="200" class="grid"/>
+  <text x="14" y="22" class="tv" text-anchor="start">rechts oben · φ = 40°</text>
+  <text x="14" y="41" class="tv tR" text-anchor="start">α = φ = 40°</text>
+  <line x1="35" y1="122" x2="275" y2="122" class="axis"/>
+  <line x1="155" y1="188" x2="155" y2="56" class="axis"/>
+  <path d="M175,122 A20,20 0 0 0 170.3,109.1" class="arc"/>
+  <text x="181" y="142" class="tx" text-anchor="middle">φ</text>
+  <g class="ar gR"><path class="arl" d="M203,122 A48,48 0 0 0 191.8,91.1" stroke-width="2.2"/></g>
+  <text x="215.1" y="105.1" class="tx tR" text-anchor="middle">α</text>
+  <line x1="155" y1="122" x2="211.7" y2="74.4" class="aF"/>
+  <text x="271" y="116" class="ts" text-anchor="end">0°</text>
+  <text x="324" y="22" class="tv" text-anchor="start">links oben · φ = 150°</text>
+  <text x="324" y="41" class="tv tR" text-anchor="start">α = 180° − φ = 30°</text>
+  <line x1="345" y1="122" x2="585" y2="122" class="axis"/>
+  <line x1="465" y1="188" x2="465" y2="56" class="axis"/>
+  <path d="M485,122 A20,20 0 0 0 447.7,112" class="arc"/>
+  <text x="473.3" y="96.1" class="tx" text-anchor="middle">φ</text>
+  <g class="ar gR"><path class="arl" d="M423.4,98 A48,48 0 0 0 417,122" stroke-width="2.2"/></g>
+  <text x="403.2" y="110.4" class="tx tR" text-anchor="middle">α</text>
+  <line x1="465" y1="122" x2="400.9" y2="85" class="aF"/>
+  <text x="581" y="116" class="ts" text-anchor="end">0°</text>
+  <text x="14" y="222" class="tv" text-anchor="start">links unten · φ = 210°</text>
+  <text x="14" y="241" class="tv tR" text-anchor="start">α = φ − 180° = 30°</text>
+  <line x1="35" y1="322" x2="275" y2="322" class="axis"/>
+  <line x1="155" y1="388" x2="155" y2="256" class="axis"/>
+  <path d="M175,322 A20,20 0 1 0 137.7,332" class="arc"/>
+  <text x="146.7" y="296.1" class="tx" text-anchor="middle">φ</text>
+  <g class="ar gR"><path class="arl" d="M107,322 A48,48 0 0 0 113.4,346" stroke-width="2.2"/></g>
+  <text x="93.2" y="343.6" class="tx tR" text-anchor="middle">α</text>
+  <line x1="155" y1="322" x2="90.9" y2="359" class="aF"/>
+  <text x="271" y="316" class="ts" text-anchor="end">0°</text>
+  <text x="324" y="222" class="tv" text-anchor="start">rechts unten · φ = 300°</text>
+  <text x="324" y="241" class="tv tR" text-anchor="start">α = 360° − φ = 60°</text>
+  <line x1="345" y1="322" x2="585" y2="322" class="axis"/>
+  <line x1="465" y1="388" x2="465" y2="256" class="axis"/>
+  <path d="M485,322 A20,20 0 1 0 475,339.3" class="arc"/>
+  <text x="437.3" y="311" class="tx" text-anchor="middle">φ</text>
+  <g class="ar gR"><path class="arl" d="M489,363.6 A48,48 0 0 0 513,322" stroke-width="2.2"/></g>
+  <text x="520.4" y="359" class="tx tR" text-anchor="middle">α</text>
+  <line x1="465" y1="322" x2="502" y2="386.1" class="aF"/>
+  <text x="581" y="316" class="ts" text-anchor="end">0°</text>
+</svg>
+    <figcaption>Bild: In jedem der vier „Viertel“ eine Kraft. Schwarz: \(\varphi\) ab „nach rechts“ gegen den Uhrzeigersinn. Blau: der spitze Winkel \(\alpha\) bis zur nächsten Waagerechten.</figcaption></figure>
+  <table>
+    <tr><th>Kraft zeigt nach …</th><th>\(\varphi\) liegt zwischen</th><th>spitzer Winkel zur Waagerechten</th><th>Vorzeichen \(F_H\) / \(F_V\)</th></tr>
+    <tr><td>rechts oben (1. Viertel)</td><td>\(0^\circ\) und \(90^\circ\)</td><td>\(\alpha = \varphi\)</td><td>\(+\) / \(+\)</td></tr>
+    <tr><td>links oben (2. Viertel)</td><td>\(90^\circ\) und \(180^\circ\)</td><td>\(\alpha = 180^\circ - \varphi\)</td><td>\(-\) / \(+\)</td></tr>
+    <tr><td>links unten (3. Viertel)</td><td>\(180^\circ\) und \(270^\circ\)</td><td>\(\alpha = \varphi - 180^\circ\)</td><td>\(-\) / \(-\)</td></tr>
+    <tr><td>rechts unten (4. Viertel)</td><td>\(270^\circ\) und \(360^\circ\)</td><td>\(\alpha = 360^\circ - \varphi\)</td><td>\(+\) / \(-\)</td></tr>
+  </table>
+  <p><b>Warum diese Formeln?</b> Im 2. Viertel fehlt bis „nach links“ (\(180^\circ\)) noch genau \(\alpha\) → \(\varphi + \alpha = 180^\circ\) → \(\alpha = 180^\circ - \varphi\) (Nebenwinkel).
+    Im 3. Viertel ist man schon \(\alpha\) über „nach links“ hinaus → \(\varphi = 180^\circ + \alpha\). Im 4. Viertel fehlt bis zur vollen Runde noch \(\alpha\) → \(\varphi + \alpha = 360^\circ\).</p>
+
+  <div class="bsp" id="g-bsp-phi">
+    <div class="bsp-h">Beispiel 25 · Richtungen aus B 49 und B 50</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> B 49: \(F_1\) mit \(\varphi = 210^\circ\), \(F_2\) mit \(\varphi = 300^\circ\); B 50: Seilwinkel \(\alpha_2 = 155^\circ\), \(\alpha_3 = 80^\circ\) (ab „nach rechts“ gemessen)</div>
+        <div><b>Gesucht:</b> jeweils Viertel und spitzer Winkel zur Waagerechten</div></div>
+      <ul>
+        <li>\(F_1\): \(\varphi = 210^\circ\) liegt zwischen \(180^\circ\) und \(270^\circ\) → links unten → \(\alpha = 210^\circ - 180^\circ = 30^\circ\). Passt zum Blatt: \(\beta_1 = 30^\circ\).</li>
+        <li>\(F_2\): \(\varphi = 300^\circ\) liegt zwischen \(270^\circ\) und \(360^\circ\) → rechts unten → \(\alpha = 360^\circ - 300^\circ = 60^\circ\). Passt: \(\beta_2 = 60^\circ\).</li>
+        <li>B 50, Seil 2: \(155^\circ\) liegt zwischen \(90^\circ\) und \(180^\circ\) → links oben → \(\alpha = 180^\circ - 155^\circ = \underline{\underline{25^\circ}}\) zur Waagerechten.</li>
+        <li>B 50, Seil 3: \(80^\circ\) liegt zwischen \(0^\circ\) und \(90^\circ\) → rechts oben → \(\alpha = 80^\circ\) (schon spitz).</li>
+      </ul>
+      <p>Die Werkzeug-Beispiele <a href="#/tool/zerlegung/a49F1">B 49: Kraft F₁</a> und <a href="#/tool/zerlegung/a49F2">B 49: Kraft F₂</a> benutzen genau diese Richtungswinkel.</p>
+    </div>
+  </div>
+  <div class="box idee"><div class="lbl">💡 Abkürzung für Profis</div>
+    <p>Rechnet man mit dem vollen Winkel \(\varphi\), liefert der Taschenrechner das <b>Vorzeichen gleich mit</b>: \(F_H = F\cdot\cos\varphi\), \(F_V = F\cdot\sin\varphi\).
+      Beispiel: \(20\,\text{kN}\cdot\cos 150^\circ \approx -17{,}32\,\text{kN}\) — das Minus sagt „nach links“ (siehe <a href="#/thema/grundlagen/g-bsp-cos150">Beispiel 30</a>).
+      Für das Verständnis ist der Weg über den spitzen Winkel und die Zeichnung aber besser.</p></div>
+  <details class="probe"><summary>Probier selbst: Richtungswinkel umrechnen</summary>
+    <div class="pb"><p>a) \(\varphi = 235^\circ\) &nbsp; b) \(\varphi = 320^\circ\) &nbsp; c) \(\varphi = 100^\circ\)</p>
+      <p><b>a)</b> links unten, \(\alpha = 235^\circ - 180^\circ = 55^\circ\). &nbsp; <b>b)</b> rechts unten, \(\alpha = 360^\circ - 320^\circ = 40^\circ\). &nbsp;
+        <b>c)</b> links oben (knapp über „nach oben“), \(\alpha = 180^\circ - 100^\circ = 80^\circ\).</p></div>
+  </details>
+</section>
+
+<!-- ================================================================== 9 -->
+<section class="sec">
+  <h2 id="g-einheiten">9 · Größen und Einheiten</h2>
+  <p>Eine <b>physikalische Größe</b> besteht immer aus <b>Zahlenwert</b> und <b>Einheit</b>: \(F = 20\,\text{kN}\) heißt „20 mal 1 Kilonewton“.
+    Ohne Einheit ist eine Angabe wertlos — „die Kraft ist 20“ kann 20 N oder 20 kN bedeuten, ein Unterschied von Faktor 1000.</p>
+  <table>
+    <tr><th>Größe</th><th>Zeichen</th><th>Einheit</th><th>Umrechnung</th></tr>
+    <tr><td>Kraft</td><td>\(F\)</td><td>N (Newton), kN (Kilonewton)</td><td>\(1\,\text{kN} = 1000\,\text{N}\)</td></tr>
+    <tr><td>Masse</td><td>\(m\)</td><td>kg, t (Tonne)</td><td>\(1\,\text{t} = 1000\,\text{kg}\), \(1\,\text{kg} = 1000\,\text{g}\)</td></tr>
+    <tr><td>Länge, Weg</td><td>\(l\), \(s\)</td><td>mm, cm, m</td><td>\(1\,\text{m} = 100\,\text{cm} = 1000\,\text{mm}\)</td></tr>
+    <tr><td>Moment (Drehmoment)</td><td>\(M\)</td><td>Nm, kNm</td><td>\(1\,\text{kNm} = 1000\,\text{Nm}\)</td></tr>
+    <tr><td>Arbeit, Energie</td><td>\(W\)</td><td>J (Joule) \(= \text{Nm}\)</td><td>\(1\,\text{kJ} = 1000\,\text{J}\)</td></tr>
+    <tr><td>Leistung</td><td>\(P\)</td><td>W (Watt) \(= \text{J/s}\)</td><td>\(1\,\text{kW} = 1000\,\text{W}\)</td></tr>
+    <tr><td>Zeit</td><td>\(t\)</td><td>s, min, h</td><td>\(1\,\text{min} = 60\,\text{s}\), \(1\,\text{h} = 3600\,\text{s}\)</td></tr>
+    <tr><td>Fallbeschleunigung</td><td>\(g\)</td><td>\(\text{m/s}^2\)</td><td>\(g = 9{,}81\,\text{m/s}^2\)</td></tr>
+    <tr><td>Wirkungsgrad</td><td>\(\eta\) (eta)</td><td>keine Einheit</td><td>\(0{,}85 = 85\,\%\)</td></tr>
+  </table>
+  <p>Die Vorsilbe <b>k</b> (Kilo) heißt immer „mal 1000“: kN, kg, km, kW, kJ. Die Vorsilbe <b>m</b> (Milli) heißt „durch 1000“: mm.</p>
+  <figure class="fig"><svg viewBox="0 0 560 352" width="560" role="img" aria-label="Umrechnen: von der kleinen zur großen Einheit Zahl durch 1000, zurück Zahl mal 1000">
+  <rect x="30" y="22" width="80" height="40" class="body"/>
+  <rect x="290" y="22" width="80" height="40" class="body"/>
+  <text x="70" y="48" class="tx" text-anchor="middle">N</text>
+  <text x="330" y="48" class="tx" text-anchor="middle">kN</text>
+  <line x1="116" y1="34" x2="282" y2="34" class="aK"/>
+  <text x="200" y="28" class="ts" text-anchor="middle">Zahl : 1000</text>
+  <line x1="284" y1="52" x2="118" y2="52" class="aK"/>
+  <text x="200" y="69" class="ts" text-anchor="middle">Zahl · 1000</text>
+  <text x="390" y="48" class="tv" text-anchor="start">2500 N = 2,5 kN</text>
+  <rect x="30" y="88" width="80" height="40" class="body"/>
+  <rect x="290" y="88" width="80" height="40" class="body"/>
+  <text x="70" y="114" class="tx" text-anchor="middle">Nm</text>
+  <text x="330" y="114" class="tx" text-anchor="middle">kNm</text>
+  <line x1="116" y1="100" x2="282" y2="100" class="aK"/>
+  <text x="200" y="94" class="ts" text-anchor="middle">Zahl : 1000</text>
+  <line x1="284" y1="118" x2="118" y2="118" class="aK"/>
+  <text x="200" y="135" class="ts" text-anchor="middle">Zahl · 1000</text>
+  <text x="390" y="114" class="tv" text-anchor="start">80 000 Nm = 80 kNm</text>
+  <rect x="30" y="154" width="80" height="40" class="body"/>
+  <rect x="290" y="154" width="80" height="40" class="body"/>
+  <text x="70" y="180" class="tx" text-anchor="middle">W</text>
+  <text x="330" y="180" class="tx" text-anchor="middle">kW</text>
+  <line x1="116" y1="166" x2="282" y2="166" class="aK"/>
+  <text x="200" y="160" class="ts" text-anchor="middle">Zahl : 1000</text>
+  <line x1="284" y1="184" x2="118" y2="184" class="aK"/>
+  <text x="200" y="201" class="ts" text-anchor="middle">Zahl · 1000</text>
+  <text x="390" y="180" class="tv" text-anchor="start">981 W = 0,981 kW</text>
+  <rect x="30" y="220" width="80" height="40" class="body"/>
+  <rect x="290" y="220" width="80" height="40" class="body"/>
+  <text x="70" y="246" class="tx" text-anchor="middle">mm</text>
+  <text x="330" y="246" class="tx" text-anchor="middle">m</text>
+  <line x1="116" y1="232" x2="282" y2="232" class="aK"/>
+  <text x="200" y="226" class="ts" text-anchor="middle">Zahl : 1000</text>
+  <line x1="284" y1="250" x2="118" y2="250" class="aK"/>
+  <text x="200" y="267" class="ts" text-anchor="middle">Zahl · 1000</text>
+  <text x="390" y="246" class="tv" text-anchor="start">950 mm = 0,95 m</text>
+  <rect x="30" y="286" width="80" height="40" class="body"/>
+  <rect x="290" y="286" width="80" height="40" class="body"/>
+  <text x="70" y="312" class="tx" text-anchor="middle">g</text>
+  <text x="330" y="312" class="tx" text-anchor="middle">kg</text>
+  <line x1="116" y1="298" x2="282" y2="298" class="aK"/>
+  <text x="200" y="292" class="ts" text-anchor="middle">Zahl : 1000</text>
+  <line x1="284" y1="316" x2="118" y2="316" class="aK"/>
+  <text x="200" y="333" class="ts" text-anchor="middle">Zahl · 1000</text>
+  <text x="390" y="312" class="tv" text-anchor="start">500 g = 0,5 kg</text>
+  <text x="70" y="14" class="ts" text-anchor="middle">kleine Einheit</text>
+  <text x="330" y="14" class="ts" text-anchor="middle">große Einheit</text>
+</svg>
+    <figcaption>Bild: Von der kleinen zur großen Einheit wird die Zahl kleiner (durch 1000), zurück wird sie größer (mal 1000).</figcaption></figure>
+  <div class="box merke"><div class="lbl">🧠 Merke — Richtung beim Umrechnen</div>
+    <p>Große Einheit → kleine Einheit: Die <b>Zahl wird größer</b> (es passen mehr kleine Stücke hinein). \(2{,}5\,\text{kN} = 2500\,\text{N}\).
+      Kleine Einheit → große Einheit: Die <b>Zahl wird kleiner</b>. \(750\,\text{N} = 0{,}75\,\text{kN}\). Kontrollfrage: „Passt das? Ein Kilonewton ist ja viel.“</p></div>
+
+  <h3 id="g-gewicht">Gewichtskraft: \(F_G = m\cdot g\)</h3>
+  <p><b>Masse</b> und <b>Gewichtskraft</b> sind zwei verschiedene Dinge. Die Masse \(m\) (in kg) sagt, <b>wie viel Stoff</b> ein Körper hat — sie ist überall gleich, auch auf dem Mond.
+    Die Gewichtskraft \(F_G\) (in N) ist die <b>Kraft</b>, mit der die Erde den Körper nach unten zieht. Auf der Erde gilt:</p>
+  <div class="formel"><div class="lbl">Gewichtskraft</div>
+    \[ \cF{F_G} = m\cdot g \qquad\text{mit}\qquad g = 9{,}81\,\frac{\text{m}}{\text{s}^2} \qquad\text{und}\qquad 1\,\text{N} = 1\,\frac{\text{kg}\cdot\text{m}}{\text{s}^2} \]
+    <p>Faustregel: 1 kg wiegt etwa 10 N (genau 9,81 N). 100 kg wiegen also knapp 1 kN.</p>
+  </div>
+  <div class="bsp" id="g-bsp-fg">
+    <div class="bsp-h">Beispiel 26 · Gewichtskraft einer Maschine — und zurück</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> a) Masse \(m = 500\,\text{kg}\) &nbsp; b) Gewichtskraft \(\cF{F_G} = 50\,\text{kN}\) (B 57)</div>
+        <div><b>Gesucht:</b> a) \(\cF{F_G}\) &nbsp; b) Masse \(m\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cF{F_G} = m\cdot g = 500\,\text{kg}\cdot 9{,}81\,\frac{\text{m}}{\text{s}^2} = 4905\,\frac{\text{kg}\cdot\text{m}}{\text{s}^2} \]</div><div class="o">\(\frac{\text{kg}\cdot\text{m}}{\text{s}^2} = \text{N}\)</div>
+          <div class="w">a) Zahlen malnehmen (\(500\cdot 9{,}81 = 4905\)) und Einheiten malnehmen. „kg mal m durch s²“ ist genau ein Newton.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cF{F_G} = 4905\,\text{N} \approx 4{,}91\,\text{kN}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \cF{F_G} = m\cdot g \]</div><div class="o">\(:g\)</div>
+          <div class="w">b) Jetzt ist die Masse gesucht. Sie wird mit \(g\) malgenommen → durch \(g\) teilen.</div></div>
+        <div class="r"><div class="e">\[ m = \frac{\cF{F_G}}{g} = \frac{50\,000\,\text{N}}{9{,}81\,\text{m/s}^2} \]</div><div class="o">kN → N</div>
+          <div class="w">Vorher \(50\,\text{kN} = 50\,000\,\text{N}\) umrechnen, damit die Einheiten zusammenpassen (\(\text{N} = \text{kg}\cdot\text{m/s}^2\), dann kürzt sich \(\text{m/s}^2\) weg).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{m \approx 5097\,\text{kg} \approx 5{,}1\,\text{t}}} \]</div><div class="o"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 id="g-umrechnen">Umrechnen</h3>
+  <div class="bsp" id="g-bsp-umrechnen">
+    <div class="bsp-h">Beispiel 27 · Fünf Umrechnungen</div>
+    <div class="bsp-b">
+      <div class="calc">
+        <div class="r"><div class="e">\[ 2{,}5\,\text{kN} = 2{,}5\cdot 1000\,\text{N} = 2500\,\text{N} \]</div><div class="o">\(1\,\text{kN} = 1000\,\text{N}\)</div>
+          <div class="w">Die Einheit „kN“ durch „1000 N“ ersetzen — sie ist ja genau so viel. Dann ausrechnen. Groß → klein: Zahl wird größer.</div></div>
+        <div class="r"><div class="e">\[ 750\,\text{N} = \frac{750}{1000}\,\text{kN} = 0{,}75\,\text{kN} \]</div><div class="o">\(:1000\)</div>
+          <div class="w">Klein → groß: Zahl durch 1000. Durch 1000 teilen heißt: Komma um 3 Stellen nach links.</div></div>
+        <div class="r"><div class="e">\[ 350\,\text{mm} = \frac{350}{1000}\,\text{m} = 0{,}35\,\text{m} \]</div><div class="o">\(:1000\)</div>
+          <div class="w">1000 mm sind 1 m. Komma 3 Stellen nach links.</div></div>
+        <div class="r"><div class="e">\[ 1{,}2\,\text{m} = 1{,}2\cdot 1000\,\text{mm} = 1200\,\text{mm} \]</div><div class="o">\(\cdot 1000\)</div>
+          <div class="w">Groß → klein: Komma 3 Stellen nach rechts (fehlende Stellen mit Nullen auffüllen).</div></div>
+        <div class="r"><div class="e">\[ 80\,\text{kNm} = 80\cdot 1000\,\text{Nm} = 80\,000\,\text{Nm} \]</div><div class="o">\(\cdot 1000\)</div>
+          <div class="w">Bei zusammengesetzten Einheiten zählt die Vorsilbe: Nur das „k“ wird umgerechnet, das „m“ (Meter) bleibt.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 id="g-mit-einheiten">Mit Einheiten rechnen</h3>
+  <p>Einheiten verhalten sich wie Buchstaben in einer Rechnung: Man kann sie <b>malnehmen</b>, <b>teilen</b> und <b>kürzen</b>.
+    \(\text{kN}\cdot\text{m} = \text{kNm}\) &nbsp;·&nbsp; \(\frac{\text{kNm}}{\text{m}} = \text{kN}\) &nbsp;·&nbsp; \(\frac{\text{J}}{\text{s}} = \text{W}\).
+    Kommt am Ende die passende Einheit heraus, ist das eine gute Kontrolle, dass die Formel stimmt.</p>
+  <div class="bsp" id="g-bsp-einheiten">
+    <div class="bsp-h">Beispiel 28 · Einheiten in der Momentengleichung und bei der Leistung</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> a) Last \(20\,\text{kN}\), Hebelarm \(4\,\text{m}\); Gleichung \(0 = 4{,}5\,\text{m}\cdot B_H + 80\,\text{kNm}\) &nbsp;
+        b) Kiste \(200\,\text{kg}\) wird in \(6\,\text{s}\) um \(3\,\text{m}\) angehoben</div>
+        <div><b>Gesucht:</b> a) Moment und \(B_H\) mit Einheiten &nbsp; b) Hubarbeit und Leistung</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cM{M} = 20\,\text{kN}\cdot 4\,\text{m} = 80\,\text{kNm} \]</div><div class="o">\(\text{kN}\cdot\text{m}\)</div>
+          <div class="w">a) Moment = Kraft mal Hebelarm (<a href="#/thema/auflager">Thema 4</a>). Zahlen mal Zahlen, Einheiten mal Einheiten.</div></div>
+        <div class="r"><div class="e">\[ B_H = \frac{-80\,\text{kNm}}{4{,}5\,\text{m}} = -17{,}78\,\frac{\text{kN}\cdot\cancel{\text{m}}}{\cancel{\text{m}}} \]</div><div class="o">m kürzen</div>
+          <div class="w">Umformen wie in Beispiel 3. Das „m“ steht oben und unten und kürzt sich — es bleibt kN, also eine Kraft. Passt!</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{B_H \approx -17{,}78\,\text{kN}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \cF{F_G} = m\cdot g = 200\,\text{kg}\cdot 9{,}81\,\text{m/s}^2 = 1962\,\text{N} \]</div><div class="o">\(F_G = m\cdot g\)</div>
+          <div class="w">b) Zum Hochheben muss man die Gewichtskraft überwinden.</div></div>
+        <div class="r"><div class="e">\[ W = \cF{F_G}\cdot s = 1962\,\text{N}\cdot 3\,\text{m} = 5886\,\text{Nm} = 5886\,\text{J} \]</div><div class="o">\(\text{Nm} = \text{J}\)</div>
+          <div class="w">Arbeit = Kraft mal Weg. Newton mal Meter ist ein Joule.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{P = \frac{W}{t} = \frac{5886\,\text{J}}{6\,\text{s}} = 981\,\text{W} \approx 0{,}98\,\text{kW}}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Mit Arbeit und Leistung geht es in <a href="#/thema/wirkungsgrad">Thema 5 (Wirkungsgrad)</a> weiter.</p>
+    </div>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle: Einheiten mischen</div>
+    <p>In einer Gleichung dürfen nicht kN und N oder m und mm gemischt werden. Beispiel: \(2\,\text{kN} + 300\,\text{N}\) ist <b>nicht</b> \(302\).
+      Erst umrechnen: \(2000\,\text{N} + 300\,\text{N} = 2300\,\text{N} = 2{,}3\,\text{kN}\).</p></div>
+  <details class="probe"><summary>Probier selbst: Umrechnen und Gewichtskraft</summary>
+    <div class="pb"><p>a) \(0{,}4\,\text{kN}\) in N &nbsp; b) \(12\,500\,\text{Nm}\) in kNm &nbsp; c) \(F_G\) einer Masse von \(80\,\text{kg}\)</p>
+      <p><b>a)</b> \(400\,\text{N}\) &nbsp; <b>b)</b> \(12{,}5\,\text{kNm}\) &nbsp; <b>c)</b> \(80\cdot 9{,}81 = 784{,}8\,\text{N} \approx 0{,}78\,\text{kN}\)</p></div>
+  </details>
+</section>
+
+<!-- ================================================================== 10 -->
+<section class="sec">
+  <h2 id="g-vorzeichen">10 · Vorzeichen und Beträge</h2>
+  <p>Eine Kraft hat zwei Eigenschaften: <b>wie stark</b> sie ist (der <b>Betrag</b>) und <b>wohin</b> sie zeigt (die <b>Richtung</b>).
+    In den Gleichgewichts-Gleichungen schreiben wir die Richtung über das <b>Vorzeichen</b>. Dafür legen wir — wie im Aufschrieb — fest:</p>
+  <figure class="fig"><svg viewBox="0 0 560 272" width="560" role="img" aria-label="Vorzeichen: nach rechts plus, nach oben plus, Momente im Uhrzeigersinn plus">
+  <line x1="150" y1="130" x2="40" y2="130" class="thin"/>
+  <line x1="150" y1="130" x2="150" y2="238" class="thin"/>
+  <line x1="150" y1="130" x2="262" y2="130" class="aK"/>
+  <line x1="150" y1="130" x2="150" y2="22" class="aK"/>
+  <circle cx="150" cy="130" r="4" class="dot"/>
+  <text x="268" y="126" class="tx" text-anchor="start">+</text>
+  <text x="160" y="28" class="tx" text-anchor="start">+</text>
+  <text x="36" y="126" class="tx" text-anchor="end">−</text>
+  <text x="160" y="240" class="tx" text-anchor="start">−</text>
+  <text x="256" y="150" class="ts" text-anchor="end">nach rechts: +</text>
+  <text x="160" y="50" class="ts" text-anchor="start">nach oben: +</text>
+  <text x="44" y="150" class="ts" text-anchor="start">nach links: −</text>
+  <text x="160" y="222" class="ts" text-anchor="start">nach unten: −</text>
+  <circle cx="430" cy="130" r="6" class="pin"/>
+  <path d="M375.5,110.2 A58,58 0 0 1 484.5,110.2" class="arcM"/>
+  <text x="430" y="60" class="tx tM" text-anchor="middle">+</text>
+  <text x="430" y="170" class="ts" text-anchor="middle">im Uhrzeigersinn: +</text>
+  <text x="430" y="188" class="ts" text-anchor="middle">gegen den Uhrzeigersinn: −</text>
+  <text x="430" y="236" class="tv" text-anchor="middle">Momente</text>
+  <text x="150" y="262" class="tv" text-anchor="middle">Kräfte</text>
+</svg>
+    <figcaption>Bild: Vorzeichen-Regel. Nach rechts \(+\), nach oben \(+\); Momente im Uhrzeigersinn \(+\).</figcaption></figure>
+  <div class="formel"><div class="lbl">Vorzeichen (wie im Aufschrieb)</div>
+    \[ \sumH F \soll 0 \;\;(\text{nach rechts } +) \qquad\quad \sumV F \soll 0 \;\;(\text{nach oben } +) \qquad\quad \sumM M \soll 0 \;\;(\text{im Uhrzeigersinn } +) \]
+    <p>Der kleine Pfeil über dem \(\Sigma\) erinnert dich an die positive Richtung. Das Ausrufezeichen über dem Gleichheitszeichen heißt „soll gleich sein“ (Gleichgewicht).</p>
+  </div>
+
+  <h3 id="g-betrag">Der Betrag</h3>
+  <p>Der <b>Betrag</b> einer Zahl ist ihr <b>Abstand von null</b> — ohne Richtung. Man schreibt ihn mit zwei senkrechten Strichen: \(|-17{,}78| = 17{,}78\) und \(|17{,}78| = 17{,}78\).
+    Ein Betrag ist <b>nie negativ</b>.</p>
+  <figure class="fig"><svg viewBox="0 0 560 128" width="560" role="img" aria-label="Zahlengerade: minus 17,78 und plus 17,78 haben beide den Abstand 17,78 von null">
+  <line x1="20" y1="60" x2="540" y2="60" class="axis"/>
+  <line x1="30" y1="54" x2="30" y2="66" class="thin"/>
+  <line x1="80" y1="54" x2="80" y2="66" class="thin"/>
+  <text x="80" y="82" class="ts" text-anchor="middle">−20</text>
+  <line x1="130" y1="54" x2="130" y2="66" class="thin"/>
+  <line x1="180" y1="54" x2="180" y2="66" class="thin"/>
+  <text x="180" y="82" class="ts" text-anchor="middle">−10</text>
+  <line x1="230" y1="54" x2="230" y2="66" class="thin"/>
+  <line x1="280" y1="54" x2="280" y2="66" class="thin"/>
+  <text x="280" y="82" class="ts" text-anchor="middle">0</text>
+  <line x1="330" y1="54" x2="330" y2="66" class="thin"/>
+  <line x1="380" y1="54" x2="380" y2="66" class="thin"/>
+  <text x="380" y="82" class="ts" text-anchor="middle">10</text>
+  <line x1="430" y1="54" x2="430" y2="66" class="thin"/>
+  <line x1="480" y1="54" x2="480" y2="66" class="thin"/>
+  <text x="480" y="82" class="ts" text-anchor="middle">20</text>
+  <line x1="530" y1="54" x2="530" y2="66" class="thin"/>
+  <circle cx="102.2" cy="60" r="5" class="dot"/>
+  <text x="102.2" y="42" class="tv" text-anchor="middle">−17,78</text>
+  <line x1="280" y1="100" x2="102.2" y2="100" class="dim"/>
+  <text x="191.1" y="118" class="ts" text-anchor="middle">Abstand 17,78</text>
+  <circle cx="457.8" cy="60" r="5" class="dot"/>
+  <text x="457.8" y="42" class="tv" text-anchor="middle">+17,78</text>
+  <line x1="280" y1="100" x2="457.8" y2="100" class="dim"/>
+  <text x="368.9" y="118" class="ts" text-anchor="middle">Abstand 17,78</text>
+  <line x1="280" y1="90" x2="280" y2="106" class="thin"/>
+</svg>
+    <figcaption>Bild: \(-17{,}78\) und \(+17{,}78\) liegen gleich weit von null entfernt. Beide haben den Betrag \(17{,}78\).</figcaption></figure>
+  <p>Wenn wir eine Kraft mit \(\sin\) oder \(\cos\) aus einem Dreieck ausrechnen, bekommen wir immer den <b>Betrag</b> (Seitenlängen sind nie negativ).
+    Das Vorzeichen setzen wir danach <b>aus der Zeichnung</b>: Zeigt der Anteil nach links oder nach unten, bekommt er ein Minus.</p>
+
+  <h3 id="g-negativ">Negatives Ergebnis heißt: Die Kraft zeigt andersherum</h3>
+  <p>Beim Freimachen kennt man die Richtung einer unbekannten Kraft (zum Beispiel einer Lagerkraft) oft noch nicht. Dann <b>nimmt man eine Richtung an</b>, zeichnet den Pfeil
+    so ein und rechnet los. Das Ergebnis verrät, ob die Annahme stimmte:</p>
+  <ul>
+    <li>Ergebnis <b>positiv</b> → die Kraft zeigt wirklich so, wie eingezeichnet.</li>
+    <li>Ergebnis <b>negativ</b> → die Kraft zeigt <b>genau andersherum</b>. Ihr Betrag ist die Zahl ohne Minus. Man muss <b>nichts neu rechnen</b>.</li>
+  </ul>
+  <figure class="fig"><svg viewBox="0 0 600 145" width="600" role="img" aria-label="Angenommene Richtung nach rechts, Ergebnis negativ, also zeigt die Kraft nach links">
+  <circle cx="110" cy="80" r="7" class="pin"/>
+  <circle cx="510" cy="80" r="7" class="pin"/>
+  <line x1="117" y1="80" x2="230" y2="80" class="aU"/>
+  <text x="170" y="28" class="tv" text-anchor="middle">Annahme beim Freimachen</text>
+  <text x="170" y="112" class="tx tU" text-anchor="middle">B<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4"> nach rechts</tspan></text>
+  <text x="170" y="131" class="ts" text-anchor="middle">eingezeichnet</text>
+  <line x1="320" y1="60" x2="360" y2="60" class="aK"/>
+  <text x="340" y="48" class="ts" text-anchor="middle">rechnen</text>
+  <line x1="503" y1="80" x2="390" y2="80" class="aR"/>
+  <text x="450" y="28" class="tv" text-anchor="middle">Ergebnis: B<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4"> = −17,78 kN</tspan></text>
+  <text x="450" y="112" class="tx tR" text-anchor="middle">zeigt wirklich nach links</text>
+  <text x="450" y="131" class="ts" text-anchor="middle">Betrag 17,78 kN</text>
+</svg>
+    <figcaption>Bild: Angenommen war „nach rechts“. Die Rechnung liefert \(-17{,}78\,\text{kN}\) → die Kraft zeigt in Wirklichkeit nach links.</figcaption></figure>
+
+  <div class="bsp" id="g-bsp-bh2">
+    <div class="bsp-h">Beispiel 29 · \(B_H = -17{,}78\,\text{kN}\) aus dem Aufschrieb deuten</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(B_H\) wurde nach rechts eingezeichnet; Rechnung (Beispiel 3): \(B_H \approx -17{,}78\,\text{kN}\)</div>
+        <div><b>Gesucht:</b> Betrag und tatsächliche Richtung</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ B_H \approx -17{,}78\,\text{kN} \]</div><div class="o">Vorzeichen deuten</div>
+          <div class="w">Das Minus heißt: Die Kraft zeigt entgegen der Annahme. Angenommen war „nach rechts“ → tatsächlich „nach links“.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{|B_H| \approx 17{,}78\,\text{kN}\ \text{nach links}}} \]</div><div class="o"></div></div>
+      </div>
+      <p><b>Antwortsatz:</b> „Die waagerechte Lagerkraft in \(B\) hat den Betrag 17,78 kN und zeigt nach links.“
+        Rechnest du mit \(B_H\) in einer weiteren Gleichung weiter, setzt du den Wert <b>mit</b> Minus ein: \(-17{,}78\,\text{kN}\). Die ganze Aufgabe: <a href="#/aufgaben/a-m1201">Aufschrieb 01.12.</a></p>
+    </div>
+  </div>
+
+  <div class="bsp" id="g-bsp-cos150">
+    <div class="bsp-h">Beispiel 30 · Vorzeichen bei einer Kraft nach links oben</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cF{F} = 20\,\text{kN}\), Richtungswinkel \(\varphi = 150^\circ\) (links oben)</div>
+        <div><b>Gesucht:</b> \(\cH{F_H}\) und \(\cV{F_V}\) mit Vorzeichen</div></div>
+      <p><b>Weg 1 — über den spitzen Winkel und die Zeichnung</b> (empfohlen): 2. Viertel → \(\alpha = 180^\circ - 150^\circ = 30^\circ\) (Tabelle in Abschnitt 8).</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ |\cH{F_H}| = \cF{F}\cdot\cos\alpha = 20\,\text{kN}\cdot\cos 30^\circ \approx 17{,}32\,\text{kN} \]</div><div class="o">Betrag</div>
+          <div class="w">Dreieck wie in Beispiel 15: \(\cH{F_H}\) ist Ankathete von \(\alpha\) → cos. Ergebnis ist der Betrag.</div></div>
+        <div class="r"><div class="e">\[ |\cV{F_V}| = \cF{F}\cdot\sin\alpha = 20\,\text{kN}\cdot\sin 30^\circ = 10\,\text{kN} \]</div><div class="o">Betrag</div>
+          <div class="w">\(\cV{F_V}\) ist Gegenkathete → sin.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cH{F_H} \approx -17{,}32\,\text{kN},\qquad \cV{F_V} = +10\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Vorzeichen aus der Zeichnung: Die Kraft zeigt nach <b>links</b> → \(\cH{F_H}\) negativ; nach <b>oben</b> → \(\cV{F_V}\) positiv.</p>
+      <p><b>Weg 2 — mit dem vollen Winkel</b> (der Taschenrechner liefert das Vorzeichen):
+        \(\cH{F_H} = 20\,\text{kN}\cdot\cos 150^\circ \approx 20\,\text{kN}\cdot(-0{,}8660) \approx -17{,}32\,\text{kN}\) und \(\cV{F_V} = 20\,\text{kN}\cdot\sin 150^\circ = 20\,\text{kN}\cdot 0{,}5 = 10\,\text{kN}\).
+        Beide Wege liefern dasselbe ✓. Ausprobieren: <a href="#/tool/zerlegung/links">Werkzeug „Kraft zerlegen“, nach links oben</a>.</p>
+    </div>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Typische Fallen</div>
+    <ul>
+      <li>Ein Minus im Ergebnis einfach „weglassen“, weil eine Kraft ja nicht negativ sein kann. Falsch — das Minus ist eine <b>Information über die Richtung</b>.
+        Entweder du schreibst \(-17{,}78\,\text{kN}\), oder du schreibst „17,78 kN nach links“. Aber nie „17,78 kN nach rechts“.</li>
+      <li>Ein Vorzeichen doppelt setzen: Steht in der Gleichung schon \(-F_{1V}\) (weil \(F_1\) nach unten zeigt), dann setzt du für \(F_{1V}\) den <b>Betrag</b> ein — nicht noch einmal einen negativen Wert.</li>
+      <li>Beim Einsetzen ein Minus verlieren (siehe <a href="#/thema/grundlagen/g-klammer">Minus vor der Klammer</a>).</li>
+    </ul></div>
+  <details class="probe"><summary>Probier selbst: Vorzeichen</summary>
+    <div class="pb"><p>a) Eine Lagerkraft \(A_V\) wurde nach oben angenommen, die Rechnung ergibt \(A_V = -3{,}5\,\text{kN}\). Was heißt das? &nbsp;
+      b) \(F = 10\,\text{kN}\) zeigt nach rechts unten, \(\alpha = 45^\circ\) zur Waagerechten. \(F_H\) und \(F_V\) mit Vorzeichen?</p>
+      <p><b>a)</b> \(A_V\) zeigt in Wirklichkeit nach <b>unten</b>, Betrag 3,5 kN. &nbsp;
+        <b>b)</b> Beträge: \(10\cdot\cos 45^\circ \approx 7{,}07\) und \(10\cdot\sin 45^\circ \approx 7{,}07\). Rechts → \(F_H \approx +7{,}07\,\text{kN}\); unten → \(F_V \approx -7{,}07\,\text{kN}\).</p></div>
+  </details>
+</section>
+
+<!-- ================================================================== Zusammenfassung -->
+<section class="sec">
+  <h2 id="g-zusammenfassung">Das Wichtigste auf einen Blick</h2>
+  <div class="box kern"><div class="lbl">🎯 Kernideen des Mathe-Werkzeugkastens</div>
+    <ul>
+      <li><b>Umformen:</b> Links und rechts immer dasselbe machen, immer mit der ganzen Seite. Rückwärts auflösen: erst Plus/Minus, dann Mal/Geteilt. Schritt hinter den Strich schreiben.</li>
+      <li><b>Zwei Unbekannte:</b> eine Gleichung nach einer Unbekannten auflösen, in die andere einsetzen (mit Klammer!), lösen, zurück einsetzen, Probe.</li>
+      <li><b>Rechtwinkliges Dreieck:</b> Hypotenuse liegt dem rechten Winkel gegenüber und ist am längsten. Ankathete und Gegenkathete hängen vom Winkel ab. \(\alpha + \beta = 90^\circ\).</li>
+      <li><b>Pythagoras:</b> \(a^2 + b^2 = c^2\) — zwei Seiten bekannt, dritte gesucht, kein Winkel nötig.</li>
+      <li><b>sin, cos, tan:</b> \(\sin = \frac{G}{H}\), \(\cos = \frac{A}{H}\), \(\tan = \frac{G}{A}\). Erst die zwei beteiligten Seiten bestimmen, dann die Funktion wählen.</li>
+      <li><b>Winkel gesucht:</b> rückwärts mit \(\sin^{-1}\), \(\cos^{-1}\), \(\tan^{-1}\) (SHIFT). Taschenrechner auf <b>DEG</b>, Klammern setzen, spät runden.</li>
+      <li><b>Winkel übertragen:</b> Nebenwinkel \(180^\circ\), Scheitel-, Stufen- und Wechselwinkel sind gleich, senkrechte Schenkel → gleicher Winkel (schiefe Ebene).</li>
+      <li><b>Einheiten:</b> \(1\,\text{kN} = 1000\,\text{N}\), \(F_G = m\cdot g\), Einheiten mitrechnen und kürzen.</li>
+      <li><b>Vorzeichen:</b> rechts \(+\), oben \(+\), Uhrzeigersinn \(+\). Ein negatives Ergebnis heißt: zeigt andersherum.</li>
+    </ul></div>
+  <p>Weiter geht es mit <a href="#/thema/zerlegung">Thema 1 · Kräfte zerlegen</a>. Zum Üben mit Live-Rechnung: das <a href="#/tool/dreieck">Dreieck-Werkzeug</a>
+    (Beispiele: <a href="#/tool/dreieck/std">Standard</a>, <a href="#/tool/dreieck/a57">B 57</a>, <a href="#/tool/dreieck/a55">B 55</a>,
+    <a href="#/tool/dreieck/steil">steiles Dreieck</a>, <a href="#/tool/dreieck/pythagoras">Pythagoras</a>).</p>
+</section>
+

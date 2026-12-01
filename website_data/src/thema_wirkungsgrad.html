@@ -1,0 +1,1539 @@
+<!-- Thema 5 · Wirkungsgrad (Präfix w-). SVG-Koordinaten wurden mit Python berechnet; die Datei kann direkt bearbeitet werden. -->
+<p class="kurz">Keine Maschine gibt alles weiter, was man in sie hineinsteckt — ein Teil wird unterwegs zu <b>Wärme</b>.
+  Der <b>Wirkungsgrad</b> \(\eta\) sagt dir, welcher Anteil hinten wirklich ankommt.</p>
+
+<div class="box idee"><div class="lbl">💡 Fahrplan für dieses Thema</div>
+  <p>Der Wirkungsgrad baut auf drei Begriffen auf. Wir gehen sie der Reihe nach durch:</p>
+  <ol>
+    <li><b>Arbeit</b> \(W\): Kraft mal Weg — „Wie viel wurde geschafft?“ (Abschnitt 1)</li>
+    <li><b>Energie</b> \(E\): gespeicherte Arbeit — und wohin die Verluste gehen (Abschnitt 2)</li>
+    <li><b>Leistung</b> \(P\): Arbeit pro Sekunde — „Wie schnell wurde es geschafft?“ (Abschnitt 3)</li>
+    <li><b>Wirkungsgrad</b> \(\eta\): Was kommt heraus im Vergleich zu dem, was hineingeht? (Abschnitte 4 bis 6)</li>
+  </ol>
+  <p>Danach kommen viele durchgerechnete Beispiele (Abschnitt 7), eine Tabelle mit typischen Werten (8), die typischen Fallen (9)
+    und Übungsaufgaben mit Lösung (10). Zum Ausprobieren gibt es das <a href="#/tool/wirkungsgrad">Werkzeug zum Wirkungsgrad</a>:
+    Dort schiebst du an Reglern, und die Rechnung läuft daneben mit.</p>
+  <p>Was du dafür brauchst: Gleichungen umstellen und sin / cos am rechtwinkligen Dreieck — beides steht im
+    <a href="#/thema/grundlagen">Mathe-Werkzeugkasten (Thema 0)</a>.</p>
+</div>
+
+<!-- ============================================================ 1 ARBEIT -->
+<section class="sec" id="w-arbeit">
+  <h2>1 · Mechanische Arbeit</h2>
+  <p>Im Alltag sagt man „Arbeit“ zu allem, was anstrengt. In der Technik ist <b>Arbeit</b> genauer festgelegt:
+    Arbeit wird verrichtet, wenn eine <b>Kraft</b> einen Körper <b>ein Stück weit bewegt</b>. Beides muss da sein — eine Kraft <i>und</i> ein Weg.</p>
+
+  <h3 id="w-arbeit-formel">Arbeit = Kraft mal Weg</h3>
+  <p>Du schiebst eine Kiste über den Boden. Je stärker du drücken musst (Kraft \(\cF{F}\)) und je weiter du sie schiebst (Weg \(s\)),
+    desto mehr Arbeit steckst du hinein. Doppelte Kraft → doppelte Arbeit. Doppelter Weg → doppelte Arbeit.
+    Wenn eine Größe sich verdoppelt, sobald sich eine andere verdoppelt, dann <b>multipliziert</b> man sie. Darum:</p>
+
+  <div class="formel"><div class="lbl">Formel · Arbeit</div>
+    \[ W = \cF{F}\cdot s \]
+    <p>\(W\) = Arbeit (vom englischen <i>work</i>), \(\cF{F}\) = Kraft in Newton (N), \(s\) = Weg in Meter (m).
+      Die Formel gilt so, wenn Kraft und Weg <b>in dieselbe Richtung</b> zeigen.</p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 520 200" width="520" role="img" aria-label="Kiste wird mit der Kraft F um den Weg s verschoben">
+<rect x="20" y="150" width="480" height="12" class="gnd"/>
+<line x1="20" y1="150" x2="500" y2="150" class="ln"/>
+<rect x="60" y="90" width="80" height="60" class="body dash"/>
+<rect x="340" y="90" width="80" height="60" class="body"/>
+<text x="100" y="125" class="ts" text-anchor="middle">vorher</text>
+<text x="380" y="125" class="ts" text-anchor="middle">nachher</text>
+<line x1="245" y1="120" x2="336" y2="120" class="aF"/>
+<text x="285" y="110" class="tx tF" text-anchor="middle">F</text>
+<line x1="100" y1="86" x2="100" y2="48" class="help"/>
+<line x1="380" y1="86" x2="380" y2="48" class="help"/>
+<line x1="100" y1="56" x2="380" y2="56" class="dim"/>
+<text x="240" y="47" class="tx" text-anchor="middle">Weg s</text>
+<text x="260" y="186" class="ts" text-anchor="middle">Kraft und Weg zeigen in dieselbe Richtung</text>
+</svg>
+    <figcaption>Bild 1: Die Kraft F schiebt die Kiste um den Weg s nach rechts. Kraft und Weg zeigen in dieselbe Richtung → W = F · s.</figcaption>
+  </figure>
+
+  <h3 id="w-joule">Die Einheit Joule</h3>
+  <p>Setzt man die Einheiten in die Formel ein, kommt „Newton mal Meter“ heraus. Für dieses Produkt gibt es einen eigenen Namen:
+    das <b>Joule</b> (gesprochen „Dschuhl“, Zeichen J), benannt nach dem englischen Physiker James Prescott Joule.</p>
+  \[ [W] = [F]\cdot[s] = 1\,\text{N}\cdot 1\,\text{m} = 1\,\text{N}\,\text{m} = 1\,\text{J} \]
+  <p>Die eckigen Klammern \([\;\,]\) bedeuten „Einheit von“. Damit du ein Gefühl bekommst, wie viel das ist:</p>
+  <table>
+    <tr><th>Einheit</th><th>Zeichen</th><th>Umrechnung</th><th>ungefähr so viel Arbeit braucht man, um …</th></tr>
+    <tr><td>Joule</td><td>J</td><td>\(1\,\text{J} = 1\,\text{N}\,\text{m}\)</td><td>eine Tafel Schokolade (100 g) 1 m hochzuheben</td></tr>
+    <tr><td>Kilojoule</td><td>kJ</td><td>\(1\,\text{kJ} = 1000\,\text{J}\)</td><td>eine Getränkekiste (15 kg) knapp 7 m hochzutragen</td></tr>
+    <tr><td>Megajoule</td><td>MJ</td><td>\(1\,\text{MJ} = 1\,000\,000\,\text{J}\)</td><td>ein Auto (1000 kg) 100 m bergauf zu bringen</td></tr>
+  </table>
+  <p>„Kilo“ heißt immer „tausend“ (wie bei Kilogramm), „Mega“ heißt „Million“.</p>
+
+  <div class="box warum"><div class="lbl">❓ Warum ist Festhalten keine Arbeit?</div>
+    <p>Wenn du eine schwere Tasche nur festhältst, bewegt sie sich nicht: \(s = 0\). Dann ist \(W = F\cdot 0 = 0\).
+      Im Sinne der Technik verrichtest du an der Tasche <b>keine Arbeit</b> — auch wenn deine Arme müde werden.
+      Die Müdigkeit kommt daher, dass deine Muskeln innen ständig an- und entspannen und dabei Wärme erzeugen. An der Tasche selbst ändert sich aber nichts.</p>
+  </div>
+
+  <div class="bsp" id="w-bsp1">
+    <div class="bsp-h">Beispiel 1 · Kiste schieben</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Schiebekraft \(\cF{F} = 200\,\text{N}\) (waagerecht, also in Bewegungsrichtung), Weg \(s = 5\,\text{m}\)</div>
+        <div><b>Gesucht:</b> Arbeit \(\cU{W}\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{W} = \cF{F}\cdot s \]</div><div class="o">Formel</div>
+          <div class="w">Kraft und Weg zeigen beide nach rechts (wie in Bild 1). Darum dürfen wir sie direkt malnehmen.</div></div>
+        <div class="r"><div class="e">\[ \cU{W} = 200\,\text{N}\cdot 5\,\text{m} = 1000\,\text{N}\,\text{m} \]</div><div class="o">einsetzen</div>
+          <div class="w">Zahlen mit Zahlen malnehmen (\(200\cdot 5 = 1000\)), Einheiten mit Einheiten (\(\text{N}\cdot\text{m} = \text{N}\,\text{m}\)).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{W} = 1000\,\text{J} = 1\,\text{kJ}}} \]</div><div class="o">\(\text{N}\,\text{m} = \text{J}\)</div>
+          <div class="w">\(1\,\text{N}\,\text{m}\) heißt \(1\,\text{J}\). Tausend Joule sind ein Kilojoule.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 id="w-schraeg">Schräge Kraft: Nur der Anteil in Bewegungsrichtung zählt</h3>
+  <p>Oft zieht man nicht genau in die Richtung, in die sich der Körper bewegt. Beispiel: Du ziehst einen Schlitten an einem Seil,
+    das schräg nach oben zeigt. Der Schlitten fährt aber waagerecht über den Schnee.</p>
+  <p>Dann zerlegst du die Kraft \(\cF{F}\) — genau wie in <a href="#/thema/zerlegung">Thema 1 · Kräfte zerlegen</a> — in zwei Anteile:</p>
+  <ul>
+    <li>\(\cH{F_H}\): der <b>waagerechte</b> Anteil. Er zeigt in Bewegungsrichtung und zieht den Schlitten vorwärts.</li>
+    <li>\(\cV{F_V}\): der <b>senkrechte</b> Anteil. Er zieht den Schlitten ein bisschen nach oben. Der Schlitten bewegt sich aber nicht nach oben —
+      in dieser Richtung gibt es <b>keinen Weg</b>. Also verrichtet \(\cV{F_V}\) <b>keine Arbeit</b>.</li>
+  </ul>
+
+  <figure class="fig">
+    <svg viewBox="0 0 560 255" width="560" role="img" aria-label="Schlitten wird an einem schrägen Seil gezogen">
+<rect x="20" y="205" width="520" height="12" class="gnd"/>
+<line x1="20" y1="205" x2="540" y2="205" class="ln"/>
+<rect x="140" y="150" width="110" height="42" class="body"/>
+<line x1="160" y1="192" x2="160" y2="202" class="ln"/>
+<line x1="230" y1="192" x2="230" y2="202" class="ln"/>
+<path d="M135,202 L255,202 Q272,202 270,186" class="ln3"/>
+<line x1="250" y1="175" x2="479.5" y2="42.5" class="thin"/>
+<path d="M250,175 L397.2,175 L397.2,90 Z" class="fillF"/>
+<line x1="250" y1="175" x2="394.2" y2="175" class="aH dash"/>
+<line x1="397.2" y1="175" x2="397.2" y2="93" class="aV dash"/>
+<line x1="250" y1="175" x2="394.6" y2="91.5" class="aF"/>
+<rect x="381.2" y="159" width="16" height="16" class="thin"/>
+<path d="M296,175 A46,46 0 0 0 289.8,152" class="arc"/>
+<text x="335.7" y="161.1" class="tv" text-anchor="middle">α = 30°</text>
+<text x="312.6" y="113.4" class="tx tF" text-anchor="middle">F</text>
+<text x="333.6" y="197" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">H</tspan></text>
+<text x="407.2" y="137.5" class="tx tV" text-anchor="start">F<tspan dy="4" font-size="74%">V</tspan></text>
+<text x="195" y="176" class="ts" text-anchor="middle">Schlitten</text>
+<line x1="150" y1="238" x2="318" y2="238" class="aK"/>
+<text x="330" y="243" class="ts" text-anchor="start">Bewegungsrichtung (Weg s)</text>
+</svg>
+    <figcaption>Bild 2: Das Seil zieht unter α = 30° zur Waagerechten. Nur F<sub>H</sub> zeigt in Bewegungsrichtung und verrichtet Arbeit.</figcaption>
+  </figure>
+
+  <p>Wie groß ist \(\cH{F_H}\)? Schau auf das rot getönte Dreieck in Bild 2. Es hat bei \(\cV{F_V}\) unten einen rechten Winkel (kleines Quadrat).</p>
+  <ul>
+    <li>\(\cF{F}\) liegt dem rechten Winkel gegenüber → \(\cF{F}\) ist die <b>Hypotenuse</b> (die längste Seite).</li>
+    <li>Vom Winkel \(\alpha\) aus gesehen <b>liegt \(\cH{F_H}\) am Winkel an</b> → \(\cH{F_H}\) ist die <b>Ankathete</b>.</li>
+    <li>\(\cV{F_V}\) liegt dem Winkel \(\alpha\) <b>gegenüber</b> → Gegenkathete.</li>
+  </ul>
+  <p>Ankathete und Hypotenuse hängen über den <b>Kosinus</b> zusammen. Darum:</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \cos\alpha = \frac{\text{Ankathete}}{\text{Hypotenuse}} = \frac{\cH{F_H}}{\cF{F}} \]</div><div class="o">\(\cdot\,\cF{F}\)</div>
+      <div class="w">Wir wollen \(\cH{F_H}\) allein haben. \(\cH{F_H}\) wird durch \(\cF{F}\) geteilt. Das Gegenteil von „geteilt durch \(\cF{F}\)“ ist „mal \(\cF{F}\)“ — also beide Seiten mal \(\cF{F}\). Rechts kürzt sich \(\cF{F}\) dann weg.</div></div>
+    <div class="r res"><div class="e">\[ \cH{F_H} = \cF{F}\cdot\cos\alpha \]</div><div class="o">Seiten getauscht</div>
+      <div class="w">Die gesuchte Größe schreibt man üblicherweise nach links.</div></div>
+  </div>
+
+  <div class="formel"><div class="lbl">Formel · Arbeit mit schräger Kraft</div>
+    \[ W = \cH{F_H}\cdot s = \cF{F}\cdot\cos\alpha\cdot s \]
+    <p>\(\alpha\) = Winkel zwischen der Kraft und der Bewegungsrichtung.</p>
+  </div>
+
+  <div class="bsp" id="w-bsp2">
+    <div class="bsp-h">Beispiel 2 · Schlitten an einem schrägen Seil</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Zugkraft \(\cF{F} = 150\,\text{N}\), Winkel zur Waagerechten \(\alpha = 30^\circ\), Weg \(s = 40\,\text{m}\) (waagerecht)</div>
+        <div><b>Gesucht:</b> Arbeit \(\cU{W}\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cH{F_H} = \cF{F}\cdot\cos\alpha = 150\,\text{N}\cdot\cos 30^\circ \]</div><div class="o">einsetzen</div>
+          <div class="w">Formel von oben: Im Dreieck aus Bild 2 ist \(\cF{F}\) die Hypotenuse und \(\cH{F_H}\) die Ankathete von \(\alpha\) → Kosinus.</div></div>
+        <div class="r"><div class="e">\[ \cH{F_H} = 150\,\text{N}\cdot 0{,}8660 \approx 129{,}90\,\text{N} \]</div><div class="o">ausrechnen</div>
+          <div class="w">Taschenrechner im Modus <b>DEG</b> (Grad): \(\cos 30^\circ \approx 0{,}8660\).</div></div>
+        <div class="r"><div class="e">\[ \cU{W} = \cH{F_H}\cdot s = 129{,}90\,\text{N}\cdot 40\,\text{m} \]</div><div class="o">einsetzen</div>
+          <div class="w">\(\cH{F_H}\) zeigt genau in Bewegungsrichtung. Darum gilt jetzt wieder „Kraft mal Weg“.
+            Am besten mit dem ungerundeten Wert weiterrechnen: \(150\cdot\cos 30^\circ\cdot 40\) in einem Zug eintippen.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{W} \approx 5196\,\text{J} \approx 5{,}2\,\text{kJ}}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Vergleich: Würdest du waagerecht ziehen (\(\alpha = 0^\circ\), \(\cos 0^\circ = 1\)), wären es \(150\,\text{N}\cdot 40\,\text{m} = 6000\,\text{J}\).
+        Beim schrägen Seil zieht ein Teil der Kraft nur nach oben: \(\cV{F_V} = 150\,\text{N}\cdot\sin 30^\circ = 75\,\text{N}\). Dieser Teil verrichtet keine Arbeit.</p>
+    </div>
+  </div>
+
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p>Für die Arbeit zählt nur der Kraftanteil <b>in Bewegungsrichtung</b>. Zwei Grenzfälle:</p>
+    <ul>
+      <li>Kraft genau in Bewegungsrichtung: \(\alpha = 0^\circ\), \(\cos 0^\circ = 1\) → \(W = F\cdot s\) (die ganze Kraft zählt).</li>
+      <li>Kraft genau quer zur Bewegung: \(\alpha = 90^\circ\), \(\cos 90^\circ = 0\) → \(W = 0\). Beispiel: Wenn du eine Kiste waagerecht über den Flur trägst,
+        hält deine Hubkraft die Kiste nur oben (Kraft nach oben, Weg waagerecht) — Hubarbeit verrichtest du dabei nicht.</li>
+    </ul>
+  </div>
+
+  <details class="probe"><summary>Probier selbst: Schlitten mit \(F = 80\,\text{N}\) unter \(45^\circ\), Weg \(100\,\text{m}\)</summary>
+    <div class="pb"><p>Dreieck wie in Bild 2: \(F\) ist die Hypotenuse, \(F_H\) die Ankathete von \(45^\circ\) → Kosinus.</p>
+      \[ F_H = 80\,\text{N}\cdot\cos 45^\circ \approx 80\,\text{N}\cdot 0{,}7071 \approx 56{,}57\,\text{N} \]
+      \[ W = F_H\cdot s \approx 56{,}57\,\text{N}\cdot 100\,\text{m} \approx \underline{\underline{5657\,\text{J} \approx 5{,}66\,\text{kJ}}} \]</div>
+  </details>
+
+  <h3 id="w-hub">Hubarbeit: einen Körper hochheben</h3>
+  <p>Wenn ein Kran eine Last hebt, muss er gegen die <b>Gewichtskraft</b> \(\cF{F_G}\) ziehen. Die Gewichtskraft ist die Kraft, mit der die Erde den Körper nach unten zieht.
+    Man rechnet sie aus der <b>Masse</b> \(m\) (in kg) aus:</p>
+  <div class="formel"><div class="lbl">Formel · Gewichtskraft</div>
+    \[ \cF{F_G} = m\cdot g \qquad\text{mit}\qquad g = 9{,}81\,\frac{\text{m}}{\text{s}^2} \]
+    <p>\(g\) heißt <b>Erdbeschleunigung</b> (oder Ortsfaktor). Anschaulich: Jedes Kilogramm wird mit \(9{,}81\,\text{N}\) nach unten gezogen.
+      Einheiten: \(\text{kg}\cdot\frac{\text{m}}{\text{s}^2} = \text{N}\) — so ist das Newton festgelegt.</p>
+  </div>
+  <p>Hebt man die Last <b>gleichmäßig</b> (ohne schneller zu werden), muss die Hubkraft genau so groß sein wie die Gewichtskraft —
+    sonst wäre die Last nicht im Gleichgewicht (siehe <a href="#/thema/seilkraefte">Thema 3 · Gleichgewicht</a>).
+    Die Hubkraft zeigt nach oben, der Weg geht nach oben — und dieser Weg ist genau die <b>Höhe</b> \(h\). So entsteht die Formel:</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ W = F\cdot s \]</div><div class="o">Grundformel</div>
+      <div class="w">Arbeit ist Kraft mal Weg (Kraft und Weg in dieselbe Richtung).</div></div>
+    <div class="r"><div class="e">\[ W_{\text{H}} = \cF{F_G}\cdot h \]</div><div class="o">\(F = \cF{F_G},\; s = h\)</div>
+      <div class="w">Die Kraft ist so groß wie die Gewichtskraft, der Weg nach oben ist die Höhe. \(W_{\text{H}}\) heißt <b>Hubarbeit</b>.</div></div>
+    <div class="r res"><div class="e">\[ W_{\text{H}} = m\cdot g\cdot h \]</div><div class="o">\(\cF{F_G} = m\cdot g\)</div>
+      <div class="w">Für \(\cF{F_G}\) setzt man \(m\cdot g\) ein. Diese Form ist praktisch, wenn die Masse in kg gegeben ist.</div></div>
+  </div>
+
+  <div class="formel"><div class="lbl">Formel · Hubarbeit</div>
+    \[ W_{\text{H}} = \cF{F_G}\cdot h = m\cdot g\cdot h \]
+  </div>
+
+  <div class="figs">
+    <figure class="fig">
+      <svg viewBox="0 0 300 300" width="340" role="img" aria-label="Kiste wird senkrecht um die Höhe h gehoben">
+<rect x="20" y="260" width="260" height="12" class="gnd"/>
+<line x1="20" y1="260" x2="280" y2="260" class="ln"/>
+<rect x="90" y="210" width="80" height="50" class="body dash"/>
+<rect x="90" y="80" width="80" height="50" class="body"/>
+<text x="130" y="110" class="tx" text-anchor="middle">m</text>
+<line x1="130" y1="78" x2="130" y2="28" class="aU"/>
+<text x="140" y="48" class="tv tU" text-anchor="start">F (Hubkraft)</text>
+<line x1="130" y1="132" x2="130" y2="183" class="aF"/>
+<text x="140" y="168" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">G</tspan></text>
+<line x1="172" y1="130" x2="240" y2="130" class="help"/>
+<line x1="228" y1="258" x2="228" y2="132" class="dim"/>
+<text x="238" y="200" class="tx" text-anchor="start">h</text>
+<text x="130" y="240" class="ts" text-anchor="middle">vorher</text>
+</svg>
+      <figcaption>Bild 3a: Senkrecht heben. Die Hubkraft F ist so groß wie F<sub>G</sub>, der Weg ist die Höhe h.</figcaption>
+    </figure>
+    <figure class="fig">
+      <svg viewBox="0 0 300 300" width="340" role="img" aria-label="Kiste wird auf einer Rampe der Länge l auf die Höhe h geschoben">
+<rect x="15" y="260" width="275" height="12" class="gnd"/>
+<line x1="15" y1="260" x2="290" y2="260" class="ln"/>
+<path d="M30,260 L250,260 L250,130 Z" class="body"/>
+<path d="M121.1,206.2 L158.9,183.8 L144.7,159.7 L106.8,182.1 Z" class="body"/>
+<line x1="151.8" y1="171.8" x2="199.2" y2="143.8" class="aU"/>
+<text x="161.8" y="124.2" class="tv tU" text-anchor="start">F = F<tspan dy="4" font-size="74%">G</tspan><tspan dy="-4">·sin α</tspan></text>
+<text x="66.3" y="217.6" class="tx" text-anchor="middle">l</text>
+<path d="M72,260 A42,42 0 0 0 66.2,238.6" class="arc"/>
+<text x="85.9" y="249.7" class="tx" text-anchor="middle">α</text>
+<line x1="252" y1="130" x2="282" y2="130" class="help"/>
+<line x1="272" y1="258" x2="272" y2="132" class="dim"/>
+<text x="279" y="200" class="tx" text-anchor="start">h</text>
+<rect x="239" y="249" width="11" height="11" class="thin"/>
+</svg>
+      <figcaption>Bild 3b: Über eine Rampe ist der Weg länger (l), dafür braucht man weniger Kraft. Die Arbeit ist dieselbe.</figcaption>
+    </figure>
+  </div>
+
+  <div class="box warum"><div class="lbl">❓ Warum ist die Arbeit auf der Rampe genauso groß?</div>
+    <p>Auf der Rampe (Bild 3b) muss man nur den Anteil der Gewichtskraft überwinden, der <b>den Hang hinunter</b> zieht — die Hangabtriebskraft
+      \(F_G\cdot\sin\alpha\) (in <a href="#/thema/zerlegung">Thema 1</a> bei der schiefen Ebene hergeleitet, im <a href="#/tool/zerlegung/ebene">Werkzeug</a> zum Ausprobieren).
+      Dafür ist der Weg die ganze Rampenlänge \(l\):</p>
+    <div class="calc">
+      <div class="r"><div class="e">\[ W = F\cdot s = F_G\cdot\sin\alpha\cdot l \]</div><div class="o">einsetzen</div>
+        <div class="w">Kraft entlang der Rampe mal Weg entlang der Rampe — beide zeigen in dieselbe Richtung.</div></div>
+      <div class="r"><div class="e">\[ \sin\alpha = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} = \frac{h}{l} \]</div><div class="o">\(\cdot\, l\)</div>
+        <div class="w">Die Rampe selbst ist ein rechtwinkliges Dreieck (rechter Winkel unten rechts). Vom Winkel \(\alpha\) aus liegt die Höhe \(h\) gegenüber (Gegenkathete),
+          die schräge Rampe \(l\) ist die längste Seite (Hypotenuse). Gegenkathete durch Hypotenuse = Sinus. Beide Seiten mal \(l\):</div></div>
+      <div class="r"><div class="e">\[ l\cdot\sin\alpha = h \]</div><div class="o">in \(W\) einsetzen</div>
+        <div class="w">In der Formel für \(W\) steht genau \(\sin\alpha\cdot l\). Dafür dürfen wir \(h\) schreiben.</div></div>
+      <div class="r res"><div class="e">\[ W = F_G\cdot h \]</div><div class="o"></div>
+        <div class="w">Dasselbe wie beim senkrechten Heben!</div></div>
+    </div>
+    <p>Das nennt man die <b>Goldene Regel der Mechanik</b>: <i>Was man an Kraft spart, muss man an Weg zulegen.</i>
+      Die Arbeit selbst kann man mit Rampe, Hebel oder Flaschenzug nicht verkleinern. Mehr dazu beim Flaschenzug in <a href="#/thema/wirkungsgrad/w-bsp13">Beispiel 13</a>.</p>
+  </div>
+
+  <div class="bsp" id="w-bsp3">
+    <div class="bsp-h">Beispiel 3 · Ein Kran hebt 500 kg um 12 m</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Masse \(m = 500\,\text{kg}\), Hubhöhe \(h = 12\,\text{m}\), \(g = 9{,}81\,\frac{\text{m}}{\text{s}^2}\)</div>
+        <div><b>Gesucht:</b> Gewichtskraft \(\cF{F_G}\), Hubarbeit \(\cU{W_{\text{H}}}\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cF{F_G} = m\cdot g = 500\,\text{kg}\cdot 9{,}81\,\frac{\text{m}}{\text{s}^2} = 4905\,\text{N} \]</div><div class="o">einsetzen</div>
+          <div class="w">Erst die Kraft: Masse mal Erdbeschleunigung. Die Einheit \(\text{kg}\cdot\frac{\text{m}}{\text{s}^2}\) ist genau das Newton.</div></div>
+        <div class="r"><div class="e">\[ \cU{W_{\text{H}}} = \cF{F_G}\cdot h = 4905\,\text{N}\cdot 12\,\text{m} \]</div><div class="o">einsetzen</div>
+          <div class="w">Dann Kraft mal Höhe. Die Hubkraft des Krans ist (bei gleichmäßigem Heben) so groß wie \(\cF{F_G}\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{W_{\text{H}}} = 58\,860\,\text{J} = 58{,}86\,\text{kJ}}} \]</div><div class="o">\(:1000\)</div>
+          <div class="w">\(1\,\text{kJ} = 1000\,\text{J}\). Um von J auf kJ zu kommen, teilt man durch 1000 (Komma drei Stellen nach links).</div></div>
+      </div>
+      <p>Diesen Kran treffen wir in <a href="#/thema/wirkungsgrad/w-bsp5">Beispiel 5</a> und <a href="#/thema/wirkungsgrad/w-bsp12">Beispiel 12</a> wieder.</p>
+    </div>
+  </div>
+
+  <details class="probe"><summary>Probier selbst: Eine Getränkekiste (15 kg) ein Stockwerk (3 m) hochtragen</summary>
+    <div class="pb">
+      \[ F_G = m\cdot g = 15\,\text{kg}\cdot 9{,}81\,\tfrac{\text{m}}{\text{s}^2} = 147{,}15\,\text{N} \]
+      \[ W_{\text{H}} = F_G\cdot h = 147{,}15\,\text{N}\cdot 3\,\text{m} = \underline{\underline{441{,}45\,\text{J}}} \]
+      <p>Ob du die Treppe nimmst (schräg) oder die Kiste senkrecht hochziehst: Die Hubarbeit ist gleich, denn es zählt nur die Höhe.</p></div>
+  </details>
+
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle: Masse ist keine Kraft</div>
+    <p>\(W = 500\,\text{kg}\cdot 12\,\text{m}\) ist <b>falsch</b> — kg mal m ist keine Arbeit. Erst mit \(g\) aus der Masse die Gewichtskraft machen
+      (\(F_G = m\cdot g\)), dann mal die Höhe.</p>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Arbeit (J) und Drehmoment (N·m)</div>
+    <p>Beides ist „Kraft mal Länge“. Aber: Bei der <b>Arbeit</b> zeigen Kraft und Weg <b>in dieselbe Richtung</b>. Beim <b>Drehmoment</b>
+      (<a href="#/thema/auflager">Thema 4</a>) steht der Hebelarm <b>senkrecht</b> zur Kraft. Darum schreibt man beim Moment immer \(\text{N}\,\text{m}\), nie Joule.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 2 ENERGIE -->
+<section class="sec" id="w-energie">
+  <h2>2 · Energie — und wo die Verluste bleiben</h2>
+  <p><b>Energie</b> ist <b>gespeicherte Arbeit</b> — oder anders gesagt: die Fähigkeit, Arbeit zu verrichten. Energie hat deshalb dieselbe Einheit wie die Arbeit: Joule.</p>
+  <p>Beispiel: Der Kran aus Beispiel 3 hat \(58\,860\,\text{J}\) Hubarbeit in die Last gesteckt. Diese Arbeit ist nicht weg —
+    sie steckt jetzt als <b>Lageenergie</b> (auch: potenzielle Energie) in der hochgehobenen Last:</p>
+  \[ E_{\text{pot}} = m\cdot g\cdot h = 58\,860\,\text{J} \]
+  <p>Lässt man die Last wieder herunter, kann sie diese Energie zurückgeben — zum Beispiel einen Generator antreiben.
+    So funktioniert ein Pumpspeicherkraftwerk: Wasser wird hochgepumpt (Energie speichern) und später durch Turbinen heruntergelassen (Energie zurückholen).</p>
+
+  <h3 id="w-formen">Energieformen</h3>
+  <table>
+    <tr><th>Energieform</th><th>Woran man sie erkennt</th><th>Beispiel</th></tr>
+    <tr><td>Lageenergie</td><td>Körper ist hochgehoben</td><td>Last am Kran, Wasser im Stausee</td></tr>
+    <tr><td>Bewegungsenergie</td><td>Körper bewegt sich oder dreht sich</td><td>fahrendes Auto, drehendes Schwungrad, laufende Motorwelle</td></tr>
+    <tr><td>Spannenergie</td><td>Körper ist verformt</td><td>gespannte Feder, gespannter Bogen</td></tr>
+    <tr><td>elektrische Energie</td><td>Strom fließt</td><td>Steckdose, Akku</td></tr>
+    <tr><td>chemische Energie</td><td>steckt in Stoffen, wird beim Verbrennen frei</td><td>Benzin, Diesel, Essen</td></tr>
+    <tr><td>Wärme</td><td>Körper wird warm</td><td>heißes Wasser, warmer Motor, heiße Bremse</td></tr>
+  </table>
+
+  <h3 id="w-erhaltung">Energie geht nicht verloren — sie wird umgewandelt</h3>
+  <p>Eines der wichtigsten Gesetze der Physik ist der <b>Energieerhaltungssatz</b>:
+    Energie kann nicht verschwinden und nicht aus dem Nichts entstehen. Sie wird nur von einer Form in eine andere <b>umgewandelt</b>.</p>
+  <p>Ein Elektromotor wandelt elektrische Energie in Bewegungsenergie (Drehung) um. Eine Seilwinde wandelt die Drehung in Hubarbeit um.
+    Aber an jeder Stelle gibt es <b>Reibung</b>: in den Lagern, zwischen den Zahnrädern, am Seil, das über eine Rolle läuft, in der Luft.
+    Im Motor werden außerdem die Kupferdrähte warm, wenn Strom durchfließt. Überall entsteht dabei <b>Wärme</b>.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 765 220" width="765" role="img" aria-label="Energie fließt von der Steckdose über Motor und Seilwinde in die Last; dabei entsteht Wärme">
+<rect x="20" y="110" width="140" height="62" class="body"/>
+<text x="90" y="137" class="tv" text-anchor="middle">Steckdose</text>
+<text x="90" y="158" class="ts" text-anchor="middle">elektrische Energie</text>
+<rect x="215" y="110" width="140" height="62" class="body"/>
+<text x="285" y="137" class="tv" text-anchor="middle">Elektromotor</text>
+<text x="285" y="158" class="ts" text-anchor="middle">macht Drehung</text>
+<rect x="410" y="110" width="140" height="62" class="body"/>
+<text x="480" y="137" class="tv" text-anchor="middle">Seilwinde</text>
+<text x="480" y="158" class="ts" text-anchor="middle">wickelt Seil auf</text>
+<rect x="605" y="110" width="140" height="62" class="body"/>
+<text x="675" y="137" class="tv" text-anchor="middle">Last oben</text>
+<text x="675" y="158" class="ts" text-anchor="middle">Lageenergie</text>
+<line x1="162" y1="141" x2="212" y2="141" class="aR"/>
+<line x1="357" y1="141" x2="407" y2="141" class="aR"/>
+<line x1="552" y1="141" x2="602" y2="141" class="aR"/>
+<text x="187" y="130" class="ts" text-anchor="middle">Strom</text>
+<text x="382" y="130" class="ts" text-anchor="middle">Welle</text>
+<text x="577" y="130" class="ts" text-anchor="middle">Seil</text>
+<line x1="285" y1="107" x2="285" y2="58" class="aF"/>
+<text x="285" y="44" class="ts tF" text-anchor="middle">Wärme = Verlust</text>
+<line x1="480" y1="107" x2="480" y2="58" class="aF"/>
+<text x="480" y="44" class="ts tF" text-anchor="middle">Wärme = Verlust</text>
+<text x="382" y="205" class="ts" text-anchor="middle">Energie geht nicht verloren — aber ein Teil wird an jeder Stelle zu Wärme.</text>
+</svg>
+    <figcaption>Bild 4: Die Energie fließt von links nach rechts und wird dabei umgewandelt. An Motor und Seilwinde zweigt jeweils ein Teil als Wärme ab.</figcaption>
+  </figure>
+
+  <p>Diese Wärme ist nicht „weg“ — sie verteilt sich in der Luft rundherum. Aber wir können sie nicht mehr zum Heben der Last benutzen,
+    und zurückholen lässt sie sich praktisch nicht. Für unseren Zweck ist sie verloren. Darum nennt man sie <b>Verlust</b>.</p>
+
+  <div class="formel"><div class="lbl">Energiebilanz</div>
+    \[ E_{\text{zu}} = E_{\text{nutz}} + E_{\text{V}} \]
+    <p>Zugeführte Energie = nutzbare Energie + Verluste (meist Wärme). Daraus folgt sofort: \(E_{\text{nutz}}\) ist immer <b>kleiner</b> als \(E_{\text{zu}}\).</p>
+  </div>
+
+  <div class="box alltag"><div class="lbl">🌍 Aus dem Alltag</div>
+    <ul>
+      <li>Reib deine Hände schnell aneinander: Sie werden warm. Das ist Reibungswärme — genau die Art von Verlust, die in jeder Maschine entsteht.</li>
+      <li>Nach einer langen Abfahrt mit dem Fahrrad ist die Bremse heiß: Die Bewegungsenergie wurde durch Reibung in Wärme umgewandelt.</li>
+      <li>Ein Bohrer ist nach dem Bohren heiß, ein Handy-Ladegerät wird warm, ein Automotor braucht sogar einen Kühler.</li>
+    </ul>
+  </div>
+
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p>Energie verschwindet nie. „Verlust“ heißt nur: Ein Teil wurde in eine Form umgewandelt, die wir <b>nicht nutzen</b> können — fast immer Wärme.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 3 LEISTUNG -->
+<section class="sec" id="w-leistung">
+  <h2>3 · Leistung: Arbeit pro Sekunde</h2>
+  <p>Zwei Kräne heben dieselbe Last (500 kg) gleich hoch (12 m). Beide verrichten also dieselbe Arbeit: \(58\,860\,\text{J}\).
+    Kran A braucht dafür 20 Sekunden, Kran B braucht 40 Sekunden. Kran A ist „stärker“ — er schafft die Arbeit in der halben Zeit.
+    Genau das beschreibt die <b>Leistung</b>: <i>Wie viel Arbeit wird pro Sekunde verrichtet?</i></p>
+
+  <div class="formel"><div class="lbl">Formel · Leistung</div>
+    \[ P = \frac{W}{t} \]
+    <p>\(P\) = Leistung (vom englischen <i>power</i>), \(W\) = Arbeit in J, \(t\) = Zeit in s.
+      Einheit: \(1\,\frac{\text{J}}{\text{s}} = 1\,\text{W}\) (<b>Watt</b>, benannt nach James Watt, dem Erfinder der verbesserten Dampfmaschine).</p>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 520 300" width="520" role="img" aria-label="Arbeit über der Zeit für zwei Kräne: Kran A ist doppelt so schnell">
+<line x1="70" y1="250" x2="492" y2="250" class="aK"/>
+<line x1="70" y1="250" x2="70" y2="32" class="aK"/>
+<text x="492" y="292" class="ts" text-anchor="end">Zeit t in s</text>
+<text x="78" y="38" class="ts" text-anchor="start">Arbeit W in kJ</text>
+<line x1="160" y1="250" x2="160" y2="256" class="axis"/>
+<text x="160" y="270" class="ts" text-anchor="middle">10</text>
+<line x1="250" y1="250" x2="250" y2="256" class="axis"/>
+<text x="250" y="270" class="ts" text-anchor="middle">20</text>
+<line x1="340" y1="250" x2="340" y2="256" class="axis"/>
+<text x="340" y="270" class="ts" text-anchor="middle">30</text>
+<line x1="430" y1="250" x2="430" y2="256" class="axis"/>
+<text x="430" y="270" class="ts" text-anchor="middle">40</text>
+<line x1="64" y1="186" x2="70" y2="186" class="axis"/>
+<text x="60" y="190" class="ts" text-anchor="end">20</text>
+<line x1="64" y1="122" x2="70" y2="122" class="axis"/>
+<text x="60" y="126" class="ts" text-anchor="end">40</text>
+<line x1="64" y1="58" x2="70" y2="58" class="axis"/>
+<text x="60" y="62" class="ts" text-anchor="end">60</text>
+<line x1="70" y1="61.6" x2="430" y2="61.6" class="help"/>
+<line x1="250" y1="61.6" x2="250" y2="250" class="help"/>
+<line x1="430" y1="61.6" x2="430" y2="250" class="help"/>
+<g class="ar gR"><line class="arl" stroke-width="3" x1="70" y1="250" x2="250" y2="61.6"/></g>
+<g class="ar gU"><line class="arl" stroke-width="3" x1="70" y1="250" x2="430" y2="61.6"/></g>
+<circle cx="250" cy="61.6" r="4" class="dot"/>
+<circle cx="430" cy="61.6" r="4" class="dot"/>
+<text x="335" y="52" class="ts" text-anchor="middle">gleiche Arbeit: 58,86 kJ</text>
+<text x="262" y="92" class="tv tR" text-anchor="start">Kran A: 20 s</text>
+<text x="262" y="110" class="tv tR" text-anchor="start">P = 2943 W</text>
+<text x="266" y="205" class="tv tU" text-anchor="start">Kran B: 40 s</text>
+<text x="266" y="223" class="tv tU" text-anchor="start">P = 1471,5 W</text>
+</svg>
+    <figcaption>Bild 5: Beide Kräne schaffen dieselbe Arbeit. Kran A ist doppelt so schnell, seine Linie ist steiler — er hat die doppelte Leistung.</figcaption>
+  </figure>
+
+  <div class="calc">
+    <div class="r"><div class="e">\[ P_A = \frac{W}{t_A} = \frac{58\,860\,\text{J}}{20\,\text{s}} = 2943\,\frac{\text{J}}{\text{s}} = \underline{\underline{2943\,\text{W}}} \]</div><div class="o">einsetzen</div>
+      <div class="w">Kran A: Arbeit geteilt durch seine Zeit. \(\frac{\text{J}}{\text{s}}\) heißt Watt.</div></div>
+    <div class="r"><div class="e">\[ P_B = \frac{W}{t_B} = \frac{58\,860\,\text{J}}{40\,\text{s}} = \underline{\underline{1471{,}5\,\text{W}}} \]</div><div class="o">einsetzen</div>
+      <div class="w">Kran B: doppelte Zeit → halbe Leistung.</div></div>
+  </div>
+
+  <div class="box falle"><div class="lbl">⚠️ Achtung: zweimal „W“</div>
+    <p>\(W\) (schräg, kursiv) ist das Formelzeichen für die <b>Arbeit</b>. \(\text{W}\) (gerade) ist die Einheit <b>Watt</b> für die Leistung.
+      In \(P = 2943\,\text{W}\) ist das W die Einheit Watt. In \(P = \frac{W}{t}\) ist das \(W\) die Arbeit. Aus dem Zusammenhang wird klar, was gemeint ist.</p>
+  </div>
+
+  <table>
+    <tr><th>Einheit</th><th>Umrechnung</th><th>ungefähr so groß ist …</th></tr>
+    <tr><td>Watt (W)</td><td>\(1\,\text{W} = 1\,\frac{\text{J}}{\text{s}}\)</td><td>LED-Lampe ca. 8 W, ein Mensch auf Dauer ca. 100 W</td></tr>
+    <tr><td>Kilowatt (kW)</td><td>\(1\,\text{kW} = 1000\,\text{W}\)</td><td>Wasserkocher ca. 2 kW, Automotor ca. 50 bis 150 kW</td></tr>
+    <tr><td>Megawatt (MW)</td><td>\(1\,\text{MW} = 1000\,\text{kW} = 1\,000\,000\,\text{W}\)</td><td>großes Windrad ca. 3 bis 5 MW</td></tr>
+  </table>
+
+  <div class="box alltag"><div class="lbl">🌍 Die Kilowattstunde auf der Stromrechnung</div>
+    <p>Stellt man \(P = \frac{W}{t}\) nach \(W\) um (beide Seiten mal \(t\)), erhält man \(W = P\cdot t\): Arbeit (Energie) = Leistung mal Zeit.
+      Der Stromzähler misst genau das — in <b>Kilowattstunden</b> (kWh). Eine Kilowattstunde ist die Energie, die ein Gerät mit 1 kW in einer Stunde braucht:</p>
+    \[ 1\,\text{kWh} = 1000\,\text{W}\cdot 3600\,\text{s} = 3\,600\,000\,\text{J} = 3{,}6\,\text{MJ} \]
+    <p>Achtung: Die kWh ist eine Einheit für <b>Energie</b>, nicht für Leistung.</p>
+  </div>
+
+  <div class="bsp" id="w-bsp4">
+    <div class="bsp-h">Beispiel 4 · Die Treppe hochrennen</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Ein Schüler mit \(m = 70\,\text{kg}\) rennt eine Treppe hoch: Höhe \(h = 3{,}5\,\text{m}\), Zeit \(t = 5\,\text{s}\)</div>
+        <div><b>Gesucht:</b> seine Hubleistung \(\cU{P}\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cF{F_G} = m\cdot g = 70\,\text{kg}\cdot 9{,}81\,\frac{\text{m}}{\text{s}^2} = 686{,}7\,\text{N} \]</div><div class="o">einsetzen</div>
+          <div class="w">Er muss sein eigenes Gewicht hochheben. Erst die Gewichtskraft ausrechnen.</div></div>
+        <div class="r"><div class="e">\[ W_{\text{H}} = \cF{F_G}\cdot h = 686{,}7\,\text{N}\cdot 3{,}5\,\text{m} = 2403{,}45\,\text{J} \]</div><div class="o">einsetzen</div>
+          <div class="w">Hubarbeit: Nur die Höhe zählt, nicht die schräge Länge der Treppe (siehe Bild 3b).</div></div>
+        <div class="r"><div class="e">\[ \cU{P} = \frac{W_{\text{H}}}{t} = \frac{2403{,}45\,\text{J}}{5\,\text{s}} \]</div><div class="o">einsetzen</div>
+          <div class="w">Leistung = Arbeit geteilt durch die Zeit.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{P} \approx 480{,}7\,\text{W} \approx 0{,}48\,\text{kW}}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Das ist eine Menge: So viel schafft ein Mensch nur kurz. Auf Dauer (eine Stunde lang) schafft ein trainierter Mensch etwa 100 bis 200 W.</p>
+    </div>
+  </div>
+
+  <h3 id="w-pfv">Leistung aus Kraft und Geschwindigkeit: P = F · v</h3>
+  <p>Oft kennt man nicht die Arbeit und die Zeit, sondern die Kraft und die <b>Geschwindigkeit</b> \(v\) (wie viele Meter pro Sekunde).
+    Dann hilft eine zweite Formel. Wir leiten sie Schritt für Schritt her:</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ P = \frac{W}{t} \]</div><div class="o">Grundformel</div>
+      <div class="w">Leistung ist Arbeit pro Zeit.</div></div>
+    <div class="r"><div class="e">\[ P = \frac{F\cdot s}{t} \]</div><div class="o">\(W = F\cdot s\)</div>
+      <div class="w">Für die Arbeit setzen wir „Kraft mal Weg“ ein (aus Abschnitt 1).</div></div>
+    <div class="r"><div class="e">\[ P = F\cdot\frac{s}{t} \]</div><div class="o">umsortieren</div>
+      <div class="w">\(\frac{F\cdot s}{t}\) ist dasselbe wie \(F\cdot\frac{s}{t}\): Ob man erst \(F\cdot s\) rechnet und dann durch \(t\) teilt,
+        oder erst \(s\) durch \(t\) teilt und dann mit \(F\) malnimmt — das Ergebnis ist gleich. (Beispiel: \(\frac{6\cdot 4}{2} = 12\) und \(6\cdot\frac{4}{2} = 12\).)</div></div>
+    <div class="r res"><div class="e">\[ P = F\cdot v \]</div><div class="o">\(\frac{s}{t} = v\)</div>
+      <div class="w">Weg geteilt durch Zeit ist die Geschwindigkeit \(v\) in \(\frac{\text{m}}{\text{s}}\).</div></div>
+  </div>
+  <div class="formel"><div class="lbl">Formel · Leistung bei gleichmäßiger Bewegung</div>
+    \[ P = F\cdot v \qquad\qquad \text{Einheit: } 1\,\text{N}\cdot 1\,\frac{\text{m}}{\text{s}} = 1\,\frac{\text{N}\,\text{m}}{\text{s}} = 1\,\frac{\text{J}}{\text{s}} = 1\,\text{W} \]
+    <p>Die Kraft muss in Bewegungsrichtung zeigen (sonst wieder nur den Anteil \(F\cdot\cos\alpha\) nehmen).</p>
+  </div>
+
+  <div class="bsp" id="w-bsp5">
+    <div class="bsp-h">Beispiel 5 · Kran A noch einmal — diesmal mit P = F · v</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Seilkraft \(\cF{F} = \cF{F_G} = 4905\,\text{N}\) (aus Beispiel 3), Hubhöhe 12 m in 20 s</div>
+        <div><b>Gesucht:</b> Hubgeschwindigkeit \(v\), Leistung \(\cU{P}\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ v = \frac{s}{t} = \frac{12\,\text{m}}{20\,\text{s}} = 0{,}6\,\frac{\text{m}}{\text{s}} \]</div><div class="o">einsetzen</div>
+          <div class="w">Die Last steigt gleichmäßig: 12 m in 20 s, also 0,6 m in jeder Sekunde.</div></div>
+        <div class="r"><div class="e">\[ \cU{P} = \cF{F}\cdot v = 4905\,\text{N}\cdot 0{,}6\,\frac{\text{m}}{\text{s}} \]</div><div class="o">einsetzen</div>
+          <div class="w">Die Seilkraft zeigt nach oben, die Last bewegt sich nach oben — gleiche Richtung, also direkt malnehmen.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{P} = 2943\,\text{W}}} \]</div><div class="o"></div>
+          <div class="w">Genau dasselbe wie oben mit \(P = \frac{W}{t}\). Beide Formeln beschreiben dieselbe Sache.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box tr"><div class="lbl">🧮 km/h in m/s umrechnen</div>
+    <p>Geschwindigkeiten stehen oft in \(\frac{\text{km}}{\text{h}}\). Für \(P = F\cdot v\) brauchst du \(\frac{\text{m}}{\text{s}}\):</p>
+    \[ 1\,\frac{\text{km}}{\text{h}} = \frac{1000\,\text{m}}{3600\,\text{s}} = \frac{1}{3{,}6}\,\frac{\text{m}}{\text{s}} \]
+    <p>Ein Kilometer hat 1000 m, eine Stunde hat 3600 s; \(\frac{1000}{3600}\) gekürzt ist \(\frac{1}{3{,}6}\). Also: <b>km/h durch 3,6 → m/s</b>. Beispiel: \(36\,\frac{\text{km}}{\text{h}} : 3{,}6 = 10\,\frac{\text{m}}{\text{s}}\).</p>
+  </div>
+
+  <h3 id="w-pdreh">Leistung bei Drehung: P = 2π · n · M</h3>
+  <p>Motoren drehen sich. Auf dem Typenschild eines Motors stehen deshalb nicht Kraft und Geschwindigkeit, sondern
+    das <b>Drehmoment</b> \(\cM{M}\) (in N·m, siehe <a href="#/thema/auflager">Thema 4</a>) und die <b>Drehzahl</b> \(n\) (Umdrehungen pro Zeit).
+    Wir leiten die passende Formel an einer Seiltrommel her (Bild 6): Ein Motor dreht die Trommel, das Seil wickelt sich auf und hebt eine Last.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 380 300" width="380" role="img" aria-label="Seiltrommel mit Radius r, Seilkraft F, Drehmoment M und Drehzahl n">
+<circle cx="160" cy="140" r="70" class="body"/>
+<circle cx="160" cy="140" r="60" class="thin"/>
+<line x1="160" y1="140" x2="230" y2="140" class="ln"/>
+<text x="195" y="132" class="tx" text-anchor="middle">r</text>
+<circle cx="160" cy="140" r="5" class="pin"/>
+<line x1="230" y1="140" x2="230" y2="245" class="ln"/>
+<rect x="205" y="245" width="50" height="40" class="body"/>
+<text x="230" y="271" class="ts" text-anchor="middle">Last</text>
+<line x1="246" y1="148" x2="246" y2="222" class="aF"/>
+<text x="254" y="200" class="tx tF" text-anchor="start">F</text>
+<line x1="288" y1="236" x2="288" y2="172" class="aK"/>
+<text x="296" y="205" class="tx" text-anchor="start">v</text>
+<path d="M124,51 A96,96 0 0 0 73,180.6" class="arcM"/>
+<text x="46" y="92" class="tx tM" text-anchor="middle">M</text>
+<text x="40" y="205" class="tx" text-anchor="middle">n</text>
+<text x="160" y="26" class="ts" text-anchor="middle">1 Umdrehung: Seil um 2·π·r aufgewickelt</text>
+</svg>
+    <figcaption>Bild 6: Seiltrommel mit Radius r. Das Seil geht rechts senkrecht nach unten ab — die Seilkraft F steht senkrecht auf dem Radius. Der Motor dreht die Trommel mit dem Drehmoment M.</figcaption>
+  </figure>
+
+  <div class="calc">
+    <div class="r"><div class="e">\[ \cM{M} = \cF{F}\cdot r \]</div><div class="o">Moment</div>
+      <div class="w">Drehmoment = Kraft mal Hebelarm. Das Seil geht <b>tangential</b> ab (es berührt die Trommel nur am Rand und läuft senkrecht nach unten).
+        Darum steht die Seilkraft senkrecht auf dem Radius, und der Hebelarm ist genau der Radius \(r\).</div></div>
+    <div class="r"><div class="e">\[ s_1 = 2\cdot\pi\cdot r \]</div><div class="o">Umfang</div>
+      <div class="w">Bei <b>einer</b> Umdrehung wickelt sich einmal der Umfang der Trommel auf: Das Seil (und die Last) bewegt sich um \(2\pi r\).</div></div>
+    <div class="r"><div class="e">\[ v = 2\cdot\pi\cdot r\cdot n \]</div><div class="o">\(\cdot\, n\)</div>
+      <div class="w">Macht die Trommel \(n\) Umdrehungen pro Sekunde, wickelt sie in jeder Sekunde \(n\)-mal den Umfang auf. Das ist die Seilgeschwindigkeit.</div></div>
+    <div class="r"><div class="e">\[ P = \cF{F}\cdot v = \cF{F}\cdot 2\cdot\pi\cdot r\cdot n \]</div><div class="o">\(v\) einsetzen</div>
+      <div class="w">Leistung = Kraft mal Geschwindigkeit (Formel von oben).</div></div>
+    <div class="r"><div class="e">\[ P = 2\cdot\pi\cdot n\cdot(\cF{F}\cdot r) \]</div><div class="o">umsortieren</div>
+      <div class="w">Beim Malnehmen darf man die Reihenfolge beliebig ändern. Wir stellen \(\cF{F}\) und \(r\) nebeneinander, weil \(\cF{F}\cdot r\) das Moment ist.</div></div>
+    <div class="r res"><div class="e">\[ P = 2\cdot\pi\cdot n\cdot \cM{M} \]</div><div class="o">\(\cF{F}\cdot r = \cM{M}\)</div>
+      <div class="w">Der Radius ist verschwunden — die Formel gilt für jede drehende Welle, nicht nur für Seiltrommeln.</div></div>
+  </div>
+
+  <div class="formel"><div class="lbl">Formel · Leistung bei Drehung</div>
+    \[ P = 2\pi\cdot n\cdot \cM{M} = \cM{M}\cdot\omega \qquad\text{mit}\qquad \omega = 2\pi\cdot n \]
+    <p>\(n\) = Drehzahl in \(\frac{1}{\text{s}} = \text{s}^{-1}\) (Umdrehungen pro <b>Sekunde</b>!), \(\cM{M}\) = Drehmoment in N·m, \(P\) in W.
+      \(\omega\) (griechisch „Omega“) heißt <b>Winkelgeschwindigkeit</b>. Einheiten: \(\text{N}\,\text{m}\cdot\frac{1}{\text{s}} = \frac{\text{J}}{\text{s}} = \text{W}\) — die „Umdrehung“ hat keine Einheit.</p>
+  </div>
+
+  <h3 id="w-drehzahl">Drehzahl umrechnen: min⁻¹ in s⁻¹</h3>
+  <p>Auf Typenschildern steht die Drehzahl fast immer in <b>Umdrehungen pro Minute</b>, zum Beispiel \(n = 1450\,\text{min}^{-1}\).
+    Man liest das „1450 pro Minute“. Die hochgestellte \(-1\) bedeutet „1 durch“: \(\text{min}^{-1} = \frac{1}{\text{min}}\). Andere Schreibweisen: 1450 1/min, 1450 U/min, 1450 rpm.
+    Die Formel \(P = 2\pi\cdot n\cdot M\) braucht aber Umdrehungen pro <b>Sekunde</b>:</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ n = 1450\,\text{min}^{-1} = 1450\cdot\frac{1}{\text{min}} \]</div><div class="o">umschreiben</div>
+      <div class="w">\(\text{min}^{-1}\) heißt „pro Minute“, also „geteilt durch eine Minute“.</div></div>
+    <div class="r"><div class="e">\[ n = 1450\cdot\frac{1}{60\,\text{s}} \]</div><div class="o">\(1\,\text{min} = 60\,\text{s}\)</div>
+      <div class="w">Eine Minute hat 60 Sekunden. Wir ersetzen die Minute durch 60 s.</div></div>
+    <div class="r res"><div class="e">\[ n = \frac{1450}{60}\,\frac{1}{\text{s}} \approx 24{,}17\,\text{s}^{-1} \]</div><div class="o">\(:60\)</div>
+      <div class="w">Warum <b>geteilt</b>? In einer Minute schafft der Motor 1450 Umdrehungen. Eine Sekunde ist nur der 60. Teil einer Minute —
+        in einer Sekunde schafft er also nur den 60. Teil der Umdrehungen. Die Zahl muss kleiner werden.</div></div>
+  </div>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p>\(\text{min}^{-1} \;\longrightarrow\; \text{s}^{-1}\): <b>durch 60</b>. &nbsp;&nbsp; \(\text{s}^{-1} \;\longrightarrow\; \text{min}^{-1}\): <b>mal 60</b>.</p>
+  </div>
+
+  <div class="bsp" id="w-bsp6">
+    <div class="bsp-h">Beispiel 6 · Leistung eines Elektromotors aus Drehzahl und Drehmoment</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Drehzahl \(n = 1450\,\text{min}^{-1}\), Drehmoment an der Welle \(\cM{M} = 30\,\text{N}\,\text{m}\)</div>
+        <div><b>Gesucht:</b> abgegebene Leistung \(\cU{P}\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ n = \frac{1450}{60}\,\text{s}^{-1} \approx 24{,}167\,\text{s}^{-1} \]</div><div class="o">\(:60\)</div>
+          <div class="w">Zuerst die Drehzahl in Umdrehungen pro Sekunde umrechnen (siehe oben).</div></div>
+        <div class="r"><div class="e">\[ \cU{P} = 2\pi\cdot n\cdot\cM{M} = 2\pi\cdot 24{,}167\,\text{s}^{-1}\cdot 30\,\text{N}\,\text{m} \]</div><div class="o">einsetzen</div>
+          <div class="w">Werte in die Formel für die Drehung einsetzen.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{P} \approx 4555\,\text{W} \approx 4{,}56\,\text{kW}}} \]</div><div class="o"></div>
+          <div class="w">\(\text{s}^{-1}\cdot\text{N}\,\text{m} = \frac{\text{N}\,\text{m}}{\text{s}} = \frac{\text{J}}{\text{s}} = \text{W}\).</div></div>
+      </div>
+      <div class="box tr"><div class="lbl">🧮 Taschenrechner</div>
+        <p>Alles in einem Zug eintippen, dann rundest du nicht zwischendurch: <b>2 × π × 1450 ÷ 60 × 30 =</b> → 4555,3. Die π-Taste benutzen, nicht 3,14.</p>
+      </div>
+    </div>
+  </div>
+
+  <details class="probe"><summary>Probier selbst: Ein Motor gibt \(5{,}5\,\text{kW}\) bei \(2900\,\text{min}^{-1}\) ab. Wie groß ist sein Drehmoment?</summary>
+    <div class="pb">
+      <div class="calc">
+        <div class="r"><div class="e">\[ n = \frac{2900}{60}\,\text{s}^{-1} \approx 48{,}33\,\text{s}^{-1} \]</div><div class="o">\(:60\)</div></div>
+        <div class="r"><div class="e">\[ P = 2\pi\cdot n\cdot M \]</div><div class="o">\(:(2\pi\cdot n)\)</div>
+          <div class="w">\(M\) wird mit \(2\pi\cdot n\) malgenommen. Gegenteil: durch \(2\pi\cdot n\) teilen — auf beiden Seiten.</div></div>
+        <div class="r res"><div class="e">\[ M = \frac{P}{2\pi\cdot n} = \frac{5500\,\text{W}}{2\pi\cdot 48{,}33\,\text{s}^{-1}} \approx \underline{\underline{18{,}11\,\text{N}\,\text{m}}} \]</div><div class="o"></div>
+          <div class="w">Wichtig: 5,5 kW als 5500 W einsetzen, dann kommt N·m heraus.</div></div>
+      </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============================================================ 4 WIRKUNGSGRAD -->
+<section class="sec" id="w-eta">
+  <h2>4 · Der Wirkungsgrad η</h2>
+  <p>Jede Maschine bekommt Leistung <b>hinein</b> und gibt Leistung <b>heraus</b>:</p>
+  <ul>
+    <li>\(P_{\text{zu}}\) = <b>zugeführte Leistung</b> (was hineingeht, z. B. der Strom aus der Steckdose beim Motor),</li>
+    <li>\(P_{\text{ab}}\) = <b>abgegebene Leistung</b> (was nutzbar herauskommt, z. B. die Leistung an der Motorwelle). Man sagt auch Nutzleistung.</li>
+  </ul>
+  <p>Wegen der Verluste aus Abschnitt 2 ist \(P_{\text{ab}}\) immer kleiner als \(P_{\text{zu}}\). Der <b>Wirkungsgrad</b> vergleicht die beiden:
+    Er gibt an, <b>welcher Anteil</b> der hineingesteckten Leistung nutzbar herauskommt. Sein Formelzeichen ist \(\eta\) —
+    der griechische Buchstabe „Eta“ (gesprochen „Äta“).</p>
+
+  <div class="formel"><div class="lbl">Formel · Wirkungsgrad</div>
+    \[ \eta = \frac{P_{\text{ab}}}{P_{\text{zu}}} = \frac{W_{\text{nutz}}}{W_{\text{zu}}} \]
+    <p>Abgegeben (nutzbar) geteilt durch zugeführt. „Was rauskommt“ steht <b>oben</b>, „was reingeht“ steht <b>unten</b>.</p>
+  </div>
+
+  <p>Man darf den Wirkungsgrad mit Leistungen <i>oder</i> mit Arbeiten (Energien) ausrechnen. Warum kommt dasselbe heraus?
+    Über dieselbe Zeit \(t\) gilt \(W = P\cdot t\) (aus \(P = \frac{W}{t}\), beide Seiten mal \(t\)):</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \eta = \frac{W_{\text{nutz}}}{W_{\text{zu}}} = \frac{P_{\text{ab}}\cdot t}{P_{\text{zu}}\cdot t} \]</div><div class="o">\(W = P\cdot t\)</div>
+      <div class="w">Beide Arbeiten durch „Leistung mal Zeit“ ersetzen. Die Zeit ist oben und unten dieselbe.</div></div>
+    <div class="r res"><div class="e">\[ \eta = \frac{P_{\text{ab}}}{P_{\text{zu}}} \]</div><div class="o">\(t\) kürzen</div>
+      <div class="w">Was oben und unten im Bruch als Faktor steht, darf man kürzen.</div></div>
+  </div>
+  <p>Der Wirkungsgrad hat <b>keine Einheit</b>: \(\frac{\text{W}}{\text{W}}\) oder \(\frac{\text{J}}{\text{J}}\) kürzt sich weg. Er ist eine reine Zahl.
+    Wichtig: Oben und unten müssen dieselbe Einheit haben (beide W oder beide kW).</p>
+
+  <h3 id="w-kleiner1">Warum ist η immer kleiner als 1?</h3>
+  <ul>
+    <li>Im Bruch \(\frac{P_{\text{ab}}}{P_{\text{zu}}}\) ist der Zähler (oben) kleiner als der Nenner (unten). Ein solcher Bruch ist immer kleiner als 1
+      (Beispiel: \(\frac{3}{4} = 0{,}75\)).</li>
+    <li>\(\eta = 1\) hieße: gar keine Verluste. Das gibt es in Wirklichkeit nicht — irgendwo ist immer Reibung.</li>
+    <li>\(\eta\) größer als 1 hieße: Es kommt mehr heraus, als hineingeht. Dann wäre Energie aus dem Nichts entstanden —
+      das verbietet der Energieerhaltungssatz. Eine solche Maschine (ein „Perpetuum mobile“) gibt es nicht.</li>
+  </ul>
+  \[ 0 \lt \eta \lt 1 \qquad\text{bzw.}\qquad 0\,\% \lt \eta \lt 100\,\% \]
+
+  <h3 id="w-prozent">Dezimalzahl und Prozent</h3>
+  <p>Wirkungsgrade werden oft in <b>Prozent</b> angegeben. „Prozent“ heißt „von Hundert“: \(85\,\%\) bedeutet „85 von 100“, also \(\frac{85}{100}\).</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ 85\,\% = \frac{85}{100} = 0{,}85 \]</div><div class="o">\(:100\)</div>
+      <div class="w"><b>Prozent → Dezimalzahl:</b> durch 100 teilen (Komma zwei Stellen nach links).</div></div>
+    <div class="r"><div class="e">\[ 0{,}85 = 0{,}85\cdot 100\,\% = 85\,\% \]</div><div class="o">\(\cdot 100\,\%\)</div>
+      <div class="w"><b>Dezimalzahl → Prozent:</b> mal 100 rechnen und „%“ dahinterschreiben (Komma zwei Stellen nach rechts).
+        Warum darf man das? \(100\,\%\) ist dasselbe wie \(\frac{100}{100} = 1\). Mit 1 malnehmen ändert den Wert nicht — nur die Schreibweise.</div></div>
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 660 125" width="660" role="img" aria-label="Balken: 0,85 entspricht 85 Prozent">
+<g class="ar gR"><path class="arh" fill-opacity="0.26" d="M100,52 L440,52 L440,84 L100,84 Z"/><path class="arl" stroke-width="1.2" d="M100,52 L440,52 L440,84 L100,84 Z"/></g>
+<g class="ar gF"><path class="arh" fill-opacity="0.30" d="M440,52 L500,52 L500,84 L440,84 Z"/><path class="arl" stroke-width="1.2" d="M440,52 L500,52 L500,84 L440,84 Z"/></g>
+<text x="270" y="74" class="tv" text-anchor="middle">nutzbar: 0,85 = 85 %</text>
+<text x="510" y="74" class="ts tF" text-anchor="start">Verlust: 0,15 = 15 %</text>
+<line x1="100" y1="46" x2="100" y2="52" class="axis"/>
+<line x1="100" y1="84" x2="100" y2="90" class="axis"/>
+<text x="100" y="40" class="ts" text-anchor="middle">0</text>
+<text x="100" y="106" class="ts" text-anchor="middle">0 %</text>
+<line x1="200" y1="46" x2="200" y2="52" class="axis"/>
+<line x1="200" y1="84" x2="200" y2="90" class="axis"/>
+<text x="200" y="40" class="ts" text-anchor="middle">0,25</text>
+<text x="200" y="106" class="ts" text-anchor="middle">25 %</text>
+<line x1="300" y1="46" x2="300" y2="52" class="axis"/>
+<line x1="300" y1="84" x2="300" y2="90" class="axis"/>
+<text x="300" y="40" class="ts" text-anchor="middle">0,5</text>
+<text x="300" y="106" class="ts" text-anchor="middle">50 %</text>
+<line x1="400" y1="46" x2="400" y2="52" class="axis"/>
+<line x1="400" y1="84" x2="400" y2="90" class="axis"/>
+<text x="400" y="40" class="ts" text-anchor="middle">0,75</text>
+<text x="400" y="106" class="ts" text-anchor="middle">75 %</text>
+<line x1="500" y1="46" x2="500" y2="52" class="axis"/>
+<line x1="500" y1="84" x2="500" y2="90" class="axis"/>
+<text x="500" y="40" class="ts" text-anchor="middle">1</text>
+<text x="500" y="106" class="ts" text-anchor="middle">100 %</text>
+<text x="14" y="40" class="ts" text-anchor="start">Zahl</text>
+<text x="14" y="106" class="ts" text-anchor="start">Prozent</text>
+</svg>
+    <figcaption>Bild 7: Die ganze Zuleistung ist 1 = 100 %. Ein Motor mit η = 0,85 gibt 85 % davon nutzbar ab; 15 % werden zu Wärme.</figcaption>
+  </figure>
+
+  <table>
+    <tr><th>Dezimalzahl</th><th>0,9</th><th>0,95</th><th>0,7866</th><th>0,333</th><th>0,05</th><th>1</th></tr>
+    <tr><th>Prozent</th><td>90 %</td><td>95 %</td><td>78,66 %</td><td>33,3 %</td><td>5 %</td><td>100 %</td></tr>
+  </table>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p><b>In Formeln rechnest du immer mit der Dezimalzahl</b> (\(\eta = 0{,}85\)), nie mit 85. Prozent schreibt man nur ganz am Ende als Antwort hin.</p>
+  </div>
+
+  <h3 id="w-verlust">Verlustleistung</h3>
+  <p>Was zugeführt, aber nicht abgegeben wird, ist die <b>Verlustleistung</b> \(P_{\text{V}}\) (meist Wärme). Aus der Energiebilanz (Abschnitt 2):</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ P_{\text{zu}} = P_{\text{ab}} + P_{\text{V}} \]</div><div class="o">\(-\,P_{\text{ab}}\)</div>
+      <div class="w">Zugeführt = abgegeben + Verlust. Wir wollen \(P_{\text{V}}\) allein haben, also auf beiden Seiten \(P_{\text{ab}}\) abziehen.</div></div>
+    <div class="r res"><div class="e">\[ P_{\text{V}} = P_{\text{zu}} - P_{\text{ab}} \]</div><div class="o">Seiten getauscht</div></div>
+  </div>
+  <p>Wenn nur \(\eta\) und \(P_{\text{zu}}\) bekannt sind, geht es auch direkt (\(P_{\text{ab}} = \eta\cdot P_{\text{zu}}\), siehe Abschnitt 5):</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ P_{\text{V}} = P_{\text{zu}} - \eta\cdot P_{\text{zu}} \]</div><div class="o">ausklammern</div>
+      <div class="w">In beiden Teilen steckt der Faktor \(P_{\text{zu}}\). Man zieht ihn nach vorne (Ausklammern): \(P_{\text{zu}} = 1\cdot P_{\text{zu}}\).</div></div>
+    <div class="r res"><div class="e">\[ P_{\text{V}} = (1-\eta)\cdot P_{\text{zu}} \]</div><div class="o"></div>
+      <div class="w">\(1-\eta\) ist der Anteil, der verloren geht. Bei \(\eta = 0{,}85\) sind das \(1-0{,}85 = 0{,}15 = 15\,\%\).</div></div>
+  </div>
+
+  <h3 id="w-sankey">Das Energieflussbild (Sankey-Diagramm)</h3>
+  <p>Ein <b>Energieflussbild</b> (nach dem Ingenieur Matthew Sankey auch Sankey-Diagramm genannt) zeigt den Weg der Leistung als breiten Pfeil.
+    Die <b>Breite</b> des Pfeils steht für die Größe der Leistung. Die Verluste biegen als Seitenarme ab.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 580 320" width="580" role="img" aria-label="Energieflussbild eines Elektromotors: 5 kW hinein, 4,25 kW heraus, 0,75 kW Wärme">
+<g class="ar gR"><path class="arh" fill-opacity="0.26" d="M20,62 L500,62 L542,113 L500,164 L252,164 L252,182 L20,182 Z"/><path class="arl" stroke-width="1.2" d="M20,62 L500,62 L542,113 L500,164 L252,164 L252,182 L20,182 Z"/></g>
+<g class="ar gF"><path class="arh" fill-opacity="0.30" d="M252,164 A32,32 0 0 1 284,196 L284,250 L289,250 L275,264.3 L261,250 L266,250 L266,196 A14,14 0 0 0 252,182 Z"/><path class="arl" stroke-width="1.2" d="M252,164 A32,32 0 0 1 284,196 L284,250 L289,250 L275,264.3 L261,250 L266,250 L266,196 A14,14 0 0 0 252,182 Z"/></g>
+<text x="275" y="282.3" class="tv tF" text-anchor="middle">P<tspan dy="4" font-size="74%">V</tspan><tspan dy="-4"> = 0,75 kW</tspan></text>
+<text x="275" y="299.3" class="ts tF" text-anchor="middle">15 % → Wärme</text>
+<rect x="200" y="52" width="52" height="140" class="body"/>
+<text x="226" y="26" class="tv" text-anchor="middle">Motor</text>
+<text x="226" y="44" class="ts" text-anchor="middle">η = 0,85</text>
+<text x="110" y="118" class="tv" text-anchor="middle">P<tspan dy="4" font-size="74%">zu</tspan><tspan dy="-4"> = 5 kW</tspan></text>
+<text x="110" y="136" class="ts" text-anchor="middle">100 %</text>
+<text x="376" y="109" class="tv" text-anchor="middle">P<tspan dy="4" font-size="74%">ab</tspan><tspan dy="-4"> = 4,25 kW</tspan></text>
+<text x="376" y="127" class="ts" text-anchor="middle">85 %</text>
+</svg>
+    <figcaption>Bild 8: Energieflussbild eines Elektromotors mit η = 0,85. Blau: Leistung, die weitergegeben wird. Rot: Verlust (Wärme). Der blaue Pfeil wird nach dem Motor um genau die Breite des roten Arms schmaler.</figcaption>
+  </figure>
+
+  <div class="bsp" id="w-bsp7">
+    <div class="bsp-h">Beispiel 7 · Wirkungsgrad eines Getriebes</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Ein Getriebe bekommt \(P_{\text{zu}} = 8\,\text{kW}\) und gibt \(P_{\text{ab}} = 7{,}6\,\text{kW}\) ab.</div>
+        <div><b>Gesucht:</b> Wirkungsgrad \(\cU{\eta}\) (als Dezimalzahl und in %), Verlustleistung \(\cU{P_{\text{V}}}\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{\eta} = \frac{P_{\text{ab}}}{P_{\text{zu}}} = \frac{7{,}6\,\text{kW}}{8\,\text{kW}} \]</div><div class="o">einsetzen</div>
+          <div class="w">Abgegeben nach oben, zugeführt nach unten. Beide in kW — die Einheit kürzt sich.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{\eta} = 0{,}95 = 95\,\%}} \]</div><div class="o">\(\cdot 100\,\%\)</div>
+          <div class="w">\(7{,}6 : 8 = 0{,}95\). Mal 100 % ergibt 95 %.</div></div>
+        <div class="r res"><div class="e">\[ \cU{P_{\text{V}}} = P_{\text{zu}} - P_{\text{ab}} = 8\,\text{kW} - 7{,}6\,\text{kW} = \underline{\underline{0{,}4\,\text{kW} = 400\,\text{W}}} \]</div><div class="o"></div>
+          <div class="w">Diese 400 W werden im Getriebe zu Wärme — deshalb braucht ein großes Getriebe Öl und manchmal einen Kühler.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bsp" id="w-bsp8">
+    <div class="bsp-h">Beispiel 8 · Wirkungsgrad aus der Arbeit: Seilwinde</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Eine elektrische Seilwinde hebt die 500-kg-Last aus Beispiel 3 um 12 m (Hubarbeit \(W_{\text{nutz}} = 58\,860\,\text{J}\)).
+        Der Stromzähler zeigt dafür \(W_{\text{zu}} = 80\,\text{kJ}\).</div>
+        <div><b>Gesucht:</b> Wirkungsgrad \(\cU{\eta}\), Verlustenergie \(\cU{W_{\text{V}}}\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{\eta} = \frac{W_{\text{nutz}}}{W_{\text{zu}}} = \frac{58\,860\,\text{J}}{80\,000\,\text{J}} \]</div><div class="o">einsetzen</div>
+          <div class="w">Vorher gleiche Einheiten herstellen: \(80\,\text{kJ} = 80\,000\,\text{J}\) (mal 1000).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{\eta} \approx 0{,}736 = 73{,}6\,\%}} \]</div><div class="o">\(\cdot 100\,\%\)</div>
+          <div class="w">\(58\,860 : 80\,000 = 0{,}73575\), gerundet 0,736.</div></div>
+        <div class="r res"><div class="e">\[ \cU{W_{\text{V}}} = W_{\text{zu}} - W_{\text{nutz}} = 80\,000\,\text{J} - 58\,860\,\text{J} = \underline{\underline{21\,140\,\text{J} \approx 21{,}1\,\text{kJ}}} \]</div><div class="o"></div>
+          <div class="w">Gut ein Viertel der Energie wird in Motor, Getriebe und Trommel zu Wärme.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 5 UMSTELLEN -->
+<section class="sec" id="w-umstellen">
+  <h2>5 · Die Formel umstellen</h2>
+  <p>In den meisten Aufgaben ist \(\eta\) <b>gegeben</b> (vom Typenschild oder aus einer Tabelle), und du suchst \(P_{\text{ab}}\) oder \(P_{\text{zu}}\).
+    Dann musst du \(\eta = \frac{P_{\text{ab}}}{P_{\text{zu}}}\) umstellen. Die Grundregel: <b>Was du auf der einen Seite machst, machst du auch auf der anderen.</b>
+    Und du nimmst immer die <b>Gegenrechnung</b>: „geteilt durch“ wird durch „mal“ aufgehoben, „mal“ durch „geteilt durch“.</p>
+
+  <h3 id="w-pab">Abgegebene Leistung gesucht</h3>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \eta = \frac{P_{\text{ab}}}{P_{\text{zu}}} \]</div><div class="o">\(\cdot P_{\text{zu}}\)</div>
+      <div class="w">\(P_{\text{ab}}\) wird durch \(P_{\text{zu}}\) geteilt. Um das aufzuheben, rechnen wir auf beiden Seiten mal \(P_{\text{zu}}\).</div></div>
+    <div class="r"><div class="e">\[ \eta\cdot P_{\text{zu}} = \frac{P_{\text{ab}}}{P_{\text{zu}}}\cdot P_{\text{zu}} \]</div><div class="o">kürzen</div>
+      <div class="w">Rechts steht „durch \(P_{\text{zu}}\)“ und „mal \(P_{\text{zu}}\)“ — das hebt sich auf (wie \(\frac{7}{3}\cdot 3 = 7\)).</div></div>
+    <div class="r"><div class="e">\[ \eta\cdot P_{\text{zu}} = P_{\text{ab}} \]</div><div class="o">Seiten tauschen</div>
+      <div class="w">Eine Gleichung darf man umdrehen: Was links steht, ist gleich dem, was rechts steht, und umgekehrt.</div></div>
+    <div class="r res"><div class="e">\[ P_{\text{ab}} = \eta\cdot P_{\text{zu}} \]</div><div class="o"></div></div>
+  </div>
+
+  <h3 id="w-pzu">Zugeführte Leistung gesucht</h3>
+  <div class="calc">
+    <div class="r"><div class="e">\[ P_{\text{ab}} = \eta\cdot P_{\text{zu}} \]</div><div class="o">\(:\eta\)</div>
+      <div class="w">Wir starten mit dem Ergebnis von eben. \(P_{\text{zu}}\) wird mit \(\eta\) malgenommen. Gegenrechnung: auf beiden Seiten durch \(\eta\) teilen.</div></div>
+    <div class="r"><div class="e">\[ \frac{P_{\text{ab}}}{\eta} = \frac{\eta\cdot P_{\text{zu}}}{\eta} \]</div><div class="o">kürzen</div>
+      <div class="w">Rechts steht \(\eta\) oben und unten — es kürzt sich weg.</div></div>
+    <div class="r res"><div class="e">\[ P_{\text{zu}} = \frac{P_{\text{ab}}}{\eta} \]</div><div class="o">Seiten tauschen</div></div>
+  </div>
+
+  <div class="formel"><div class="lbl">Die drei Formen derselben Formel</div>
+    \[ \eta = \frac{P_{\text{ab}}}{P_{\text{zu}}} \qquad\qquad P_{\text{ab}} = \eta\cdot P_{\text{zu}} \qquad\qquad P_{\text{zu}} = \frac{P_{\text{ab}}}{\eta} \]
+  </div>
+
+  <figure class="fig">
+    <svg viewBox="0 0 260 200" width="260" role="img" aria-label="Formeldreieck: P_ab oben, eta und P_zu unten">
+<path d="M130,18 L240,182 L20,182 Z" class="body"/>
+<line x1="67" y1="112" x2="193" y2="112" class="ln"/>
+<line x1="130" y1="112" x2="130" y2="182" class="ln"/>
+<text x="130" y="92" class="tx" text-anchor="middle">P<tspan dy="4" font-size="74%">ab</tspan></text>
+<text x="90" y="157" class="tx" text-anchor="middle">η</text>
+<text x="170" y="157" class="tx" text-anchor="middle">P<tspan dy="4" font-size="74%">zu</tspan></text>
+</svg>
+    <figcaption>Bild 9: Formeldreieck als Gedächtnisstütze. Halte den Finger auf die gesuchte Größe: Was übrig bleibt, ist die Formel
+      (oben über unten = Bruch, unten nebeneinander = mal). Besser ist aber, das Umstellen selbst zu können!</figcaption>
+  </figure>
+
+  <div class="box merke"><div class="lbl">🧠 Merke: Plausibilitätsprüfung</div>
+    <p>Die zugeführte Leistung ist <b>immer größer</b> als die abgegebene. Daran kannst du jedes Ergebnis prüfen:</p>
+    <ul>
+      <li>\(P_{\text{ab}} = \eta\cdot P_{\text{zu}}\): Mal einer Zahl kleiner als 1 → das Ergebnis wird <b>kleiner</b>. ✓</li>
+      <li>\(P_{\text{zu}} = \frac{P_{\text{ab}}}{\eta}\): Geteilt durch eine Zahl kleiner als 1 → das Ergebnis wird <b>größer</b>. ✓ (Beispiel: \(4{,}25 : 0{,}85 = 5\).)</li>
+    </ul>
+  </div>
+
+  <div class="bsp" id="w-bsp9">
+    <div class="bsp-h">Beispiel 9 · Elektromotor: Was kommt an der Welle an?</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Ein Elektromotor nimmt \(P_{\text{zu}} = 5\,\text{kW}\) elektrische Leistung auf, Wirkungsgrad \(\eta = 0{,}85\).</div>
+        <div><b>Gesucht:</b> abgegebene Leistung \(\cU{P_{\text{ab}}}\), Verlustleistung \(\cU{P_{\text{V}}}\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{P_{\text{ab}}} = \eta\cdot P_{\text{zu}} = 0{,}85\cdot 5\,\text{kW} \]</div><div class="o">einsetzen</div>
+          <div class="w">\(P_{\text{ab}}\) gesucht, \(\eta\) und \(P_{\text{zu}}\) bekannt → die Form \(P_{\text{ab}} = \eta\cdot P_{\text{zu}}\) nehmen.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{P_{\text{ab}}} = 4{,}25\,\text{kW}}} \]</div><div class="o"></div>
+          <div class="w">Probe: kleiner als 5 kW ✓.</div></div>
+        <div class="r res"><div class="e">\[ \cU{P_{\text{V}}} = P_{\text{zu}} - P_{\text{ab}} = 5\,\text{kW} - 4{,}25\,\text{kW} = \underline{\underline{0{,}75\,\text{kW}}} \]</div><div class="o"></div>
+          <div class="w">Oder direkt: \((1-0{,}85)\cdot 5\,\text{kW} = 0{,}15\cdot 5\,\text{kW} = 0{,}75\,\text{kW}\). Das ist der rote Arm in Bild 8.</div></div>
+      </div>
+      <p>Im <a href="#/tool/wirkungsgrad/motor">Werkzeug (Beispiel Motor)</a> kannst du \(\eta\) verändern und zusehen, wie das Energieflussbild breiter und schmaler wird.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="w-bsp10">
+    <div class="bsp-h">Beispiel 10 · Pumpe: Wie viel Leistung muss hinein?</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Eine Pumpe soll \(P_{\text{ab}} = 3\,\text{kW}\) an das Wasser abgeben. Ihr Wirkungsgrad ist \(\eta = 75\,\%\).</div>
+        <div><b>Gesucht:</b> nötige Antriebsleistung \(\cU{P_{\text{zu}}}\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \eta = 75\,\% = 0{,}75 \]</div><div class="o">\(:100\)</div>
+          <div class="w">Zuerst die Prozentangabe in eine Dezimalzahl umwandeln.</div></div>
+        <div class="r"><div class="e">\[ \cU{P_{\text{zu}}} = \frac{P_{\text{ab}}}{\eta} = \frac{3\,\text{kW}}{0{,}75} \]</div><div class="o">einsetzen</div>
+          <div class="w">\(P_{\text{zu}}\) gesucht → die Form \(P_{\text{zu}} = \frac{P_{\text{ab}}}{\eta}\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{P_{\text{zu}}} = 4\,\text{kW}}} \]</div><div class="o"></div>
+          <div class="w">Probe: größer als 3 kW ✓. Probe rückwärts: \(\frac{3\,\text{kW}}{4\,\text{kW}} = 0{,}75\) ✓. Verlust: \(4\,\text{kW} - 3\,\text{kW} = 1\,\text{kW}\).</div></div>
+      </div>
+    </div>
+  </div>
+
+  <details class="probe"><summary>Probier selbst: Ein Motor gibt \(11\,\text{kW}\) ab, \(\eta = 0{,}88\). Wie viel nimmt er auf?</summary>
+    <div class="pb">\[ P_{\text{zu}} = \frac{P_{\text{ab}}}{\eta} = \frac{11\,\text{kW}}{0{,}88} = \underline{\underline{12{,}5\,\text{kW}}} \]
+      <p>Größer als 11 kW ✓. Verlust: \(12{,}5\,\text{kW} - 11\,\text{kW} = 1{,}5\,\text{kW}\).</p></div>
+  </details>
+</section>
+
+<!-- ============================================================ 6 GESAMTWIRKUNGSGRAD -->
+<section class="sec" id="w-gesamt">
+  <h2>6 · Mehrere Maschinen hintereinander: der Gesamtwirkungsgrad</h2>
+  <p>Ein Kran besteht nicht aus einer einzigen Maschine. Die Leistung läuft durch eine Kette, den <b>Antriebsstrang</b>:
+    Der <b>Motor</b> macht aus Strom eine schnelle Drehung, das <b>Getriebe</b> macht daraus eine langsame, kräftige Drehung,
+    die <b>Seiltrommel</b> wickelt das Seil auf und hebt die Last. Jede Stufe hat ihren eigenen Wirkungsgrad.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 740 225" width="740" role="img" aria-label="Antriebsstrang: Netz, Motor, Getriebe, Seiltrommel, Last">
+<rect x="10" y="70" width="70" height="50" class="body"/>
+<text x="45" y="100" class="tv" text-anchor="middle">Netz</text>
+<line x1="82" y1="95" x2="117" y2="95" class="aR"/>
+<text x="100" y="140" class="tv" text-anchor="middle">P<tspan dy="4" font-size="74%">zu</tspan></text>
+<text x="100" y="157" class="ts" text-anchor="middle">10 kW</text>
+<rect x="122" y="65" width="100" height="60" class="body"/>
+<text x="172" y="92" class="tv" text-anchor="middle">Motor</text>
+<text x="172" y="111" class="ts" text-anchor="middle">η₁ = 0,90</text>
+<line x1="224" y1="95" x2="300" y2="95" class="ln3"/>
+<text x="262" y="85" class="ts" text-anchor="middle">P₁ = 9 kW</text>
+<rect x="302" y="65" width="100" height="60" class="body"/>
+<text x="352" y="92" class="tv" text-anchor="middle">Getriebe</text>
+<text x="352" y="111" class="ts" text-anchor="middle">η₂ = 0,95</text>
+<line x1="404" y1="95" x2="482" y2="95" class="ln3"/>
+<text x="443" y="85" class="ts" text-anchor="middle">P₂ = 8,55 kW</text>
+<circle cx="522" cy="95" r="40" class="body"/>
+<circle cx="522" cy="95" r="30" class="thin"/>
+<circle cx="522" cy="95" r="5" class="pin"/>
+<text x="552" y="158" class="ts" text-anchor="end">Trommel, η₃ = 0,92</text>
+<line x1="562" y1="95" x2="562" y2="175" class="ln"/>
+<rect x="537" y="175" width="50" height="36" class="body"/>
+<text x="562" y="198" class="ts" text-anchor="middle">Last</text>
+<line x1="612" y1="196" x2="612" y2="132" class="aR"/>
+<text x="622" y="150" class="tv" text-anchor="start">P<tspan dy="4" font-size="74%">ab</tspan></text>
+<text x="622" y="168" class="ts" text-anchor="start">= 7,866 kW</text>
+<line x1="172" y1="63" x2="172" y2="24" class="aF"/>
+<text x="180" y="34" class="ts tF" text-anchor="start">1 kW Wärme</text>
+<line x1="352" y1="63" x2="352" y2="24" class="aF"/>
+<text x="360" y="34" class="ts tF" text-anchor="start">0,45 kW Wärme</text>
+<line x1="522" y1="53" x2="522" y2="24" class="aF"/>
+<text x="530" y="34" class="ts tF" text-anchor="start">0,684 kW Wärme</text>
+</svg>
+    <figcaption>Bild 10: Antriebsstrang. Jede Stufe bekommt, was die vorige abgibt — und gibt selbst nur den Anteil η weiter. An jeder Stufe geht Wärme ab.</figcaption>
+  </figure>
+
+  <h3 id="w-herleitung">Herleitung: Warum man die Wirkungsgrade malnimmt</h3>
+  <p>Wir nennen die Leistung nach dem Motor \(P_1\) und die Leistung nach dem Getriebe \(P_2\). Jede Stufe rechnet „abgegeben = \(\eta\) mal zugeführt“ (Abschnitt 5):</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ P_1 = \eta_1\cdot P_{\text{zu}} \]</div><div class="o">Motor</div>
+      <div class="w">Der Motor bekommt \(P_{\text{zu}}\) und gibt den Anteil \(\eta_1\) davon an das Getriebe weiter.</div></div>
+    <div class="r"><div class="e">\[ P_2 = \eta_2\cdot P_1 \]</div><div class="o">Getriebe</div>
+      <div class="w">Das Getriebe bekommt \(P_1\) (nicht \(P_{\text{zu}}\)!) und gibt den Anteil \(\eta_2\) davon weiter.</div></div>
+    <div class="r"><div class="e">\[ P_2 = \eta_2\cdot\eta_1\cdot P_{\text{zu}} \]</div><div class="o">\(P_1\) einsetzen</div>
+      <div class="w">Für \(P_1\) schreiben wir \(\eta_1\cdot P_{\text{zu}}\) aus der ersten Zeile.</div></div>
+    <div class="r"><div class="e">\[ P_{\text{ab}} = \eta_3\cdot P_2 = \eta_3\cdot\eta_2\cdot\eta_1\cdot P_{\text{zu}} \]</div><div class="o">\(P_2\) einsetzen</div>
+      <div class="w">Die Trommel bekommt \(P_2\) und gibt den Anteil \(\eta_3\) weiter. Für \(P_2\) setzen wir die Zeile darüber ein.</div></div>
+    <div class="r"><div class="e">\[ \frac{P_{\text{ab}}}{P_{\text{zu}}} = \eta_1\cdot\eta_2\cdot\eta_3 \]</div><div class="o">\(:P_{\text{zu}}\)</div>
+      <div class="w">Beide Seiten durch \(P_{\text{zu}}\) teilen. Rechts kürzt sich \(P_{\text{zu}}\). Die Reihenfolge beim Malnehmen ist egal.</div></div>
+    <div class="r res"><div class="e">\[ \eta_{\text{ges}} = \eta_1\cdot\eta_2\cdot\eta_3 \]</div><div class="o"></div>
+      <div class="w">Links steht „abgegeben durch zugeführt“ für die <b>ganze</b> Anlage — das ist der Gesamtwirkungsgrad.</div></div>
+  </div>
+
+  <div class="formel"><div class="lbl">Formel · Gesamtwirkungsgrad</div>
+    \[ \eta_{\text{ges}} = \eta_1\cdot\eta_2\cdot\eta_3\cdot\ldots \qquad\qquad P_{\text{ab}} = \eta_{\text{ges}}\cdot P_{\text{zu}} \]
+    <p>Bei hintereinandergeschalteten Maschinen werden die Einzelwirkungsgrade <b>multipliziert</b>.</p>
+  </div>
+
+  <div class="bsp" id="w-bsp11">
+    <div class="bsp-h">Beispiel 11 · Antriebsstrang Motor → Getriebe → Seiltrommel</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\eta_1 = 0{,}9\) (Motor), \(\eta_2 = 0{,}95\) (Getriebe), \(\eta_3 = 0{,}92\) (Seiltrommel), \(P_{\text{zu}} = 10\,\text{kW}\)</div>
+        <div><b>Gesucht:</b> \(\cU{\eta_{\text{ges}}}\), \(\cU{P_{\text{ab}}}\), die Verluste jeder Stufe</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{\eta_{\text{ges}}} = \eta_1\cdot\eta_2\cdot\eta_3 = 0{,}9\cdot 0{,}95\cdot 0{,}92 \]</div><div class="o">einsetzen</div>
+          <div class="w">Die drei Stufen sind hintereinandergeschaltet → malnehmen.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{\eta_{\text{ges}}} = 0{,}7866 \approx 78{,}7\,\%}} \]</div><div class="o"></div>
+          <div class="w">\(0{,}9\cdot 0{,}95 = 0{,}855\); dann \(0{,}855\cdot 0{,}92 = 0{,}7866\).</div></div>
+        <div class="r res"><div class="e">\[ \cU{P_{\text{ab}}} = \eta_{\text{ges}}\cdot P_{\text{zu}} = 0{,}7866\cdot 10\,\text{kW} = \underline{\underline{7{,}866\,\text{kW}}} \]</div><div class="o"></div>
+          <div class="w">Von 10 kW kommen an der Last noch knapp 7,9 kW an.</div></div>
+      </div>
+      <p>Zur Kontrolle Stufe für Stufe:</p>
+      <table>
+        <tr><th>Stufe</th><th>bekommt</th><th>gibt weiter</th><th>Verlust (Wärme)</th></tr>
+        <tr><td>Motor, \(\eta_1 = 0{,}9\)</td><td>10 kW</td><td>\(0{,}9\cdot 10\,\text{kW} = 9\,\text{kW}\)</td><td>\(10 - 9 = 1\,\text{kW}\)</td></tr>
+        <tr><td>Getriebe, \(\eta_2 = 0{,}95\)</td><td>9 kW</td><td>\(0{,}95\cdot 9\,\text{kW} = 8{,}55\,\text{kW}\)</td><td>\(9 - 8{,}55 = 0{,}45\,\text{kW}\)</td></tr>
+        <tr><td>Trommel, \(\eta_3 = 0{,}92\)</td><td>8,55 kW</td><td>\(0{,}92\cdot 8{,}55\,\text{kW} = 7{,}866\,\text{kW}\)</td><td>\(8{,}55 - 7{,}866 = 0{,}684\,\text{kW}\)</td></tr>
+        <tr><th>gesamt</th><th>10 kW</th><th>7,866 kW</th><th>\(1 + 0{,}45 + 0{,}684 = 2{,}134\,\text{kW}\)</th></tr>
+      </table>
+      <p>Probe: \(10\,\text{kW} - 7{,}866\,\text{kW} = 2{,}134\,\text{kW}\) ✓ — die Verluste zusammen ergeben genau die Differenz.</p>
+      <figure class="fig">
+        <svg viewBox="0 0 740 330" width="740" role="img" aria-label="Energieflussbild eines Antriebsstrangs mit Motor, Getriebe und Seiltrommel">
+<g class="ar gR"><path class="arh" fill-opacity="0.26" d="M15,64 L680,64 L722,119.1 L680,174.1 L510,174.1 L510,183.7 L330,183.7 L330,190 L150,190 L150,204 L15,204 Z"/><path class="arl" stroke-width="1.2" d="M15,64 L680,64 L722,119.1 L680,174.1 L510,174.1 L510,183.7 L330,183.7 L330,190 L150,190 L150,204 L15,204 Z"/></g>
+<g class="ar gF"><path class="arh" fill-opacity="0.30" d="M150,190 A28,28 0 0 1 178,218 L178,248 L183,248 L171,260.9 L159,248 L164,248 L164,218 A14,14 0 0 0 150,204 Z"/><path class="arl" stroke-width="1.2" d="M150,190 A28,28 0 0 1 178,218 L178,248 L183,248 L171,260.9 L159,248 L164,248 L164,218 A14,14 0 0 0 150,204 Z"/></g>
+<text x="171" y="278.9" class="tv tF" text-anchor="middle">1 kW</text>
+<text x="171" y="295.9" class="ts tF" text-anchor="middle">10 %</text>
+<g class="ar gF"><path class="arh" fill-opacity="0.30" d="M330,183.7 A20.3,20.3 0 0 1 350.3,204 L350.3,248 L355.3,248 L347.1,260 L339,248 L344,248 L344,204 A14,14 0 0 0 330,190 Z"/><path class="arl" stroke-width="1.2" d="M330,183.7 A20.3,20.3 0 0 1 350.3,204 L350.3,248 L355.3,248 L347.1,260 L339,248 L344,248 L344,204 A14,14 0 0 0 330,190 Z"/></g>
+<text x="347.1" y="278" class="tv tF" text-anchor="middle">0,45 kW</text>
+<text x="347.1" y="295" class="ts tF" text-anchor="middle">4,5 %</text>
+<g class="ar gF"><path class="arh" fill-opacity="0.30" d="M510,174.1 A23.6,23.6 0 0 1 533.6,197.7 L533.6,248 L538.6,248 L528.8,260 L519,248 L524,248 L524,197.7 A14,14 0 0 0 510,183.7 Z"/><path class="arl" stroke-width="1.2" d="M510,174.1 A23.6,23.6 0 0 1 533.6,197.7 L533.6,248 L538.6,248 L528.8,260 L519,248 L524,248 L524,197.7 A14,14 0 0 0 510,183.7 Z"/></g>
+<text x="528.8" y="278" class="tv tF" text-anchor="middle">0,684 kW</text>
+<text x="528.8" y="295" class="ts tF" text-anchor="middle">6,84 %</text>
+<rect x="105" y="54" width="45" height="160" class="body"/>
+<text x="127.5" y="28" class="tv" text-anchor="middle">Motor</text>
+<text x="127.5" y="46" class="ts" text-anchor="middle">η₁ = 0,90</text>
+<rect x="285" y="54" width="45" height="146" class="body"/>
+<text x="307.5" y="28" class="tv" text-anchor="middle">Getriebe</text>
+<text x="307.5" y="46" class="ts" text-anchor="middle">η₂ = 0,95</text>
+<rect x="465" y="54" width="45" height="139.7" class="body"/>
+<text x="487.5" y="28" class="tv" text-anchor="middle">Trommel</text>
+<text x="487.5" y="46" class="ts" text-anchor="middle">η₃ = 0,92</text>
+<text x="60" y="130" class="tv" text-anchor="middle">10 kW</text>
+<text x="60" y="148" class="ts" text-anchor="middle">100 %</text>
+<text x="217.5" y="123" class="tv" text-anchor="middle">9 kW</text>
+<text x="217.5" y="141" class="ts" text-anchor="middle">90 %</text>
+<text x="397.5" y="119.8" class="tv" text-anchor="middle">8,55 kW</text>
+<text x="397.5" y="137.8" class="ts" text-anchor="middle">85,5 %</text>
+<text x="595" y="115.1" class="tv" text-anchor="middle">7,866 kW</text>
+<text x="595" y="133.1" class="ts" text-anchor="middle">78,66 %</text>
+</svg>
+        <figcaption>Bild 11: Energieflussbild des Antriebsstrangs. Nach jeder Stufe wird der blaue Pfeil schmaler; die roten Arme sind die Verluste.</figcaption>
+      </figure>
+      <p>Probiere es im <a href="#/tool/wirkungsgrad/kette">Werkzeug (Beispiel Kette)</a> aus: Dort kannst du jede Stufe einzeln verändern.</p>
+    </div>
+  </div>
+
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle: Wirkungsgrade addieren oder mitteln</div>
+    <p>\(0{,}9 + 0{,}95 + 0{,}92 = 2{,}77\) — ein Wirkungsgrad von 277 %? Unmöglich. Auch der Mittelwert \(\frac{0{,}9 + 0{,}95 + 0{,}92}{3} \approx 0{,}923\) ist <b>falsch</b>.
+      Richtig ist nur das Produkt: \(0{,}7866\).</p>
+  </div>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p>Der Gesamtwirkungsgrad ist immer <b>kleiner als der kleinste</b> Einzelwirkungsgrad. Grund: Jedes Malnehmen mit einer Zahl kleiner als 1 macht das Ergebnis noch kleiner.
+      Darum versucht man, Antriebsstränge mit möglichst <b>wenigen</b> Stufen zu bauen.</p>
+  </div>
+
+  <details class="probe"><summary>Probier selbst: Motor \(\eta_1 = 0{,}88\), zwei Getriebestufen mit je \(\eta = 0{,}96\). Gesamtwirkungsgrad?</summary>
+    <div class="pb">\[ \eta_{\text{ges}} = 0{,}88\cdot 0{,}96\cdot 0{,}96 \approx \underline{\underline{0{,}811 = 81{,}1\,\%}} \]
+      <p>Jede Getriebestufe zählt einzeln — darum taucht 0,96 zweimal auf.</p></div>
+  </details>
+  <details class="probe"><summary>Probier selbst (rückwärts): \(\eta_{\text{ges}} = 0{,}72\), \(\eta_1 = 0{,}9\), \(\eta_2 = 0{,}96\). Wie groß ist \(\eta_3\)?</summary>
+    <div class="pb">
+      <div class="calc">
+        <div class="r"><div class="e">\[ \eta_{\text{ges}} = \eta_1\cdot\eta_2\cdot\eta_3 \]</div><div class="o">\(:(\eta_1\cdot\eta_2)\)</div>
+          <div class="w">\(\eta_3\) wird mit \(\eta_1\cdot\eta_2\) malgenommen → beide Seiten durch \(\eta_1\cdot\eta_2\) teilen.</div></div>
+        <div class="r res"><div class="e">\[ \eta_3 = \frac{\eta_{\text{ges}}}{\eta_1\cdot\eta_2} = \frac{0{,}72}{0{,}9\cdot 0{,}96} = \frac{0{,}72}{0{,}864} \approx \underline{\underline{0{,}833}} \]</div><div class="o"></div></div>
+      </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============================================================ 7 BEISPIELE -->
+<section class="sec" id="w-beispiele">
+  <h2>7 · Durchgerechnete Beispiele aus der Technik</h2>
+  <p>Zu diesem Thema gibt es noch kein Aufgabenblatt. Darum hier viele Beispiele in der Art, wie sie in Klassenarbeiten vorkommen.
+    Das Vorgehen ist fast immer gleich:</p>
+  <ol>
+    <li><b>Gegeben / Gesucht</b> aufschreiben, alle Einheiten prüfen (kW ↔ W, min⁻¹ ↔ s⁻¹, % ↔ Dezimalzahl).</li>
+    <li>Die <b>nutzbare</b> Arbeit oder Leistung aus der Mechanik ausrechnen (Hubarbeit, \(P = F\cdot v\), \(P = 2\pi\cdot n\cdot M\) …).</li>
+    <li>Mit dem <b>Wirkungsgrad</b> auf die zugeführte Leistung schließen (oder umgekehrt).</li>
+    <li><b>Plausibilität</b> prüfen: Zugeführt muss größer sein als abgegeben, \(\eta\) zwischen 0 und 1.</li>
+  </ol>
+
+  <div class="bsp" id="w-bsp12">
+    <div class="bsp-h">Beispiel 12 · Kran: Welche Leistung braucht der Motor?</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Last \(m = 500\,\text{kg}\), Hubhöhe \(h = 12\,\text{m}\), Hubzeit \(t = 20\,\text{s}\), Gesamtwirkungsgrad des Antriebs \(\eta_{\text{ges}} = 0{,}7\)</div>
+        <div><b>Gesucht:</b> Hubarbeit \(W_{\text{H}}\), abgegebene Leistung \(P_{\text{ab}}\), aufgenommene Leistung \(\cU{P_{\text{zu}}}\)</div></div>
+      <figure class="fig">
+        <svg viewBox="0 0 470 350" width="470" role="img" aria-label="Kran hebt eine Last von 500 kg um 12 m in 20 s">
+<rect x="20" y="320" width="400" height="12" class="gnd"/>
+<line x1="20" y1="320" x2="420" y2="320" class="ln"/>
+<rect x="70" y="50" width="20" height="270" class="body"/>
+<rect x="60" y="36" width="300" height="16" class="body"/>
+<line x1="90" y1="130" x2="190" y2="52" class="ln"/>
+<circle cx="320" cy="58" r="7" class="pin"/>
+<line x1="320" y1="65" x2="320" y2="150" class="ln"/>
+<rect x="290" y="150" width="60" height="50" class="body"/>
+<text x="320" y="181" class="tv" text-anchor="middle">500 kg</text>
+<rect x="290" y="270" width="60" height="50" class="body dash"/>
+<text x="320" y="299" class="ts" text-anchor="middle">vorher</text>
+<line x1="352" y1="200" x2="392" y2="200" class="help"/>
+<line x1="382" y1="318" x2="382" y2="202" class="dim"/>
+<text x="390" y="262" class="tv" text-anchor="start">h = 12 m</text>
+<line x1="268" y1="262" x2="268" y2="210" class="aK"/>
+<text x="260" y="245" class="ts" text-anchor="end">in t = 20 s</text>
+<rect x="96" y="276" width="104" height="44" class="body"/>
+<text x="148" y="296" class="tv" text-anchor="middle">Antrieb</text>
+<text x="148" y="312" class="ts" text-anchor="middle">η = 0,7</text>
+</svg>
+        <figcaption>Bild 12: Der Kran hebt 500 kg in 20 s um 12 m. Der Antrieb (Motor, Getriebe, Trommel) hat zusammen η = 0,7.</figcaption>
+      </figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cF{F_G} = m\cdot g = 500\,\text{kg}\cdot 9{,}81\,\frac{\text{m}}{\text{s}^2} = 4905\,\text{N} \]</div><div class="o">Schritt 1</div>
+          <div class="w">Gewichtskraft der Last. So groß ist auch die Seilkraft beim gleichmäßigen Heben.</div></div>
+        <div class="r"><div class="e">\[ W_{\text{H}} = \cF{F_G}\cdot h = 4905\,\text{N}\cdot 12\,\text{m} = 58\,860\,\text{J} \]</div><div class="o">Schritt 2</div>
+          <div class="w">Hubarbeit = nutzbare Arbeit. Das ist das, was am Ende „herauskommen“ soll.</div></div>
+        <div class="r"><div class="e">\[ P_{\text{ab}} = \frac{W_{\text{H}}}{t} = \frac{58\,860\,\text{J}}{20\,\text{s}} = 2943\,\text{W} \]</div><div class="o">Schritt 3</div>
+          <div class="w">Die Arbeit verteilt sich auf 20 s. Das ist die Leistung, die am Seil ankommen muss (wie in Beispiel 5).</div></div>
+        <div class="r"><div class="e">\[ \cU{P_{\text{zu}}} = \frac{P_{\text{ab}}}{\eta_{\text{ges}}} = \frac{2943\,\text{W}}{0{,}7} \]</div><div class="o">Schritt 4</div>
+          <div class="w">\(P_{\text{zu}}\) gesucht → \(P_{\text{zu}} = \frac{P_{\text{ab}}}{\eta}\) (Abschnitt 5). Wegen der Verluste muss mehr hinein, als herauskommt.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{P_{\text{zu}}} \approx 4204\,\text{W} \approx 4{,}2\,\text{kW}}} \]</div><div class="o"></div>
+          <div class="w">Probe: größer als 2943 W ✓.</div></div>
+      </div>
+      <p>Weitere Fragen, die man dazu stellen kann:</p>
+      <ul>
+        <li>Verlustleistung: \(P_{\text{V}} = 4204\,\text{W} - 2943\,\text{W} \approx 1261\,\text{W}\) — diese Wärme entsteht 20 s lang in Motor, Getriebe und Trommel.</li>
+        <li>Aufgenommene Energie: \(W_{\text{zu}} = P_{\text{zu}}\cdot t \approx 4204{,}3\,\text{W}\cdot 20\,\text{s} \approx 84\,086\,\text{J}\). Kontrolle: \(\frac{58\,860\,\text{J}}{0{,}7} \approx 84\,086\,\text{J}\) ✓.</li>
+        <li>In der Praxis wählt man den nächstgrößeren Motor aus dem Katalog, zum Beispiel 5,5 kW.</li>
+      </ul>
+      <p>Im <a href="#/tool/wirkungsgrad/kran">Werkzeug (Beispiel Kran)</a> kannst du Masse, Höhe, Zeit und Wirkungsgrad verändern.
+        Schwere Lasten heben auch die Drehkräne in den Aufgaben, z. B. <a href="#/aufgaben/a-55">B 55</a>.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="w-bsp13">
+    <div class="bsp-h">Beispiel 13 · Flaschenzug mit Reibung</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Last \(m = 200\,\text{kg}\), Flaschenzug mit \(n = 4\) tragenden Seilsträngen, Wirkungsgrad \(\eta = 0{,}85\), Hubhöhe \(h = 2\,\text{m}\)</div>
+        <div><b>Gesucht:</b> Zugkraft \(\cU{F}\) ohne und mit Reibung, Seilweg \(s\)</div></div>
+      <figure class="fig">
+        <svg viewBox="0 0 400 365" width="400" role="img" aria-label="Flaschenzug mit vier tragenden Seilsträngen">
+<rect x="90" y="8" width="220" height="12" class="gnd"/>
+<line x1="90" y1="20" x2="310" y2="20" class="ln"/>
+<line x1="200" y1="20" x2="200" y2="28" class="ln"/>
+<rect x="110" y="28" width="180" height="10" class="body"/>
+<line x1="180" y1="38" x2="180" y2="70" class="ln"/>
+<line x1="260" y1="38" x2="260" y2="70" class="ln"/>
+<line x1="140" y1="220" x2="180" y2="252" class="ln"/>
+<line x1="220" y1="220" x2="180" y2="252" class="ln"/>
+<line x1="180" y1="252" x2="180" y2="262" class="ln"/>
+<circle cx="180" cy="70" r="20" class="body"/>
+<circle cx="260" cy="70" r="20" class="body"/>
+<circle cx="140" cy="220" r="20" class="body"/>
+<circle cx="220" cy="220" r="20" class="body"/>
+<path d="M120,38 L120,220 A20,20 0 0 0 160,220 L160,70 A20,20 0 0 1 200,70 L200,220 A20,20 0 0 0 240,220 L240,70 A20,20 0 0 1 280,70 L280,250" class="ln"/>
+<circle cx="180" cy="70" r="4" class="pin"/>
+<circle cx="260" cy="70" r="4" class="pin"/>
+<circle cx="140" cy="220" r="4" class="pin"/>
+<circle cx="220" cy="220" r="4" class="pin"/>
+<rect x="140" y="262" width="80" height="40" class="body"/>
+<text x="180" y="288" class="tx" text-anchor="middle">m</text>
+<line x1="280" y1="252" x2="280" y2="305" class="aU"/>
+<text x="290" y="290" class="tx tU" text-anchor="start">F</text>
+<line x1="180" y1="304" x2="180" y2="348" class="aF"/>
+<text x="190" y="338" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">G</tspan></text>
+<text x="114" y="150" class="tv tV" text-anchor="end">1</text>
+<text x="154" y="150" class="tv tV" text-anchor="end">2</text>
+<text x="194" y="150" class="tv tV" text-anchor="end">3</text>
+<text x="234" y="150" class="tv tV" text-anchor="end">4</text>
+<text x="290" y="165" class="ts" text-anchor="start">freies</text>
+<text x="290" y="181" class="ts" text-anchor="start">Seilende</text>
+<text x="24" y="150" class="ts" text-anchor="start">tragende</text>
+<text x="24" y="166" class="ts" text-anchor="start">Stränge</text>
+</svg>
+        <figcaption>Bild 13: Flaschenzug. Die untere (lose) Flasche mit der Last hängt an 4 Seilsträngen (grün nummeriert). Am freien Seilende zieht man mit F.</figcaption>
+      </figure>
+      <p><b>Schritt 1 — ohne Reibung (ideal).</b> Wir schneiden die untere Flasche frei (wie in <a href="#/thema/seilkraefte">Thema 3</a>).
+        In einem Seil ist die Kraft überall gleich groß — wir nennen sie \(\cU{F_S}\). Vier Stränge ziehen nach oben, \(\cF{F_G}\) zieht nach unten:</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cF{F_G} = m\cdot g = 200\,\text{kg}\cdot 9{,}81\,\frac{\text{m}}{\text{s}^2} = 1962\,\text{N} \]</div><div class="o">einsetzen</div>
+          <div class="w">Gewichtskraft der Last.</div></div>
+        <div class="r"><div class="e">\[ \sumV F_V = 4\cdot\cU{F_S} - \cF{F_G} \soll 0 \]</div><div class="o">\(+\,\cF{F_G}\)</div>
+          <div class="w">Gleichgewicht senkrecht (nach oben positiv): vier Seilkräfte nach oben (+), die Gewichtskraft nach unten (−). Das Ausrufezeichen heißt: soll null sein.</div></div>
+        <div class="r"><div class="e">\[ 4\cdot\cU{F_S} = \cF{F_G} \]</div><div class="o">\(:4\)</div>
+          <div class="w">\(F_G\) auf die andere Seite bringen, dann durch 4 teilen.</div></div>
+        <div class="r res"><div class="e">\[ \cU{F_S} = \frac{\cF{F_G}}{4} = \frac{1962\,\text{N}}{4} = 490{,}5\,\text{N} \]</div><div class="o"></div>
+          <div class="w">Ideal müsste man am freien Ende also nur mit 490,5 N ziehen — ein Viertel der Gewichtskraft.</div></div>
+      </div>
+      <p><b>Schritt 2 — der Seilweg.</b> Hebt sich die Last um \(h\), wird <b>jeder</b> der 4 Stränge um \(h\) kürzer. Das fehlende Seil muss man am freien Ende herausziehen:</p>
+      \[ s = n\cdot h = 4\cdot 2\,\text{m} = 8\,\text{m} \]
+      <p>Man spart also Kraft (ein Viertel), muss aber den vierfachen Weg ziehen — die Goldene Regel der Mechanik aus Abschnitt 1.</p>
+      <p><b>Schritt 3 — mit Reibung.</b> In den Rollenlagern und am Seil entsteht Reibung. Man muss mehr ziehen. Wir rechnen über die Arbeit:</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \eta = \frac{W_{\text{nutz}}}{W_{\text{zu}}} = \frac{\cF{F_G}\cdot h}{\cU{F}\cdot s} = \frac{\cF{F_G}\cdot h}{\cU{F}\cdot n\cdot h} \]</div><div class="o">einsetzen</div>
+          <div class="w">Nutzbar ist die Hubarbeit \(F_G\cdot h\). Hineingesteckt wird die Zugarbeit „Zugkraft mal Seilweg“, und der Seilweg ist \(s = n\cdot h\).</div></div>
+        <div class="r"><div class="e">\[ \eta = \frac{\cF{F_G}}{\cU{F}\cdot n} \]</div><div class="o">\(h\) kürzen</div>
+          <div class="w">\(h\) steht oben und unten als Faktor → kürzen. Die Hubhöhe spielt für die Kraft also keine Rolle.</div></div>
+        <div class="r"><div class="e">\[ \eta\cdot\cU{F} = \frac{\cF{F_G}}{n} \]</div><div class="o">\(\cdot\,\cU{F}\)</div>
+          <div class="w">\(F\) steht im Nenner. Beide Seiten mal \(F\) holt es heraus.</div></div>
+        <div class="r"><div class="e">\[ \cU{F} = \frac{\cF{F_G}}{n\cdot\eta} \]</div><div class="o">\(:\eta\)</div>
+          <div class="w">Beide Seiten durch \(\eta\). Aus \(\frac{F_G}{n}\) geteilt durch \(\eta\) wird \(\frac{F_G}{n\cdot\eta}\).</div></div>
+        <div class="r res"><div class="e">\[ \cU{F} = \frac{1962\,\text{N}}{4\cdot 0{,}85} = \frac{1962\,\text{N}}{3{,}4} \approx \underline{\underline{577{,}1\,\text{N}}} \]</div><div class="o">einsetzen</div>
+          <div class="w">Mit Reibung muss man etwa 577 N statt 490,5 N aufbringen. Probe: mehr als ideal ✓ (Teilen durch 0,85 macht größer).</div></div>
+      </div>
+      <div class="formel"><div class="lbl">Formel · Flaschenzug mit Reibung</div>
+        \[ F = \frac{F_G}{n\cdot\eta} \qquad\qquad s = n\cdot h \]
+        <p>\(n\) = Anzahl der tragenden Seilstränge (an der losen Flasche), \(\eta\) = Wirkungsgrad des Flaschenzugs.</p>
+      </div>
+      <p>Kontrolle über die Arbeit: \(W_{\text{zu}} = 577{,}06\,\text{N}\cdot 8\,\text{m} \approx 4616{,}5\,\text{J}\), \(W_{\text{nutz}} = 1962\,\text{N}\cdot 2\,\text{m} = 3924\,\text{J}\),
+        \(\frac{3924}{4616{,}5} \approx 0{,}85\) ✓. Im <a href="#/tool/wirkungsgrad/flaschenzug">Werkzeug (Beispiel Flaschenzug)</a> kannst du die Zahl der Stränge ändern.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="w-bsp14">
+    <div class="bsp-h">Beispiel 14 · Pumpe fördert Wasser in einen Hochbehälter</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Eine Pumpe fördert \(V = 3\,\text{m}^3\) Wasser in \(t = 10\,\text{min}\) auf \(h = 15\,\text{m}\) Höhe. Wirkungsgrad \(\eta = 0{,}6\).</div>
+        <div><b>Gesucht:</b> Nutzleistung \(P_{\text{ab}}\), Antriebsleistung \(\cU{P_{\text{zu}}}\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ m = 3\,\text{m}^3\cdot 1000\,\frac{\text{kg}}{\text{m}^3} = 3000\,\text{kg} \]</div><div class="o">Masse</div>
+          <div class="w">1 Liter Wasser wiegt 1 kg, und 1 m³ sind 1000 Liter. Also hat 1 m³ Wasser eine Masse von 1000 kg (eine Tonne).</div></div>
+        <div class="r"><div class="e">\[ W_{\text{H}} = m\cdot g\cdot h = 3000\,\text{kg}\cdot 9{,}81\,\frac{\text{m}}{\text{s}^2}\cdot 15\,\text{m} = 441\,450\,\text{J} \]</div><div class="o">einsetzen</div>
+          <div class="w">Das Wasser wird gehoben → Hubarbeit. Das ist die nutzbare Arbeit.</div></div>
+        <div class="r"><div class="e">\[ t = 10\,\text{min} = 10\cdot 60\,\text{s} = 600\,\text{s} \]</div><div class="o">\(\cdot 60\)</div>
+          <div class="w">Für Watt brauchen wir die Zeit in Sekunden. Hier wird eine <b>Zeit</b> umgerechnet: Minuten → Sekunden ist mal 60 (jede Minute hat 60 Sekunden).</div></div>
+        <div class="r"><div class="e">\[ P_{\text{ab}} = \frac{W_{\text{H}}}{t} = \frac{441\,450\,\text{J}}{600\,\text{s}} = 735{,}75\,\text{W} \]</div><div class="o">einsetzen</div>
+          <div class="w">Leistung, die die Pumpe an das Wasser abgibt.</div></div>
+        <div class="r res"><div class="e">\[ \cU{P_{\text{zu}}} = \frac{P_{\text{ab}}}{\eta} = \frac{735{,}75\,\text{W}}{0{,}6} \approx \underline{\underline{1226\,\text{W} \approx 1{,}23\,\text{kW}}} \]</div><div class="o"></div>
+          <div class="w">Pumpen haben oft einen eher schlechten Wirkungsgrad (Reibung im Wasser, Wirbel). Fast die Hälfte geht verloren.</div></div>
+      </div>
+      <div class="box falle"><div class="lbl">⚠️ Nicht verwechseln</div>
+        <p>Eine <b>Zeit</b> von Minuten in Sekunden: <b>mal 60</b> (10 min = 600 s). Eine <b>Drehzahl</b> von „pro Minute“ in „pro Sekunde“: <b>durch 60</b>.
+          Das ist kein Widerspruch: Bei der Drehzahl steht die Minute im <b>Nenner</b> (\(\frac{1}{\text{min}}\)).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bsp" id="w-bsp15">
+    <div class="bsp-h">Beispiel 15 · Schräges Förderband</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Ein Förderband ist \(l = 10\,\text{m}\) lang und überwindet \(h = 4\,\text{m}\) Höhe. Es transportiert pro Minute \(m = 600\,\text{kg}\) Sand nach oben. \(\eta = 0{,}65\)</div>
+        <div><b>Gesucht:</b> Neigungswinkel \(\alpha\), Nutzleistung \(P_{\text{ab}}\), Antriebsleistung \(\cU{P_{\text{zu}}}\)</div></div>
+      <figure class="fig">
+        <svg viewBox="0 0 540 300" width="540" role="img" aria-label="Schräges Förderband: Länge l = 10 m, Höhe h = 4 m">
+<rect x="20" y="280" width="500" height="12" class="gnd"/>
+<line x1="20" y1="280" x2="520" y2="280" class="ln"/>
+<line x1="70" y1="262" x2="70" y2="280" class="ln"/>
+<line x1="418.3" y1="110" x2="418.3" y2="280" class="ln"/>
+<line x1="65.2" y1="239" x2="413.5" y2="87" class="ln"/>
+<line x1="74.8" y1="261" x2="423.1" y2="109" class="ln"/>
+<circle cx="70" cy="250" r="12" class="body"/>
+<circle cx="418.3" cy="98" r="12" class="body"/>
+<circle cx="70" cy="250" r="3" class="dot"/>
+<circle cx="418.3" cy="98" r="3" class="dot"/>
+<path d="M168.8,193.8 L205.4,177.8 L196.6,157.6 L160,173.6 Z" class="body"/>
+<path d="M262.8,152.8 L299.5,136.8 L290.7,116.6 L254,132.6 Z" class="body"/>
+<line x1="63.6" y1="235.3" x2="42.8" y2="187.7" class="help"/>
+<line x1="411.9" y1="83.3" x2="391.1" y2="35.7" class="help"/>
+<line x1="45.2" y1="193.2" x2="393.5" y2="41.2" class="dim"/>
+<text x="213.7" y="104.3" class="tv" text-anchor="middle">l = 10 m</text>
+<line x1="86" y1="250" x2="468.3" y2="250" class="help"/>
+<line x1="432.3" y1="98" x2="468.3" y2="98" class="help"/>
+<line x1="460.3" y1="248" x2="460.3" y2="100" class="dim"/>
+<text x="468.3" y="179" class="tv" text-anchor="start">h = 4 m</text>
+<path d="M124,250 A54,54 0 0 0 119.5,228.4" class="arc"/>
+<text x="138.5" y="240.7" class="tx" text-anchor="middle">α</text>
+<text x="434.3" y="84" class="ts" text-anchor="start">oben ab</text>
+<rect x="406.3" y="238" width="12" height="12" class="thin"/>
+<text x="88" y="276" class="ts" text-anchor="start">unten drauf</text>
+</svg>
+        <figcaption>Bild 14: Das Band bildet mit der Waagerechten ein rechtwinkliges Dreieck: l ist die Hypotenuse, h die Gegenkathete von α.</figcaption>
+      </figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sin\alpha = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} = \frac{h}{l} = \frac{4\,\text{m}}{10\,\text{m}} = 0{,}4 \]</div><div class="o">\(\sin^{-1}\)</div>
+          <div class="w">Im Dreieck aus Bild 14 liegt der rechte Winkel unten rechts. Vom Winkel \(\alpha\) aus liegt \(h\) gegenüber (Gegenkathete),
+            das Band \(l\) liegt dem rechten Winkel gegenüber (Hypotenuse). Gegenkathete und Hypotenuse → Sinus.
+            Um aus \(\sin\alpha\) den Winkel zu bekommen, nimmt man die Umkehrfunktion \(\sin^{-1}\) (Taschenrechner: SHIFT + sin).</div></div>
+        <div class="r"><div class="e">\[ \alpha = \sin^{-1}(0{,}4) \approx 23{,}58^\circ \]</div><div class="o">ausrechnen</div>
+          <div class="w">Den Winkel brauchen wir gleich für die Kraft entlang des Bandes.</div></div>
+        <div class="r"><div class="e">\[ \cF{F_G} = m\cdot g = 600\,\text{kg}\cdot 9{,}81\,\frac{\text{m}}{\text{s}^2} = 5886\,\text{N} \]</div><div class="o">einsetzen</div>
+          <div class="w">Gewichtskraft des Sandes, der in einer Minute befördert wird.</div></div>
+        <div class="r"><div class="e">\[ \cH{F_{HA}} = \cF{F_G}\cdot\sin\alpha = 5886\,\text{N}\cdot 0{,}4 = 2354{,}4\,\text{N} \]</div><div class="o">einsetzen</div>
+          <div class="w">Das Band muss nur die <b>Hangabtriebskraft</b> überwinden (schiefe Ebene, <a href="#/thema/zerlegung">Thema 1</a>):
+            Im Kräftedreieck am Sand ist \(F_G\) die Hypotenuse und \(F_{HA}\) die Gegenkathete des Neigungswinkels → Sinus.</div></div>
+        <div class="r"><div class="e">\[ W = \cH{F_{HA}}\cdot l = 2354{,}4\,\text{N}\cdot 10\,\text{m} = 23\,544\,\text{J} \]</div><div class="o">einsetzen</div>
+          <div class="w">Kraft entlang des Bandes mal Weg entlang des Bandes (beide in dieselbe Richtung).</div></div>
+        <div class="r"><div class="e">\[ W = \cF{F_G}\cdot h = 5886\,\text{N}\cdot 4\,\text{m} = 23\,544\,\text{J}\;\checkmark \]</div><div class="o">Kontrolle</div>
+          <div class="w">Kürzer geht es mit der Hubarbeit: Nur die Höhe zählt (Bild 3b). Gleiches Ergebnis — so muss es sein.</div></div>
+        <div class="r"><div class="e">\[ P_{\text{ab}} = \frac{W}{t} = \frac{23\,544\,\text{J}}{60\,\text{s}} = 392{,}4\,\text{W} \]</div><div class="o">einsetzen</div>
+          <div class="w">Diese Arbeit fällt in jeder Minute an, also in 60 s.</div></div>
+        <div class="r res"><div class="e">\[ \cU{P_{\text{zu}}} = \frac{P_{\text{ab}}}{\eta} = \frac{392{,}4\,\text{W}}{0{,}65} \approx \underline{\underline{603{,}7\,\text{W}}} \]</div><div class="o"></div>
+          <div class="w">Probe: größer als 392,4 W ✓.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bsp" id="w-bsp16">
+    <div class="bsp-h">Beispiel 16 · Fahrrad: Kette und Körper</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Ein Radfahrer bringt an den Pedalen \(P_{\text{zu}} = 250\,\text{W}\) auf. Kettenantrieb \(\eta_{\text{K}} = 0{,}96\). Geschwindigkeit \(v = 21{,}6\,\frac{\text{km}}{\text{h}}\).</div>
+        <div><b>Gesucht:</b> Leistung am Hinterrad \(P_{\text{ab}}\), Antriebskraft \(\cU{F}\) am Hinterrad</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ P_{\text{ab}} = \eta_{\text{K}}\cdot P_{\text{zu}} = 0{,}96\cdot 250\,\text{W} = 240\,\text{W} \]</div><div class="o">einsetzen</div>
+          <div class="w">Die Kette gibt 96 % weiter. 10 W werden in der Kette zu Wärme (Reibung der Kettenglieder).</div></div>
+        <div class="r"><div class="e">\[ v = 21{,}6\,\frac{\text{km}}{\text{h}} = \frac{21{,}6}{3{,}6}\,\frac{\text{m}}{\text{s}} = 6\,\frac{\text{m}}{\text{s}} \]</div><div class="o">\(:3{,}6\)</div>
+          <div class="w">Für Watt brauchen wir m/s. km/h durch 3,6 (siehe Taschenrechner-Kasten in Abschnitt 3).</div></div>
+        <div class="r"><div class="e">\[ P_{\text{ab}} = \cU{F}\cdot v \]</div><div class="o">\(:v\)</div>
+          <div class="w">Leistung = Kraft mal Geschwindigkeit. \(F\) wird mit \(v\) malgenommen → beide Seiten durch \(v\).</div></div>
+        <div class="r res"><div class="e">\[ \cU{F} = \frac{P_{\text{ab}}}{v} = \frac{240\,\text{W}}{6\,\frac{\text{m}}{\text{s}}} = \underline{\underline{40\,\text{N}}} \]</div><div class="o"></div>
+          <div class="w">\(\frac{\text{W}}{\text{m/s}} = \frac{\text{N}\,\text{m/s}}{\text{m/s}} = \text{N}\). Mit 40 N schiebt das Hinterrad das Rad gegen Luft- und Rollwiderstand.</div></div>
+      </div>
+      <p><b>Zusatz — der Mensch als Maschine:</b> Unsere Muskeln haben einen Wirkungsgrad von nur etwa 25 %. Der Rest wird Wärme (darum schwitzt man).
+        Für 250 W an den Pedalen braucht der Körper also aus der Nahrung</p>
+      \[ P_{\text{Nahrung}} = \frac{250\,\text{W}}{0{,}25} = 1000\,\text{W}, \qquad \eta_{\text{ges}} = 0{,}25\cdot 0{,}96 = 0{,}24 \]
+      <p>Eine Stunde so zu fahren kostet \(1000\,\text{W}\cdot 3600\,\text{s} = 3\,600\,000\,\text{J} = 3{,}6\,\text{MJ}\) — etwa so viel Energie, wie in einer großen Portion Nudeln steckt.</p>
+      <figure class="fig">
+        <svg viewBox="0 0 600 320" width="600" role="img" aria-label="Energieflussbild beim Radfahren: Körper und Kette">
+<g class="ar gR"><path class="arh" fill-opacity="0.26" d="M15,62 L520,62 L541.2,76.4 L520,90.8 L380,90.8 L380,92 L190,92 L190,182 L15,182 Z"/><path class="arl" stroke-width="1.2" d="M15,62 L520,62 L541.2,76.4 L520,90.8 L380,90.8 L380,92 L190,92 L190,182 L15,182 Z"/></g>
+<g class="ar gF"><path class="arh" fill-opacity="0.30" d="M190,92 A104,104 0 0 1 294,196 L294,238 L299,238 L249,277.5 L199,238 L204,238 L204,196 A14,14 0 0 0 190,182 Z"/><path class="arl" stroke-width="1.2" d="M190,92 A104,104 0 0 1 294,196 L294,238 L299,238 L249,277.5 L199,238 L204,238 L204,196 A14,14 0 0 0 190,182 Z"/></g>
+<text x="249" y="295.5" class="tv tF" text-anchor="middle">750 W</text>
+<text x="249" y="312.5" class="ts tF" text-anchor="middle">Wärme (Schwitzen)</text>
+<g class="ar gF"><path class="arh" fill-opacity="0.30" d="M380,90.8 A15.2,15.2 0 0 1 395.2,106 L395.2,238 L400.2,238 L394.6,250 L389,238 L394,238 L394,106 A14,14 0 0 0 380,92 Z"/><path class="arl" stroke-width="1.2" d="M380,90.8 A15.2,15.2 0 0 1 395.2,106 L395.2,238 L400.2,238 L394.6,250 L389,238 L394,238 L394,106 A14,14 0 0 0 380,92 Z"/></g>
+<text x="394.6" y="268" class="tv tF" text-anchor="middle">10 W</text>
+<text x="394.6" y="285" class="ts tF" text-anchor="middle">Wärme</text>
+<rect x="140" y="52" width="50" height="140" class="body"/>
+<text x="165" y="26" class="tv" text-anchor="middle">Körper</text>
+<text x="165" y="44" class="ts" text-anchor="middle">η ≈ 0,25</text>
+<rect x="330" y="52" width="50" height="50" class="body"/>
+<text x="355" y="26" class="tv" text-anchor="middle">Kette</text>
+<text x="355" y="44" class="ts" text-anchor="middle">η = 0,96</text>
+<text x="77.5" y="118" class="tv" text-anchor="middle">1000 W</text>
+<text x="77.5" y="136" class="ts" text-anchor="middle">aus Nahrung</text>
+<text x="260" y="82" class="tv" text-anchor="middle">250 W</text>
+<text x="450" y="81.4" class="tv" text-anchor="middle">240 W</text>
+</svg>
+        <figcaption>Bild 15: Energieflussbild beim Radfahren. Der größte Verlust entsteht im Körper selbst, die Kette verliert nur sehr wenig.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="bsp" id="w-bsp17">
+    <div class="bsp-h">Beispiel 17 · Motor: Wirkungsgrad aus Drehzahl, Drehmoment und Stromaufnahme</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Ein Motor gibt bei \(n = 960\,\text{min}^{-1}\) ein Drehmoment von \(\cM{M} = 50\,\text{N}\,\text{m}\) ab. Er nimmt \(P_{\text{zu}} = 5{,}8\,\text{kW}\) elektrische Leistung auf.</div>
+        <div><b>Gesucht:</b> \(P_{\text{ab}}\), Wirkungsgrad \(\cU{\eta}\), Verlustleistung \(P_{\text{V}}\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ n = \frac{960}{60}\,\text{s}^{-1} = 16\,\text{s}^{-1} \]</div><div class="o">\(:60\)</div>
+          <div class="w">Drehzahl von „pro Minute“ auf „pro Sekunde“: durch 60. Der Motor macht 16 Umdrehungen in jeder Sekunde.</div></div>
+        <div class="r"><div class="e">\[ P_{\text{ab}} = 2\pi\cdot n\cdot\cM{M} = 2\pi\cdot 16\,\text{s}^{-1}\cdot 50\,\text{N}\,\text{m} \approx 5027\,\text{W} \]</div><div class="o">einsetzen</div>
+          <div class="w">Abgegebene (mechanische) Leistung an der Welle.</div></div>
+        <div class="r"><div class="e">\[ \cU{\eta} = \frac{P_{\text{ab}}}{P_{\text{zu}}} = \frac{5027\,\text{W}}{5800\,\text{W}} \]</div><div class="o">einsetzen</div>
+          <div class="w">Achtung Einheiten: \(5{,}8\,\text{kW} = 5800\,\text{W}\). Oben und unten müssen dieselbe Einheit haben.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{\eta} \approx 0{,}867 = 86{,}7\,\%}} \]</div><div class="o">\(\cdot 100\,\%\)</div>
+          <div class="w">Zwischen 0 und 1 ✓ — ein typischer Wert für einen Elektromotor dieser Größe.</div></div>
+        <div class="r res"><div class="e">\[ P_{\text{V}} = P_{\text{zu}} - P_{\text{ab}} \approx 5800\,\text{W} - 5027\,\text{W} = \underline{\underline{773\,\text{W}}} \]</div><div class="o"></div>
+          <div class="w">So viel Wärme muss der Lüfter am Motor abführen.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bsp" id="w-bsp18">
+    <div class="bsp-h">Beispiel 18 · Seiltrommel: zwei Wege, ein Ergebnis</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Seilkraft \(\cF{F} = 4905\,\text{N}\) (die 500-kg-Last), Trommeldurchmesser \(d = 0{,}3\,\text{m}\), Seilgeschwindigkeit \(v = 0{,}6\,\frac{\text{m}}{\text{s}}\)</div>
+        <div><b>Gesucht:</b> Drehmoment \(\cM{M}\) und Drehzahl \(n\) an der Trommel, Leistung \(\cU{P}\) auf zwei Wegen</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ r = \frac{d}{2} = \frac{0{,}3\,\text{m}}{2} = 0{,}15\,\text{m} \]</div><div class="o">\(:2\)</div>
+          <div class="w">Der Hebelarm ist der Radius, also der halbe Durchmesser.</div></div>
+        <div class="r"><div class="e">\[ \cM{M} = \cF{F}\cdot r = 4905\,\text{N}\cdot 0{,}15\,\text{m} = 735{,}75\,\text{N}\,\text{m} \]</div><div class="o">einsetzen</div>
+          <div class="w">Das Seil geht tangential ab, die Kraft steht senkrecht auf dem Radius (Bild 6).</div></div>
+        <div class="r"><div class="e">\[ v = \pi\cdot d\cdot n \]</div><div class="o">\(:(\pi\cdot d)\)</div>
+          <div class="w">Pro Umdrehung wickelt sich der Umfang \(\pi\cdot d\) (\(= 2\pi r\)) auf; bei \(n\) Umdrehungen pro Sekunde ist das die Seilgeschwindigkeit. Wir wollen \(n\) → durch \(\pi\cdot d\) teilen.</div></div>
+        <div class="r"><div class="e">\[ n = \frac{v}{\pi\cdot d} = \frac{0{,}6\,\frac{\text{m}}{\text{s}}}{\pi\cdot 0{,}3\,\text{m}} \approx 0{,}6366\,\text{s}^{-1} \approx 38{,}2\,\text{min}^{-1} \]</div><div class="o">\(\cdot 60\)</div>
+          <div class="w">Die Trommel dreht sich langsam: nicht einmal eine Umdrehung pro Sekunde. Für die Angabe pro Minute: mal 60.</div></div>
+        <div class="r res"><div class="e">\[ \text{Weg 1:}\quad \cU{P} = 2\pi\cdot n\cdot\cM{M} \approx 2\pi\cdot 0{,}6366\,\text{s}^{-1}\cdot 735{,}75\,\text{N}\,\text{m} \approx 2943\,\text{W} \]</div><div class="o"></div></div>
+        <div class="r res"><div class="e">\[ \text{Weg 2:}\quad \cU{P} = \cF{F}\cdot v = 4905\,\text{N}\cdot 0{,}6\,\frac{\text{m}}{\text{s}} = \underline{\underline{2943\,\text{W}}} \]</div><div class="o"></div>
+          <div class="w">Beide Wege liefern dieselbe Leistung — wie in Beispiel 5. Der Motor muss hier sehr schnell drehen (z. B. 1450 min⁻¹);
+            darum sitzt zwischen Motor und Trommel ein Getriebe, das die Drehzahl verkleinert und das Drehmoment vergrößert.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 8 TYPISCHE WERTE -->
+<section class="sec" id="w-typisch">
+  <h2>8 · Typische Wirkungsgrade</h2>
+  <p>Die Werte in dieser Tabelle sind <b>ungefähre Richtwerte</b>. Der genaue Wert hängt von Größe, Bauart, Zustand und Belastung ab.
+    In Aufgaben ist der Wirkungsgrad immer gegeben — die Tabelle hilft dir aber, Ergebnisse auf Plausibilität zu prüfen.</p>
+  <table>
+    <tr><th>Maschine</th><th>Wirkungsgrad ungefähr</th><th>Wo geht der Verlust hin?</th></tr>
+    <tr><td>Transformator</td><td>ca. 95 bis 99 %</td><td>Wärme in Wicklung und Eisenkern</td></tr>
+    <tr><td>Zahnrad-Getriebestufe</td><td>ca. 95 bis 98 %</td><td>Reibung zwischen den Zähnen und in den Lagern, Öl wird warm</td></tr>
+    <tr><td>Kettentrieb (Fahrrad)</td><td>ca. 95 bis 98 %</td><td>Reibung in den Kettengelenken</td></tr>
+    <tr><td>Seilrolle, Seiltrommel</td><td>ca. 94 bis 98 %</td><td>Lagerreibung, Biegen des Seils</td></tr>
+    <tr><td>Generator (groß, z. B. im Kraftwerk)</td><td>ca. 95 bis 98 %</td><td>Wärme in den Wicklungen, Lagerreibung</td></tr>
+    <tr><td>Elektromotor</td><td>ca. 80 bis 96 % (kleine Motoren auch weniger)</td><td>Wärme in den Kupferdrähten, Lager, Lüfter</td></tr>
+    <tr><td>Wasserturbine</td><td>ca. 85 bis 95 %</td><td>Reibung und Wirbel im Wasser</td></tr>
+    <tr><td>Flaschenzug</td><td>ca. 70 bis 90 %</td><td>viele Rollen → viele Lager</td></tr>
+    <tr><td>Kreiselpumpe</td><td>ca. 50 bis 85 %</td><td>Reibung und Wirbel im Wasser</td></tr>
+    <tr><td>Schneckengetriebe</td><td>ca. 40 bis 90 %</td><td>große Gleitreibung zwischen Schnecke und Rad</td></tr>
+    <tr><td>Dieselmotor</td><td>ca. 30 bis 45 %</td><td>heiße Abgase, Kühlwasser</td></tr>
+    <tr><td>Ottomotor (Benzin)</td><td>ca. 25 bis 35 %</td><td>heiße Abgase, Kühlwasser</td></tr>
+    <tr><td>LED-Lampe (als Lichtquelle)</td><td>ca. 25 bis 40 %</td><td>Wärme im Chip</td></tr>
+    <tr><td>Mensch (Muskelarbeit)</td><td>ca. 20 bis 25 %</td><td>Körperwärme</td></tr>
+    <tr><td>Solarzelle</td><td>ca. 15 bis 22 %</td><td>Sonnenlicht wird zu Wärme</td></tr>
+    <tr><td>Glühlampe (als Lichtquelle)</td><td>ca. 3 bis 5 %</td><td>fast alles wird Wärme — die Lampe ist eher eine Heizung</td></tr>
+  </table>
+  <figure class="fig">
+    <svg viewBox="0 0 680 456" width="680" role="img" aria-label="Balkendiagramm typischer Wirkungsgrade (ungefähre Bereiche)">
+<line x1="200" y1="36" x2="200" y2="446" class="grid"/>
+<text x="200" y="30" class="ts" text-anchor="middle">0 %</text>
+<line x1="300" y1="36" x2="300" y2="446" class="grid"/>
+<text x="300" y="30" class="ts" text-anchor="middle">25 %</text>
+<line x1="400" y1="36" x2="400" y2="446" class="grid"/>
+<text x="400" y="30" class="ts" text-anchor="middle">50 %</text>
+<line x1="500" y1="36" x2="500" y2="446" class="grid"/>
+<text x="500" y="30" class="ts" text-anchor="middle">75 %</text>
+<line x1="600" y1="36" x2="600" y2="446" class="grid"/>
+<text x="600" y="30" class="ts" text-anchor="middle">100 %</text>
+<text x="190" y="57" class="tv" text-anchor="end">Transformator</text>
+<g class="ar gR"><path class="arh" fill-opacity="0.40" d="M580,44 L596,44 L596,60 L580,60 Z"/><path class="arl" stroke-width="1.2" d="M580,44 L596,44 L596,60 L580,60 Z"/></g>
+<text x="603" y="57" class="ts" text-anchor="start">95–99 %</text>
+<text x="190" y="82" class="tv" text-anchor="end">Zahnrad-Getriebestufe</text>
+<g class="ar gR"><path class="arh" fill-opacity="0.40" d="M580,69 L592,69 L592,85 L580,85 Z"/><path class="arl" stroke-width="1.2" d="M580,69 L592,69 L592,85 L580,85 Z"/></g>
+<text x="599" y="82" class="ts" text-anchor="start">95–98 %</text>
+<text x="190" y="107" class="tv" text-anchor="end">Kettentrieb (Fahrrad)</text>
+<g class="ar gR"><path class="arh" fill-opacity="0.40" d="M580,94 L592,94 L592,110 L580,110 Z"/><path class="arl" stroke-width="1.2" d="M580,94 L592,94 L592,110 L580,110 Z"/></g>
+<text x="599" y="107" class="ts" text-anchor="start">95–98 %</text>
+<text x="190" y="132" class="tv" text-anchor="end">Seilrolle, Seiltrommel</text>
+<g class="ar gR"><path class="arh" fill-opacity="0.40" d="M576,119 L592,119 L592,135 L576,135 Z"/><path class="arl" stroke-width="1.2" d="M576,119 L592,119 L592,135 L576,135 Z"/></g>
+<text x="599" y="132" class="ts" text-anchor="start">94–98 %</text>
+<text x="190" y="157" class="tv" text-anchor="end">Generator (groß)</text>
+<g class="ar gR"><path class="arh" fill-opacity="0.40" d="M580,144 L592,144 L592,160 L580,160 Z"/><path class="arl" stroke-width="1.2" d="M580,144 L592,144 L592,160 L580,160 Z"/></g>
+<text x="599" y="157" class="ts" text-anchor="start">95–98 %</text>
+<text x="190" y="182" class="tv" text-anchor="end">Elektromotor</text>
+<g class="ar gR"><path class="arh" fill-opacity="0.40" d="M520,169 L584,169 L584,185 L520,185 Z"/><path class="arl" stroke-width="1.2" d="M520,169 L584,169 L584,185 L520,185 Z"/></g>
+<text x="591" y="182" class="ts" text-anchor="start">80–96 %</text>
+<text x="190" y="207" class="tv" text-anchor="end">Wasserturbine</text>
+<g class="ar gR"><path class="arh" fill-opacity="0.40" d="M540,194 L580,194 L580,210 L540,210 Z"/><path class="arl" stroke-width="1.2" d="M540,194 L580,194 L580,210 L540,210 Z"/></g>
+<text x="587" y="207" class="ts" text-anchor="start">85–95 %</text>
+<text x="190" y="232" class="tv" text-anchor="end">Flaschenzug</text>
+<g class="ar gR"><path class="arh" fill-opacity="0.40" d="M480,219 L560,219 L560,235 L480,235 Z"/><path class="arl" stroke-width="1.2" d="M480,219 L560,219 L560,235 L480,235 Z"/></g>
+<text x="567" y="232" class="ts" text-anchor="start">70–90 %</text>
+<text x="190" y="257" class="tv" text-anchor="end">Kreiselpumpe</text>
+<g class="ar gR"><path class="arh" fill-opacity="0.40" d="M400,244 L540,244 L540,260 L400,260 Z"/><path class="arl" stroke-width="1.2" d="M400,244 L540,244 L540,260 L400,260 Z"/></g>
+<text x="547" y="257" class="ts" text-anchor="start">50–85 %</text>
+<text x="190" y="282" class="tv" text-anchor="end">Schneckengetriebe</text>
+<g class="ar gR"><path class="arh" fill-opacity="0.40" d="M360,269 L560,269 L560,285 L360,285 Z"/><path class="arl" stroke-width="1.2" d="M360,269 L560,269 L560,285 L360,285 Z"/></g>
+<text x="567" y="282" class="ts" text-anchor="start">40–90 %</text>
+<text x="190" y="307" class="tv" text-anchor="end">Dieselmotor</text>
+<g class="ar gR"><path class="arh" fill-opacity="0.40" d="M320,294 L380,294 L380,310 L320,310 Z"/><path class="arl" stroke-width="1.2" d="M320,294 L380,294 L380,310 L320,310 Z"/></g>
+<text x="387" y="307" class="ts" text-anchor="start">30–45 %</text>
+<text x="190" y="332" class="tv" text-anchor="end">Ottomotor (Benzin)</text>
+<g class="ar gR"><path class="arh" fill-opacity="0.40" d="M300,319 L340,319 L340,335 L300,335 Z"/><path class="arl" stroke-width="1.2" d="M300,319 L340,319 L340,335 L300,335 Z"/></g>
+<text x="347" y="332" class="ts" text-anchor="start">25–35 %</text>
+<text x="190" y="357" class="tv" text-anchor="end">LED-Lampe (Licht)</text>
+<g class="ar gR"><path class="arh" fill-opacity="0.40" d="M300,344 L360,344 L360,360 L300,360 Z"/><path class="arl" stroke-width="1.2" d="M300,344 L360,344 L360,360 L300,360 Z"/></g>
+<text x="367" y="357" class="ts" text-anchor="start">25–40 %</text>
+<text x="190" y="382" class="tv" text-anchor="end">Mensch (Muskeln)</text>
+<g class="ar gR"><path class="arh" fill-opacity="0.40" d="M280,369 L300,369 L300,385 L280,385 Z"/><path class="arl" stroke-width="1.2" d="M280,369 L300,369 L300,385 L280,385 Z"/></g>
+<text x="307" y="382" class="ts" text-anchor="start">20–25 %</text>
+<text x="190" y="407" class="tv" text-anchor="end">Solarzelle</text>
+<g class="ar gR"><path class="arh" fill-opacity="0.40" d="M260,394 L288,394 L288,410 L260,410 Z"/><path class="arl" stroke-width="1.2" d="M260,394 L288,394 L288,410 L260,410 Z"/></g>
+<text x="295" y="407" class="ts" text-anchor="start">15–22 %</text>
+<text x="190" y="432" class="tv" text-anchor="end">Glühlampe (Licht)</text>
+<g class="ar gR"><path class="arh" fill-opacity="0.40" d="M212,419 L220,419 L220,435 L212,435 Z"/><path class="arl" stroke-width="1.2" d="M212,419 L220,419 L220,435 L212,435 Z"/></g>
+<text x="227" y="432" class="ts" text-anchor="start">3–5 %</text>
+</svg>
+    <figcaption>Bild 16: Typische Bereiche (ungefähr). Mechanische und elektrische Maschinen sind sehr gut, Wärmekraftmaschinen (Verbrennungsmotoren) und Lampen deutlich schlechter.</figcaption>
+  </figure>
+  <div class="box alltag"><div class="lbl">🌍 Warum gibt es keine Glühlampen mehr zu kaufen?</div>
+    <p>Eine 60-W-Glühlampe macht aus 60 W nur etwa \(0{,}05\cdot 60\,\text{W} = 3\,\text{W}\) Licht. Eine LED mit 8 W und \(\eta \approx 0{,}35\) macht \(0{,}35\cdot 8\,\text{W} = 2{,}8\,\text{W}\) Licht —
+      fast gleich hell bei einem Siebtel des Stroms. Deshalb wurden Glühlampen in der EU nach und nach verboten.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 9 FALLEN -->
+<section class="sec" id="w-fallen">
+  <h2>9 · Typische Fallen</h2>
+  <div class="box falle"><div class="lbl">⚠️ Falle 1: Wirkungsgrad größer als 1</div>
+    <p>Kommt bei dir \(\eta = 1{,}2\) oder \(120\,\%\) heraus, hast du \(P_{\text{ab}}\) und \(P_{\text{zu}}\) vertauscht. <b>Unmöglich</b>, weil Energie nicht aus dem Nichts entsteht.
+      Richtig: „Was rauskommt“ nach <b>oben</b>, „was reingeht“ nach <b>unten</b>.</p>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Falle 2: mal statt geteilt</div>
+    <p>Gesucht \(P_{\text{zu}}\), gegeben \(P_{\text{ab}} = 3\,\text{kW}\), \(\eta = 0{,}75\).
+      Falsch: \(P_{\text{zu}} = 0{,}75\cdot 3\,\text{kW} = 2{,}25\,\text{kW}\) — das wäre <b>weniger</b> als herauskommt!
+      Richtig: \(P_{\text{zu}} = \frac{3\,\text{kW}}{0{,}75} = 4\,\text{kW}\). Prüfe immer: \(P_{\text{zu}}\) ist größer als \(P_{\text{ab}}\).</p>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Falle 3: Prozent statt Dezimalzahl eingesetzt</div>
+    <p>Falsch: \(P_{\text{ab}} = 85\cdot 5\,\text{kW} = 425\,\text{kW}\) — ein Motor, der 85-mal so viel abgibt, wie er bekommt.
+      Richtig: \(85\,\% = 0{,}85\), also \(P_{\text{ab}} = 0{,}85\cdot 5\,\text{kW} = 4{,}25\,\text{kW}\).</p>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Falle 4: W und kW gemischt</div>
+    <p>Falsch: \(\eta = \frac{4250\,\text{W}}{5\,\text{kW}} = 850\) — Unsinn. Vor dem Teilen <b>gleiche Einheiten</b> herstellen:
+      \(5\,\text{kW} = 5000\,\text{W}\) → \(\eta = \frac{4250\,\text{W}}{5000\,\text{W}} = 0{,}85\). Ebenso bei J und kJ.</p>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Falle 5: Drehzahl nicht umgerechnet</div>
+    <p>Falsch: \(P = 2\pi\cdot 1450\cdot 30\,\text{N}\,\text{m} \approx 273\,\text{kW}\) — 60-mal zu viel, weil \(n\) noch in \(\text{min}^{-1}\) steht.
+      Richtig: \(n = \frac{1450}{60}\,\text{s}^{-1}\) → \(P \approx 4{,}56\,\text{kW}\) (Beispiel 6).</p>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Falle 6: Wirkungsgrade addiert</div>
+    <p>Bei hintereinandergeschalteten Maschinen wird <b>multipliziert</b>: \(\eta_{\text{ges}} = \eta_1\cdot\eta_2\cdot\eta_3\). Addieren oder Mittelwert bilden ist falsch (Abschnitt 6).</p>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Falle 7: Masse statt Gewichtskraft, schräger Weg statt Höhe</div>
+    <p>Hubarbeit ist \(m\cdot g\cdot h\) — das \(g\) nicht vergessen. Und bei Treppe, Rampe oder Förderband zählt für die Hubarbeit nur die <b>Höhe</b> \(h\), nicht die schräge Länge.</p>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Falle 8: Zeit vergessen</div>
+    <p>Arbeit (J) und Leistung (W) sind verschiedene Dinge. Ist eine Zeit gegeben und eine Leistung gesucht, muss irgendwo \(P = \frac{W}{t}\) vorkommen — und \(t\) in <b>Sekunden</b>.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 10 ÜBUNGEN -->
+<section class="sec" id="w-aufgaben">
+  <h2>10 · Übungsaufgaben mit Lösung</h2>
+  <p>Erst selbst rechnen, dann aufklappen. Nimm dir für jede Aufgabe Gegeben / Gesucht und den Plausibilitäts-Check vor.</p>
+
+  <details class="probe"><summary>Aufgabe 1: Eine Kiste (40 kg) wird auf ein 1,2 m hohes Regal gehoben. Hubarbeit?</summary>
+    <div class="pb">
+      \[ W_{\text{H}} = m\cdot g\cdot h = 40\,\text{kg}\cdot 9{,}81\,\tfrac{\text{m}}{\text{s}^2}\cdot 1{,}2\,\text{m} = \underline{\underline{470{,}88\,\text{J}}} \]
+    </div>
+  </details>
+  <details class="probe"><summary>Aufgabe 2: Ein Motor nimmt 2,2 kW auf, \(\eta = 0{,}8\). Abgegebene Leistung und Verlust?</summary>
+    <div class="pb">
+      \[ P_{\text{ab}} = \eta\cdot P_{\text{zu}} = 0{,}8\cdot 2{,}2\,\text{kW} = \underline{\underline{1{,}76\,\text{kW}}} \qquad P_{\text{V}} = 2{,}2\,\text{kW} - 1{,}76\,\text{kW} = \underline{\underline{0{,}44\,\text{kW}}} \]
+    </div>
+  </details>
+  <details class="probe"><summary>Aufgabe 3: Ein Getriebe soll 12 kW abgeben, \(\eta = 96\,\%\). Welche Leistung muss hinein?</summary>
+    <div class="pb">
+      \[ P_{\text{zu}} = \frac{P_{\text{ab}}}{\eta} = \frac{12\,\text{kW}}{0{,}96} = \underline{\underline{12{,}5\,\text{kW}}} \]
+      <p>96 % vorher in 0,96 umwandeln (durch 100). Probe: 12,5 kW ist größer als 12 kW ✓.</p>
+    </div>
+  </details>
+  <details class="probe"><summary>Aufgabe 4: Eine 60-W-Glühlampe hat \(\eta = 5\,\%\). Wie viel Licht- und wie viel Wärmeleistung gibt sie ab?</summary>
+    <div class="pb">
+      \[ P_{\text{Licht}} = 0{,}05\cdot 60\,\text{W} = \underline{\underline{3\,\text{W}}} \qquad P_{\text{Wärme}} = 60\,\text{W} - 3\,\text{W} = \underline{\underline{57\,\text{W}}} \]
+    </div>
+  </details>
+  <details class="probe"><summary>Aufgabe 5: Motor \(\eta_1 = 0{,}88\), zwei Getriebestufen mit je \(0{,}96\), Seiltrommel \(0{,}95\). Gesamtwirkungsgrad?</summary>
+    <div class="pb">
+      \[ \eta_{\text{ges}} = 0{,}88\cdot 0{,}96\cdot 0{,}96\cdot 0{,}95 \approx \underline{\underline{0{,}770 = 77{,}0\,\%}} \]
+      <p>Kleiner als der kleinste Einzelwert (0,88) ✓.</p>
+    </div>
+  </details>
+  <details class="probe"><summary>Aufgabe 6: Ein Aufzug hebt 800 kg in 25 s um 20 m, \(\eta_{\text{ges}} = 0{,}65\). Welche Leistung nimmt der Motor auf?</summary>
+    <div class="pb">
+      <div class="calc">
+        <div class="r"><div class="e">\[ F_G = 800\,\text{kg}\cdot 9{,}81\,\tfrac{\text{m}}{\text{s}^2} = 7848\,\text{N} \]</div><div class="o">Schritt 1</div></div>
+        <div class="r"><div class="e">\[ W_{\text{H}} = 7848\,\text{N}\cdot 20\,\text{m} = 156\,960\,\text{J} \]</div><div class="o">Schritt 2</div></div>
+        <div class="r"><div class="e">\[ P_{\text{ab}} = \frac{156\,960\,\text{J}}{25\,\text{s}} = 6278{,}4\,\text{W} \]</div><div class="o">Schritt 3</div></div>
+        <div class="r res"><div class="e">\[ P_{\text{zu}} = \frac{6278{,}4\,\text{W}}{0{,}65} \approx \underline{\underline{9659\,\text{W} \approx 9{,}66\,\text{kW}}} \]</div><div class="o">Schritt 4</div></div>
+      </div>
+    </div>
+  </details>
+  <details class="probe"><summary>Aufgabe 7: Ein Motor gibt bei \(1450\,\text{min}^{-1}\) eine Leistung von \(4\,\text{kW}\) ab. Drehmoment?</summary>
+    <div class="pb">
+      \[ n = \frac{1450}{60}\,\text{s}^{-1} \approx 24{,}17\,\text{s}^{-1} \qquad M = \frac{P}{2\pi\cdot n} = \frac{4000\,\text{W}}{2\pi\cdot 24{,}17\,\text{s}^{-1}} \approx \underline{\underline{26{,}3\,\text{N}\,\text{m}}} \]
+    </div>
+  </details>
+  <details class="probe"><summary>Aufgabe 8: Flaschenzug mit 6 tragenden Strängen, \(F_G = 3000\,\text{N}\), \(\eta = 0{,}8\). Zugkraft ideal und mit Reibung?</summary>
+    <div class="pb">
+      \[ F_{\text{ideal}} = \frac{F_G}{n} = \frac{3000\,\text{N}}{6} = \underline{\underline{500\,\text{N}}} \qquad F = \frac{F_G}{n\cdot\eta} = \frac{3000\,\text{N}}{6\cdot 0{,}8} = \underline{\underline{625\,\text{N}}} \]
+    </div>
+  </details>
+  <details class="probe"><summary>Aufgabe 9: Ein Erfinder sagt, seine Maschine nimmt 2 kW auf und gibt 2,4 kW ab. Was sagst du?</summary>
+    <div class="pb">
+      \[ \eta = \frac{2{,}4\,\text{kW}}{2\,\text{kW}} = 1{,}2 = 120\,\% \]
+      <p>Größer als 1 — <b>unmöglich</b>. Die Maschine müsste Energie aus dem Nichts erzeugen. Der Erfinder irrt sich (oder schwindelt).</p>
+    </div>
+  </details>
+  <details class="probe"><summary>Aufgabe 10: Umrechnen: 0,072 in %; 93 % als Dezimalzahl; 0,5 % als Dezimalzahl</summary>
+    <div class="pb">
+      <p>\(0{,}072\cdot 100\,\% = \underline{\underline{7{,}2\,\%}}\) &nbsp;·&nbsp; \(93\,\% = \frac{93}{100} = \underline{\underline{0{,}93}}\) &nbsp;·&nbsp; \(0{,}5\,\% = \frac{0{,}5}{100} = \underline{\underline{0{,}005}}\)</p>
+    </div>
+  </details>
+  <details class="probe"><summary>Aufgabe 11: Ein Förderband hebt pro Minute 1,2 t Kies um 3 m, Antriebsleistung 1 kW. Wirkungsgrad?</summary>
+    <div class="pb">
+      <div class="calc">
+        <div class="r"><div class="e">\[ W_{\text{H}} = 1200\,\text{kg}\cdot 9{,}81\,\tfrac{\text{m}}{\text{s}^2}\cdot 3\,\text{m} = 35\,316\,\text{J} \]</div><div class="o">\(1{,}2\,\text{t} = 1200\,\text{kg}\)</div></div>
+        <div class="r"><div class="e">\[ P_{\text{ab}} = \frac{35\,316\,\text{J}}{60\,\text{s}} = 588{,}6\,\text{W} \]</div><div class="o">einsetzen</div></div>
+        <div class="r res"><div class="e">\[ \eta = \frac{588{,}6\,\text{W}}{1000\,\text{W}} \approx \underline{\underline{0{,}589 = 58{,}9\,\%}} \]</div><div class="o">einsetzen</div></div>
+      </div>
+    </div>
+  </details>
+</section>
+
+<!-- ============================================================ 11 ÜBERBLICK -->
+<section class="sec" id="w-blick">
+  <h2>11 · Alles auf einen Blick</h2>
+  <table>
+    <tr><th>Größe</th><th>Formel</th><th>Einheit</th><th>erklärt in</th></tr>
+    <tr><td>Arbeit</td><td>\(W = F\cdot s\) (bzw. \(F\cdot\cos\alpha\cdot s\))</td><td>J = N·m</td><td><a href="#/thema/wirkungsgrad/w-arbeit">Abschnitt 1</a></td></tr>
+    <tr><td>Hubarbeit</td><td>\(W_{\text{H}} = F_G\cdot h = m\cdot g\cdot h\)</td><td>J</td><td><a href="#/thema/wirkungsgrad/w-hub">Abschnitt 1</a></td></tr>
+    <tr><td>Leistung</td><td>\(P = \frac{W}{t} = F\cdot v\)</td><td>W = J/s</td><td><a href="#/thema/wirkungsgrad/w-leistung">Abschnitt 3</a></td></tr>
+    <tr><td>Leistung bei Drehung</td><td>\(P = 2\pi\cdot n\cdot M\), \(n\) in \(\text{s}^{-1}\)</td><td>W</td><td><a href="#/thema/wirkungsgrad/w-pdreh">Abschnitt 3</a></td></tr>
+    <tr><td>Wirkungsgrad</td><td>\(\eta = \frac{P_{\text{ab}}}{P_{\text{zu}}} = \frac{W_{\text{nutz}}}{W_{\text{zu}}}\)</td><td>keine (oder %)</td><td><a href="#/thema/wirkungsgrad/w-eta">Abschnitt 4</a></td></tr>
+    <tr><td>umgestellt</td><td>\(P_{\text{ab}} = \eta\cdot P_{\text{zu}}\), \(\;P_{\text{zu}} = \frac{P_{\text{ab}}}{\eta}\)</td><td>W</td><td><a href="#/thema/wirkungsgrad/w-umstellen">Abschnitt 5</a></td></tr>
+    <tr><td>Verlustleistung</td><td>\(P_{\text{V}} = P_{\text{zu}} - P_{\text{ab}} = (1-\eta)\cdot P_{\text{zu}}\)</td><td>W</td><td><a href="#/thema/wirkungsgrad/w-verlust">Abschnitt 4</a></td></tr>
+    <tr><td>Gesamtwirkungsgrad</td><td>\(\eta_{\text{ges}} = \eta_1\cdot\eta_2\cdot\eta_3\cdot\ldots\)</td><td>keine</td><td><a href="#/thema/wirkungsgrad/w-gesamt">Abschnitt 6</a></td></tr>
+    <tr><td>Flaschenzug</td><td>\(F = \frac{F_G}{n\cdot\eta}\), \(\;s = n\cdot h\)</td><td>N, m</td><td><a href="#/thema/wirkungsgrad/w-bsp13">Beispiel 13</a></td></tr>
+  </table>
+  <div class="box kern"><div class="lbl">🎯 Kernidee</div>
+    <p>Hinein geht immer mehr, als herauskommt — der Rest wird Wärme. Der Wirkungsgrad ist der Anteil, der nutzbar ankommt:
+      \(\eta = \frac{\text{was rauskommt}}{\text{was reingeht}}\), immer kleiner als 1. Bei mehreren Stufen hintereinander wird malgenommen.</p>
+  </div>
+  <p>Jetzt selbst ausprobieren: <a href="#/tool/wirkungsgrad/motor">Motor</a> · <a href="#/tool/wirkungsgrad/kette">Antriebskette</a> ·
+    <a href="#/tool/wirkungsgrad/kran">Kran</a> · <a href="#/tool/wirkungsgrad/flaschenzug">Flaschenzug</a> — im Werkzeug läuft die Rechnung neben der Grafik mit.</p>
+</section>

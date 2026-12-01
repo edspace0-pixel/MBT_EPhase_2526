@@ -1,0 +1,1652 @@
+<!-- Thema 1 · Kräfte zerlegen (Präfix z-). Grafiken: Koordinaten mit Python berechnet. -->
+<p class="kurz">Eine schräge Kraft zieht gleichzeitig ein Stück <b>zur Seite</b> und ein Stück <b>nach oben oder unten</b>.
+  Wie groß diese beiden Teile genau sind, rechnest du mit \(\cos\) und \(\sin\) aus — hier lernst du es Schritt für Schritt.</p>
+
+<div class="box idee"><div class="lbl">💡 So arbeitest du mit dieser Seite</div>
+  <p>Lies die Abschnitte der Reihe nach — jeder baut auf dem vorigen auf. Rechne jedes Beispiel mit dem Taschenrechner <b>mit</b>,
+    statt nur zu lesen. Bei „Probier selbst“ erst selbst rechnen, dann die Lösung aufklappen.</p>
+  <p>Wenn dir sin, cos, tan oder das Umstellen von Gleichungen noch unsicher vorkommt: Schau zuerst in
+    <a href="#/thema/grundlagen">Thema 0 · Mathe-Werkzeugkasten</a>. Zum Ausprobieren gibt es das
+    <a href="#/tool/zerlegung/std">Werkzeug „Kraft zerlegen“</a> — dort kannst du am Pfeil ziehen, und die Rechnung läuft daneben mit.</p>
+</div>
+
+<!-- ================================================================== 1 -->
+<section class="sec" id="z-kraft">
+  <h2>1 · Was ist eine Kraft?</h2>
+  <p>Eine <b>Kraft</b> ist alles, was einen Körper schiebt, zieht, drückt oder hält. Kräfte selbst kann man nicht sehen.
+    Man sieht nur, was sie bewirken: Ein Körper setzt sich in Bewegung, wird langsamer, verbiegt sich — oder er bleibt stehen,
+    obwohl er belastet wird. Das Formelzeichen für eine Kraft ist \(F\) (vom englischen Wort <i>force</i> = Kraft).
+    Gibt es mehrere Kräfte, nummeriert man sie: \(F_1\), \(F_2\), … Die Gewichtskraft heißt \(F_G\).</p>
+  <p>In der Technik zeichnet man eine Kraft als <b>Pfeil</b>. Ein Pfeil ist dafür ideal, weil er genau die drei Dinge zeigen kann,
+    die man über eine Kraft wissen muss.</p>
+
+  <h3 id="z-pfeil">Die drei Angaben einer Kraft</h3>
+  <ol>
+    <li><b>Betrag</b> — Wie groß (wie stark) ist die Kraft? Das ist eine Zahl mit Einheit, zum Beispiel \(20\,\text{kN}\).
+      Im Bild ist das die <b>Länge</b> des Pfeils.</li>
+    <li><b>Richtung</b> — Wohin wirkt die Kraft? Meistens gibt man dafür einen Winkel zu einer Bezugslinie an,
+      zum Beispiel „\(30^\circ\) zur Waagerechten, nach rechts oben“. Im Bild ist das die Richtung, in die die <b>Spitze</b> zeigt.</li>
+    <li><b>Angriffspunkt</b> — An welcher Stelle greift die Kraft am Körper an? Im Bild ist das der Punkt, an dem der Pfeil beginnt
+      (bei einer Druckkraft auch die Stelle, an der die Pfeilspitze den Körper berührt).</li>
+  </ol>
+  <figure class="fig"><svg viewBox="0 0 480 235" width="552" role="img" aria-label="Kiste mit schräg nach rechts oben ziehender Kraft F, Angriffspunkt, Winkel 30 Grad und Wirkungslinie">
+  <path d="M20,200 L460,200 L460,210 L20,210 z" class="gnd"/>
+  <line x1="20" y1="200" x2="460" y2="200" class="ln"/>
+  <path d="M50,120 L170,120 L170,200 L50,200 z" class="body"/>
+  <text x="110" y="166" class="ts" text-anchor="middle">Kiste</text>
+  <line x1="109.4" y1="195" x2="403.8" y2="25" class="help"/>
+  <line x1="170" y1="160" x2="300" y2="160" class="help"/>
+  <path d="M230,160 A60,60 0 0 0 222,130" class="arc"/>
+  <text x="242.4" y="145.6" class="tv" text-anchor="middle">30°</text>
+  <line x1="170" y1="160" x2="331.9" y2="66.5" class="aF"/>
+  <circle cx="170" cy="160" r="4.5" class="dot"/>
+  <text x="240" y="98" class="tx tF" text-anchor="end">F<tspan font-style="normal"> = 20 kN</tspan></text>
+  <text x="178" y="184" class="ts" text-anchor="start">Angriffspunkt</text>
+  <text x="352" y="84" class="ts" text-anchor="start">Wirkungslinie</text>
+  <text x="306" y="165" class="ts" text-anchor="start">waagerechte Bezugslinie</text>
+</svg>
+    <figcaption>Bild 1: Eine Kraft \(F = 20\,\text{kN}\) zieht an der Kiste. Der dicke Punkt ist der Angriffspunkt,
+      die Pfeillänge steht für den Betrag, der Winkel \(30^\circ\) gibt die Richtung an. Gestrichelt: die Wirkungslinie.</figcaption>
+  </figure>
+  <div class="box warum"><div class="lbl">❓ Warum reicht die Zahl allein nicht?</div>
+    <p>Stell dir vor, du ziehst mit \(20\,\text{kN}\) an der Kiste. Ziehst du senkrecht nach oben, hebt sich die Kiste an.
+      Ziehst du waagerecht nach rechts, rutscht sie zur Seite. Gleiche Zahl — völlig andere Wirkung. Darum gehört zu jeder Kraft
+      immer auch die Richtung (und der Angriffspunkt).</p>
+  </div>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p>Eine Kraft ist erst vollständig beschrieben durch <b>Betrag</b>, <b>Richtung</b> und <b>Angriffspunkt</b>. Gezeichnet wird sie als Pfeil.</p>
+  </div>
+
+  <h3 id="z-wirkungslinie">Die Wirkungslinie</h3>
+  <p>Die <b>Wirkungslinie</b> ist die gedachte Gerade, auf der der Kraftpfeil liegt — nach beiden Seiten unendlich weit verlängert.
+    In Bild 1 ist sie gestrichelt gezeichnet.</p>
+  <p>Die Wirkungslinie hat eine wichtige Eigenschaft: Bei einem festen Körper (Fachwort: <b>starrer Körper</b>, er verformt sich nicht)
+    darf man eine Kraft <b>entlang ihrer Wirkungslinie verschieben</b>. Die Wirkung bleibt dabei genau gleich.
+    Ob du einen Wagen von hinten schiebst oder von vorne ziehst: Liegt die Kraft auf derselben Linie, ist das Ergebnis dasselbe.</p>
+  <figure class="fig"><svg viewBox="0 0 480 212" width="552" role="img" aria-label="Ein Wagen wird einmal von rechts gezogen und einmal von links geschoben, beide Kräfte auf derselben Wirkungslinie">
+  <line x1="15" y1="62" x2="465" y2="62" class="help"/>
+  <path d="M180,34 L300,34 L300,80 L180,80 z" class="body"/>
+  <circle cx="205" cy="88" r="8" class="pin"/>
+  <circle cx="275" cy="88" r="8" class="pin"/>
+  <line x1="300" y1="57" x2="417" y2="57" class="aF"/>
+  <circle cx="300" cy="57" r="3.5" class="dot"/>
+  <text x="360" y="47" class="tx tF" text-anchor="middle">F<tspan font-style="normal"> = 2 kN</tspan></text>
+  <text x="60" y="50" class="tv" text-anchor="start">Ziehen</text>
+  <line x1="15" y1="152" x2="465" y2="152" class="help"/>
+  <path d="M180,124 L300,124 L300,170 L180,170 z" class="body"/>
+  <circle cx="205" cy="178" r="8" class="pin"/>
+  <circle cx="275" cy="178" r="8" class="pin"/>
+  <line x1="60" y1="147" x2="177" y2="147" class="aF"/>
+  <circle cx="180" cy="147" r="3.5" class="dot"/>
+  <text x="120" y="137" class="tx tF" text-anchor="middle">F<tspan font-style="normal"> = 2 kN</tspan></text>
+  <text x="440" y="140" class="tv" text-anchor="end">Schieben</text>
+  <text x="240" y="206" class="ts" text-anchor="middle">gestrichelt: dieselbe Wirkungslinie</text>
+</svg>
+    <figcaption>Bild 2: Oben wird der Wagen mit \(2\,\text{kN}\) gezogen, unten mit \(2\,\text{kN}\) geschoben.
+      Beide Kräfte liegen auf derselben Wirkungslinie (gestrichelt) — der Wagen merkt keinen Unterschied.</figcaption>
+  </figure>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle</div>
+    <p>Verschieben darfst du eine Kraft nur <b>entlang</b> ihrer Wirkungslinie. Schiebst du sie zur Seite (parallel weg),
+      ändert sich die Wirkung: Der Körper fängt an, sich zu drehen. Das nennt man ein <b>Moment</b> — mehr dazu in
+      <a href="#/thema/auflager">Thema 4 · Momente &amp; Auflagerkräfte</a>.</p>
+  </div>
+
+  <h3 id="z-einheit">Die Einheit: Newton und Kilonewton</h3>
+  <p>Kräfte misst man in <b>Newton</b> (Abkürzung \(\text{N}\)), benannt nach dem Physiker Isaac Newton.
+    In der Technik sind Kräfte oft groß. Darum benutzt man meistens <b>Kilonewton</b> (\(\text{kN}\)).
+    „Kilo“ bedeutet „tausend“ — genau wie bei Kilogramm (1000 Gramm) und Kilometer (1000 Meter).</p>
+  <div class="formel"><div class="lbl">Umrechnung</div>
+    \[ 1\,\text{kN} = 1000\,\text{N} \qquad\qquad 1\,\text{N} = 0{,}001\,\text{kN} \]
+    <p>Von N nach kN: <b>durch 1000</b> teilen (Komma um 3 Stellen nach links). Von kN nach N: <b>mal 1000</b> (Komma um 3 Stellen nach rechts).</p>
+  </div>
+  \[ 2500\,\text{N} = \frac{2500}{1000}\,\text{kN} = 2{,}5\,\text{kN} \qquad\qquad 0{,}75\,\text{kN} = 0{,}75\cdot 1000\,\text{N} = 750\,\text{N} \]
+  <p>Die <b>Gewichtskraft</b> \(F_G\) ist die Kraft, mit der die Erde einen Körper nach unten zieht. Man rechnet sie aus der Masse \(m\) aus:</p>
+  <div class="formel"><div class="lbl">Gewichtskraft</div>
+    \[ \cF{F_G} = m\cdot g \qquad\text{mit}\qquad g = 9{,}81\,\frac{\text{N}}{\text{kg}} \]
+    <p>\(g\) heißt <b>Fallbeschleunigung</b> (oft auch \(9{,}81\,\tfrac{\text{m}}{\text{s}^2}\) geschrieben — das ist dasselbe).
+      Sie sagt: Jedes Kilogramm wird mit \(9{,}81\,\text{N}\) nach unten gezogen.</p>
+  </div>
+  <div class="box alltag"><div class="lbl">🌍 Ein Gefühl für die Größe</div>
+    <ul>
+      <li>Eine Tafel Schokolade (\(100\,\text{g} = 0{,}1\,\text{kg}\)): \(F_G = 0{,}1\,\text{kg}\cdot 9{,}81\,\tfrac{\text{N}}{\text{kg}} \approx 1\,\text{N}\).</li>
+      <li>Ein Mensch mit \(80\,\text{kg}\): \(F_G = 80\cdot 9{,}81\,\text{N} \approx 785\,\text{N} \approx 0{,}8\,\text{kN}\).</li>
+      <li>Ein Auto mit \(1200\,\text{kg}\): \(F_G = 1200\cdot 9{,}81\,\text{N} = 11\,772\,\text{N} \approx 11{,}8\,\text{kN}\).</li>
+    </ul>
+    <p>Faustregel: <b>1 kg wiegt ungefähr 10 N</b>, also wiegen <b>100 kg ungefähr 1 kN</b>.</p>
+  </div>
+
+  <h3 id="z-massstab">Der Kräftemaßstab</h3>
+  <p>Auf ein Blatt Papier kann man keine \(20\,\text{kN}\) zeichnen. Man legt deshalb fest, wie viel Kraft ein Zentimeter Pfeil bedeuten soll.
+    Diese Festlegung heißt <b>Kräftemaßstab</b> \(M_K\). Zum Beispiel: <b>1 cm ≙ 5 kN</b>. Lies: „1 Zentimeter entspricht 5 Kilonewton.“
+    Das Zeichen ≙ heißt „entspricht“. Es ist kein echtes Gleichheitszeichen, weil Zentimeter und Kilonewton verschiedene Dinge sind.
+    Als Formel schreibt man den Maßstab so:</p>
+  \[ M_K = 5\,\frac{\text{kN}}{\text{cm}} \qquad\text{(lies: 5 Kilonewton pro Zentimeter)} \]
+  <figure class="fig"><svg viewBox="0 0 440 150" width="506" role="img" aria-label="Kräftemaßstab: ein Pfeil von 4 cm Länge steht für 20 kN, je 1 cm steht für 5 kN">
+  <line x1="40" y1="52" x2="357" y2="52" class="aF"/>
+  <text x="200" y="38" class="tx tF" text-anchor="middle">F<tspan font-style="normal"> = 20 kN</tspan></text>
+  <line x1="40" y1="88" x2="360" y2="88" class="ln"/>
+  <line x1="40" y1="81" x2="40" y2="95" class="ln"/>
+  <text x="40" y="112" class="ts" text-anchor="middle">0 cm</text>
+  <text x="40" y="134" class="tv tF" text-anchor="middle">0 kN</text>
+  <line x1="80" y1="84" x2="80" y2="92" class="thin"/>
+  <line x1="120" y1="81" x2="120" y2="95" class="ln"/>
+  <text x="120" y="112" class="ts" text-anchor="middle">1 cm</text>
+  <text x="120" y="134" class="tv tF" text-anchor="middle">5 kN</text>
+  <line x1="160" y1="84" x2="160" y2="92" class="thin"/>
+  <line x1="200" y1="81" x2="200" y2="95" class="ln"/>
+  <text x="200" y="112" class="ts" text-anchor="middle">2 cm</text>
+  <text x="200" y="134" class="tv tF" text-anchor="middle">10 kN</text>
+  <line x1="240" y1="84" x2="240" y2="92" class="thin"/>
+  <line x1="280" y1="81" x2="280" y2="95" class="ln"/>
+  <text x="280" y="112" class="ts" text-anchor="middle">3 cm</text>
+  <text x="280" y="134" class="tv tF" text-anchor="middle">15 kN</text>
+  <line x1="320" y1="84" x2="320" y2="92" class="thin"/>
+  <line x1="360" y1="81" x2="360" y2="95" class="ln"/>
+  <text x="360" y="112" class="ts" text-anchor="middle">4 cm</text>
+  <text x="360" y="134" class="tv tF" text-anchor="middle">20 kN</text>
+  <text x="372" y="92" class="ts" text-anchor="start">Lineal</text>
+</svg>
+    <figcaption>Bild 3: Bei 1 cm ≙ 5 kN steht jeder Zentimeter Pfeil für 5 kN. Ein Pfeil für 20 kN wird also 4 cm lang.</figcaption>
+  </figure>
+  <div class="formel"><div class="lbl">Kräftemaßstab</div>
+    \[ \text{Pfeillänge } l = \frac{\cF{F}}{M_K} \qquad\qquad \text{Kraft } \cF{F} = l\cdot M_K \]
+  </div>
+  <div class="box warum"><div class="lbl">❓ Warum teilen?</div>
+    <p>Denk an einen Dreisatz: 1 cm gehört zu 5 kN. Die Frage „Wie lang wird der Pfeil für 20 kN?“ heißt:
+      Wie oft passen 5 kN in 20 kN? Das ist \(20 : 5 = 4\). Also wird der Pfeil 4-mal so lang wie 1 cm, nämlich 4 cm.</p>
+  </div>
+
+  <div class="bsp" id="z-bsp1">
+    <div class="bsp-h">Beispiel 1 · Kraftpfeil zeichnen und ablesen</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Maßstab \(M_K = 5\,\tfrac{\text{kN}}{\text{cm}}\) (1 cm ≙ 5 kN);
+          a) Kraft \(\cF{F} = 17\,\text{kN}\); b) ein gezeichneter Pfeil ist \(l = 6{,}2\,\text{cm}\) lang</div>
+        <div><b>Gesucht:</b> a) die Pfeillänge \(l\); b) die Kraft \(\cF{F}\)</div></div>
+      <p><b>a) Wie lang wird der Pfeil?</b></p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ l = \frac{\cF{F}}{M_K} = \frac{17\,\text{kN}}{5\,\frac{\text{kN}}{\text{cm}}} \]</div><div class="o">einsetzen</div>
+          <div class="w">Die Kraft wird durch den Maßstab geteilt: Wie oft passen 5 kN in 17 kN? So viele Zentimeter wird der Pfeil lang.</div></div>
+        <div class="r"><div class="e">\[ l = 17\,\text{kN}\cdot\frac{1\,\text{cm}}{5\,\text{kN}} = \frac{17}{5}\,\text{cm} \]</div><div class="o">kN kürzen</div>
+          <div class="w">Durch einen Bruch teilt man, indem man mit dem <b>Kehrwert</b> (Bruch umgedreht) malnimmt.
+            Jetzt steht „kN“ oben und unten — das kürzt sich weg. Übrig bleibt die Einheit cm. So siehst du auch gleich, dass die Einheit stimmt.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{l = 3{,}4\,\text{cm}}} \]</div><div class="o"></div></div>
+      </div>
+      <p><b>b) Welche Kraft gehört zu einem 6,2 cm langen Pfeil?</b></p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cF{F} = l\cdot M_K = 6{,}2\,\text{cm}\cdot 5\,\frac{\text{kN}}{\text{cm}} \]</div><div class="o">einsetzen</div>
+          <div class="w">Jetzt der umgekehrte Weg: Jeder Zentimeter steht für 5 kN. 6,2 Zentimeter stehen also für 6,2-mal 5 kN.
+            Die Einheit cm steht oben und unten und kürzt sich weg.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cF{F} = 31\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+    </div>
+  </div>
+  <details class="probe"><summary>Probier selbst: Maßstab 1 cm ≙ 2 kN — wie lang wird der Pfeil für 13 kN? Welche Kraft hat ein 4,3 cm langer Pfeil?</summary>
+    <div class="pb">
+      <p>\(M_K = 2\,\tfrac{\text{kN}}{\text{cm}}\).</p>
+      \[ l = \frac{13\,\text{kN}}{2\,\frac{\text{kN}}{\text{cm}}} = 6{,}5\,\text{cm} \qquad\qquad \cF{F} = 4{,}3\,\text{cm}\cdot 2\,\frac{\text{kN}}{\text{cm}} = 8{,}6\,\text{kN} \]
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 2 -->
+<section class="sec" id="z-warum">
+  <h2>2 · Warum zerlegt man Kräfte?</h2>
+  <p>In fast jeder Aufgabe greifen Kräfte <b>schräg</b> an: ein Seil, das schräg nach oben zieht, ein Stab, der schräg drückt,
+    ein Kranseil, das schräg hängt. Mit schrägen Kräften kann man schlecht rechnen. Darum ersetzt man jede schräge Kraft durch zwei Teile:</p>
+  <ul>
+    <li>einen <b>waagerechten Anteil</b> \(\cH{F_H}\) (nach links oder rechts) — das H steht für „horizontal“ = waagerecht,</li>
+    <li>einen <b>senkrechten Anteil</b> \(\cV{F_V}\) (nach oben oder unten) — das V steht für „vertikal“ = senkrecht.</li>
+  </ul>
+  <p>Diese Anteile heißen auch <b>Komponenten</b> der Kraft. Das Aufteilen heißt <b>Zerlegen</b>. In allen Bildern dieser Seite
+    sind waagerechte Anteile <span class="cH"><b>magenta</b></span> und senkrechte Anteile <span class="cV"><b>grün</b></span> — wie im Aufschrieb.</p>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p>Zerlegen ändert nichts an der Wirkung. Die beiden Anteile <b>zusammen</b> wirken genau so wie die eine schräge Kraft.
+      Man ersetzt also eine Kraft durch zwei andere, die gemeinsam dasselbe tun.</p>
+  </div>
+
+  <h3 id="z-schlitten">Aus dem Alltag: Schlitten ziehen</h3>
+  <p>Du ziehst einen Schlitten am Seil. Das Seil zeigt schräg nach oben. Ein Teil deiner Kraft zieht den Schlitten <b>nach vorne</b> —
+    nur dieser Teil bringt ihn voran. Der andere Teil zieht ihn ein wenig <b>nach oben</b>. Dadurch drückt der Schlitten weniger auf den Schnee.</p>
+  <figure class="fig"><svg viewBox="0 0 480 232" width="552" role="img" aria-label="Schlitten wird mit einem Seil unter 25 Grad gezogen; die Zugkraft F zerfällt in F_H nach vorne und F_V nach oben">
+  <path d="M15,215 L465,215 L465,225 L15,225 z" class="gnd"/>
+  <line x1="15" y1="215" x2="465" y2="215" class="ln"/>
+  <path d="M55,168 L180,168 L180,195 L55,195 z" class="body"/>
+  <line x1="72" y1="195" x2="72" y2="205" class="ln"/>
+  <line x1="163" y1="195" x2="163" y2="205" class="ln"/>
+  <path d="M45,205 L182,205 Q205,205 205,185" class="ln3"/>
+  <line x1="205" y1="185" x2="442.5" y2="74.3" class="ln"/>
+  <circle cx="447.9" cy="71.7" r="6" class="pin"/>
+  <path d="M205,185 L377.2,185 L377.2,104.7 z" class="fillF"/>
+  <line x1="205" y1="185" x2="374.2" y2="185" class="aH dash"/>
+  <line x1="377.2" y1="185" x2="377.2" y2="107.7" class="aV dash"/>
+  <line x1="205" y1="185" x2="374.5" y2="106" class="aF"/>
+  <path d="M377.2,173 L365.2,173 L365.2,185" class="thin"/>
+  <circle cx="371.2" cy="179" r="1.6" class="dot"/>
+  <path d="M260,185 A55,55 0 0 0 254.8,161.8" class="arc"/>
+  <text x="275.3" y="174.4" class="tv" text-anchor="middle">25°</text>
+  <circle cx="205" cy="185" r="3.5" class="dot"/>
+  <text x="272" y="124" class="tx tF" text-anchor="end">F</text>
+  <text x="291.1" y="207" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">H</tspan></text>
+  <text x="387.2" y="150" class="tx tV" text-anchor="start">F<tspan dy="4" font-size="74%">V</tspan></text>
+  <text x="387.2" y="168" class="ts" text-anchor="start">hebt an</text>
+  <text x="321.1" y="207" class="ts" text-anchor="start">zieht vorwärts</text>
+  <text x="440" y="60" class="ts" text-anchor="end">Hand</text>
+</svg>
+    <figcaption>Bild 4: Die Zugkraft \(\cF{F}\) im Seil zerfällt in \(\cH{F_H}\) (zieht vorwärts) und \(\cV{F_V}\) (hebt den Schlitten etwas an).</figcaption>
+  </figure>
+  <p>Wie groß die Anteile sind, hängt vom Winkel ab. Die Tabelle zeigt es für eine Zugkraft von \(200\,\text{N}\)
+    (wie man die Zahlen ausrechnet, kommt in Abschnitt 3):</p>
+  <table>
+    <tr><th>Winkel des Seils zur Waagerechten</th><th>zieht vorwärts \(\cH{F_H}\)</th><th>hebt an \(\cV{F_V}\)</th></tr>
+    <tr><td>\(0^\circ\) (Seil waagerecht)</td><td>\(200\,\text{N}\)</td><td>\(0\,\text{N}\)</td></tr>
+    <tr><td>\(25^\circ\)</td><td>\(181{,}26\,\text{N}\)</td><td>\(84{,}52\,\text{N}\)</td></tr>
+    <tr><td>\(45^\circ\)</td><td>\(141{,}42\,\text{N}\)</td><td>\(141{,}42\,\text{N}\)</td></tr>
+    <tr><td>\(60^\circ\)</td><td>\(100\,\text{N}\)</td><td>\(173{,}21\,\text{N}\)</td></tr>
+    <tr><td>\(90^\circ\) (Seil senkrecht)</td><td>\(0\,\text{N}\)</td><td>\(200\,\text{N}\)</td></tr>
+  </table>
+  <p>Du siehst: Je <b>flacher</b> das Seil, desto mehr Kraft geht nach vorne. Ziehst du senkrecht nach oben, bewegt sich der Schlitten gar nicht vorwärts.
+    Auffällig: \(181{,}26 + 84{,}52\) ist <b>nicht</b> \(200\). Anteile darf man nicht direkt zusammenzählen, um die Kraft zu bekommen —
+    warum, zeigt der nächste Abschnitt.</p>
+  <div class="box alltag"><div class="lbl">🌍 Noch mehr Alltag</div>
+    <ul>
+      <li><b>Rollkoffer:</b> Der Griff zeigt schräg nach oben. Nur der waagerechte Anteil deiner Zugkraft bewegt den Koffer vorwärts.
+        Der senkrechte Anteil trägt einen Teil vom Gewicht des Koffers.</li>
+      <li><b>Kran:</b> Hängt ein Kranseil schräg, zieht es den Haken gleichzeitig zur Seite und nach oben.</li>
+      <li><b>Befestigung:</b> Eine Schraube, an der ein Seil schräg zieht, muss zwei Dinge aushalten: den waagerechten Anteil, der sie seitlich belastet,
+        und den senkrechten Anteil, der sie herauszieht. Um die Schraube auszuwählen, muss man beide Anteile kennen.</li>
+    </ul>
+  </div>
+
+  <h3 id="z-achsen">Rechnen wird viel leichter</h3>
+  <p>Kräfte, die auf <b>derselben Linie</b> liegen, kannst du direkt mit Vorzeichen zusammenzählen:
+    \(3\,\text{kN}\) nach rechts und \(4\,\text{kN}\) nach rechts sind zusammen \(7\,\text{kN}\) nach rechts.
+    \(3\,\text{kN}\) nach rechts und \(4\,\text{kN}\) nach links sind zusammen \(1\,\text{kN}\) nach links.
+    Kräfte in <b>verschiedene Richtungen</b> darfst du dagegen <b>nicht</b> ohne Weiteres zusammenzählen:</p>
+
+  <div class="bsp" id="z-bsp2">
+    <div class="bsp-h">Beispiel 2 · Warum 3 kN und 4 kN nicht 7 kN ergeben</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(3\,\text{kN}\) waagerecht nach rechts und \(4\,\text{kN}\) senkrecht nach oben, am selben Punkt</div>
+        <div><b>Gesucht:</b> die gemeinsame Wirkung \(\cR{R}\) (die <b>Resultierende</b>)</div></div>
+      <figure class="fig"><svg viewBox="0 0 330 245" width="379" role="img" aria-label="Kraft 3 kN nach rechts und Kraft 4 kN nach oben ergeben zusammen 5 kN schräg, nicht 7 kN">
+  <line x1="180" y1="210" x2="180" y2="50" class="help"/>
+  <line x1="60" y1="50" x2="180" y2="50" class="help"/>
+  <line x1="60" y1="210" x2="177" y2="210" class="aH"/>
+  <line x1="60" y1="210" x2="60" y2="53" class="aV"/>
+  <line x1="60" y1="210" x2="178.2" y2="52.4" class="aR"/>
+  <path d="M72,210 L72,198 L60,198" class="thin"/>
+  <circle cx="66" cy="204" r="1.6" class="dot"/>
+  <circle cx="60" cy="210" r="3.5" class="dot"/>
+  <text x="120" y="232" class="tv tH" text-anchor="middle">3 kN</text>
+  <text x="50" y="136" class="tv tV" text-anchor="end">4 kN</text>
+  <text x="106" y="116" class="tv tR" text-anchor="end">5 kN</text>
+  <text x="192" y="112" class="ts" text-anchor="start">nicht 3 + 4<tspan font-style="normal"> = 7 kN,</tspan></text>
+  <text x="192" y="129" class="ts" text-anchor="start">sondern 5 kN!</text>
+</svg>
+        <figcaption>Bild 5: Die beiden Kräfte spannen ein Rechteck auf. Die gemeinsame Wirkung ist die Diagonale \(\cR{R}\).</figcaption>
+      </figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cR{R}^2 = (3\,\text{kN})^2 + (4\,\text{kN})^2 \]</div><div class="o">Pythagoras</div>
+          <div class="w">Die beiden Kräfte stehen senkrecht aufeinander. Die Diagonale \(\cR{R}\) ist die Hypotenuse eines rechtwinkligen Dreiecks,
+            die Kräfte sind die Katheten. Satz des Pythagoras: Kathete² + Kathete² = Hypotenuse².</div></div>
+        <div class="r"><div class="e">\[ \cR{R}^2 = 9\,\text{kN}^2 + 16\,\text{kN}^2 = 25\,\text{kN}^2 \]</div><div class="o">ausrechnen</div>
+          <div class="w">\(3^2 = 3\cdot 3 = 9\) und \(4^2 = 4\cdot 4 = 16\). Auch die Einheit wird quadriert.</div></div>
+        <div class="r"><div class="e">\[ \cR{R} = \sqrt{25\,\text{kN}^2} \]</div><div class="o">\(\sqrt{\;\;}\)</div>
+          <div class="w">Gesucht ist \(\cR{R}\), nicht \(\cR{R}^2\). Das Gegenteil von „hoch 2“ ist die Wurzel. Man zieht auf beiden Seiten die Wurzel.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cR{R} = 5\,\text{kN}}} \quad\text{— nicht } 7\,\text{kN!} \]</div><div class="o"></div></div>
+      </div>
+      <p>Die beiden Kräfte ziehen in verschiedene Richtungen und arbeiten darum nicht voll zusammen. Das „Zusammenzählen“ von Kräften
+        in verschiedene Richtungen geht nur mit Pfeilen (zeichnerisch) oder über die Anteile (rechnerisch).</p>
+    </div>
+  </div>
+  <div class="box fazit"><div class="lbl">✅ Darum zerlegt man</div>
+    <ol>
+      <li>Jede schräge Kraft in einen waagerechten und einen senkrechten Anteil <b>zerlegen</b>.</li>
+      <li>Alle waagerechten Anteile zusammenzählen, alle senkrechten Anteile zusammenzählen — das geht, weil sie jeweils auf einer Linie liegen.</li>
+      <li>Falls nötig, die beiden Summen wieder zu einer Kraft <b>zusammensetzen</b> (Abschnitt 6).</li>
+    </ol>
+    <p>So löst man in <a href="#/thema/resultierende">Thema 2 · Resultierende</a> und in <a href="#/thema/seilkraefte">Thema 3 · Seilkräfte</a> fast alle Aufgaben.</p>
+  </div>
+</section>
+
+<!-- ================================================================== 3 -->
+<section class="sec" id="z-hv">
+  <h2>3 · Zerlegen in waagerecht und senkrecht</h2>
+
+  <h3 id="z-dreieck">Das rechtwinklige Dreieck</h3>
+  <p>So findest du die beiden Anteile in einer Zeichnung:</p>
+  <ol>
+    <li>Zeichne den Kraftpfeil \(\cF{F}\).</li>
+    <li>Gehe vom <b>Anfang</b> des Pfeils <b>waagerecht</b>, bis du genau unter (oder über) der Pfeilspitze bist. Diese Strecke ist \(\cH{F_H}\).</li>
+    <li>Gehe von dort <b>senkrecht</b> bis zur Pfeilspitze. Diese Strecke ist \(\cV{F_V}\).</li>
+  </ol>
+  <p>Es entsteht ein <b>rechtwinkliges Dreieck</b>. Warum rechtwinklig? Waagerecht und senkrecht stehen immer im rechten Winkel (\(90^\circ\)) aufeinander.
+    Der Winkel \(\alpha\) (Alpha) liegt am Anfang des Pfeils, zwischen \(\cF{F}\) und der Waagerechten.</p>
+  <figure class="fig"><svg viewBox="0 0 500 255" width="575" role="img" aria-label="Rechtwinkliges Dreieck aus F (Hypotenuse), F_H (Ankathete von alpha) und F_V (Gegenkathete von alpha)">
+  <path d="M60,215 L281.2,215 L281.2,60.1 z" class="fillF"/>
+  <line x1="60" y1="215" x2="278.2" y2="215" class="aH dash"/>
+  <line x1="281.2" y1="215" x2="281.2" y2="63.1" class="aV dash"/>
+  <line x1="60" y1="215" x2="278.7" y2="61.9" class="aF"/>
+  <path d="M281.2,201 L267.2,201 L267.2,215" class="thin"/>
+  <circle cx="274.2" cy="208" r="1.6" class="dot"/>
+  <path d="M115,215 A55,55 0 0 0 105.1,183.5" class="arc"/>
+  <text x="126.8" y="199" class="tx" text-anchor="middle">α</text>
+  <circle cx="60" cy="215" r="3.5" class="dot"/>
+  <text x="165" y="112" class="tx tF" text-anchor="end">F<tspan class="ts" font-style="normal">&#160;(Hypotenuse)</tspan></text>
+  <text x="170.6" y="240" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4" class="ts" font-style="normal">&#160;(Ankathete von α)</tspan></text>
+  <text x="293.2" y="128" class="tx tV" text-anchor="start">F<tspan dy="4" font-size="74%">V</tspan></text>
+  <text x="293.2" y="148" class="ts" text-anchor="start">(Gegenkathete</text>
+  <text x="293.2" y="164" class="ts" text-anchor="start">von α)</text>
+  <text x="261.2" y="193" class="ts" text-anchor="end">90°</text>
+</svg>
+    <figcaption>Bild 6: Kraft \(\cF{F}\) und ihre Anteile bilden ein rechtwinkliges Dreieck. Die Namen der Seiten gelten vom Winkel \(\alpha\) aus gesehen.</figcaption>
+  </figure>
+  <p>Die drei Seiten eines rechtwinkligen Dreiecks haben feste Namen:</p>
+  <table>
+    <tr><th>Name</th><th>So erkennst du sie</th><th>In Bild 6</th></tr>
+    <tr><td><b>Hypotenuse</b></td><td>die längste Seite; sie liegt dem rechten Winkel <b>gegenüber</b></td><td>\(\cF{F}\)</td></tr>
+    <tr><td><b>Ankathete</b> von \(\alpha\)</td><td>sie bildet den Winkel \(\alpha\) mit, „liegt an \(\alpha\) an“ — und ist nicht die Hypotenuse</td><td>\(\cH{F_H}\)</td></tr>
+    <tr><td><b>Gegenkathete</b> von \(\alpha\)</td><td>sie liegt dem Winkel \(\alpha\) <b>gegenüber</b> und berührt ihn nicht</td><td>\(\cV{F_V}\)</td></tr>
+  </table>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p>Welche Seite Ankathete und welche Gegenkathete ist, hängt davon ab, <b>von welchem Winkel aus</b> du schaust.
+      Die Hypotenuse bleibt immer dieselbe. Darum: immer zuerst den Winkel markieren, dann die Seiten benennen.</p>
+  </div>
+  <div class="box idee"><div class="lbl">💡 Bildlich: Anteile sind Schatten</div>
+    <p>Stell dir vor, die Sonne scheint genau von oben auf den Kraftpfeil. Sein Schatten auf dem Boden ist genau \(\cH{F_H}\).
+      Scheint eine Lampe genau von der Seite, ist der Schatten an der Wand \(\cV{F_V}\).</p>
+    <figure class="fig"><svg viewBox="0 0 490 262" width="564" role="img" aria-label="F_H ist der Schatten des Kraftpfeils auf dem Boden bei Licht von oben, F_V der Schatten an der Wand bei Licht von rechts">
+  <path d="M140,220 L470,220 L470,230 L140,230 z" class="gnd"/>
+  <line x1="140" y1="220" x2="470" y2="220" class="ln"/>
+  <path d="M140,20 L140,220 L130,220 L130,20 z" class="gnd"/>
+  <line x1="140" y1="20" x2="140" y2="220" class="ln"/>
+  <line x1="316.2" y1="72.2" x2="316.2" y2="220" class="help"/>
+  <line x1="316.2" y1="72.2" x2="140" y2="72.2" class="help"/>
+  <line x1="140" y1="220" x2="313.2" y2="220" class="aH"/>
+  <line x1="140" y1="220" x2="140" y2="75.2" class="aV"/>
+  <line x1="140" y1="220" x2="313.9" y2="74.1" class="aF"/>
+  <path d="M190,220 A50,50 0 0 0 178.3,187.9" class="arc"/>
+  <text x="202" y="202.4" class="tx" text-anchor="middle">α</text>
+  <text x="222" y="128" class="tx tF" text-anchor="end">F</text>
+  <text x="316.2" y="44" class="ts" text-anchor="middle">Licht von oben ↓</text>
+  <text x="330.2" y="77.2" class="ts" text-anchor="start">← Licht von rechts</text>
+  <text x="228.1" y="250" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4" class="ts" font-style="normal">&#160;= Schatten auf dem Boden</tspan></text>
+  <text x="122" y="140" class="tx tV" text-anchor="end">F<tspan dy="4" font-size="74%">V</tspan></text>
+  <text x="122" y="160" class="ts" text-anchor="end">= Schatten</text>
+  <text x="122" y="176" class="ts" text-anchor="end">an der Wand</text>
+</svg>
+      <figcaption>Bild 7: Die Anteile sind die „Schatten“ des Kraftpfeils auf eine waagerechte und eine senkrechte Linie.</figcaption>
+    </figure>
+  </div>
+
+  <h3 id="z-trig">sin, cos und tan — kurz wiederholt</h3>
+  <p>In jedem rechtwinkligen Dreieck gilt für einen spitzen Winkel \(\alpha\) (kleiner als \(90^\circ\)):</p>
+  <div class="formel"><div class="lbl">Winkelfunktionen</div>
+    \[ \sin\alpha = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} \qquad\quad \cos\alpha = \frac{\text{Ankathete}}{\text{Hypotenuse}} \qquad\quad \tan\alpha = \frac{\text{Gegenkathete}}{\text{Ankathete}} \]
+  </div>
+  <div class="box warum"><div class="lbl">❓ Warum funktioniert das?</div>
+    <p>Alle rechtwinkligen Dreiecke mit demselben Winkel \(\alpha\) haben dieselbe Form — sie sind nur verschieden groß
+      (Fachwort: sie sind <b>ähnlich</b>). Darum ist das Verhältnis von zwei Seiten nur vom Winkel abhängig, nicht von der Größe des Dreiecks.
+      Der Taschenrechner kennt diese Verhältnisse. \(\cos 30^\circ \approx 0{,}866\) bedeutet: Bei \(30^\circ\) ist die Ankathete immer
+      \(0{,}866\)-mal so lang wie die Hypotenuse — egal, wie groß das Dreieck ist.</p>
+  </div>
+  <p>Mehr zu sin, cos und tan, mit vielen Übungen: <a href="#/thema/grundlagen">Thema 0 · Mathe-Werkzeugkasten</a>.</p>
+
+  <h3 id="z-herleitung">Herleitung: \(F_H = F\cdot\cos\alpha\) und \(F_V = F\cdot\sin\alpha\)</h3>
+  <p>Jetzt setzen wir die Namen aus Bild 6 in die Definition ein und stellen nach dem Anteil um. Zuerst der waagerechte Anteil:</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \cos\alpha = \frac{\text{Ankathete}}{\text{Hypotenuse}} \]</div><div class="o"></div>
+      <div class="w">Das ist die Definition des Kosinus. Sie gilt in jedem rechtwinkligen Dreieck. Wir nehmen den Kosinus, weil wir den Anteil suchen,
+        der am Winkel \(\alpha\) <b>anliegt</b> (\(\cH{F_H}\) ist die Ankathete).</div></div>
+    <div class="r"><div class="e">\[ \cos\alpha = \frac{\cH{F_H}}{\cF{F}} \]</div><div class="o">einsetzen</div>
+      <div class="w">In Bild 6 ist \(\cH{F_H}\) die Ankathete von \(\alpha\) und \(\cF{F}\) die Hypotenuse (gegenüber dem rechten Winkel).</div></div>
+    <div class="r"><div class="e">\[ \cos\alpha\cdot\cF{F} = \frac{\cH{F_H}}{\cF{F}}\cdot\cF{F} \]</div><div class="o">\(\cdot\,\cF{F}\)</div>
+      <div class="w">Wir wollen \(\cH{F_H}\) allein haben. Im Moment wird \(\cH{F_H}\) durch \(\cF{F}\) geteilt. Das Gegenteil von „durch \(\cF{F}\)“
+        ist „mal \(\cF{F}\)“. Wichtig: Was man auf einer Seite macht, muss man auch auf der anderen machen — wie bei einer Waage,
+        die im Gleichgewicht bleiben soll.</div></div>
+    <div class="r"><div class="e">\[ \cF{F}\cdot\cos\alpha = \cH{F_H} \]</div><div class="o">kürzen</div>
+      <div class="w">Rechts steht \(\cF{F}\) einmal unter dem Bruchstrich und einmal als Faktor: \(\frac{F_H}{F}\cdot F = F_H\).
+        Das \(\cF{F}\) kürzt sich weg. Links darf man die Reihenfolge tauschen (\(\cos\alpha\cdot F = F\cdot\cos\alpha\)), denn beim Malnehmen ist die Reihenfolge egal.</div></div>
+    <div class="r res"><div class="e">\[ \underline{\underline{\cH{F_H} = \cF{F}\cdot\cos\alpha}} \]</div><div class="o">Seiten tauschen</div>
+      <div class="w">Aus \(a = b\) darf man immer \(b = a\) machen. So steht das Gesuchte links.</div></div>
+  </div>
+  <p>Genauso für den senkrechten Anteil — nur dass \(\cV{F_V}\) dem Winkel <b>gegenüber</b> liegt, also die Gegenkathete ist. Darum nehmen wir den Sinus:</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \sin\alpha = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} = \frac{\cV{F_V}}{\cF{F}} \]</div><div class="o">\(\cdot\,\cF{F}\)</div>
+      <div class="w">Definition des Sinus, dann einsetzen: \(\cV{F_V}\) liegt \(\alpha\) gegenüber, \(\cF{F}\) ist die Hypotenuse.
+        Damit \(\cV{F_V}\) allein steht, beide Seiten mal \(\cF{F}\).</div></div>
+    <div class="r res"><div class="e">\[ \underline{\underline{\cV{F_V} = \cF{F}\cdot\sin\alpha}} \]</div><div class="o"></div>
+      <div class="w">Rechts kürzt sich \(\cF{F}\) weg, dann Seiten tauschen — genau wie oben.</div></div>
+  </div>
+  <div class="formel"><div class="lbl">Formel · Winkel zur Waagerechten</div>
+    \[ \cH{F_H} = \cF{F}\cdot\cos\alpha \qquad\qquad \cV{F_V} = \cF{F}\cdot\sin\alpha \]
+    <p>Gilt nur, wenn \(\alpha\) der Winkel zwischen \(\cF{F}\) und der <b>Waagerechten</b> ist. Die Ergebnisse sind die <b>Beträge</b> (Größen) der Anteile;
+      die Richtung (Vorzeichen) kommt in Abschnitt 5.</p>
+  </div>
+  <div class="box merke"><div class="lbl">🧠 Merksatz</div>
+    <p>Der Anteil, der am Winkel <b>anliegt</b>, bekommt den <b>cos</b>. Der Anteil, der dem Winkel <b>gegenüber</b> liegt, bekommt den <b>sin</b>.
+      Beide Male wird mit der Kraft \(\cF{F}\) (der Hypotenuse) malgenommen.</p>
+  </div>
+
+  <h3 id="z-tr">Taschenrechner und wichtige Werte</h3>
+  <div class="box tr"><div class="lbl">🧮 Taschenrechner</div>
+    <p>Der Taschenrechner muss auf <b>DEG</b> stehen (degree = Grad). Im Display steht dann ein kleines D oder DEG.
+      Teste es: \(\cos 60^\circ\) muss genau \(0{,}5\) ergeben. Kommt etwa \(-0{,}952\) heraus, steht er auf RAD — dann sind alle Ergebnisse falsch.</p>
+    <p>Eingabe für \(20\cdot\cos 30^\circ\): <b>20 × cos 30 =</b> → \(17{,}3205…\)</p>
+  </div>
+  <table>
+    <tr><th>Winkel</th><th>\(0^\circ\)</th><th>\(30^\circ\)</th><th>\(45^\circ\)</th><th>\(60^\circ\)</th><th>\(90^\circ\)</th></tr>
+    <tr><td>\(\sin\)</td><td>\(0\)</td><td>\(0{,}5\)</td><td>\(0{,}7071\)</td><td>\(0{,}8660\)</td><td>\(1\)</td></tr>
+    <tr><td>\(\cos\)</td><td>\(1\)</td><td>\(0{,}8660\)</td><td>\(0{,}7071\)</td><td>\(0{,}5\)</td><td>\(0\)</td></tr>
+  </table>
+  <div class="box idee"><div class="lbl">💡 Kontrollen, die immer funktionieren</div>
+    <ul>
+      <li><b>Grenzfall \(0^\circ\):</b> Die Kraft liegt waagerecht. \(\cH{F_H} = F\cdot\cos 0^\circ = F\cdot 1 = F\) und \(\cV{F_V} = F\cdot\sin 0^\circ = 0\).
+        Passt: Eine waagerechte Kraft hat keinen senkrechten Anteil.</li>
+      <li><b>Grenzfall \(90^\circ\):</b> Die Kraft zeigt senkrecht. Dann ist \(\cH{F_H} = 0\) und \(\cV{F_V} = F\).</li>
+      <li><b>Flach oder steil?</b> Ist \(\alpha\) kleiner als \(45^\circ\) (flache Kraft), ist \(\cH{F_H}\) größer als \(\cV{F_V}\).
+        Ist \(\alpha\) größer als \(45^\circ\) (steile Kraft), ist es umgekehrt. Bei genau \(45^\circ\) sind beide gleich groß.</li>
+      <li><b>Nie größer als F:</b> Jeder Anteil ist höchstens so groß wie \(\cF{F}\) selbst (sin und cos sind nie größer als 1).
+        Kommt ein Anteil heraus, der größer als \(\cF{F}\) ist, hast du dich verrechnet.</li>
+      <li><b>Probe mit Pythagoras:</b> \(\sqrt{F_H^2 + F_V^2}\) muss wieder \(\cF{F}\) ergeben.</li>
+    </ul>
+  </div>
+
+  <div class="bsp" id="z-bsp3">
+    <div class="bsp-h">Beispiel 3 · Kraft 20 kN unter 30° zerlegen</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cF{F} = 20\,\text{kN}\), \(\alpha = 30^\circ\) zur Waagerechten, nach rechts oben</div>
+        <div><b>Gesucht:</b> waagerechter Anteil \(\cH{F_H}\), senkrechter Anteil \(\cV{F_V}\)</div></div>
+      <figure class="fig"><svg viewBox="0 70 400 160" width="460" role="img" aria-label="Kraft 20 kN unter 30 Grad mit F_H = 17,32 kN und F_V = 10 kN">
+  <path d="M50,195 L223.2,195 L223.2,95 z" class="fillF"/>
+  <line x1="50" y1="195" x2="220.2" y2="195" class="aH dash"/>
+  <line x1="223.2" y1="195" x2="223.2" y2="98" class="aV dash"/>
+  <line x1="50" y1="195" x2="220.6" y2="96.5" class="aF"/>
+  <path d="M223.2,183 L211.2,183 L211.2,195" class="thin"/>
+  <circle cx="217.2" cy="189" r="1.6" class="dot"/>
+  <path d="M100,195 A50,50 0 0 0 93.3,170" class="arc"/>
+  <text x="113.8" y="182.9" class="tv" text-anchor="middle">30°</text>
+  <circle cx="50" cy="195" r="3.5" class="dot"/>
+  <text x="150" y="122" class="tx tF" text-anchor="end">F<tspan font-style="normal"> = 20 kN</tspan></text>
+  <text x="136.6" y="220" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4" font-style="normal">&#160;≈ 17,32 kN</tspan></text>
+  <text x="233" y="150" class="tx tV" text-anchor="start">F<tspan dy="4" font-size="74%">V</tspan><tspan dy="-4" font-style="normal">&#160;= 10 kN</tspan></text>
+</svg>
+        <figcaption>Bild 8: \(\cF{F}\) ist die Hypotenuse, \(\cH{F_H}\) liegt am Winkel \(30^\circ\) an (Ankathete), \(\cV{F_V}\) liegt gegenüber (Gegenkathete).</figcaption>
+      </figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \text{Hypotenuse: } \cF{F} \qquad \text{Ankathete von } \alpha\text{: } \cH{F_H} \qquad \text{Gegenkathete von } \alpha\text{: } \cV{F_V} \]</div><div class="o">Dreieck</div>
+          <div class="w">Zuerst das Dreieck anschauen (Bild 8). Der Winkel \(30^\circ\) liegt zwischen \(\cF{F}\) und der Waagerechten.
+            \(\cH{F_H}\) bildet diesen Winkel mit → Ankathete. \(\cV{F_V}\) liegt ihm gegenüber → Gegenkathete.</div></div>
+        <div class="r"><div class="e">\[ \cos\alpha = \frac{\cH{F_H}}{\cF{F}} \]</div><div class="o">\(\cdot\,\cF{F}\)</div>
+          <div class="w">Ankathete durch Hypotenuse = Kosinus. Mal \(\cF{F}\), damit \(\cH{F_H}\) allein steht.</div></div>
+        <div class="r"><div class="e">\[ \cH{F_H} = \cF{F}\cdot\cos\alpha = 20\,\text{kN}\cdot\cos 30^\circ = 20\,\text{kN}\cdot 0{,}8660 \]</div><div class="o">einsetzen</div>
+          <div class="w">Zahlen einsetzen. Taschenrechner auf DEG: \(\cos 30^\circ \approx 0{,}8660\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cH{F_H} \approx 17{,}32\,\text{kN}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \sin\alpha = \frac{\cV{F_V}}{\cF{F}} \]</div><div class="o">\(\cdot\,\cF{F}\)</div>
+          <div class="w">Gegenkathete durch Hypotenuse = Sinus. Wieder mal \(\cF{F}\).</div></div>
+        <div class="r"><div class="e">\[ \cV{F_V} = \cF{F}\cdot\sin\alpha = 20\,\text{kN}\cdot\sin 30^\circ = 20\,\text{kN}\cdot 0{,}5 \]</div><div class="o">einsetzen</div>
+          <div class="w">\(\sin 30^\circ = 0{,}5\) genau. Die halbe Kraft wirkt also nach oben.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cV{F_V} = 10\,\text{kN}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \sqrt{\cH{F_H}^2 + \cV{F_V}^2} = \sqrt{17{,}32^2 + 10^2}\,\text{kN} = \sqrt{299{,}98 + 100}\,\text{kN} \approx 20{,}00\,\text{kN}\;\checkmark \]</div><div class="o">Probe</div>
+          <div class="w">Pythagoras: Die Katheten zum Quadrat ergeben zusammen das Quadrat der Hypotenuse. Es kommt wieder \(20\,\text{kN}\) heraus — die Zerlegung stimmt.
+            Plausibel ist es auch: Die Kraft ist flach (\(30^\circ\) ist kleiner als \(45^\circ\)), also ist \(\cH{F_H}\) der größere Anteil.</div></div>
+      </div>
+      <p>Probier es im <a href="#/tool/zerlegung/std">Werkzeug „Kraft zerlegen“ (Beispiel „20 kN unter 30°“)</a> aus: Ziehe an der Pfeilspitze und schau, wie sich die Rechnung ändert.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="z-bsp4">
+    <div class="bsp-h">Beispiel 4 · Schlitten mit 200 N unter 25° ziehen</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Zugkraft im Seil \(\cF{F} = 200\,\text{N}\), Seil \(\alpha = 25^\circ\) gegen die Waagerechte (nach rechts oben)</div>
+        <div><b>Gesucht:</b> \(\cH{F_H}\) (zieht den Schlitten vorwärts) und \(\cV{F_V}\) (hebt ihn an)</div></div>
+      <figure class="fig"><svg viewBox="0 78 400 137" width="460" role="img" aria-label="Zugkraft 200 N unter 25 Grad mit F_H = 181,26 N und F_V = 84,52 N">
+  <path d="M45,180 L208.1,180 L208.1,103.9 z" class="fillF"/>
+  <line x1="45" y1="180" x2="205.1" y2="180" class="aH dash"/>
+  <line x1="208.1" y1="180" x2="208.1" y2="106.9" class="aV dash"/>
+  <line x1="45" y1="180" x2="205.4" y2="105.2" class="aF"/>
+  <path d="M208.1,168 L196.1,168 L196.1,180" class="thin"/>
+  <circle cx="202.1" cy="174" r="1.6" class="dot"/>
+  <path d="M100,180 A55,55 0 0 0 94.8,156.8" class="arc"/>
+  <text x="115.3" y="169.4" class="tv" text-anchor="middle">25°</text>
+  <circle cx="45" cy="180" r="3.5" class="dot"/>
+  <text x="122" y="128" class="tx tF" text-anchor="end">F<tspan font-style="normal"> = 200 N</tspan></text>
+  <text x="126.6" y="204" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4" font-style="normal">&#160;≈ 181,26 N</tspan></text>
+  <text x="218" y="147" class="tx tV" text-anchor="start">F<tspan dy="4" font-size="74%">V</tspan><tspan dy="-4" font-style="normal">&#160;≈ 84,52 N</tspan></text>
+</svg>
+        <figcaption>Bild 9: Die Seilkraft und ihre Anteile. Der Winkel \(25^\circ\) liegt am Schlitten zwischen Seil und Waagerechter.</figcaption>
+      </figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cH{F_H} = \cF{F}\cdot\cos\alpha = 200\,\text{N}\cdot\cos 25^\circ = 200\,\text{N}\cdot 0{,}9063 \]</div><div class="o">einsetzen</div>
+          <div class="w">\(\cH{F_H}\) liegt am Winkel \(25^\circ\) an (Ankathete), \(\cF{F}\) ist die Hypotenuse → Kosinus, umgestellt mit \(\cdot\,F\) wie in der Herleitung.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cH{F_H} \approx 181{,}26\,\text{N}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \cV{F_V} = \cF{F}\cdot\sin\alpha = 200\,\text{N}\cdot\sin 25^\circ = 200\,\text{N}\cdot 0{,}4226 \]</div><div class="o">einsetzen</div>
+          <div class="w">\(\cV{F_V}\) liegt dem Winkel gegenüber (Gegenkathete) → Sinus.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cV{F_V} \approx 84{,}52\,\text{N}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \sqrt{181{,}26^2 + 84{,}52^2}\,\text{N} = \sqrt{32\,855{,}19 + 7143{,}63}\,\text{N} = \sqrt{39\,998{,}82}\,\text{N} \approx 200{,}00\,\text{N}\;\checkmark \]</div><div class="o">Probe</div>
+          <div class="w">Pythagoras ergibt wieder die Seilkraft. (Die winzige Abweichung kommt vom Runden.)</div></div>
+      </div>
+      <div class="box fazit"><div class="lbl">✅ Was bedeutet das?</div>
+        <p>Von deinen \(200\,\text{N}\) ziehen nur gut \(181\,\text{N}\) den Schlitten vorwärts. Die restliche Wirkung, \(84{,}5\,\text{N}\), hebt ihn an:
+          Er drückt um \(84{,}5\,\text{N}\) weniger auf den Schnee — und rutscht darum etwas leichter.</p>
+      </div>
+    </div>
+  </div>
+
+  <details class="probe"><summary>Probier selbst: Zerlege \(F = 10\,\text{kN}\) unter \(60^\circ\) zur Waagerechten (nach rechts oben).</summary>
+    <div class="pb">
+      <p>Dreieck: \(\cF{F}\) Hypotenuse, \(\cH{F_H}\) Ankathete von \(60^\circ\), \(\cV{F_V}\) Gegenkathete.</p>
+      \[ \cH{F_H} = 10\,\text{kN}\cdot\cos 60^\circ = 10\,\text{kN}\cdot 0{,}5 = \underline{\underline{5\,\text{kN}}} \qquad
+         \cV{F_V} = 10\,\text{kN}\cdot\sin 60^\circ = 10\,\text{kN}\cdot 0{,}8660 \approx \underline{\underline{8{,}66\,\text{kN}}} \]
+      <p>Kontrolle: Die Kraft ist steil (\(60^\circ\) ist mehr als \(45^\circ\)), also muss \(\cV{F_V}\) größer sein als \(\cH{F_H}\). Stimmt.</p>
+    </div>
+  </details>
+  <details class="probe"><summary>Probier selbst: Ein Rollkoffer wird mit \(60\,\text{N}\) am Griff gezogen. Der Griff ist \(50^\circ\) gegen die Waagerechte geneigt.</summary>
+    <div class="pb">
+      \[ \cH{F_H} = 60\,\text{N}\cdot\cos 50^\circ = 60\,\text{N}\cdot 0{,}6428 \approx \underline{\underline{38{,}57\,\text{N}}} \qquad
+         \cV{F_V} = 60\,\text{N}\cdot\sin 50^\circ = 60\,\text{N}\cdot 0{,}7660 \approx \underline{\underline{45{,}96\,\text{N}}} \]
+      <p>Nur knapp \(39\,\text{N}\) ziehen den Koffer vorwärts. Mit einem flacheren Griff würde mehr Kraft nach vorne gehen.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 4 -->
+<section class="sec" id="z-winkel">
+  <h2>4 · Achtung Winkel: Wo liegt der Winkel?</h2>
+  <p>Die Formeln \(\cH{F_H} = F\cdot\cos\alpha\) und \(\cV{F_V} = F\cdot\sin\alpha\) gelten <b>nur</b>, wenn \(\alpha\) der Winkel zwischen der Kraft
+    und der <b>Waagerechten</b> ist. In Aufgaben ist der Winkel aber oft anders eingezeichnet: zur Senkrechten, oben an der Decke,
+    an der Pfeilspitze … Dann darfst du nicht blind die Formel nehmen, sondern musst kurz nachdenken. Dieser Abschnitt zeigt dir, wie.</p>
+
+  <h3 id="z-senkrecht">Winkel zur Senkrechten: sin und cos tauschen</h3>
+  <p>Unten siehst du zweimal <b>dieselbe</b> Kraft. Links ist der Winkel \(\alpha\) zur Waagerechten eingezeichnet, rechts der Winkel \(\gamma\) (Gamma)
+    zur <b>Senkrechten</b>.</p>
+  <div class="figs">
+    <figure class="fig"><svg viewBox="0 0 300 252" width="345" role="img" aria-label="Winkel alpha zur Waagerechten: F_H liegt am Winkel an">
+  <path d="M60,225 L165,225 L165,43.1 z" class="fillF"/>
+  <line x1="60" y1="225" x2="162" y2="225" class="aH dash"/>
+  <line x1="165" y1="225" x2="165" y2="46.1" class="aV dash"/>
+  <line x1="60" y1="225" x2="163.5" y2="45.7" class="aF"/>
+  <path d="M165,213 L153,213 L153,225" class="thin"/>
+  <circle cx="159" cy="219" r="1.6" class="dot"/>
+  <path d="M105,225 A45,45 0 0 0 82.5,186" class="arc"/>
+  <text x="112" y="200" class="tx" text-anchor="middle">α</text>
+  <circle cx="60" cy="225" r="3.5" class="dot"/>
+  <text x="100" y="125" class="tx tF" text-anchor="end">F</text>
+  <text x="112.5" y="246" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4" class="ts" font-style="normal">&#160;= Ankathete</tspan></text>
+  <text x="175" y="128" class="tx tV" text-anchor="start">F<tspan dy="4" font-size="74%">V</tspan><tspan dy="-4" font-style="normal">&#160;=</tspan></text>
+  <text x="175" y="147" class="ts" text-anchor="start">Gegen-</text>
+  <text x="175" y="163" class="ts" text-anchor="start">kathete</text>
+</svg>
+      <figcaption>Bild 10: Winkel \(\alpha\) zur Waagerechten — \(\cH{F_H}\) liegt an \(\alpha\) an.</figcaption></figure>
+    <figure class="fig"><svg viewBox="0 0 300 252" width="345" role="img" aria-label="Winkel gamma zur Senkrechten: jetzt liegt F_V am Winkel an">
+  <path d="M120,225 L120,43.1 L225,43.1 z" class="fillF"/>
+  <line x1="120" y1="225" x2="120" y2="46.1" class="aV dash"/>
+  <line x1="120" y1="43.1" x2="222" y2="43.1" class="aH dash"/>
+  <line x1="120" y1="225" x2="223.5" y2="45.7" class="aF"/>
+  <path d="M120,55.1 L132,55.1 L132,43.1" class="thin"/>
+  <circle cx="126" cy="49.1" r="1.6" class="dot"/>
+  <path d="M142.5,186 A45,45 0 0 0 120,180" class="arc"/>
+  <text x="136" y="170.1" class="tx" text-anchor="middle">γ</text>
+  <circle cx="120" cy="225" r="3.5" class="dot"/>
+  <text x="196" y="150" class="tx tF" text-anchor="start">F</text>
+  <text x="172.5" y="31.1" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4" class="ts" font-style="normal">&#160;= Gegenkathete</tspan></text>
+  <text x="110" y="128" class="tx tV" text-anchor="end">F<tspan dy="4" font-size="74%">V</tspan><tspan dy="-4" font-style="normal">&#160;=</tspan></text>
+  <text x="110" y="147" class="ts" text-anchor="end">Ankathete</text>
+</svg>
+      <figcaption>Bild 11: Winkel \(\gamma\) zur Senkrechten — jetzt liegt \(\cV{F_V}\) an \(\gamma\) an.</figcaption></figure>
+  </div>
+  <p>Rechts zeichnen wir das Dreieck andersherum: zuerst <b>senkrecht</b> nach oben (\(\cV{F_V}\)), dann <b>waagerecht</b> bis zur Spitze (\(\cH{F_H}\)).
+    So liegt der Winkel \(\gamma\) im Dreieck. Vom Winkel \(\gamma\) aus gesehen gilt jetzt:</p>
+  <ul>
+    <li>\(\cV{F_V}\) bildet den Winkel \(\gamma\) mit → \(\cV{F_V}\) ist die <b>Ankathete</b> → dazu gehört der <b>cos</b>.</li>
+    <li>\(\cH{F_H}\) liegt \(\gamma\) gegenüber → \(\cH{F_H}\) ist die <b>Gegenkathete</b> → dazu gehört der <b>sin</b>.</li>
+    <li>\(\cF{F}\) ist weiterhin die Hypotenuse.</li>
+  </ul>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \cos\gamma = \frac{\text{Ankathete}}{\text{Hypotenuse}} = \frac{\cV{F_V}}{\cF{F}} \]</div><div class="o">\(\cdot\,\cF{F}\)</div>
+      <div class="w">Definition des Kosinus, mit den Namen aus Bild 11 eingesetzt. Mal \(\cF{F}\), damit \(\cV{F_V}\) allein steht.</div></div>
+    <div class="r res"><div class="e">\[ \cV{F_V} = \cF{F}\cdot\cos\gamma \]</div><div class="o"></div></div>
+    <div class="r"><div class="e">\[ \sin\gamma = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} = \frac{\cH{F_H}}{\cF{F}} \]</div><div class="o">\(\cdot\,\cF{F}\)</div>
+      <div class="w">Definition des Sinus: \(\cH{F_H}\) liegt \(\gamma\) gegenüber. Wieder mal \(\cF{F}\).</div></div>
+    <div class="r res"><div class="e">\[ \cH{F_H} = \cF{F}\cdot\sin\gamma \]</div><div class="o"></div></div>
+  </div>
+  <div class="formel"><div class="lbl">Formel · Winkel zur Senkrechten</div>
+    \[ \cV{F_V} = \cF{F}\cdot\cos\gamma \qquad\qquad \cH{F_H} = \cF{F}\cdot\sin\gamma \]
+    <p>sin und cos sind gegenüber der Formel mit dem Winkel zur Waagerechten <b>vertauscht</b>.</p>
+  </div>
+  <div class="box warum"><div class="lbl">❓ Zweiter Weg: Winkel umrechnen</div>
+    <p>Waagerechte und Senkrechte bilden zusammen einen rechten Winkel. \(\alpha\) und \(\gamma\) teilen diesen rechten Winkel unter sich auf.
+      Darum gilt immer:</p>
+    \[ \alpha + \gamma = 90^\circ \qquad\Longrightarrow\qquad \alpha = 90^\circ - \gamma \]
+    <p>Du kannst also auch zuerst \(\alpha\) ausrechnen und dann die normalen Formeln aus Abschnitt 3 benutzen. Beide Wege führen zum selben Ergebnis.
+      (Daraus folgt übrigens \(\cos(90^\circ - \gamma) = \sin\gamma\): Im rechtwinkligen Dreieck ist die Ankathete des einen spitzen Winkels die Gegenkathete des anderen.)</p>
+  </div>
+
+  <div class="bsp" id="z-bsp5">
+    <div class="bsp-h">Beispiel 5 · Kraft mit 30° zur Senkrechten</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cF{F} = 12\,\text{kN}\) nach rechts oben, \(\gamma = 30^\circ\) zur <b>Senkrechten</b></div>
+        <div><b>Gesucht:</b> \(\cH{F_H}\), \(\cV{F_V}\)</div></div>
+      <figure class="fig"><svg viewBox="0 0 330 245" width="379" role="img" aria-label="Kraft 12 kN, 30 Grad zur Senkrechten, mit F_V = 10,39 kN und F_H = 6 kN">
+  <line x1="150" y1="69.1" x2="150" y2="47.1" class="help"/>
+  <path d="M150,225 L150,69.1 L240,69.1 z" class="fillF"/>
+  <line x1="150" y1="225" x2="150" y2="72.1" class="aV dash"/>
+  <line x1="150" y1="69.1" x2="237" y2="69.1" class="aH dash"/>
+  <line x1="150" y1="225" x2="238.5" y2="71.7" class="aF"/>
+  <path d="M150,81.1 L162,81.1 L162,69.1" class="thin"/>
+  <circle cx="156" cy="75.1" r="1.6" class="dot"/>
+  <path d="M177.5,177.4 A55,55 0 0 0 150,170" class="arc"/>
+  <text x="168.6" y="160.5" class="tv" text-anchor="middle">30°</text>
+  <circle cx="150" cy="225" r="3.5" class="dot"/>
+  <text x="212" y="160" class="tx tF" text-anchor="start">F<tspan font-style="normal"> = 12 kN</tspan></text>
+  <text x="158" y="57.1" class="tx tH" text-anchor="start">F<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4" font-style="normal">&#160;= 6 kN</tspan></text>
+  <text x="140" y="150" class="tx tV" text-anchor="end">F<tspan dy="4" font-size="74%">V</tspan><tspan dy="-4" font-style="normal">&#160;≈ 10,39 kN</tspan></text>
+  <text x="142" y="59.1" class="ts" text-anchor="end">Senkrechte</text>
+</svg>
+        <figcaption>Bild 12: Der Winkel \(30^\circ\) liegt zwischen \(\cF{F}\) und der Senkrechten (auf ihr liegt \(\cV{F_V}\)). Darum wird das Dreieck „senkrecht zuerst“ gezeichnet.</figcaption>
+      </figure>
+      <p><b>Weg 1: direkt mit \(\gamma\)</b></p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \text{Hypotenuse: } \cF{F} \qquad \text{Ankathete von } \gamma\text{: } \cV{F_V} \qquad \text{Gegenkathete von } \gamma\text{: } \cH{F_H} \]</div><div class="o">Dreieck</div>
+          <div class="w">Der Winkel liegt an der Senkrechten. Die senkrechte Seite \(\cV{F_V}\) bildet ihn mit → Ankathete. \(\cH{F_H}\) liegt gegenüber → Gegenkathete.</div></div>
+        <div class="r"><div class="e">\[ \cV{F_V} = \cF{F}\cdot\cos\gamma = 12\,\text{kN}\cdot\cos 30^\circ = 12\,\text{kN}\cdot 0{,}8660 \]</div><div class="o">einsetzen</div>
+          <div class="w">Ankathete → Kosinus (umgestellt mit \(\cdot\,F\), wie oben gezeigt).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cV{F_V} \approx 10{,}39\,\text{kN}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \cH{F_H} = \cF{F}\cdot\sin\gamma = 12\,\text{kN}\cdot\sin 30^\circ = 12\,\text{kN}\cdot 0{,}5 \]</div><div class="o">einsetzen</div>
+          <div class="w">Gegenkathete → Sinus.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cH{F_H} = 6\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+      <p><b>Weg 2: erst in den Winkel zur Waagerechten umrechnen</b></p>
+      \[ \begin{aligned} \alpha &= 90^\circ - \gamma = 90^\circ - 30^\circ = 60^\circ \\
+         \cH{F_H} &= \cF{F}\cdot\cos\alpha = 12\,\text{kN}\cdot\cos 60^\circ = 12\,\text{kN}\cdot 0{,}5 = 6\,\text{kN} \\
+         \cV{F_V} &= \cF{F}\cdot\sin\alpha = 12\,\text{kN}\cdot\sin 60^\circ = 12\,\text{kN}\cdot 0{,}8660 \approx 10{,}39\,\text{kN} \end{aligned} \]
+      <p>Beide Wege liefern dasselbe. <b>Plausibel?</b> Die Kraft ist steil (nur \(30^\circ\) von der Senkrechten weg), also muss der senkrechte Anteil der größere sein. Stimmt.</p>
+      <div class="box falle"><div class="lbl">⚠️ Typische Falle</div>
+        <p>Wer hier gedankenlos „waagerecht = cos“ rechnet, bekommt \(\cH{F_H} = 12\cdot\cos 30^\circ \approx 10{,}39\,\text{kN}\) — genau vertauscht!
+          Die Zeichnung zeigt aber eine steile Kraft. Darum: immer erst schauen, an welcher Linie der Winkel liegt.
+          Probier es im <a href="#/tool/zerlegung/senkrecht">Werkzeug (Beispiel „Winkel zur Senkrechten“)</a> aus und schalte zwischen „Waagerechte“ und „Senkrechte“ hin und her.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 id="z-methode">Die sichere Methode: Dreieck zeichnen, Winkel markieren, Seiten benennen</h3>
+  <p>Mit dieser Methode kannst du jeden Winkel richtig verarbeiten — egal, wo er eingezeichnet ist. Mach sie jedes Mal, auch wenn es dir lästig vorkommt.
+    Sie kostet eine halbe Minute und verhindert die häufigsten Fehler.</p>
+  <ol>
+    <li><b>Skizze:</b> Kraftpfeil ungefähr in der richtigen Richtung zeichnen.</li>
+    <li><b>Dreieck:</b> Vom Anfang des Pfeils waagerecht und senkrecht bis zur Spitze gehen — so, dass der gegebene Winkel <b>im Dreieck</b> liegt
+      (Winkel an der Waagerechten → erst waagerecht; Winkel an der Senkrechten → erst senkrecht).</li>
+    <li><b>Winkel markieren:</b> Den gegebenen Winkel mit einem Bogen einzeichnen und die Zahl dazuschreiben.</li>
+    <li><b>Seiten benennen:</b> Hypotenuse = die Kraft selbst. Welche Seite berührt den Winkel? → Ankathete. Welche liegt gegenüber? → Gegenkathete.</li>
+    <li><b>Funktion wählen:</b> Ankathete = Kraft · cos, Gegenkathete = Kraft · sin.</li>
+    <li><b>Plausibel?</b> Flache Kraft → waagerechter Anteil größer. Steile Kraft → senkrechter Anteil größer.</li>
+  </ol>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p>Es gibt keine feste Regel „waagerecht = cos“. Es gilt nur: <b>anliegend = cos, gegenüber = sin</b> — vom gegebenen Winkel aus gesehen.</p>
+  </div>
+
+  <h3 id="z-wechsel">Winkel an einer anderen Stelle: Wechselwinkel</h3>
+  <p>Manchmal ist der Winkel gar nicht dort eingezeichnet, wo die Kraft angreift — zum Beispiel oben an der Decke, wo ein Seil befestigt ist.
+    Dann hilft eine Regel aus der Geometrie:</p>
+  <figure class="fig"><svg viewBox="0 0 430 240" width="494" role="img" aria-label="Zwei parallele Linien und eine schräge Linie: die Wechselwinkel (Z-Winkel) sind gleich groß">
+  <line x1="30" y1="60" x2="400" y2="60" class="ln"/>
+  <line x1="30" y1="180" x2="400" y2="180" class="ln"/>
+  <line x1="119.4" y1="205.7" x2="323.7" y2="34.3" class="ln"/>
+  <path d="M183,60 L293,60 L150,180 L260,180" class="ln3"/>
+  <path d="M190,180 A40,40 0 0 0 180.6,154.3" class="arc"/>
+  <text x="200.7" y="166.5" class="tv" text-anchor="middle">40°</text>
+  <path d="M253,60 A40,40 0 0 0 262.4,85.7" class="arc"/>
+  <text x="242.3" y="83.5" class="tv" text-anchor="middle">40°</text>
+  <text x="36" y="50" class="ts" text-anchor="start">obere Parallele</text>
+  <text x="300" y="202" class="ts" text-anchor="start">untere Parallele</text>
+  <text x="189" y="84" class="tx" text-anchor="middle">Z</text>
+</svg>
+    <figcaption>Bild 13: Zwei parallele Linien werden von einer schrägen Linie geschnitten. Die beiden markierten Winkel bilden ein „Z“ und sind gleich groß.</figcaption>
+  </figure>
+  <div class="box merke"><div class="lbl">🧠 Merke · Wechselwinkel</div>
+    <p>Werden zwei <b>parallele</b> Linien (Fachwort: <b>Parallelen</b>, sie haben überall denselben Abstand und dieselbe Richtung) von einer dritten Linie geschnitten,
+      dann sind die <b>Wechselwinkel</b> gleich groß. Du erkennst sie an der <b>Z-Form</b>: Ein Winkel liegt an der oberen Parallele, der andere an der unteren,
+      und sie liegen auf verschiedenen Seiten der schrägen Linie.</p>
+  </div>
+  <div class="box warum"><div class="lbl">❓ Warum sind Wechselwinkel gleich?</div>
+    <p>Die schräge Linie trifft beide Parallelen gleich schräg, denn die Parallelen haben ja dieselbe Richtung.
+      Drehst du die Zeichnung um \(180^\circ\) um den Mittelpunkt der schrägen Strecke, landet der eine Winkel genau auf dem anderen.</p>
+  </div>
+  <p>In der Mechanik sind die Parallelen fast immer <b>waagerechte</b> Linien: eine Decke, ein Boden, eine Hilfslinie durch den Angriffspunkt.
+    Alle waagerechten Linien sind zueinander parallel. Genauso sind alle senkrechten Linien parallel.</p>
+
+  <div class="bsp" id="z-bsp6">
+    <div class="bsp-h">Beispiel 6 · Seil am Haken: Winkel an der Decke gegeben</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Ein Abspannseil ist an der Decke befestigt und unten an einem Haken im Boden.
+          Seilkraft \(\cF{F_S} = 6\,\text{kN}\). Das Seil bildet mit der <b>Decke</b> einen Winkel von \(50^\circ\).</div>
+        <div><b>Gesucht:</b> Mit welchem Anteil zieht das Seil den Haken zur Seite (\(\cH{F_H}\)) und nach oben (\(\cV{F_V}\))?</div></div>
+      <figure class="fig"><svg viewBox="0 0 400 250" width="460" role="img" aria-label="Abspannseil zwischen Decke und Bodenhaken unter 50 Grad; Seilkraft am Haken zerlegt in F_H nach links und F_V nach oben">
+  <path d="M60,40 L380,40 L380,30 L60,30 z" class="gnd"/>
+  <line x1="60" y1="40" x2="380" y2="40" class="ln"/>
+  <path d="M60,222 L380,222 L380,232 L60,232 z" class="gnd"/>
+  <line x1="60" y1="222" x2="380" y2="222" class="ln"/>
+  <path d="M240,205 L300,205 L300,222 L240,222 z" class="body"/>
+  <line x1="270" y1="191" x2="270" y2="205" class="ln"/>
+  <line x1="148.3" y1="40" x2="270" y2="185" class="ln"/>
+  <line x1="120" y1="185" x2="305" y2="185" class="help"/>
+  <path d="M270,185 L173.6,185 L173.6,70.1 z" class="fillF"/>
+  <line x1="270" y1="185" x2="176.6" y2="185" class="aH dash"/>
+  <line x1="173.6" y1="185" x2="173.6" y2="73.1" class="aV dash"/>
+  <line x1="270" y1="185" x2="175.5" y2="72.4" class="aF"/>
+  <path d="M185.6,185 L185.6,173 L173.6,173" class="thin"/>
+  <circle cx="179.6" cy="179" r="1.6" class="dot"/>
+  <circle cx="270" cy="185" r="6" class="pin"/>
+  <path d="M172.8,69.1 A38,38 0 0 0 186.3,40" class="arc"/>
+  <text x="197.3" y="67.8" class="tv" text-anchor="middle">50°</text>
+  <path d="M243,152.8 A42,42 0 0 0 228,185" class="arc"/>
+  <text x="217.4" y="165.5" class="tv" text-anchor="middle">50°</text>
+  <text x="238.8" y="117.5" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">S</tspan><tspan dy="-4" font-style="normal">&#160;= 6 kN</tspan></text>
+  <text x="198" y="203" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4" font-style="normal">&#160;≈ 3,86 kN</tspan></text>
+  <text x="163.6" y="132" class="tx tV" text-anchor="end">F<tspan dy="4" font-size="74%">V</tspan><tspan dy="-4" font-style="normal">&#160;≈ 4,60 kN</tspan></text>
+  <text x="360" y="58" class="ts" text-anchor="end">Decke</text>
+  <text x="310" y="182" class="ts" text-anchor="start">Haken</text>
+</svg>
+        <figcaption>Bild 14: Der Winkel \(50^\circ\) ist oben an der Decke gegeben. Am Haken liegt zwischen Seil und waagerechter Hilfslinie derselbe Winkel (Wechselwinkel).</figcaption>
+      </figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \text{Winkel am Haken} = 50^\circ \]</div><div class="o">Wechselwinkel</div>
+          <div class="w">Wir zeichnen durch den Haken eine waagerechte Hilfslinie. Sie ist parallel zur Decke (beide sind waagerecht).
+            Das Seil schneidet beide Linien. Der Winkel an der Decke und der Winkel am Haken bilden ein „Z“ → Wechselwinkel → gleich groß.</div></div>
+        <div class="r"><div class="e">\[ \text{Hypotenuse: } \cF{F_S} \qquad \text{Ankathete von } 50^\circ\text{: } \cH{F_H} \qquad \text{Gegenkathete: } \cV{F_V} \]</div><div class="o">Dreieck</div>
+          <div class="w">Am Haken liegt der \(50^\circ\)-Winkel zwischen Seilkraft und Waagerechter. \(\cH{F_H}\) liegt auf der Waagerechten, bildet also den Winkel mit → Ankathete.</div></div>
+        <div class="r"><div class="e">\[ |\cH{F_H}| = \cF{F_S}\cdot\cos 50^\circ = 6\,\text{kN}\cdot 0{,}6428 \approx 3{,}86\,\text{kN} \]</div><div class="o">einsetzen</div>
+          <div class="w">Ankathete → Kosinus. Die Betragsstriche \(|\;|\) bedeuten: Hier geht es erst einmal nur um die Größe, nicht um die Richtung.</div></div>
+        <div class="r"><div class="e">\[ |\cV{F_V}| = \cF{F_S}\cdot\sin 50^\circ = 6\,\text{kN}\cdot 0{,}7660 \approx 4{,}60\,\text{kN} \]</div><div class="o">einsetzen</div>
+          <div class="w">Gegenkathete → Sinus.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cH{F_H} \approx -3{,}86\,\text{kN}}} \qquad \underline{\underline{\cV{F_V} \approx +4{,}60\,\text{kN}}} \]</div><div class="o">Vorzeichen</div>
+          <div class="w">Das Seil zieht den Haken nach <b>links oben</b>: nach links → Minus, nach oben → Plus (mehr dazu in Abschnitt 5).</div></div>
+      </div>
+      <div class="box fazit"><div class="lbl">✅ Was bedeutet das?</div>
+        <p>Der Haken wird mit etwa \(4{,}6\,\text{kN}\) aus dem Boden herausgezogen und mit etwa \(3{,}9\,\text{kN}\) seitlich belastet. Beides muss die Befestigung aushalten.</p>
+      </div>
+    </div>
+  </div>
+  <div class="box idee"><div class="lbl">💡 Weitere Winkel-Regeln, die du brauchst</div>
+    <ul>
+      <li><b>Nebenwinkel</b> ergänzen sich zu \(180^\circ\): Ist ein Winkel an einer geraden Linie \(150^\circ\), ist sein Nachbar \(180^\circ - 150^\circ = 30^\circ\).</li>
+      <li><b>Stufenwinkel</b> (F-Form) an Parallelen sind gleich groß — wie die Wechselwinkel.</li>
+      <li>In jedem Dreieck ergeben die drei Winkel zusammen \(180^\circ\). Im rechtwinkligen Dreieck ergeben die beiden spitzen Winkel darum zusammen \(90^\circ\).</li>
+    </ul>
+  </div>
+  <details class="probe"><summary>Probier selbst: \(F = 50\,\text{N}\) nach rechts oben, \(20^\circ\) zur Senkrechten.</summary>
+    <div class="pb">
+      <p>Dreieck senkrecht zuerst zeichnen. Vom Winkel \(20^\circ\) aus: \(\cV{F_V}\) liegt an (Ankathete → cos), \(\cH{F_H}\) liegt gegenüber (Gegenkathete → sin).</p>
+      \[ \cV{F_V} = 50\,\text{N}\cdot\cos 20^\circ = 50\,\text{N}\cdot 0{,}9397 \approx \underline{\underline{46{,}98\,\text{N}}} \qquad
+         \cH{F_H} = 50\,\text{N}\cdot\sin 20^\circ = 50\,\text{N}\cdot 0{,}3420 \approx \underline{\underline{17{,}10\,\text{N}}} \]
+      <p>Kontrolle: steile Kraft → \(\cV{F_V}\) ist größer. Stimmt.</p>
+    </div>
+  </details>
+  <details class="probe"><summary>Probier selbst: Ein Seil hängt von der Decke herab und bildet mit der Decke einen Winkel von \(70^\circ\). Unten zieht es mit \(F_S = 5\,\text{kN}\) schräg nach rechts oben an einer Öse. Welcher Winkel liegt an der Öse zwischen Seil und Waagerechter?</summary>
+    <div class="pb">
+      <p>Die waagerechte Hilfslinie durch die Öse ist parallel zur Decke. Seil, Decke und Hilfslinie bilden ein „Z“ → Wechselwinkel → an der Öse liegt ebenfalls
+        \(\underline{\underline{70^\circ}}\) zur Waagerechten. Damit:</p>
+      \[ \cH{F_H} = 5\,\text{kN}\cdot\cos 70^\circ \approx 1{,}71\,\text{kN} \qquad \cV{F_V} = 5\,\text{kN}\cdot\sin 70^\circ \approx 4{,}70\,\text{kN} \]
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 5 -->
+<section class="sec" id="z-vorzeichen">
+  <h2>5 · Vorzeichen: links, rechts, oben, unten</h2>
+  <p>sin und cos eines spitzen Winkels sind immer positiv. Darum liefern \(F\cdot\cos\alpha\) und \(F\cdot\sin\alpha\) nur, <b>wie groß</b> die Anteile sind
+    (ihren <b>Betrag</b>). <b>Wohin</b> sie zeigen, sagt das <b>Vorzeichen</b>. Wir legen fest — so wie im Unterricht:</p>
+  <div class="formel"><div class="lbl">Vorzeichen-Regel</div>
+    <p style="text-align:center">waagerecht: nach <b>rechts \(+\)</b>, nach <b>links \(-\)</b> &nbsp;&nbsp;|&nbsp;&nbsp; senkrecht: nach <b>oben \(+\)</b>, nach <b>unten \(-\)</b></p>
+  </div>
+  <figure class="fig"><svg viewBox="0 0 420 300" width="483" role="img" aria-label="Koordinatenkreuz mit vier Kräften, eine in jedem Viertel, und den Vorzeichen von F_H und F_V">
+  <line x1="25" y1="150" x2="395" y2="150" class="axis"/>
+  <line x1="210" y1="15" x2="210" y2="285" class="axis"/>
+  <text x="400" y="170" class="ts" text-anchor="end">rechts (+)</text>
+  <text x="20" y="170" class="ts" text-anchor="start">links (−)</text>
+  <text x="218" y="22" class="ts" text-anchor="start">oben (+)</text>
+  <text x="218" y="292" class="ts" text-anchor="start">unten (−)</text>
+  <line x1="210" y1="150" x2="305.8" y2="82.9" class="aF"/>
+  <line x1="210" y1="150" x2="114.2" y2="82.9" class="aF"/>
+  <line x1="210" y1="150" x2="114.2" y2="217.1" class="aF"/>
+  <line x1="210" y1="150" x2="305.8" y2="217.1" class="aF"/>
+  <circle cx="210" cy="150" r="4" class="dot"/>
+  <text x="330" y="40" class="ts" text-anchor="middle">rechts oben</text>
+  <text x="330" y="58" class="tv" text-anchor="middle"><tspan class="tH">H +</tspan>   <tspan class="tV">V +</tspan></text>
+  <text x="90" y="40" class="ts" text-anchor="middle">links oben</text>
+  <text x="90" y="58" class="tv" text-anchor="middle"><tspan class="tH">H −</tspan>   <tspan class="tV">V +</tspan></text>
+  <text x="90" y="250" class="ts" text-anchor="middle">links unten</text>
+  <text x="90" y="268" class="tv" text-anchor="middle"><tspan class="tH">H −</tspan>   <tspan class="tV">V −</tspan></text>
+  <text x="330" y="250" class="ts" text-anchor="middle">rechts unten</text>
+  <text x="330" y="268" class="tv" text-anchor="middle"><tspan class="tH">H +</tspan>   <tspan class="tV">V −</tspan></text>
+</svg>
+    <figcaption>Bild 15: Das Achsenkreuz teilt die Ebene in vier Viertel. In welchem Viertel die Kraft liegt, bestimmt die Vorzeichen ihrer Anteile.</figcaption>
+  </figure>
+  <table>
+    <tr><th>Kraft zeigt nach …</th><th>\(\cH{F_H}\)</th><th>\(\cV{F_V}\)</th></tr>
+    <tr><td>rechts oben</td><td>\(+\)</td><td>\(+\)</td></tr>
+    <tr><td>links oben</td><td>\(-\)</td><td>\(+\)</td></tr>
+    <tr><td>links unten</td><td>\(-\)</td><td>\(-\)</td></tr>
+    <tr><td>rechts unten</td><td>\(+\)</td><td>\(-\)</td></tr>
+  </table>
+
+  <h3 id="z-methode-a">Methode A: Beträge mit dem spitzen Winkel, Vorzeichen aus der Zeichnung</h3>
+  <p>Das ist die Methode aus dem Unterricht. Sie funktioniert immer:</p>
+  <ol>
+    <li>Den <b>spitzen</b> Winkel \(\alpha\) zwischen Kraft und Waagerechter bestimmen (zwischen \(0^\circ\) und \(90^\circ\)).</li>
+    <li>Beträge ausrechnen: \(|\cH{F_H}| = F\cdot\cos\alpha\) und \(|\cV{F_V}| = F\cdot\sin\alpha\).</li>
+    <li>Vorzeichen aus der Skizze ablesen: nach links → Minus, nach unten → Minus.</li>
+  </ol>
+
+  <div class="bsp" id="z-bsp7">
+    <div class="bsp-h">Beispiel 7 · Kraft nach links unten</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cF{F} = 15\,\text{kN}\) nach <b>links unten</b>, \(\alpha = 40^\circ\) zur Waagerechten</div>
+        <div><b>Gesucht:</b> \(\cH{F_H}\) und \(\cV{F_V}\) mit Vorzeichen</div></div>
+      <figure class="fig"><svg viewBox="0 0 380 240" width="437" role="img" aria-label="Kraft 15 kN nach links unten, 40 Grad zur Waagerechten">
+  <line x1="100" y1="55" x2="345" y2="55" class="axis"/>
+  <line x1="290" y1="12" x2="290" y2="110" class="axis"/>
+  <text x="345" y="47" class="ts" text-anchor="end">+</text>
+  <text x="284" y="22" class="ts" text-anchor="end">+</text>
+  <path d="M290,55 L140.6,55 L140.6,180.3 z" class="fillF"/>
+  <line x1="290" y1="55" x2="143.6" y2="55" class="aH dash"/>
+  <line x1="140.6" y1="55" x2="140.6" y2="177.3" class="aV dash"/>
+  <line x1="290" y1="55" x2="142.9" y2="178.4" class="aF"/>
+  <path d="M140.6,67 L152.6,67 L152.6,55" class="thin"/>
+  <circle cx="146.6" cy="61" r="1.6" class="dot"/>
+  <path d="M240,55 A50,50 0 0 0 251.7,87.1" class="arc"/>
+  <text x="228" y="82.6" class="tv" text-anchor="middle">40°</text>
+  <text x="215" y="45" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4" font-style="normal">&#160;≈ −11,49 kN</tspan></text>
+  <text x="130" y="120" class="tx tV" text-anchor="end">F<tspan dy="4" font-size="74%">V</tspan><tspan dy="-4" font-style="normal">&#160;≈ −9,64 kN</tspan></text>
+  <circle cx="290" cy="55" r="3.5" class="dot"/>
+  <text x="229" y="135" class="tx tF" text-anchor="start">F<tspan font-style="normal"> = 15 kN</tspan></text>
+</svg>
+        <figcaption>Bild 16: Die Kraft zeigt nach links unten. Der Winkel \(40^\circ\) liegt zwischen \(\cF{F}\) und der Waagerechten (nach links).</figcaption>
+      </figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ |\cH{F_H}| = \cF{F}\cdot\cos 40^\circ = 15\,\text{kN}\cdot 0{,}7660 \approx 11{,}49\,\text{kN} \]</div><div class="o">Betrag</div>
+          <div class="w">Im Dreieck (Bild 16) liegt \(\cH{F_H}\) am \(40^\circ\)-Winkel an → Ankathete → Kosinus.</div></div>
+        <div class="r"><div class="e">\[ |\cV{F_V}| = \cF{F}\cdot\sin 40^\circ = 15\,\text{kN}\cdot 0{,}6428 \approx 9{,}64\,\text{kN} \]</div><div class="o">Betrag</div>
+          <div class="w">\(\cV{F_V}\) liegt dem Winkel gegenüber → Gegenkathete → Sinus.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cH{F_H} \approx -11{,}49\,\text{kN}}} \qquad \underline{\underline{\cV{F_V} \approx -9{,}64\,\text{kN}}} \]</div><div class="o">Vorzeichen</div>
+          <div class="w">Die Kraft zeigt nach <b>links</b> → \(\cH{F_H}\) bekommt ein Minus. Sie zeigt nach <b>unten</b> → \(\cV{F_V}\) bekommt ein Minus.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 id="z-phi">Methode B: mit dem Richtungswinkel \(\varphi\)</h3>
+  <p>Der <b>Richtungswinkel</b> \(\varphi\) (Phi) wird immer gleich gemessen: ab der Richtung „nach rechts“ <b>gegen den Uhrzeigersinn</b> bis zur Kraft.
+    Er kann zwischen \(0^\circ\) und \(360^\circ\) liegen. Mit \(\varphi\) gelten die Formeln für <b>jede</b> Richtung — und der Taschenrechner liefert das Vorzeichen gleich mit.</p>
+  <div class="formel"><div class="lbl">Formel · Richtungswinkel (ab „nach rechts“, gegen den Uhrzeiger)</div>
+    \[ \cH{F_H} = \cF{F}\cdot\cos\varphi \qquad\qquad \cV{F_V} = \cF{F}\cdot\sin\varphi \qquad \text{(mit Vorzeichen)} \]
+  </div>
+  <table>
+    <tr><th>Kraft zeigt nach …</th><th>so bekommst du \(\varphi\) aus dem spitzen Winkel \(\alpha\)</th><th>Beispiel mit \(\alpha = 40^\circ\)</th></tr>
+    <tr><td>rechts oben</td><td>\(\varphi = \alpha\)</td><td>\(40^\circ\)</td></tr>
+    <tr><td>links oben</td><td>\(\varphi = 180^\circ - \alpha\)</td><td>\(140^\circ\)</td></tr>
+    <tr><td>links unten</td><td>\(\varphi = 180^\circ + \alpha\)</td><td>\(220^\circ\)</td></tr>
+    <tr><td>rechts unten</td><td>\(\varphi = 360^\circ - \alpha\)</td><td>\(320^\circ\)</td></tr>
+  </table>
+  <figure class="fig"><svg viewBox="0 0 380 240" width="437" role="img" aria-label="Kraft 15 kN nach links unten, 40 Grad zur Waagerechten, mit Richtungswinkel phi = 220 Grad">
+  <line x1="100" y1="55" x2="345" y2="55" class="axis"/>
+  <line x1="290" y1="12" x2="290" y2="110" class="axis"/>
+  <text x="345" y="47" class="ts" text-anchor="end">+</text>
+  <text x="284" y="22" class="ts" text-anchor="end">+</text>
+  <path d="M290,55 L140.6,55 L140.6,180.3 z" class="fillF"/>
+  <line x1="290" y1="55" x2="143.6" y2="55" class="aH dash"/>
+  <line x1="140.6" y1="55" x2="140.6" y2="177.3" class="aV dash"/>
+  <line x1="290" y1="55" x2="142.9" y2="178.4" class="aF"/>
+  <path d="M140.6,67 L152.6,67 L152.6,55" class="thin"/>
+  <circle cx="146.6" cy="61" r="1.6" class="dot"/>
+  <path d="M314,55 A24,24 0 1 0 271.6,70.4" class="arc"/>
+  <text x="318" y="30" class="tv" text-anchor="start">φ<tspan font-style="normal"> = 220°</tspan></text>
+  <text x="185" y="45" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4" font-style="normal">&#160;= F·cos φ</tspan></text>
+  <text x="130" y="120" class="tx tV" text-anchor="end">F<tspan dy="4" font-size="74%">V</tspan><tspan dy="-4" font-style="normal">&#160;= F·sin φ</tspan></text>
+  <circle cx="290" cy="55" r="3.5" class="dot"/>
+  <text x="229" y="135" class="tx tF" text-anchor="start">F<tspan font-style="normal"> = 15 kN</tspan></text>
+</svg>
+    <figcaption>Bild 17: Dieselbe Kraft wie in Beispiel 7. Der Bogen zeigt \(\varphi = 180^\circ + 40^\circ = 220^\circ\), gemessen ab „nach rechts“ gegen den Uhrzeigersinn.</figcaption>
+  </figure>
+  <p>Beispiel 7 mit Methode B:</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \varphi = 180^\circ + 40^\circ = 220^\circ \]</div><div class="o">Richtungswinkel</div>
+      <div class="w">Von „nach rechts“ bis „nach links“ sind es \(180^\circ\). Dann geht es noch \(40^\circ\) weiter nach unten.</div></div>
+    <div class="r"><div class="e">\[ \cH{F_H} = 15\,\text{kN}\cdot\cos 220^\circ = 15\,\text{kN}\cdot(-0{,}7660) \approx -11{,}49\,\text{kN} \]</div><div class="o">einsetzen</div>
+      <div class="w">Der Taschenrechner liefert \(\cos 220^\circ \approx -0{,}7660\) — das Minus ist schon dabei.</div></div>
+    <div class="r"><div class="e">\[ \cV{F_V} = 15\,\text{kN}\cdot\sin 220^\circ = 15\,\text{kN}\cdot(-0{,}6428) \approx -9{,}64\,\text{kN} \]</div><div class="o">einsetzen</div>
+      <div class="w">Auch \(\sin 220^\circ\) ist negativ. Gleiches Ergebnis wie mit Methode A.</div></div>
+  </div>
+  <div class="box warum"><div class="lbl">❓ Warum ist der Kosinus von 220° negativ?</div>
+    <p>Für Winkel über \(90^\circ\) gibt es kein rechtwinkliges Dreieck mehr mit diesem Winkel. Darum hat man sin und cos dafür neu festgelegt:
+      Denk dir einen Pfeil der Länge 1, der um \(\varphi\) gedreht ist. Dann ist \(\cos\varphi\) sein waagerechter Anteil und \(\sin\varphi\) sein senkrechter Anteil —
+      mit Vorzeichen. Ein Pfeil mit \(220^\circ\) zeigt nach links unten, also sind beide Anteile negativ.</p>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle</div>
+    <p>Methode B funktioniert nur mit dem <b>vollen</b> Winkel \(\varphi\) ab „nach rechts“ gegen den Uhrzeigersinn. Wer bei einer Kraft nach links unten
+      nur \(40^\circ\) eintippt, bekommt zwei positive Werte — das wäre eine Kraft nach rechts oben. Im Zweifel: Methode A und Vorzeichen aus der Skizze.</p>
+  </div>
+
+  <div class="bsp" id="z-bsp8">
+    <div class="bsp-h">Beispiel 8 · Kraft nach links oben (beide Methoden)</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cF{F} = 20\,\text{kN}\) nach <b>links oben</b>, \(30^\circ\) zur Waagerechten</div>
+        <div><b>Gesucht:</b> \(\cH{F_H}\), \(\cV{F_V}\) mit Vorzeichen</div></div>
+      <p><b>Methode A:</b> Beträge mit \(\alpha = 30^\circ\), dann Vorzeichen: links → Minus, oben → Plus.</p>
+      \[ \begin{aligned} |\cH{F_H}| &= 20\,\text{kN}\cdot\cos 30^\circ \approx 17{,}32\,\text{kN} &&\Rightarrow\quad \cH{F_H} \approx -17{,}32\,\text{kN} \\
+         |\cV{F_V}| &= 20\,\text{kN}\cdot\sin 30^\circ = 10\,\text{kN} &&\Rightarrow\quad \cV{F_V} = +10\,\text{kN} \end{aligned} \]
+      <p><b>Methode B:</b> \(\varphi = 180^\circ - 30^\circ = 150^\circ\).</p>
+      \[ \begin{aligned} \cH{F_H} &= 20\,\text{kN}\cdot\cos 150^\circ = 20\,\text{kN}\cdot(-0{,}8660) \approx \underline{\underline{-17{,}32\,\text{kN}}} \\
+         \cV{F_V} &= 20\,\text{kN}\cdot\sin 150^\circ = 20\,\text{kN}\cdot 0{,}5 = \underline{\underline{10\,\text{kN}}} \end{aligned} \]
+      <p>Im <a href="#/tool/zerlegung/links">Werkzeug (Beispiel „nach links oben“)</a> siehst du das Bild dazu und kannst \(\varphi\) verändern.</p>
+    </div>
+  </div>
+
+  <h3 id="z-b49">Anwendung: die Kräfte aus Aufgabe B 49</h3>
+  <p>In <a href="#/aufgaben/a-49">Aufgabe B 49</a> soll einer senkrechten Kraft \(\cF{F} = 17\,\text{kN}\) (nach oben) durch zwei Kräfte \(F_1\) und \(F_2\)
+    das Gleichgewicht gehalten werden. \(F_1\) wirkt unter \(\beta_1 = 30^\circ\) zur Waagerechten nach links unten, \(F_2\) unter \(\beta_2 = 60^\circ\) nach rechts unten.
+    Als Ergebnis der Aufgabe kommt heraus: \(\cU{F_1} = 8{,}5\,\text{kN}\) und \(\cU{F_2} \approx 14{,}72\,\text{kN}\).
+    Wie man diese Werte ausrechnet, steht in der Lösung von B 49 und in <a href="#/thema/seilkraefte">Thema 3</a>.
+    Hier zerlegen wir die beiden Kräfte — das ist genau der erste Schritt dieser Lösung.</p>
+  <figure class="fig"><svg viewBox="0 0 420 300" width="483" role="img" aria-label="Aufgabe B 49: F = 17 kN nach oben, F1 unter 30 Grad nach links unten, F2 unter 60 Grad nach rechts unten">
+  <line x1="70" y1="170" x2="350" y2="170" class="help"/>
+  <line x1="210" y1="170" x2="210" y2="20" class="aF"/>
+  <line x1="210" y1="170" x2="146.3" y2="206.8" class="aU"/>
+  <line x1="210" y1="170" x2="274.8" y2="282.2" class="aU"/>
+  <path d="M165,170 A45,45 0 0 0 171,192.5" class="arc"/>
+  <text x="150.1" y="191" class="tv" text-anchor="middle">30°</text>
+  <path d="M232.5,209 A45,45 0 0 0 255,170" class="arc"/>
+  <text x="263.7" y="206" class="tv" text-anchor="middle">60°</text>
+  <circle cx="210" cy="170" r="5" class="pin"/>
+  <text x="220" y="60" class="tx tF" text-anchor="start">F<tspan font-style="normal"> = 17 kN</tspan></text>
+  <text x="135" y="228" class="tx tU" text-anchor="end">F<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4" font-style="normal">&#160;= 8,5 kN</tspan></text>
+  <text x="288" y="272" class="tx tU" text-anchor="start">F<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4" font-style="normal">&#160;≈ 14,72 kN</tspan></text>
+  <text x="80" y="162" class="ts" text-anchor="start">Waagerechte</text>
+</svg>
+    <figcaption>Bild 18: Die Kräfte aus B 49 (wie auf dem Aufgabenblatt): \(\cF{F}\) nach oben, \(\cU{F_1}\) mit \(\beta_1 = 30^\circ\) nach links unten, \(\cU{F_2}\) mit \(\beta_2 = 60^\circ\) nach rechts unten.</figcaption>
+  </figure>
+
+  <div class="bsp" id="z-bsp9">
+    <div class="bsp-h">Beispiel 9 · B 49: Kraft \(F_1\) zerlegen</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cF{F_1} = 8{,}5\,\text{kN}\), \(\beta_1 = 30^\circ\) zur Waagerechten, nach links unten</div>
+        <div><b>Gesucht:</b> \(\cH{F_{1H}}\), \(\cV{F_{1V}}\)</div></div>
+      <figure class="fig"><svg viewBox="0 0 330 190" width="379" role="img" aria-label="Kraft F1 = 8,5 kN nach links unten unter 30 Grad, zerlegt">
+  <path d="M285,45 L130.4,45 L130.4,134.2 z" class="fillF"/>
+  <line x1="285" y1="45" x2="133.4" y2="45" class="aH dash"/>
+  <line x1="130.4" y1="45" x2="130.4" y2="131.2" class="aV dash"/>
+  <line x1="285" y1="45" x2="133" y2="132.8" class="aF"/>
+  <path d="M130.4,57 L142.4,57 L142.4,45" class="thin"/>
+  <circle cx="136.4" cy="51" r="1.6" class="dot"/>
+  <path d="M237,45 A48,48 0 0 0 243.4,69" class="arc"/>
+  <text x="223.2" y="66.6" class="tv" text-anchor="middle">30°</text>
+  <circle cx="285" cy="45" r="3.5" class="dot"/>
+  <text x="219" y="116" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4" font-style="normal">&#160;= 8,5 kN</tspan></text>
+  <text x="207.7" y="33" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">1H</tspan><tspan dy="-4" font-style="normal">&#160;≈ −7,36 kN</tspan></text>
+  <text x="120" y="100" class="tx tV" text-anchor="end">F<tspan dy="4" font-size="74%">1V</tspan><tspan dy="-4" font-style="normal">&#160;= −4,25 kN</tspan></text>
+</svg>
+        <figcaption>Bild 19: \(F_1\) ist die Hypotenuse. Der Winkel \(30^\circ\) liegt am Angriffspunkt zwischen \(F_1\) und der Waagerechten.</figcaption>
+      </figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ |\cH{F_{1H}}| = \cF{F_1}\cdot\cos\beta_1 = 8{,}5\,\text{kN}\cdot\cos 30^\circ = 8{,}5\,\text{kN}\cdot 0{,}8660 \approx 7{,}36\,\text{kN} \]</div><div class="o">Betrag</div>
+          <div class="w">\(\cH{F_{1H}}\) liegt am Winkel \(\beta_1\) an (Ankathete), \(F_1\) ist die Hypotenuse → Kosinus.</div></div>
+        <div class="r"><div class="e">\[ |\cV{F_{1V}}| = \cF{F_1}\cdot\sin\beta_1 = 8{,}5\,\text{kN}\cdot\sin 30^\circ = 8{,}5\,\text{kN}\cdot 0{,}5 = 4{,}25\,\text{kN} \]</div><div class="o">Betrag</div>
+          <div class="w">\(\cV{F_{1V}}\) liegt \(\beta_1\) gegenüber (Gegenkathete) → Sinus.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cH{F_{1H}} \approx 7{,}36\,\text{kN} \text{ nach links}}} \qquad \underline{\underline{\cV{F_{1V}} = 4{,}25\,\text{kN} \text{ nach unten}}} \]</div><div class="o">Richtung</div>
+          <div class="w">\(F_1\) zeigt nach links unten. Mit Vorzeichen geschrieben: \(\cH{F_{1H}} \approx -7{,}36\,\text{kN}\), \(\cV{F_{1V}} = -4{,}25\,\text{kN}\).</div></div>
+      </div>
+      <p>Im <a href="#/tool/zerlegung/a49F1">Werkzeug (Beispiel „B 49: Kraft F₁“)</a> kannst du das nachprüfen (dort ist \(\varphi = 210^\circ\)).</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="z-bsp10">
+    <div class="bsp-h">Beispiel 10 · B 49: Kraft \(F_2\) zerlegen</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cF{F_2} \approx 14{,}72\,\text{kN}\), \(\beta_2 = 60^\circ\) zur Waagerechten, nach rechts unten</div>
+        <div><b>Gesucht:</b> \(\cH{F_{2H}}\), \(\cV{F_{2V}}\)</div></div>
+      <figure class="fig"><svg viewBox="0 0 360 205" width="414" role="img" aria-label="Kraft F2 = 14,72 kN nach rechts unten unter 60 Grad, zerlegt">
+  <path d="M140,35 L224.7,35 L224.7,181.6 z" class="fillF"/>
+  <line x1="140" y1="35" x2="221.7" y2="35" class="aH dash"/>
+  <line x1="224.7" y1="35" x2="224.7" y2="178.6" class="aV dash"/>
+  <line x1="140" y1="35" x2="223.2" y2="179" class="aF"/>
+  <path d="M212.7,35 L212.7,47 L224.7,47" class="thin"/>
+  <circle cx="218.7" cy="41" r="1.6" class="dot"/>
+  <path d="M185,35 A45,45 0 0 1 162.5,74" class="arc"/>
+  <text x="192" y="70" class="tv" text-anchor="middle">60°</text>
+  <circle cx="140" cy="35" r="3.5" class="dot"/>
+  <text x="162" y="124" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4" font-style="normal">&#160;≈ 14,72 kN</tspan></text>
+  <text x="182.3" y="24" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">2H</tspan><tspan dy="-4" font-style="normal">&#160;≈ 7,36 kN</tspan></text>
+  <text x="235" y="112" class="tx tV" text-anchor="start">F<tspan dy="4" font-size="74%">2V</tspan><tspan dy="-4" font-style="normal">&#160;≈ −12,75 kN</tspan></text>
+</svg>
+        <figcaption>Bild 20: \(F_2\) ist steil (\(60^\circ\)), darum ist der senkrechte Anteil deutlich größer als der waagerechte.</figcaption>
+      </figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ |\cH{F_{2H}}| = \cF{F_2}\cdot\cos\beta_2 = 14{,}72\,\text{kN}\cdot\cos 60^\circ = 14{,}72\,\text{kN}\cdot 0{,}5 = 7{,}36\,\text{kN} \]</div><div class="o">Betrag</div>
+          <div class="w">\(\cH{F_{2H}}\) liegt am Winkel \(\beta_2\) an → Ankathete → Kosinus.</div></div>
+        <div class="r"><div class="e">\[ |\cV{F_{2V}}| = \cF{F_2}\cdot\sin\beta_2 = 14{,}72\,\text{kN}\cdot\sin 60^\circ = 14{,}72\,\text{kN}\cdot 0{,}8660 \approx 12{,}75\,\text{kN} \]</div><div class="o">Betrag</div>
+          <div class="w">\(\cV{F_{2V}}\) liegt gegenüber → Gegenkathete → Sinus. (Genau: \(14{,}72\cdot 0{,}8660 = 12{,}748 \approx 12{,}75\). Mit dem ungerundeten Wert
+            \(F_2 = 14{,}7224\,\text{kN}\) kommt genau \(12{,}75\,\text{kN}\) heraus.)</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cH{F_{2H}} \approx 7{,}36\,\text{kN} \text{ nach rechts}}} \qquad \underline{\underline{\cV{F_{2V}} \approx 12{,}75\,\text{kN} \text{ nach unten}}} \]</div><div class="o">Richtung</div>
+          <div class="w">\(F_2\) zeigt nach rechts unten: \(\cH{F_{2H}} \approx +7{,}36\,\text{kN}\), \(\cV{F_{2V}} \approx -12{,}75\,\text{kN}\).</div></div>
+      </div>
+      <p><b>Probe: Herrscht Gleichgewicht?</b> Im Gleichgewicht müssen sich alle waagerechten Anteile aufheben und alle senkrechten auch.
+        Wir schreiben wie im Unterricht die <b>Beträge</b> und setzen das Vorzeichen davor (nach rechts und oben \(+\), nach links und unten \(-\)):</p>
+      \[ \sumH F_H = -\cH{F_{1H}} + \cH{F_{2H}} = -7{,}36\,\text{kN} + 7{,}36\,\text{kN} = 0 \;\checkmark \]
+      \[ \sumV F_V = -\cV{F_{1V}} - \cV{F_{2V}} + \cF{F} = -4{,}25\,\text{kN} - 12{,}75\,\text{kN} + 17\,\text{kN} = 0 \;\checkmark \]
+      <p>Beide Summen sind null — die drei Kräfte halten sich das Gleichgewicht. Genau diese zwei Gleichungen stellt man in B 49 auf, um \(F_1\) und \(F_2\) auszurechnen.
+        Das <a href="#/tool/zerlegung/a49F2">Werkzeug (Beispiel „B 49: Kraft F₂“)</a> zeigt \(F_2\) mit \(\varphi = 300^\circ\).</p>
+      <div class="box merke"><div class="lbl">🧠 Merke · zwei Schreibweisen, ein Minus</div>
+        <p>Man kann sagen „\(\cH{F_{1H}} = -7{,}36\,\text{kN}\)“ (Anteil mit Vorzeichen) oder „\(\cH{F_{1H}} = 7{,}36\,\text{kN}\) nach links“ (Betrag plus Richtung).
+          In den Gleichgewichtsgleichungen wie im Aufschrieb steht der <b>Betrag</b>, und das Vorzeichen wird davor geschrieben: \(-\cH{F_{1H}}\).
+          Beides meint dasselbe. Wichtig: Das Minus darf <b>genau einmal</b> vorkommen — nicht vergessen und nicht doppelt setzen.
+          Beim Einsetzen in B 49 ist genau dieses Minus schon einmal verloren gegangen (siehe <a href="#/aufgaben/a-49">Lösung B 49</a>).</p>
+      </div>
+    </div>
+  </div>
+  <details class="probe"><summary>Probier selbst: \(F = 8\,\text{kN}\) nach rechts unten, \(35^\circ\) zur Waagerechten.</summary>
+    <div class="pb">
+      \[ |\cH{F_H}| = 8\,\text{kN}\cdot\cos 35^\circ = 8\,\text{kN}\cdot 0{,}8192 \approx 6{,}55\,\text{kN} \qquad |\cV{F_V}| = 8\,\text{kN}\cdot\sin 35^\circ = 8\,\text{kN}\cdot 0{,}5736 \approx 4{,}59\,\text{kN} \]
+      <p>Rechts → plus, unten → minus: \(\cH{F_H} \approx \underline{\underline{+6{,}55\,\text{kN}}}\), \(\cV{F_V} \approx \underline{\underline{-4{,}59\,\text{kN}}}\).
+        Mit Methode B: \(\varphi = 360^\circ - 35^\circ = 325^\circ\), \(8\cdot\cos 325^\circ \approx 6{,}55\), \(8\cdot\sin 325^\circ \approx -4{,}59\).</p>
+    </div>
+  </details>
+  <details class="probe"><summary>Probier selbst: \(F = 6\,\text{kN}\) mit Richtungswinkel \(\varphi = 300^\circ\). Wohin zeigt die Kraft, und wie groß sind die Anteile?</summary>
+    <div class="pb">
+      <p>\(300^\circ\) liegt zwischen \(270^\circ\) (unten) und \(360^\circ\) (rechts) → rechts unten, \(\alpha = 360^\circ - 300^\circ = 60^\circ\) zur Waagerechten.</p>
+      \[ \cH{F_H} = 6\,\text{kN}\cdot\cos 300^\circ = 6\,\text{kN}\cdot 0{,}5 = \underline{\underline{3\,\text{kN}}} \qquad
+         \cV{F_V} = 6\,\text{kN}\cdot\sin 300^\circ = 6\,\text{kN}\cdot(-0{,}8660) \approx \underline{\underline{-5{,}20\,\text{kN}}} \]
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 6 -->
+<section class="sec" id="z-umkehr">
+  <h2>6 · Der Rückweg: aus \(F_H\) und \(F_V\) wird wieder \(F\)</h2>
+  <p>Oft ist es umgekehrt: Du kennst die beiden Anteile und suchst die Kraft selbst — ihren Betrag und ihre Richtung.
+    Das passiert zum Beispiel in <a href="#/thema/resultierende">Thema 2</a>, nachdem du alle waagerechten und alle senkrechten Anteile zusammengezählt hast.
+    Auch hier hilft das rechtwinklige Dreieck. Die gesuchte Kraft ist <span class="cU"><b>orange</b></span> gezeichnet.</p>
+  <figure class="fig"><svg viewBox="0 0 300 235" width="345" role="img" aria-label="Aus F_H = 3 kN und F_V = 4 kN wird die gesuchte Kraft F und ihr Winkel alpha bestimmt">
+  <path d="M50,205 L170,205 L170,45 z" class="fillR"/>
+  <line x1="50" y1="205" x2="167" y2="205" class="aH"/>
+  <line x1="170" y1="205" x2="170" y2="48" class="aV"/>
+  <line x1="50" y1="205" x2="168.2" y2="47.4" class="aU"/>
+  <path d="M170,193 L158,193 L158,205" class="thin"/>
+  <circle cx="164" cy="199" r="1.6" class="dot"/>
+  <path d="M95,205 A45,45 0 0 0 77,169" class="arc"/>
+  <text x="109" y="180.5" class="tv" text-anchor="middle">α<tspan font-style="normal"> = ?</tspan></text>
+  <circle cx="50" cy="205" r="3.5" class="dot"/>
+  <text x="110" y="228" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4" font-style="normal">&#160;= 3 kN</tspan></text>
+  <text x="180" y="130" class="tx tV" text-anchor="start">F<tspan dy="4" font-size="74%">V</tspan><tspan dy="-4" font-style="normal">&#160;= 4 kN</tspan></text>
+  <text x="96" y="112" class="tx tU" text-anchor="end">F<tspan font-style="normal"> = ?</tspan></text>
+</svg>
+    <figcaption>Bild 21: Bekannt sind die beiden Katheten \(\cH{F_H}\) und \(\cV{F_V}\). Gesucht sind die Hypotenuse \(\cU{F}\) und der Winkel \(\alpha\).</figcaption>
+  </figure>
+
+  <h3 id="z-pyth">Der Betrag mit Pythagoras</h3>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \cU{F}^2 = \cH{F_H}^2 + \cV{F_V}^2 \]</div><div class="o">Pythagoras</div>
+      <div class="w">Im rechtwinkligen Dreieck gilt: Kathete² + Kathete² = Hypotenuse². Die Anteile sind die Katheten, die Kraft ist die Hypotenuse.</div></div>
+    <div class="r res"><div class="e">\[ \cU{F} = \sqrt{\cH{F_H}^2 + \cV{F_V}^2} \]</div><div class="o">\(\sqrt{\;\;}\)</div>
+      <div class="w">Gesucht ist \(F\), nicht \(F^2\). Das Gegenteil von „hoch 2“ ist die Wurzel → auf beiden Seiten die Wurzel ziehen.
+        (Die negative Lösung fällt weg: Ein Betrag ist nie negativ.)</div></div>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Typische Fallen bei Pythagoras</div>
+    <ul>
+      <li>\(\sqrt{a^2 + b^2}\) ist <b>nicht</b> \(a + b\)! Die Wurzel darf man nicht „aufteilen“. Beispiel: \(\sqrt{3^2 + 4^2} = \sqrt{25} = 5\), aber \(3 + 4 = 7\).</li>
+      <li>Das Quadrat einer negativen Zahl ist positiv: \((-6)^2 = (-6)\cdot(-6) = 36\). Bei Pythagoras spielt das Vorzeichen also keine Rolle.
+        Achtung beim Taschenrechner: \(-6^2\) ohne Klammer rechnet er als \(-(6^2) = -36\). Darum Klammern setzen — oder gleich mit dem Betrag \(6\) rechnen.</li>
+    </ul>
+  </div>
+
+  <h3 id="z-tanw">Der Winkel mit \(\tan^{-1}\)</h3>
+  <p>Für den Winkel nimmt man den Tangens, denn er verbindet genau die beiden bekannten Seiten: Gegenkathete und Ankathete.</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \tan\alpha = \frac{\text{Gegenkathete}}{\text{Ankathete}} = \frac{|\cV{F_V}|}{|\cH{F_H}|} \]</div><div class="o">\(\tan^{-1}\)</div>
+      <div class="w">Vom Winkel \(\alpha\) (zwischen Kraft und Waagerechter) aus: \(\cV{F_V}\) liegt gegenüber, \(\cH{F_H}\) liegt an. Wir nehmen die Beträge (ohne Vorzeichen),
+        damit \(\alpha\) der spitze Winkel zur Waagerechten wird. Um aus dem Tangens wieder den Winkel zu machen, wendet man auf beiden Seiten \(\tan^{-1}\) an.</div></div>
+    <div class="r res"><div class="e">\[ \alpha = \tan^{-1}\!\left(\frac{|\cV{F_V}|}{|\cH{F_H}|}\right) \]</div><div class="o"></div>
+      <div class="w">\(\tan^{-1}\) macht \(\tan\) rückgängig: \(\tan^{-1}(\tan\alpha) = \alpha\).</div></div>
+  </div>
+  <div class="box tr"><div class="lbl">🧮 Taschenrechner: die Umkehrfunktion</div>
+    <p>\(\tan^{-1}\) heißt auch <b>arctan</b> („Arkustangens“). Auf dem Taschenrechner: <b>SHIFT</b> (oder 2nd) und dann <b>tan</b>.
+      Es ist <b>nicht</b> „1 durch tan“! Die hochgestellte \(-1\) bedeutet hier „Umkehrung“: \(\tan\) macht aus einem Winkel ein Seitenverhältnis,
+      \(\tan^{-1}\) macht aus dem Seitenverhältnis wieder den Winkel.</p>
+  </div>
+  <p><b>Richtung angeben:</b> \(\alpha\) ist nur der spitze Winkel zur Waagerechten. Wohin die Kraft zeigt, liest du an den Vorzeichen der Anteile ab
+    (Tabelle in Abschnitt 5): \(\cH{F_H}\) negativ → nach links, \(\cV{F_V}\) negativ → nach unten.</p>
+
+  <div class="bsp" id="z-bsp11">
+    <div class="bsp-h">Beispiel 11 · Aus 3 kN und 4 kN wird die Kraft</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cH{F_H} = 3\,\text{kN}\), \(\cV{F_V} = 4\,\text{kN}\)</div>
+        <div><b>Gesucht:</b> Betrag \(\cU{F}\) und Richtung (Winkel \(\alpha\) zur Waagerechten)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{F} = \sqrt{\cH{F_H}^2 + \cV{F_V}^2} = \sqrt{3^2 + 4^2}\,\text{kN} = \sqrt{9 + 16}\,\text{kN} = \sqrt{25}\,\text{kN} \]</div><div class="o">einsetzen</div>
+          <div class="w">Pythagoras, Zahlen einsetzen. Erst quadrieren, dann addieren, dann die Wurzel ziehen.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F} = 5\,\text{kN}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \alpha = \tan^{-1}\!\left(\frac{4\,\text{kN}}{3\,\text{kN}}\right) = \tan^{-1}(1{,}3333) \]</div><div class="o">einsetzen</div>
+          <div class="w">Gegenkathete \(\cV{F_V}\) durch Ankathete \(\cH{F_H}\). Die Einheit kN kürzt sich weg — ein Winkel hat keine Kraft-Einheit.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\alpha \approx 53{,}13^\circ}} \quad\text{nach rechts oben} \]</div><div class="o">Richtung</div>
+          <div class="w">Beide Anteile sind positiv: nach rechts und nach oben → die Kraft zeigt nach rechts oben.</div></div>
+        <div class="r"><div class="e">\[ \cU{F}\cdot\cos\alpha = 5\,\text{kN}\cdot\cos 53{,}13^\circ \approx 3{,}00\,\text{kN}\;\checkmark \]</div><div class="o">Probe</div>
+          <div class="w">Zerlegt man das Ergebnis wieder, muss der Anfangswert herauskommen.</div></div>
+      </div>
+      <p>Das ist dasselbe Dreieck wie in Beispiel 2 — nur von der anderen Seite gedacht.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="z-bsp12">
+    <div class="bsp-h">Beispiel 12 · Rückweg mit negativem Anteil</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cH{F_H} = -6\,\text{kN}\), \(\cV{F_V} = 2{,}5\,\text{kN}\)</div>
+        <div><b>Gesucht:</b> Betrag \(\cU{F}\), Richtung</div></div>
+      <figure class="fig"><svg viewBox="0 0 340 190" width="391" role="img" aria-label="Aus F_H = -6 kN und F_V = 2,5 kN wird die Kraft F nach links oben bestimmt">
+  <path d="M290,150 L110,150 L110,75 z" class="fillR"/>
+  <line x1="290" y1="150" x2="113" y2="150" class="aH"/>
+  <line x1="110" y1="150" x2="110" y2="78" class="aV"/>
+  <line x1="290" y1="150" x2="112.8" y2="76.2" class="aU"/>
+  <path d="M122,150 L122,138 L110,138" class="thin"/>
+  <circle cx="116" cy="144" r="1.6" class="dot"/>
+  <path d="M234.6,126.9 A60,60 0 0 0 230,150" class="arc"/>
+  <text x="213.5" y="139.7" class="tx" text-anchor="middle">α</text>
+  <circle cx="290" cy="150" r="3.5" class="dot"/>
+  <text x="200" y="174" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4" font-style="normal">&#160;= −6 kN</tspan></text>
+  <text x="100" y="117" class="tx tV" text-anchor="end">F<tspan dy="4" font-size="74%">V</tspan><tspan dy="-4" font-style="normal">&#160;= 2,5 kN</tspan></text>
+  <text x="206" y="96" class="tx tU" text-anchor="start">F<tspan font-style="normal"> = ?</tspan></text>
+</svg>
+        <figcaption>Bild 22: \(\cH{F_H}\) ist negativ (nach links), \(\cV{F_V}\) positiv (nach oben) → die Kraft zeigt nach links oben.</figcaption>
+      </figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{F} = \sqrt{(-6)^2 + 2{,}5^2}\,\text{kN} = \sqrt{36 + 6{,}25}\,\text{kN} = \sqrt{42{,}25}\,\text{kN} \]</div><div class="o">einsetzen</div>
+          <div class="w">\((-6)^2 = 36\) — das Minus verschwindet beim Quadrieren. \(2{,}5^2 = 2{,}5\cdot 2{,}5 = 6{,}25\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F} = 6{,}5\,\text{kN}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \alpha = \tan^{-1}\!\left(\frac{|\cV{F_V}|}{|\cH{F_H}|}\right) = \tan^{-1}\!\left(\frac{2{,}5}{6}\right) = \tan^{-1}(0{,}4167) \]</div><div class="o">einsetzen</div>
+          <div class="w">Mit den <b>Beträgen</b> rechnen (ohne Minus). So kommt der spitze Winkel zur Waagerechten heraus.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\alpha \approx 22{,}62^\circ}} \quad\text{zur Waagerechten, nach links oben} \]</div><div class="o">Richtung</div>
+          <div class="w">\(\cH{F_H}\) negativ → links; \(\cV{F_V}\) positiv → oben. Als Richtungswinkel: \(\varphi = 180^\circ - 22{,}62^\circ = 157{,}38^\circ\).</div></div>
+      </div>
+      <div class="box falle"><div class="lbl">⚠️ Typische Falle</div>
+        <p>Tippt man \(\tan^{-1}\!\left(\frac{2{,}5}{-6}\right)\) ein, zeigt der Taschenrechner \(-22{,}62^\circ\) an. Er kann nämlich „links oben“ und „rechts unten“
+          nicht unterscheiden — in beiden Fällen ist der Bruch negativ. Darum: Winkel immer mit den Beträgen ausrechnen und die Richtung aus den Vorzeichen ablesen.</p>
+      </div>
+    </div>
+  </div>
+  <details class="probe"><summary>Probier selbst: \(F_H = -5\,\text{kN}\), \(F_V = -12\,\text{kN}\). Wie groß ist \(F\), und wohin zeigt sie?</summary>
+    <div class="pb">
+      \[ \cU{F} = \sqrt{(-5)^2 + (-12)^2}\,\text{kN} = \sqrt{25 + 144}\,\text{kN} = \sqrt{169}\,\text{kN} = \underline{\underline{13\,\text{kN}}} \]
+      \[ \alpha = \tan^{-1}\!\left(\frac{12}{5}\right) = \tan^{-1}(2{,}4) \approx \underline{\underline{67{,}38^\circ}} \]
+      <p>Beide Anteile negativ → <b>links unten</b>, \(67{,}38^\circ\) unter der Waagerechten (Richtungswinkel \(\varphi = 180^\circ + 67{,}38^\circ = 247{,}38^\circ\)).</p>
+    </div>
+  </details>
+  <div class="box idee"><div class="lbl">💡 Ausblick</div>
+    <p>Genau so bestimmt man in <a href="#/thema/resultierende">Thema 2</a> die <b>Resultierende</b> mehrerer Kräfte: Alle Kräfte zerlegen, alle \(F_H\) zusammenzählen,
+      alle \(F_V\) zusammenzählen — und dann mit Pythagoras und \(\tan^{-1}\) zurück zu einer einzigen Kraft.</p>
+  </div>
+</section>
+
+<!-- ================================================================== 7 -->
+<section class="sec" id="z-beliebig">
+  <h2>7 · Zerlegen in zwei beliebige (schräge) Richtungen</h2>
+  <p>Bisher haben wir immer in <b>waagerecht</b> und <b>senkrecht</b> zerlegt. Manchmal sind aber zwei andere Richtungen vorgegeben —
+    zum Beispiel die Richtungen von zwei Stäben oder zwei Seilen, die zusammen eine Last tragen. Dann zerlegt man die Kraft in zwei
+    <b>Teilkräfte</b>, die genau in diese Richtungen zeigen.</p>
+  <div class="box falle"><div class="lbl">⚠️ Achtung</div>
+    <p>Die beiden Richtungen stehen jetzt meistens <b>nicht</b> senkrecht aufeinander. Dann gibt es kein rechtwinkliges Dreieck —
+      und \(F\cdot\cos\) und \(F\cdot\sin\) liefern <b>nicht</b> direkt die Teilkräfte.</p>
+  </div>
+
+  <h3 id="z-parallelogramm">Zeichnerisch: das Kräfteparallelogramm</h3>
+  <p>Ein <b>Parallelogramm</b> ist ein Viereck, bei dem gegenüberliegende Seiten parallel und gleich lang sind (ein „schiefes Rechteck“).
+    Die Kraft \(\cF{F}\) ist seine Diagonale, die Teilkräfte sind zwei Seiten. So gehst du vor:</p>
+  <ol>
+    <li>Maßstab wählen, \(\cF{F}\) maßstäblich zeichnen. Durch den Angriffspunkt die beiden vorgegebenen Richtungen als Linien zeichnen (die <b>Wirkungslinien</b> a und b).</li>
+    <li>Durch die <b>Pfeilspitze</b> von \(\cF{F}\) je eine Parallele zu a und zu b zeichnen (Geodreieck an der Linie anlegen und verschieben).</li>
+    <li>Wo die Parallelen die Wirkungslinien schneiden, liegen die Spitzen der Teilkräfte \(\cU{F_a}\) und \(\cU{F_b}\). Ihre Länge messen und mit dem Maßstab umrechnen.</li>
+  </ol>
+
+  <div class="bsp" id="z-bsp13">
+    <div class="bsp-h">Beispiel 13 · Last auf einem Bock mit zwei schrägen Beinen</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Last \(\cF{F} = 10\,\text{kN}\) senkrecht nach unten; Bein a geht unter \(60^\circ\) zur Waagerechten nach links unten,
+          Bein b unter \(45^\circ\) nach rechts unten</div>
+        <div><b>Gesucht:</b> die Teilkräfte \(\cU{F_a}\) und \(\cU{F_b}\) von \(\cF{F}\) in Richtung der beiden Beine</div></div>
+      <div class="figs">
+        <figure class="fig"><svg viewBox="0 0 340 240" width="340" role="img" aria-label="Schritt 1: Bock mit zwei Beinen a und b, Last F = 10 kN senkrecht nach unten">
+  <line x1="150" y1="40" x2="49" y2="215" class="ln3"/>
+  <line x1="150" y1="40" x2="325" y2="215" class="ln3"/>
+  <path d="M19,215 L79,215 L79,224 L19,224 z" class="gnd"/>
+  <line x1="19" y1="215" x2="79" y2="215" class="ln"/>
+  <path d="M295,215 L350,215 L350,224 L295,224 z" class="gnd"/>
+  <line x1="295" y1="215" x2="350" y2="215" class="ln"/>
+  <path d="M83,215 A34,34 0 0 0 66,185.6" class="arc"/>
+  <text x="90.5" y="196" class="tv" text-anchor="middle">60°</text>
+  <path d="M301,191 A34,34 0 0 0 291,215" class="arc"/>
+  <text x="280.7" y="201.6" class="tv" text-anchor="middle">45°</text>
+  <line x1="150" y1="40" x2="150" y2="187" class="aF"/>
+  <circle cx="150" cy="40" r="5" class="pin"/>
+  <text x="157" y="182" class="tx tF" text-anchor="start">F<tspan font-style="normal"> = 10 kN</tspan></text>
+  <text x="72" y="150" class="ts" text-anchor="end">Bein a</text>
+  <text x="262" y="150" class="ts" text-anchor="start">Bein b</text>
+</svg><figcaption>Bild 23: Der Bock und die Last.</figcaption></figure>
+        <figure class="fig"><svg viewBox="0 0 340 240" width="340" role="img" aria-label="Schritt 2: Wirkungslinien a und b durch den Angriffspunkt, Parallelen durch die Pfeilspitze von F">
+  <line x1="162.5" y1="18.3" x2="45" y2="221.9" class="help"/>
+  <line x1="132.3" y1="22.3" x2="319.7" y2="209.7" class="help"/>
+  <text x="40" y="222" class="tx" text-anchor="start">a</text>
+  <text x="300" y="222" class="tx" text-anchor="end">b</text>
+  <line x1="215.9" y1="75.9" x2="139" y2="209.1" class="thin"/>
+  <line x1="79.5" y1="119.5" x2="165.6" y2="205.6" class="thin"/>
+  <line x1="150" y1="40" x2="150" y2="187" class="aF"/>
+  <circle cx="95.1" cy="135.1" r="3.5" class="dot"/>
+  <circle cx="204.9" cy="94.9" r="3.5" class="dot"/>
+  <circle cx="150" cy="40" r="5" class="pin"/>
+  <text x="226.9" y="124.9" class="ts" text-anchor="start">∥ a</text>
+  <text x="109.1" y="175.1" class="ts" text-anchor="end">∥ b</text>
+  <text x="143" y="165" class="tx tF" text-anchor="end">F</text>
+</svg><figcaption>Bild 24: Wirkungslinien (gestrichelt) und Parallelen durch die Pfeilspitze.</figcaption></figure>
+        <figure class="fig"><svg viewBox="0 0 340 240" width="340" role="img" aria-label="Schritt 3: Die Teilkräfte F_a und F_b reichen vom Angriffspunkt bis zu den Schnittpunkten">
+  <line x1="162.5" y1="18.3" x2="45" y2="221.9" class="help"/>
+  <line x1="132.3" y1="22.3" x2="319.7" y2="209.7" class="help"/>
+  <text x="40" y="222" class="tx" text-anchor="start">a</text>
+  <text x="300" y="222" class="tx" text-anchor="end">b</text>
+  <line x1="215.9" y1="75.9" x2="139" y2="209.1" class="thin"/>
+  <line x1="79.5" y1="119.5" x2="165.6" y2="205.6" class="thin"/>
+  <path d="M150,40 L95.1,135.1 L150,190 L204.9,94.9 z" class="fillF"/>
+  <line x1="150" y1="40" x2="96.6" y2="132.5" class="aU"/>
+  <line x1="150" y1="40" x2="202.8" y2="92.8" class="aU"/>
+  <line x1="150" y1="40" x2="150" y2="187" class="aF"/>
+  <circle cx="95.1" cy="135.1" r="3.5" class="dot"/>
+  <circle cx="204.9" cy="94.9" r="3.5" class="dot"/>
+  <circle cx="150" cy="40" r="5" class="pin"/>
+  <text x="107" y="79" class="tx tU" text-anchor="end">F<tspan dy="4" font-size="74%">a</tspan><tspan dy="-4" font-style="normal">&#160;≈ 7,32 kN</tspan></text>
+  <text x="190" y="55" class="tx tU" text-anchor="start">F<tspan dy="4" font-size="74%">b</tspan><tspan dy="-4" font-style="normal">&#160;≈ 5,18 kN</tspan></text>
+  <text x="166" y="182" class="tx tF" text-anchor="start">F<tspan font-style="normal"> = 10 kN</tspan></text>
+</svg><figcaption>Bild 25: Das Kräfteparallelogramm. \(\cF{F}\) ist die Diagonale.</figcaption></figure>
+      </div>
+      <h4>a) Zeichnerische Lösung</h4>
+      <p>Mit dem Maßstab 1 cm ≙ 1 kN wird \(\cF{F}\) 10 cm lang. Nach dem Zeichnen misst man \(\cU{F_a} \approx 7{,}3\,\text{cm}\) und \(\cU{F_b} \approx 5{,}2\,\text{cm}\),
+        also \(\cU{F_a} \approx 7{,}3\,\text{kN}\) und \(\cU{F_b} \approx 5{,}2\,\text{kN}\). Zeichnerische Lösungen sind nur so genau wie die Zeichnung — meist auf etwa eine Nachkommastelle.</p>
+
+      <h4 id="z-rechnerisch">b) Rechnerische Lösung mit zwei Gleichungen</h4>
+      <p>Idee: Die Richtungen von \(F_a\) und \(F_b\) kennen wir, nur ihre Größen nicht. Wir zerlegen beide Teilkräfte in waagerechte und senkrechte Anteile
+        (Abschnitt 3 und 5). Zusammen müssen sie genau \(\cF{F}\) ergeben: waagerecht also \(0\) (denn \(\cF{F}\) hat keinen waagerechten Anteil)
+        und senkrecht \(-10\,\text{kN}\) (nach unten).</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \text{(I)}\quad -\cU{F_a}\cdot\cos 60^\circ + \cU{F_b}\cdot\cos 45^\circ = 0 \]</div><div class="o">waagerecht</div>
+          <div class="w">\(F_a\) zeigt nach links unten: waagerechter Anteil \(F_a\cdot\cos 60^\circ\), nach links → Minus.
+            \(F_b\) zeigt nach rechts unten: waagerechter Anteil \(F_b\cdot\cos 45^\circ\), nach rechts → Plus. (Jeweils Ankathete des Winkels zur Waagerechten → cos.)</div></div>
+        <div class="r"><div class="e">\[ \text{(II)}\quad -\cU{F_a}\cdot\sin 60^\circ - \cU{F_b}\cdot\sin 45^\circ = -10\,\text{kN} \]</div><div class="o">senkrecht</div>
+          <div class="w">Beide senkrechten Anteile zeigen nach unten → Minus. Gegenkathete → sin. Rechts steht der senkrechte Anteil von \(\cF{F}\): \(10\,\text{kN}\) nach unten.</div></div>
+        <div class="r"><div class="e">\[ \cU{F_a}\cdot\cos 60^\circ = \cU{F_b}\cdot\cos 45^\circ \]</div><div class="o">\(+\,F_a\cos 60^\circ\)</div>
+          <div class="w">Gleichung (I): Wir bringen den Minus-Teil auf die andere Seite, indem wir auf beiden Seiten \(F_a\cdot\cos 60^\circ\) addieren. Dann Seiten tauschen.</div></div>
+        <div class="r"><div class="e">\[ \cU{F_a} = \cU{F_b}\cdot\frac{\cos 45^\circ}{\cos 60^\circ} = \cU{F_b}\cdot\frac{0{,}7071}{0{,}5} = 1{,}4142\cdot\cU{F_b} \]</div><div class="o">\(:\cos 60^\circ\)</div>
+          <div class="w">\(F_a\) wird mit \(\cos 60^\circ\) malgenommen. Das Gegenteil ist „durch \(\cos 60^\circ\)“ — auf beiden Seiten. Jetzt wissen wir: \(F_a\) ist etwa 1,41-mal so groß wie \(F_b\).</div></div>
+        <div class="r"><div class="e">\[ -1{,}4142\cdot\cU{F_b}\cdot 0{,}8660 - \cU{F_b}\cdot 0{,}7071 = -10\,\text{kN} \]</div><div class="o">in (II) einsetzen</div>
+          <div class="w">Überall, wo in (II) \(F_a\) steht, schreiben wir \(1{,}4142\cdot F_b\). Dann gibt es nur noch eine Unbekannte. (\(\sin 60^\circ \approx 0{,}8660\), \(\sin 45^\circ \approx 0{,}7071\).)</div></div>
+        <div class="r"><div class="e">\[ -1{,}2247\cdot\cU{F_b} - 0{,}7071\cdot\cU{F_b} = -10\,\text{kN} \]</div><div class="o">ausrechnen</div>
+          <div class="w">\(1{,}4142\cdot 0{,}8660 \approx 1{,}2247\).</div></div>
+        <div class="r"><div class="e">\[ -1{,}9319\cdot\cU{F_b} = -10\,\text{kN} \]</div><div class="o">zusammenfassen</div>
+          <div class="w">Beide Glieder enthalten \(F_b\). Man zählt die Zahlen davor zusammen (Ausklammern): \(-1{,}2247 - 0{,}7071 = -1{,}9318\ldots \approx -1{,}9319\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_b} = \frac{-10\,\text{kN}}{-1{,}9319} \approx 5{,}18\,\text{kN}}} \]</div><div class="o">\(:(-1{,}9319)\)</div>
+          <div class="w">Durch die Zahl vor \(F_b\) teilen. Minus durch Minus ergibt Plus.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_a} = 1{,}4142\cdot 5{,}176\,\text{kN} \approx 7{,}32\,\text{kN}}} \]</div><div class="o">einsetzen</div>
+          <div class="w">\(F_b\) (ungerundet \(5{,}176\,\text{kN}\)) in die Gleichung \(F_a = 1{,}4142\cdot F_b\) einsetzen.</div></div>
+      </div>
+      <p>Die Rechnung bestätigt die Zeichnung. Genau so — zwei Gleichungen (waagerecht und senkrecht), zwei Unbekannte — rechnet man in
+        <a href="#/thema/seilkraefte">Thema 3 · Seilkräfte &amp; Gleichgewicht</a> alle Knotenpunkte.</p>
+
+      <h4 id="z-sinussatz">c) Für Profis: mit dem Sinussatz</h4>
+      <p>Schiebt man \(F_b\) an die Spitze von \(F_a\), entsteht ein <b>Kräftedreieck</b> (die linke Hälfte des Parallelogramms). Es hat keinen rechten Winkel,
+        aber man kennt alle drei Winkel:</p>
+      <figure class="fig"><svg viewBox="0 0 320 250" width="368" role="img" aria-label="Kräftedreieck aus F_a, F_b und F mit den Winkeln 30, 45 und 105 Grad">
+  <path d="M170,20 L96.8,146.8 L170,220 z" class="fillF"/>
+  <line x1="170" y1="20" x2="98.3" y2="144.2" class="aU"/>
+  <line x1="96.8" y1="146.8" x2="167.9" y2="217.9" class="aU"/>
+  <line x1="170" y1="20" x2="170" y2="217" class="aF"/>
+  <path d="M150,54.6 A40,40 0 0 0 170,60" class="arc"/>
+  <text x="155" y="81" class="tv" text-anchor="middle">30°</text>
+  <path d="M170,180 A40,40 0 0 0 141.7,191.7" class="arc"/>
+  <text x="148.2" y="172.3" class="tv" text-anchor="middle">45°</text>
+  <path d="M118,168 A30,30 0 0 0 111.8,120.8" class="arc"/>
+  <text x="146.4" y="145.3" class="tv" text-anchor="middle">105°</text>
+  <text x="180" y="125" class="tx tF" text-anchor="start">F<tspan font-style="normal"> = 10 kN</tspan></text>
+  <text x="118" y="72" class="tx tU" text-anchor="end">F<tspan dy="4" font-size="74%">a</tspan><tspan dy="-4" font-style="normal">&#160;= ?</tspan></text>
+  <text x="121" y="198" class="tx tU" text-anchor="end">F<tspan dy="4" font-size="74%">b</tspan><tspan dy="-4" font-style="normal">&#160;= ?</tspan></text>
+</svg>
+        <figcaption>Bild 26: Kräftedreieck. Oben: \(30^\circ\) zwischen \(F_a\) und \(F\); unten: \(45^\circ\) zwischen \(F_b\) und \(F\); links: \(180^\circ - 30^\circ - 45^\circ = 105^\circ\).</figcaption>
+      </figure>
+      <ul>
+        <li>Oben zwischen \(\cF{F}\) (senkrecht) und \(F_a\): Bein a ist \(60^\circ\) gegen die Waagerechte geneigt, also \(90^\circ - 60^\circ = 30^\circ\) gegen die Senkrechte.</li>
+        <li>Unten zwischen \(\cF{F}\) und \(F_b\): Bein b ist \(45^\circ\) gegen die Waagerechte geneigt, also \(90^\circ - 45^\circ = 45^\circ\) gegen die Senkrechte.</li>
+        <li>Der dritte Winkel: Winkelsumme im Dreieck \(180^\circ\) → \(180^\circ - 30^\circ - 45^\circ = 105^\circ\).</li>
+      </ul>
+      <div class="formel"><div class="lbl">Sinussatz (gilt in jedem Dreieck)</div>
+        \[ \frac{\text{Seite}_1}{\sin(\text{gegenüberliegender Winkel})} = \frac{\text{Seite}_2}{\sin(\text{gegenüberliegender Winkel})} = \frac{\text{Seite}_3}{\sin(\text{gegenüberliegender Winkel})} \]
+      </div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \frac{\cU{F_a}}{\sin 45^\circ} = \frac{\cF{F}}{\sin 105^\circ} \]</div><div class="o">\(\cdot\,\sin 45^\circ\)</div>
+          <div class="w">\(F_a\) liegt dem \(45^\circ\)-Winkel gegenüber, \(\cF{F}\) dem \(105^\circ\)-Winkel. Mal \(\sin 45^\circ\), damit \(F_a\) allein steht.</div></div>
+        <div class="r res"><div class="e">\[ \cU{F_a} = \cF{F}\cdot\frac{\sin 45^\circ}{\sin 105^\circ} = 10\,\text{kN}\cdot\frac{0{,}7071}{0{,}9659} \approx \underline{\underline{7{,}32\,\text{kN}}} \]</div><div class="o"></div></div>
+        <div class="r res"><div class="e">\[ \cU{F_b} = \cF{F}\cdot\frac{\sin 30^\circ}{\sin 105^\circ} = 10\,\text{kN}\cdot\frac{0{,}5}{0{,}9659} \approx \underline{\underline{5{,}18\,\text{kN}}} \]</div><div class="o"></div>
+          <div class="w">Genauso: \(F_b\) liegt dem \(30^\circ\)-Winkel gegenüber.</div></div>
+      </div>
+      <div class="box falle"><div class="lbl">⚠️ Typische Falle</div>
+        <p>\(F_a\) ist <b>nicht</b> \(F\cdot\cos 30^\circ\) (das wären \(8{,}66\,\text{kN}\)). Die Regel „anliegend = cos“ gilt nur im <b>rechtwinkligen</b> Dreieck —
+          dieses Dreieck hat aber einen Winkel von \(105^\circ\).</p>
+      </div>
+    </div>
+  </div>
+  <div class="box idee"><div class="lbl">💡 Sonderfall: Die beiden Richtungen stehen senkrecht aufeinander</div>
+    <p>Dann wird das Parallelogramm ein Rechteck, und sin und cos funktionieren wieder direkt. Das ist bei <a href="#/aufgaben/a-49">B 49</a> so:</p>
+    <ul>
+      <li>\(F_1\) liegt \(30^\circ\) unter der Waagerechten, also \(90^\circ - 30^\circ = 60^\circ\) neben der Senkrechten (nach unten).</li>
+      <li>\(F_2\) liegt \(60^\circ\) unter der Waagerechten, also \(90^\circ - 60^\circ = 30^\circ\) neben der Senkrechten.</li>
+      <li>Zusammen: \(60^\circ + 30^\circ = 90^\circ\) — \(F_1\) und \(F_2\) stehen senkrecht aufeinander.</li>
+    </ul>
+    <p>\(F_1\) und \(F_2\) müssen zusammen genau so stark nach unten ziehen, wie \(F = 17\,\text{kN}\) nach oben zieht. Sie sind also die Teilkräfte
+      einer \(17\)-kN-Kraft nach unten, und ihr Kräftedreieck ist rechtwinklig mit \(17\,\text{kN}\) als Hypotenuse. Vom \(30^\circ\)-Winkel zwischen \(F_2\) und der Senkrechten aus
+      liegt \(F_2\) an (cos) und \(F_1\) gegenüber (sin):</p>
+    \[ F_2 = 17\,\text{kN}\cdot\cos 30^\circ \approx 14{,}72\,\text{kN} \qquad\qquad F_1 = 17\,\text{kN}\cdot\sin 30^\circ = 8{,}5\,\text{kN} \]
+    <p>Das ist ein schneller Kontrollweg für die Lösung von B 49.</p>
+  </div>
+</section>
+
+<!-- ================================================================== 8 -->
+<section class="sec" id="z-ebene">
+  <h2>8 · Die schiefe Ebene</h2>
+  <p>Ein Körper liegt auf einer schrägen Fläche — einer Rampe, einem Hang, einem schrägen Förderband. Fachwort: <b>schiefe Ebene</b>.
+    Ihre Neigung gibt der <b>Neigungswinkel</b> \(\alpha\) an (der Winkel zwischen Boden und Rampe).</p>
+  <p>Die <b>Gewichtskraft</b> \(\cF{F_G}\) zeigt immer senkrecht nach unten. Hier ist es aber nicht sinnvoll, in waagerecht und senkrecht zu zerlegen.
+    Viel nützlicher sind zwei Richtungen, die zur Rampe passen:</p>
+  <ul>
+    <li>Die <b>Hangabtriebskraft</b> \(\cH{F_{HA}}\) zeigt <b>parallel zur Rampe</b> hangabwärts. Sie will den Körper die Rampe hinunterziehen.</li>
+    <li>Die <b>Normalkraft</b> \(\cV{F_N}\) zeigt <b>senkrecht zur Rampe</b> in die Rampe hinein. Sie drückt den Körper auf die Rampe.
+      („Normal“ bedeutet in der Mathematik: im rechten Winkel auf etwas stehend.)</li>
+  </ul>
+  <p>Diese beiden Richtungen stehen senkrecht aufeinander. Darum entsteht wieder ein <b>Rechteck</b> mit \(\cF{F_G}\) als Diagonale — und wir können mit sin und cos rechnen.</p>
+  <figure class="fig"><svg viewBox="0 0 470 275" width="540" role="img" aria-label="Klotz auf einer Rampe mit Neigungswinkel alpha: Gewichtskraft F_G zerlegt in Hangabtriebskraft F_HA und Normalkraft F_N">
+  <path d="M40,240 L430,240 L430,14.8 z" class="body"/>
+  <path d="M20,240 L455,240 L455,250 L20,250 z" class="gnd"/>
+  <line x1="20" y1="240" x2="455" y2="240" class="ln"/>
+  <path d="M212.5,140.4 L273.1,105.4 L250.1,65.6 L189.5,100.6 z" class="body"/>
+  <path d="M231.3,103 L179.4,133 L231.3,223 L283.3,193 z" class="fillF"/>
+  <line x1="179.4" y1="133" x2="231.3" y2="223" class="help"/>
+  <line x1="283.3" y1="193" x2="231.3" y2="223" class="help"/>
+  <line x1="231.3" y1="103" x2="182" y2="131.5" class="aH dash"/>
+  <line x1="231.3" y1="103" x2="281.8" y2="190.4" class="aV dash"/>
+  <line x1="231.3" y1="103" x2="231.3" y2="220" class="aF"/>
+  <circle cx="231.3" cy="103" r="3.5" class="dot"/>
+  <path d="M231.3,143 A40,40 0 0 0 251.3,137.6" class="arc"/>
+  <text x="245.6" y="161.1" class="tx" text-anchor="middle">α</text>
+  <path d="M100,240 A60,60 0 0 0 92,210" class="arc"/>
+  <text x="113.4" y="225.3" class="tx" text-anchor="middle">α</text>
+  <text x="223.3" y="225" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">G</tspan></text>
+  <text x="173.4" y="137" class="tx tH" text-anchor="end">F<tspan dy="4" font-size="74%">HA</tspan></text>
+  <text x="291.3" y="199" class="tx tV" text-anchor="start">F<tspan dy="4" font-size="74%">N</tspan></text>
+  <text x="318" y="55" class="ts" text-anchor="end">Rampe</text>
+  <text x="440" y="268" class="ts" text-anchor="end">Boden</text>
+</svg>
+    <figcaption>Bild 27: Die Gewichtskraft \(\cF{F_G}\) wird in die Hangabtriebskraft \(\cH{F_{HA}}\) (parallel zur Rampe) und die Normalkraft \(\cV{F_N}\) (senkrecht zur Rampe) zerlegt.
+      Der Neigungswinkel \(\alpha\) taucht am Klotz zwischen \(\cF{F_G}\) und \(\cV{F_N}\) wieder auf.</figcaption>
+  </figure>
+
+  <h3 id="z-ebene-winkel">Warum taucht \(\alpha\) am Klotz wieder auf?</h3>
+  <p>Das ist die wichtigste Frage bei der schiefen Ebene. Wir zeigen es Schritt für Schritt. Dazu zeichnen wir nur die Linien:
+    Boden, Rampe, die Senkrechte zum Boden (Richtung von \(\cF{F_G}\)) und die Senkrechte zur Rampe (Richtung von \(\cV{F_N}\)).</p>
+  <figure class="fig"><svg viewBox="0 0 440 255" width="506" role="img" aria-label="Boden und Rampe schließen alpha ein; die Senkrechte zum Boden und die Senkrechte zur Rampe schließen ebenfalls alpha ein">
+  <path d="M40,225 L400,225 L400,17.2 z" class="body"/>
+  <path d="M20,225 L420,225 L420,235 L20,235 z" class="gnd"/>
+  <line x1="20" y1="225" x2="420" y2="225" class="ln"/>
+  <line x1="256.5" y1="100" x2="256.5" y2="222" class="aF"/>
+  <line x1="256.5" y1="100" x2="312.5" y2="197" class="aV"/>
+  <path d="M256.5,213 L244.5,213 L244.5,225" class="thin"/>
+  <circle cx="250.5" cy="219" r="1.6" class="dot"/>
+  <path d="M246.1,106 L252.1,116.4 L262.5,110.4" class="thin"/>
+  <circle cx="254.3" cy="108.2" r="1.6" class="dot"/>
+  <path d="M95,225 A55,55 0 0 0 87.6,197.5" class="arc"/>
+  <text x="109.5" y="211.4" class="tx" text-anchor="middle">α</text>
+  <path d="M256.5,142 A42,42 0 0 0 277.5,136.4" class="arc"/>
+  <text x="271.5" y="161" class="tx" text-anchor="middle">α</text>
+  <path d="M234,113 A26,26 0 0 0 256.5,126" class="arc"/>
+  <text x="225.5" y="158.7" class="tv" text-anchor="middle">90° − α</text>
+  <circle cx="256.5" cy="100" r="3.5" class="dot"/>
+  <text x="246.5" y="92" class="tx" text-anchor="end">Q</text>
+  <text x="90" y="250" class="ts" text-anchor="middle">Boden</text>
+  <text x="300" y="50" class="ts" text-anchor="end">Rampe</text>
+  <text x="262.5" y="214" class="tv tF" text-anchor="start">⊥ Boden</text>
+  <text x="322" y="203.6" class="tv tV" text-anchor="start">⊥ Rampe</text>
+</svg>
+    <figcaption>Bild 28: \(\cF{F_G}\) steht senkrecht auf dem Boden, \(\cV{F_N}\) steht senkrecht auf der Rampe. Der Winkel zwischen ihnen ist gleich dem Winkel zwischen Boden und Rampe.</figcaption>
+  </figure>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \text{Winkel bei Q zwischen Rampe und Senkrechter} = 180^\circ - 90^\circ - \alpha = 90^\circ - \alpha \]</div><div class="o">Winkelsumme</div>
+      <div class="w">Schau auf das Dreieck aus Rampe, Boden und der senkrechten Linie (links in Bild 28). Unten links liegt \(\alpha\). Unten rechts ist ein rechter Winkel,
+        weil die Senkrechte auf dem Boden steht. Die drei Winkel eines Dreiecks ergeben zusammen \(180^\circ\). Für den Winkel oben bei Q bleibt also \(90^\circ - \alpha\).</div></div>
+    <div class="r"><div class="e">\[ (90^\circ - \alpha) + x = 90^\circ \]</div><div class="o">rechter Winkel bei Q</div>
+      <div class="w">Bei Q steht die Normale (Richtung von \(\cV{F_N}\)) senkrecht auf der Rampe: Zwischen Rampe und Normale sind es \(90^\circ\).
+        Dieser rechte Winkel setzt sich aus zwei Teilen zusammen: dem Winkel \(90^\circ - \alpha\) (Rampe bis Senkrechte) und dem gesuchten Winkel \(x\) (Senkrechte bis Normale).</div></div>
+    <div class="r"><div class="e">\[ x = 90^\circ - (90^\circ - \alpha) \]</div><div class="o">\(-(90^\circ - \alpha)\)</div>
+      <div class="w">Auf beiden Seiten \((90^\circ - \alpha)\) abziehen, damit \(x\) allein steht.</div></div>
+    <div class="r res"><div class="e">\[ x = 90^\circ - 90^\circ + \alpha = \alpha \]</div><div class="o">Klammer auflösen</div>
+      <div class="w">Ein Minus vor der Klammer dreht alle Vorzeichen in der Klammer um: \(-(90^\circ - \alpha) = -90^\circ + \alpha\). Die \(90^\circ\) heben sich auf.</div></div>
+  </div>
+  <div class="box merke"><div class="lbl">🧠 Merke · Winkel mit paarweise senkrechten Schenkeln</div>
+    <p>Die zwei Linien, die einen Winkel bilden, heißen seine <b>Schenkel</b>. Stehen die Schenkel eines Winkels jeweils senkrecht auf den Schenkeln eines anderen Winkels
+      (hier: \(F_G \perp\) Boden und \(F_N \perp\) Rampe), dann sind beide Winkel gleich groß (wenn beide spitz sind). Bildlich: Dreht man beide Linien um \(90^\circ\),
+      bleibt der Winkel zwischen ihnen gleich.</p>
+  </div>
+
+  <h3 id="z-ebene-formel">Hangabtriebskraft und Normalkraft berechnen</h3>
+  <p>Im Rechteck aus Bild 27 ist \(\cF{F_G}\) die Diagonale. Wir nehmen das rechtwinklige Dreieck aus \(\cF{F_G}\), \(\cV{F_N}\) und der gestrichelten Seite zwischen
+    den Spitzen von \(\cV{F_N}\) und \(\cF{F_G}\). Diese gestrichelte Seite ist parallel zur Rampe und genau so lang wie \(\cH{F_{HA}}\) (gegenüberliegende Seiten im Rechteck sind gleich lang).
+    Vom Winkel \(\alpha\) am Klotz aus gesehen:</p>
+  <ul>
+    <li>\(\cF{F_G}\) liegt dem rechten Winkel gegenüber → <b>Hypotenuse</b>.</li>
+    <li>\(\cV{F_N}\) bildet den Winkel \(\alpha\) mit → <b>Ankathete</b> → cos.</li>
+    <li>Die Seite mit der Länge \(\cH{F_{HA}}\) liegt \(\alpha\) gegenüber → <b>Gegenkathete</b> → sin.</li>
+  </ul>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \sin\alpha = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} = \frac{\cH{F_{HA}}}{\cF{F_G}} \]</div><div class="o">\(\cdot\,\cF{F_G}\)</div>
+      <div class="w">Definition des Sinus mit den Seiten des Kräfte-Dreiecks. Mal \(F_G\), damit \(F_{HA}\) allein steht.</div></div>
+    <div class="r res"><div class="e">\[ \cH{F_{HA}} = \cF{F_G}\cdot\sin\alpha \]</div><div class="o"></div></div>
+    <div class="r"><div class="e">\[ \cos\alpha = \frac{\text{Ankathete}}{\text{Hypotenuse}} = \frac{\cV{F_N}}{\cF{F_G}} \]</div><div class="o">\(\cdot\,\cF{F_G}\)</div>
+      <div class="w">Definition des Kosinus: \(F_N\) liegt am Winkel \(\alpha\) an.</div></div>
+    <div class="r res"><div class="e">\[ \cV{F_N} = \cF{F_G}\cdot\cos\alpha \]</div><div class="o"></div></div>
+  </div>
+  <div class="formel"><div class="lbl">Formel · Schiefe Ebene</div>
+    \[ \cH{F_{HA}} = \cF{F_G}\cdot\sin\alpha \qquad\qquad \cV{F_N} = \cF{F_G}\cdot\cos\alpha \]
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle</div>
+    <p>Bei der schiefen Ebene gehört der <b>sin</b> zur Hangabtriebskraft — obwohl sie eher „flach“ aussieht. Der Grund: \(\alpha\) liegt am Klotz an der
+      <b>Senkrechten</b> (\(F_G\)), nicht an der Waagerechten. Kontrolle mit dem Grenzfall \(\alpha = 0^\circ\) (flacher Boden):
+      \(F_{HA} = F_G\cdot\sin 0^\circ = 0\) — richtig, auf flachem Boden zieht nichts den Körper zur Seite. Und \(F_N = F_G\cdot\cos 0^\circ = F_G\) — der ganze Körper drückt auf den Boden.</p>
+  </div>
+
+  <div class="bsp" id="z-bsp14">
+    <div class="bsp-h">Beispiel 14 · Kiste auf einer Rampe mit 30°</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Gewichtskraft \(\cF{F_G} = 10\,\text{kN}\), Neigungswinkel \(\alpha = 30^\circ\)</div>
+        <div><b>Gesucht:</b> Hangabtriebskraft \(\cH{F_{HA}}\), Normalkraft \(\cV{F_N}\)</div></div>
+      <figure class="fig"><svg viewBox="0 0 350 230" width="402" role="img" aria-label="Kräfterechteck der Kiste: F_G = 10 kN, F_HA = 5 kN, F_N = 8,66 kN, alpha = 30 Grad">
+  <path d="M160,25 L82.1,70 L160,205 L237.9,160 z" class="fillF"/>
+  <line x1="82.1" y1="70" x2="160" y2="205" class="help"/>
+  <line x1="237.9" y1="160" x2="160" y2="205" class="help"/>
+  <line x1="160" y1="25" x2="84.7" y2="68.5" class="aH dash"/>
+  <line x1="160" y1="25" x2="236.4" y2="157.4" class="aV dash"/>
+  <line x1="160" y1="25" x2="160" y2="202" class="aF"/>
+  <path d="M231.9,149.6 L221.5,155.6 L227.5,166" class="thin"/>
+  <circle cx="229.7" cy="157.8" r="1.6" class="dot"/>
+  <path d="M160,67 A42,42 0 0 0 181,61.4" class="arc"/>
+  <text x="175" y="86" class="tx" text-anchor="middle">α</text>
+  <circle cx="160" cy="25" r="3.5" class="dot"/>
+  <text x="150" y="207" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">G</tspan><tspan dy="-4" font-style="normal">&#160;= 10 kN</tspan></text>
+  <text x="113" y="34" class="tx tH" text-anchor="end">F<tspan dy="4" font-size="74%">HA</tspan><tspan dy="-4" font-style="normal">&#160;= 5 kN</tspan></text>
+  <text x="248" y="165" class="tx tV" text-anchor="start">F<tspan dy="4" font-size="74%">N</tspan><tspan dy="-4" font-style="normal">&#160;≈ 8,66 kN</tspan></text>
+</svg>
+        <figcaption>Bild 29: Kräfterechteck der Kiste. \(\alpha = 30^\circ\) liegt zwischen \(\cF{F_G}\) und \(\cV{F_N}\).</figcaption>
+      </figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cH{F_{HA}} = \cF{F_G}\cdot\sin\alpha = 10\,\text{kN}\cdot\sin 30^\circ = 10\,\text{kN}\cdot 0{,}5 \]</div><div class="o">einsetzen</div>
+          <div class="w">\(F_{HA}\) ist die Gegenkathete von \(\alpha\) → Sinus.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cH{F_{HA}} = 5\,\text{kN}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \cV{F_N} = \cF{F_G}\cdot\cos\alpha = 10\,\text{kN}\cdot\cos 30^\circ = 10\,\text{kN}\cdot 0{,}8660 \]</div><div class="o">einsetzen</div>
+          <div class="w">\(F_N\) ist die Ankathete von \(\alpha\) → Kosinus.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cV{F_N} \approx 8{,}66\,\text{kN}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \sqrt{5^2 + 8{,}66^2}\,\text{kN} = \sqrt{25 + 75{,}00}\,\text{kN} = \sqrt{100{,}00}\,\text{kN} \approx 10\,\text{kN}\;\checkmark \]</div><div class="o">Probe</div>
+          <div class="w">Pythagoras ergibt wieder die Gewichtskraft.</div></div>
+      </div>
+      <p>Bei \(30^\circ\) zieht also genau die Hälfte der Gewichtskraft die Kiste hangabwärts. Im <a href="#/tool/zerlegung/ebene">Werkzeug (Beispiel „Schiefe Ebene“)</a>
+        kannst du den Winkel verändern und zusehen, wie \(F_{HA}\) wächst und \(F_N\) schrumpft.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="z-bsp15">
+    <div class="bsp-h">Beispiel 15 · Auto auf einer Rampe</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Auto mit Masse \(m = 1200\,\text{kg}\) steht auf einer Rampe mit \(\alpha = 12^\circ\); \(g = 9{,}81\,\tfrac{\text{N}}{\text{kg}}\)</div>
+        <div><b>Gesucht:</b> Hangabtriebskraft (die muss die Handbremse halten) und Normalkraft</div></div>
+      <div class="figs">
+        <figure class="fig"><svg viewBox="0 0 470 250" width="540" role="img" aria-label="Auto steht auf einer Rampe mit 12 Grad Neigung, Gewichtskraft F_G im Schwerpunkt">
+  <path d="M30,235 L440,235 L440,147.9 z" class="body"/>
+  <path d="M15,235 L455,235 L455,245 L15,245 z" class="gnd"/>
+  <line x1="15" y1="235" x2="455" y2="235" class="ln"/>
+  <path d="M149.6,196.3 L311,162 L307.3,135.2 L269.4,135 L241.5,114.4 L171.1,129.4 L157,158.9 L141.2,166.4 z" class="body"/>
+  <path d="M183.9,151.2 L222.1,143.1 L218.1,124.5 L183.9,131.7 z" class="thin"/>
+  <path d="M228.9,141.6 L262.2,134.5 L240.6,119.7 L225,123 z" class="thin"/>
+  <circle cx="178.9" cy="190.1" r="13" class="pin"/>
+  <circle cx="178.9" cy="190.1" r="4" class="dot"/>
+  <circle cx="283.6" cy="167.8" r="13" class="pin"/>
+  <circle cx="283.6" cy="167.8" r="4" class="dot"/>
+  <line x1="225" y1="156.7" x2="225" y2="231.7" class="aF"/>
+  <circle cx="225" cy="156.7" r="4" class="dot"/>
+  <path d="M100,235 A70,70 0 0 0 98.5,220.4" class="arc"/>
+  <text x="117.5" y="230.8" class="tv" text-anchor="middle">12°</text>
+  <text x="235" y="226.7" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">G</tspan><tspan dy="-4" font-style="normal">&#160;≈ 11,77 kN</tspan></text>
+  <text x="235" y="150.7" class="tv" text-anchor="start">S</text>
+</svg><figcaption>Bild 30: Das Auto auf der Rampe, \(F_G\) greift im Schwerpunkt S an.</figcaption></figure>
+        <figure class="fig"><svg viewBox="0 0 360 235" width="414" role="img" aria-label="Kräfterechteck des Autos: F_G = 11,77 kN, F_HA = 2,45 kN, F_N = 11,51 kN, alpha = 12 Grad">
+  <path d="M190,22 L151.4,30.2 L190,212 L228.6,203.8 z" class="fillF"/>
+  <line x1="151.4" y1="30.2" x2="190" y2="212" class="help"/>
+  <line x1="228.6" y1="203.8" x2="190" y2="212" class="help"/>
+  <line x1="190" y1="22" x2="154.3" y2="29.6" class="aH dash"/>
+  <line x1="190" y1="22" x2="228" y2="200.9" class="aV dash"/>
+  <line x1="190" y1="22" x2="190" y2="209" class="aF"/>
+  <path d="M226.1,192 L214.4,194.5 L216.9,206.3" class="thin"/>
+  <circle cx="221.5" cy="199.2" r="1.6" class="dot"/>
+  <path d="M190,82 A60,60 0 0 0 202.5,80.7" class="arc"/>
+  <text x="198.4" y="106.6" class="tx" text-anchor="middle">α</text>
+  <circle cx="190" cy="22" r="3.5" class="dot"/>
+  <text x="180" y="214" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">G</tspan><tspan dy="-4" font-style="normal">&#160;≈ 11,77 kN</tspan></text>
+  <text x="140" y="25" class="tx tH" text-anchor="end">F<tspan dy="4" font-size="74%">HA</tspan><tspan dy="-4" font-style="normal">&#160;≈ 2,45 kN</tspan></text>
+  <text x="238" y="212" class="tx tV" text-anchor="start">F<tspan dy="4" font-size="74%">N</tspan><tspan dy="-4" font-style="normal">&#160;≈ 11,51 kN</tspan></text>
+</svg><figcaption>Bild 31: Das Kräfterechteck (größer gezeichnet). Bei der flachen Rampe ist \(\cH{F_{HA}}\) klein.</figcaption></figure>
+      </div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cF{F_G} = m\cdot g = 1200\,\text{kg}\cdot 9{,}81\,\frac{\text{N}}{\text{kg}} = 11\,772\,\text{N} = 11{,}772\,\text{kN} \]</div><div class="o">Gewichtskraft</div>
+          <div class="w">Zuerst aus der Masse die Gewichtskraft berechnen. kg kürzt sich weg, es bleibt N. Dann durch 1000 → kN.</div></div>
+        <div class="r"><div class="e">\[ \cH{F_{HA}} = \cF{F_G}\cdot\sin 12^\circ = 11{,}772\,\text{kN}\cdot 0{,}2079 \]</div><div class="o">einsetzen</div>
+          <div class="w">Hangabtriebskraft = Gegenkathete von \(\alpha\) → Sinus.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cH{F_{HA}} \approx 2{,}45\,\text{kN}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \cV{F_N} = \cF{F_G}\cdot\cos 12^\circ = 11{,}772\,\text{kN}\cdot 0{,}9781 \]</div><div class="o">einsetzen</div>
+          <div class="w">Normalkraft = Ankathete von \(\alpha\) → Kosinus.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cV{F_N} \approx 11{,}51\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+      <div class="box fazit"><div class="lbl">✅ Was bedeutet das?</div>
+        <p>Die Handbremse (genauer: die Reibung an den gebremsten Rädern) muss etwa \(2{,}45\,\text{kN}\) halten — rund ein Fünftel der Gewichtskraft.
+          Die Rampe wird mit \(11{,}51\,\text{kN}\) belastet, also fast mit der ganzen Gewichtskraft, weil sie nur flach geneigt ist.</p>
+      </div>
+    </div>
+  </div>
+  <details class="probe"><summary>Probier selbst: Eine Kiste mit \(F_G = 800\,\text{N}\) liegt auf einer Rampe mit \(20^\circ\).</summary>
+    <div class="pb">
+      \[ \cH{F_{HA}} = 800\,\text{N}\cdot\sin 20^\circ = 800\,\text{N}\cdot 0{,}3420 \approx \underline{\underline{273{,}62\,\text{N}}} \qquad
+         \cV{F_N} = 800\,\text{N}\cdot\cos 20^\circ = 800\,\text{N}\cdot 0{,}9397 \approx \underline{\underline{751{,}75\,\text{N}}} \]
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 9 -->
+<section class="sec" id="z-fazit">
+  <h2>9 · Alles auf einen Blick</h2>
+  <table>
+    <tr><th>Situation</th><th>erster Anteil</th><th>zweiter Anteil</th></tr>
+    <tr><td>Winkel \(\alpha\) zur <b>Waagerechten</b></td><td>\(\cH{F_H} = \cF{F}\cdot\cos\alpha\)</td><td>\(\cV{F_V} = \cF{F}\cdot\sin\alpha\)</td></tr>
+    <tr><td>Winkel \(\gamma\) zur <b>Senkrechten</b></td><td>\(\cH{F_H} = \cF{F}\cdot\sin\gamma\)</td><td>\(\cV{F_V} = \cF{F}\cdot\cos\gamma\)</td></tr>
+    <tr><td>Richtungswinkel \(\varphi\) (ab „rechts“, gegen den Uhrzeiger)</td><td>\(\cH{F_H} = \cF{F}\cdot\cos\varphi\) (mit Vorzeichen)</td><td>\(\cV{F_V} = \cF{F}\cdot\sin\varphi\) (mit Vorzeichen)</td></tr>
+    <tr><td><b>Schiefe Ebene</b>, Neigung \(\alpha\)</td><td>\(\cH{F_{HA}} = \cF{F_G}\cdot\sin\alpha\)</td><td>\(\cV{F_N} = \cF{F_G}\cdot\cos\alpha\)</td></tr>
+    <tr><td><b>Rückweg</b> (Anteile bekannt)</td><td>\(\cU{F} = \sqrt{\cH{F_H}^2 + \cV{F_V}^2}\)</td><td>\(\alpha = \tan^{-1}\!\left(\frac{|F_V|}{|F_H|}\right)\)</td></tr>
+    <tr><td>Zwei <b>schräge</b> Richtungen</td><td colspan="2">Kräfteparallelogramm zeichnen, oder zwei Gleichungen (waagerecht/senkrecht), oder Sinussatz</td></tr>
+    <tr><td>Kräftemaßstab \(M_K\)</td><td>\(l = \cF{F} : M_K\)</td><td>\(\cF{F} = l\cdot M_K\)</td></tr>
+  </table>
+  <div class="box kern"><div class="lbl">🎯 Checkliste für jede Zerlegung</div>
+    <ol>
+      <li>Skizze: Kraftpfeil, Winkel mit Bogen einzeichnen.</li>
+      <li>Rechtwinkliges Dreieck so ergänzen, dass der gegebene Winkel darin liegt. Wenn der Winkel woanders steht: Wechselwinkel, Nebenwinkel oder \(90^\circ\)-Ergänzung benutzen.</li>
+      <li>Seiten benennen: Hypotenuse = Kraft, Ankathete (liegt am Winkel), Gegenkathete (liegt gegenüber).</li>
+      <li>Ankathete = Kraft · cos, Gegenkathete = Kraft · sin.</li>
+      <li>Vorzeichen aus der Skizze: rechts \(+\), links \(-\), oben \(+\), unten \(-\).</li>
+      <li>Kontrolle: flach → \(F_H\) größer, steil → \(F_V\) größer; Probe mit Pythagoras.</li>
+    </ol>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Die häufigsten Fehler</div>
+    <ul>
+      <li>Winkel zur Senkrechten gegeben, aber trotzdem „waagerecht = cos“ gerechnet → sin und cos vertauscht.</li>
+      <li>Taschenrechner auf RAD statt DEG.</li>
+      <li>Vorzeichen vergessen oder doppelt gesetzt (Betrag \(-F_{1H}\) und zusätzlich \(F_{1H} = -7{,}36\) eingesetzt).</li>
+      <li>Anteile direkt addiert, um \(F\) zu bekommen (\(F_H + F_V\) ist nicht \(F\) — richtig ist Pythagoras).</li>
+      <li>Bei der schiefen Ebene \(F_{HA}\) mit cos gerechnet.</li>
+      <li>Bei schrägen (nicht senkrechten) Richtungen \(F\cdot\cos\) benutzt, obwohl kein rechtwinkliges Dreieck vorliegt.</li>
+    </ul>
+  </div>
+  <p>Weiter geht es mit <a href="#/thema/resultierende">Thema 2 · Resultierende</a>. Zum Üben: das <a href="#/tool/zerlegung/std">Werkzeug „Kraft zerlegen“</a>
+    und die <a href="#/aufgaben/a-49">Aufgabe B 49</a>. Alle Formeln gesammelt stehen in der <a href="#/formeln">Formelsammlung</a>.</p>
+</section>
+
+<!-- ================================================================== 10 -->
+<section class="sec" id="z-training">
+  <h2>10 · Training: Probier selbst</h2>
+  <p>Erst selbst rechnen (mit Skizze!), dann aufklappen. Die Lösungen zeigen jeweils das Dreieck, die Funktion und die Begründung.</p>
+
+  <details class="probe"><summary>Aufgabe T1: Ein Kranseil zieht mit \(F = 3\,\text{kN}\) an einer Last nach rechts oben. Das Seil ist \(50^\circ\) gegen die <b>Senkrechte</b> geneigt.</summary>
+    <div class="pb">
+      <p><b>Dreieck:</b> Winkel an der Senkrechten → Dreieck „senkrecht zuerst“. Vom \(50^\circ\)-Winkel aus: \(\cV{F_V}\) liegt an (Ankathete → cos), \(\cH{F_H}\) liegt gegenüber (Gegenkathete → sin).</p>
+      \[ \cV{F_V} = 3\,\text{kN}\cdot\cos 50^\circ = 3\,\text{kN}\cdot 0{,}6428 \approx \underline{\underline{1{,}93\,\text{kN}}} \qquad
+         \cH{F_H} = 3\,\text{kN}\cdot\sin 50^\circ = 3\,\text{kN}\cdot 0{,}7660 \approx \underline{\underline{2{,}30\,\text{kN}}} \]
+      <p><b>Kontrolle:</b> \(50^\circ\) zur Senkrechten heißt \(90^\circ - 50^\circ = 40^\circ\) zur Waagerechten — die Kraft ist eher flach, also ist \(\cH{F_H}\) größer. Stimmt.</p>
+    </div>
+  </details>
+  <details class="probe"><summary>Aufgabe T2: \(F = 9\,\text{kN}\) mit Richtungswinkel \(\varphi = 135^\circ\). Wohin zeigt die Kraft? Wie groß sind die Anteile?</summary>
+    <div class="pb">
+      <p>\(135^\circ\) liegt zwischen \(90^\circ\) (oben) und \(180^\circ\) (links) → <b>links oben</b>, \(\alpha = 180^\circ - 135^\circ = 45^\circ\) zur Waagerechten.</p>
+      \[ \cH{F_H} = 9\,\text{kN}\cdot\cos 135^\circ = 9\,\text{kN}\cdot(-0{,}7071) \approx \underline{\underline{-6{,}36\,\text{kN}}} \qquad
+         \cV{F_V} = 9\,\text{kN}\cdot\sin 135^\circ = 9\,\text{kN}\cdot 0{,}7071 \approx \underline{\underline{6{,}36\,\text{kN}}} \]
+      <p>Bei \(45^\circ\) sind beide Anteile gleich groß — nur das Vorzeichen ist verschieden.</p>
+    </div>
+  </details>
+  <details class="probe"><summary>Aufgabe T3: Aus \(F_H = 8\,\text{kN}\) und \(F_V = -6\,\text{kN}\) die Kraft \(F\) und ihre Richtung bestimmen.</summary>
+    <div class="pb">
+      \[ \cU{F} = \sqrt{8^2 + (-6)^2}\,\text{kN} = \sqrt{64 + 36}\,\text{kN} = \sqrt{100}\,\text{kN} = \underline{\underline{10\,\text{kN}}} \]
+      \[ \alpha = \tan^{-1}\!\left(\frac{6}{8}\right) = \tan^{-1}(0{,}75) \approx \underline{\underline{36{,}87^\circ}} \]
+      <p>\(F_H\) positiv → rechts, \(F_V\) negativ → unten: Die Kraft zeigt nach <b>rechts unten</b>, \(36{,}87^\circ\) unter der Waagerechten
+        (\(\varphi = 360^\circ - 36{,}87^\circ = 323{,}13^\circ\)).</p>
+    </div>
+  </details>
+  <details class="probe"><summary>Aufgabe T4: Ein Wagen mit \(F_G = 1500\,\text{N}\) steht auf einer Rampe mit \(8^\circ\) Neigung. Wie groß sind Hangabtriebskraft und Normalkraft?</summary>
+    <div class="pb">
+      <p>Am Wagen liegt \(\alpha = 8^\circ\) zwischen \(F_G\) und \(F_N\) (paarweise senkrechte Schenkel). \(F_{HA}\) ist Gegenkathete → sin, \(F_N\) ist Ankathete → cos.</p>
+      \[ \cH{F_{HA}} = 1500\,\text{N}\cdot\sin 8^\circ = 1500\,\text{N}\cdot 0{,}1392 \approx \underline{\underline{208{,}76\,\text{N}}} \qquad
+         \cV{F_N} = 1500\,\text{N}\cdot\cos 8^\circ = 1500\,\text{N}\cdot 0{,}9903 \approx \underline{\underline{1485{,}40\,\text{N}}} \]
+    </div>
+  </details>
+  <details class="probe"><summary>Aufgabe T5: Fehler finden! Eine Kraft \(F = 12\,\text{kN}\) ist \(30^\circ\) gegen die Senkrechte geneigt. Ein Mitschüler rechnet: \(F_H = 12\,\text{kN}\cdot\cos 30^\circ \approx 10{,}39\,\text{kN}\).</summary>
+    <div class="pb">
+      <p>Der Winkel liegt an der <b>Senkrechten</b>. Vom Winkel aus gesehen liegt \(F_H\) gegenüber — es ist die Gegenkathete, also gehört der <b>sin</b> dazu:</p>
+      \[ \cH{F_H} = 12\,\text{kN}\cdot\sin 30^\circ = \underline{\underline{6\,\text{kN}}} \]
+      <p>Die \(10{,}39\,\text{kN}\) sind der <b>senkrechte</b> Anteil (siehe <a href="#/thema/zerlegung/z-bsp5">Beispiel 5</a>). Der Mitschüler hat sin und cos vertauscht.</p>
+    </div>
+  </details>
+  <details class="probe"><summary>Aufgabe T6: Wie lang wird bei 1 cm ≙ 2,5 kN der Pfeil für \(F_2 \approx 14{,}72\,\text{kN}\) aus B 49?</summary>
+    <div class="pb">
+      \[ l = \frac{14{,}72\,\text{kN}}{2{,}5\,\frac{\text{kN}}{\text{cm}}} \approx \underline{\underline{5{,}89\,\text{cm}}} \]
+      <p>Gezeichnet wird man auf etwa \(5{,}9\,\text{cm}\) runden — genauer kann man mit dem Lineal nicht zeichnen.</p>
+    </div>
+  </details>
+</section>

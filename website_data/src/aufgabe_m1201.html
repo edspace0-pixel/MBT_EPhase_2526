@@ -1,0 +1,900 @@
+<div class="auftext"><div class="lbl">📋 AUFSCHRIEB VOM 01.12.2026 · SEITEN 1 UND 2</div>
+  <p><b>Seite 1 – Drehmoment.</b> Eine Kiste mit der Kraft \(\cF{F} = 2\,\text{kN}\) hängt am Ende eines schrägen Arms.
+    Der Arm ist links in einem Lager drehbar befestigt. Durch die Kraft ist ihre senkrechte <b>Wirkungslinie</b> gestrichelt eingezeichnet.
+    „Hebel h“ ist der waagerechte Abstand vom Lager bis zu dieser Linie. Darunter steht \(F\cdot h = M\) und:
+    „Alle Momente zusammen müssen null sein“, also \(\sumM M \soll 0\).</p>
+  <p><b>Seite 2 – Drehkran (vereinfacht).</b> Eine senkrechte Säule steckt oben im Lager B und unten im Lager C.
+    B liegt 4,5 m senkrecht über C. Der Ausleger trägt bei A eine Last von 20 kN; A ist 4 m waagerecht von der Säule entfernt.
+    Ausgerechnet werden die Lagerkräfte \(\cH{B_H}\), \(\cH{C_H}\) und \(\cV{C_V}\): zuerst mit \(\sumM M_C \soll 0\) (Uhrzeigersinn plus),
+    dann mit den Kräftesummen waagerecht und senkrecht.</p>
+  <p><small>Die Seiten 3 bis 5 des Aufschriebs gehören zu Aufgabe B 49. Die ausführliche Lösung steht dort: <a href="#/aufgaben/a-49">📋 B 49</a>.</small></p>
+</div>
+
+<div class="gg">
+  <div><b>Gegeben (Teil 1):</b> \(\cF{F} = 2\,\text{kN}\); schräger Arm, \(l = 2{,}5\,\text{m}\) lang; Hebel \(h = 1{,}5\,\text{m}\)
+    <small>(im Aufschrieb steht für h keine Zahl – wir rechnen mit diesem Beispielwert)</small></div>
+  <div><b>Gesucht (Teil 1):</b> Drehmoment \(\cM{M}\) der Kiste um das Lager</div>
+  <div><b>Gegeben (Teil 2):</b> Last \(\cF{F} = 20\,\text{kN}\) bei A; A liegt \(4\,\text{m}\) waagerecht neben der Säule; B liegt \(4{,}5\,\text{m}\) senkrecht über C</div>
+  <div><b>Gesucht (Teil 2):</b> die Lagerkräfte \(\cH{B_H}\), \(\cH{C_H}\) und \(\cV{C_V}\)</div>
+</div>
+
+<div class="figs">
+  <figure class="fig"><svg viewBox="0 0 420 330" width="420" role="img" aria-label="Schräger Arm im Lager, Kiste mit F gleich 2 kN, Wirkungslinie und Hebel h">
+<line x1="240" y1="18" x2="240" y2="322" class="help"/>
+<text x="246" y="318" class="ts" text-anchor="start">Wirkungslinie</text>
+<line x1="90" y1="250" x2="240" y2="50" class="ln3"/>
+<path d="M132,250 A42,42 0 0 0 115.2,216.4" class="arc"/>
+<text x="140" y="228" class="tx">α</text>
+<text x="150" y="142" class="tx" text-anchor="end">l = 2,5 m</text>
+<path d="M228,250 L228,238 L240,238" class="thin"/>
+<line x1="96" y1="250" x2="240" y2="250" class="dim"/>
+<text x="170" y="270" class="tv" text-anchor="middle">Hebel h = 1,5 m</text>
+<path d="M60.3,245.8 A30,30 0 0 1 82.8,220.9" class="arcM"/>
+<text x="62" y="212" class="tx tM" text-anchor="end">M</text>
+<path d="M90,250 L77,270 L103,270 z" class="body"/>
+<rect x="68" y="270" width="44" height="9" class="gnd"/>
+<line x1="68" y1="270" x2="112" y2="270" class="ln"/>
+<circle cx="90" cy="250" r="5" class="pin"/>
+<text x="90" y="298" class="ts" text-anchor="middle">Lager (Drehpunkt)</text>
+<circle cx="240" cy="50" r="4" class="pin"/>
+<line x1="240" y1="54" x2="240" y2="82" class="ln"/>
+<rect x="222" y="82" width="36" height="30" class="body"/>
+<line x1="240" y1="112" x2="240" y2="187" class="aF"/>
+<text x="250" y="158" class="tx tF" text-anchor="start">F = 2 kN</text>
+</svg>
+    <figcaption>Bild 1: Seite 1, nachgezeichnet. Gestrichelt: die Wirkungslinie von F. Der Hebel h geht vom Lager waagerecht bis zur Wirkungslinie
+      und trifft sie im rechten Winkel (kleines Quadrat).</figcaption></figure>
+  <figure class="fig"><svg viewBox="0 0 480 430" width="480" role="img" aria-label="Drehkran: Säule mit Lager B oben und Lager C unten, Last 20 kN bei A">
+<line x1="150" y1="100" x2="150" y2="52" class="thin"/>
+<line x1="390" y1="100" x2="390" y2="52" class="thin"/>
+<line x1="150" y1="60" x2="390" y2="60" class="dim"/>
+<text x="270" y="52" class="tv" text-anchor="middle">4 m</text>
+<line x1="112" y1="110" x2="40" y2="110" class="thin"/>
+<line x1="125" y1="380" x2="40" y2="380" class="thin"/>
+<line x1="48" y1="110" x2="48" y2="380" class="dim"/>
+<text x="54" y="250" class="tv" text-anchor="start">4,5 m</text>
+<line x1="150" y1="380" x2="150" y2="110" class="ln3"/>
+<line x1="150" y1="200" x2="390" y2="110" class="ln"/>
+<line x1="150" y1="320" x2="390" y2="110" class="ln"/>
+<circle cx="150" cy="200" r="3" class="dot"/>
+<circle cx="150" cy="320" r="3" class="dot"/>
+<path d="M150,110 L132,98 L132,122 z" class="body"/>
+<line x1="126" y1="93" x2="126" y2="127" class="ln"/>
+<rect x="117" y="93" width="9" height="34" class="gnd"/>
+<circle cx="150" cy="110" r="5" class="pin"/>
+<path d="M150,380 L137,400 L163,400 z" class="body"/>
+<rect x="128" y="400" width="44" height="9" class="gnd"/>
+<line x1="128" y1="400" x2="172" y2="400" class="ln"/>
+<circle cx="150" cy="380" r="5" class="pin"/>
+<circle cx="390" cy="110" r="5" class="pin"/>
+<text x="400" y="102" class="tx" text-anchor="start">A</text>
+<text x="160" y="102" class="tx" text-anchor="start">B</text>
+<text x="160" y="372" class="tx" text-anchor="start">C</text>
+<line x1="390" y1="116" x2="390" y2="197" class="aF"/>
+<text x="399" y="178" class="tx tF" text-anchor="start">F = 20 kN</text>
+<path d="M110.5,365.6 A42,42 0 0 1 187.2,360.5" class="arcM"/>
+<text x="196" y="352" class="tx tM" text-anchor="start">ΣM<tspan dy="4" font-size="74%">C</tspan><tspan dy="-4"> ↻ +</tspan></text>
+</svg>
+    <figcaption>Bild 2: Seite 2, nachgezeichnet (Drehkran, vereinfacht). B: Loslager (hält nur waagerecht), C: Festlager (hält waagerecht und senkrecht).
+      Der lila Bogen zeigt die positive Drehrichtung für ΣM<sub>C</sub>.</figcaption></figure>
+</div>
+
+<div class="box idee"><div class="lbl">💡 Fahrplan</div>
+  <p><b>Teil 1</b> erklärt, was ein Drehmoment ist und warum der Hebel immer der <b>senkrechte Abstand zur Wirkungslinie</b> ist – nicht einfach die Länge des Arms.
+    <b>Teil 2</b> benutzt genau das, um die Lagerkräfte am Drehkran auszurechnen. Lies Teil 1 zuerst, Teil 2 baut darauf auf.</p>
+  <p>Die Farben sind wie im Aufschrieb: <span class="cH">waagerechte Kräfte magenta</span>, <span class="cV">senkrechte Kräfte grün</span>
+    (im Aufschrieb gelb/grün markiert), <span class="cM">Momente lila</span>, <span class="cF">gegebene Last rot</span>.</p>
+</div>
+
+<!-- ============================== TEIL 1 ============================== -->
+<div class="loes" id="am-l1"><div class="lh"><span class="lbl">LÖSUNG</span> · Teil 1: Drehmoment – Kraft mal Hebel</div><div class="lb">
+  <div class="box idee"><div class="lbl">💡 Idee</div>
+    <p>Eine Kraft, die nicht genau durch den Drehpunkt zielt, <b>dreht</b> einen Körper. Wie stark sie dreht, hängt von zwei Dingen ab:
+      von der <b>Größe der Kraft</b> und vom <b>Abstand</b> ihrer Wirkungslinie zum Drehpunkt. Beides malgenommen ergibt das Drehmoment:
+      \(\cM{M} = \cF{F}\cdot h\).</p></div>
+
+  <ol class="steps">
+    <li class="st"><div class="sh">Was ist ein Drehmoment?</div><div class="sb rv">
+      <p>Ein <b>Drehmoment</b> \(\cM{M}\) (kurz: <b>Moment</b>) sagt, wie stark eine Kraft etwas um einen Punkt verdreht.
+        Diesen Punkt nennt man <b>Drehpunkt</b>. Im Aufschrieb ist der Drehpunkt das Lager links: Dort ist der Arm mit einem Bolzen befestigt
+        und kann sich um ihn drehen – so wie eine Tür um ihre Scharniere.</p>
+      <div class="box alltag"><div class="lbl">🌍 Aus dem Alltag</div>
+        <p><b>Tür:</b> Drückst du ganz außen an der Klinke, geht die Tür leicht auf. Drückst du mit derselben Kraft direkt neben den Scharnieren,
+          bewegt sie sich kaum. Gleiche Kraft, aber kleinerer Abstand → kleineres Drehmoment.</p>
+        <p><b>Schraubenschlüssel:</b> Mit einem langen Schlüssel löst du eine festsitzende Schraube viel leichter als mit einem kurzen.
+          Der längere Hebel macht bei gleicher Kraft das größere Moment.</p></div>
+      <div class="formel"><div class="lbl">Formel</div>
+        \[ \cM{M} = \cF{F}\cdot h \]
+        <p>\(\cM{M}\): Drehmoment · \(\cF{F}\): Kraft · \(h\): <b>Hebel</b> (auch <b>Hebelarm</b>) = senkrechter Abstand vom Drehpunkt zur Wirkungslinie der Kraft.</p>
+        <p><b>Einheit:</b> Kraft in kN mal Länge in m ergibt \(\text{kN}\cdot\text{m}\), kurz \(\text{kNm}\) („Kilonewtonmeter“).
+          Es gilt \(1\,\text{kNm} = 1000\,\text{Nm}\).</p>
+      </div>
+    </div></li>
+
+    <li class="st"><div class="sh">Die Wirkungslinie</div><div class="sb rv">
+      <p>Die <b>Wirkungslinie</b> ist die Gerade, auf der der Kraftpfeil liegt – nach beiden Seiten unendlich weit verlängert.
+        Im Aufschrieb ist sie gestrichelt gezeichnet (Bild 1).</p>
+      <p>Die Kiste wird von ihrem Gewicht nach unten gezogen. Eine Gewichtskraft zeigt <b>immer senkrecht nach unten</b> (zum Erdmittelpunkt).
+        Darum ist die Wirkungslinie hier eine <b>senkrechte</b> Linie durch die Kiste – sie geht durch den Aufhängepunkt am Armende.</p>
+      <div class="box warum"><div class="lbl">❓ Warum verlängert man den Pfeil zu einer Linie?</div>
+        <p>Für das Drehmoment ist nicht wichtig, <i>wo genau</i> auf der Linie der Pfeil sitzt – nur, <i>wo die Linie verläuft</i>.
+          Das zeigen wir in Schritt 6. Deshalb zeichnet man die ganze Linie und misst den Abstand zu ihr.</p></div>
+    </div></li>
+
+    <li class="st"><div class="sh">Der Hebel h ist der senkrechte Abstand</div><div class="sb rv">
+      <p>Der Hebel \(h\) ist der <b>kürzeste Abstand</b> vom Drehpunkt bis zur Wirkungslinie. Der kürzeste Weg von einem Punkt zu einer Geraden
+        trifft die Gerade immer im <b>rechten Winkel</b> (90°). Jeder schräge Weg wäre länger – so wie die schräge Seite eines Dreiecks
+        (die Hypotenuse) immer länger ist als die gerade Seite.</p>
+      <p>Unsere Wirkungslinie ist senkrecht. Ein Weg, der eine senkrechte Linie im rechten Winkel trifft, ist <b>waagerecht</b>.
+        Darum ist der Hebel im Aufschrieb eine waagerechte Linie: vom Lager nach rechts bis zur gestrichelten Linie
+        (Bild 1, das kleine Quadrat markiert den rechten Winkel).</p>
+      <div class="box falle"><div class="lbl">⚠️ Achtung: zwei Bedeutungen von „senkrecht“</div>
+        <p>„<b>Senkrecht</b>“ allein heißt im Alltag <b>lotrecht</b>: gerade nach unten oder oben. „<b>Senkrecht zu etwas</b>“ heißt dagegen:
+          <b>im rechten Winkel zu etwas</b>. Der Hebel steht <i>senkrecht zur Wirkungslinie</i> – und weil die Wirkungslinie hier lotrecht ist,
+          liegt der Hebel <i>waagerecht</i>. Beides stimmt gleichzeitig.</p></div>
+      <p>Im Aufschrieb steht für h keine Zahl. Wir nehmen als Beispiel: Der Arm ist \(l = 2{,}5\,\text{m}\) lang, sein Ende liegt
+        \(h = 1{,}5\,\text{m}\) waagerecht vom Lager entfernt und \(2\,\text{m}\) höher. Probe mit Pythagoras:
+        \(1{,}5^2 + 2^2 = 2{,}25 + 4 = 6{,}25 = 2{,}5^2\) ✓.</p>
+    </div></li>
+
+    <li class="st"><div class="sh">Moment ausrechnen</div><div class="sb rv">
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cM{M} = \cF{F}\cdot h \]</div><div class="o">einsetzen</div>
+          <div class="w">Die Formel aus Schritt 1. Für \(\cF{F}\) setzen wir 2 kN ein, für \(h\) den Hebel 1,5 m –
+            <b>nicht</b> die Armlänge 2,5 m (warum, steht in Schritt 6).</div></div>
+        <div class="r"><div class="e">\[ \cM{M} = 2\,\text{kN}\cdot 1{,}5\,\text{m} \]</div><div class="o">ausrechnen</div>
+          <div class="w">Die Zahlen malnehmen: \(2\cdot 1{,}5 = 3\). Die Einheiten werden auch malgenommen: \(\text{kN}\cdot\text{m} = \text{kNm}\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cM{M} = 3\,\text{kNm}}} \]</div><div class="o"></div></div>
+      </div>
+    </div></li>
+
+    <li class="st"><div class="sh">Drehsinn und Vorzeichen</div><div class="sb rv">
+      <p>Ein Moment kann in zwei Richtungen drehen: <b>im Uhrzeigersinn</b> ↻ oder <b>gegen den Uhrzeigersinn</b> ↺.
+        Wie im Aufschrieb legen wir fest: <b>Uhrzeigersinn = plus</b>, gegen den Uhrzeigersinn = minus.
+        Das zeigt der kleine Drehpfeil mit + über dem Summenzeichen: \(\sumM\).</p>
+      <figure class="fig"><svg viewBox="0 0 560 200" width="560" role="img" aria-label="Vier Fälle: in welche Richtung dreht eine Kraft um den Drehpunkt">
+<line x1="140" y1="12" x2="140" y2="188" class="grid"/>
+<line x1="280" y1="12" x2="280" y2="188" class="grid"/>
+<line x1="420" y1="12" x2="420" y2="188" class="grid"/>
+<line x1="45" y1="85" x2="105" y2="85" class="ln3"/>
+<circle cx="45" cy="85" r="5" class="pin"/>
+<line x1="105" y1="85" x2="105" y2="132" class="aF"/>
+<path d="M19.9,78.3 A26,26 0 0 1 69.5,76.4" class="arcM"/>
+<text x="70" y="168" class="ts" text-anchor="middle">Kraft rechts, ↓</text>
+<text x="70" y="186" class="tv tM" text-anchor="middle">↻ also +</text>
+<line x1="235" y1="85" x2="175" y2="85" class="ln3"/>
+<circle cx="235" cy="85" r="5" class="pin"/>
+<line x1="175" y1="85" x2="175" y2="132" class="aF"/>
+<path d="M260.1,78.3 A26,26 0 0 0 210.5,76.4" class="arcM"/>
+<text x="210" y="168" class="ts" text-anchor="middle">Kraft links, ↓</text>
+<text x="210" y="186" class="tv tM" text-anchor="middle">↺ also −</text>
+<line x1="340" y1="130" x2="340" y2="62" class="ln3"/>
+<circle cx="340" cy="130" r="5" class="pin"/>
+<line x1="340" y1="62" x2="392" y2="62" class="aH"/>
+<path d="M314.4,125.5 A26,26 0 0 1 365.2,123.5" class="arcM"/>
+<text x="350" y="168" class="ts" text-anchor="middle">Kraft oben, →</text>
+<text x="350" y="186" class="tv tM" text-anchor="middle">↻ also +</text>
+<line x1="480" y1="66" x2="480" y2="132" class="ln3"/>
+<circle cx="480" cy="66" r="5" class="pin"/>
+<line x1="480" y1="132" x2="532" y2="132" class="aH"/>
+<path d="M505.6,61.5 A26,26 0 0 0 454.8,59.5" class="arcM"/>
+<text x="490" y="168" class="ts" text-anchor="middle">Kraft unten, →</text>
+<text x="490" y="186" class="tv tM" text-anchor="middle">↺ also −</text>
+<text x="12" y="24" class="ts" text-anchor="start">Fall 1</text>
+<text x="152" y="24" class="ts" text-anchor="start">Fall 2</text>
+<text x="292" y="24" class="ts" text-anchor="start">Fall 3</text>
+<text x="432" y="24" class="ts" text-anchor="start">Fall 4</text>
+</svg>
+        <figcaption>Bild 3: Drehsinn-Kompass. Stell dir vor, der Drehpunkt (Kreis) ist mit einer Reißzwecke festgepinnt und du schiebst
+          mit dem Finger in Pfeilrichtung. In welche Richtung dreht sich der Stab?</figcaption></figure>
+      <p>Im Aufschrieb sitzt die Kiste <b>rechts</b> vom Lager und zieht <b>nach unten</b> – das ist Fall 1 in Bild 3.
+        Der Arm würde im Uhrzeigersinn herunterklappen. Also ist das Moment positiv: \(\cM{M} = +3\,\text{kNm}\).</p>
+      <div class="box merke"><div class="lbl">🧠 Merke</div>
+        <p>Fall 3 (Kraft <b>oberhalb</b> vom Drehpunkt, zeigt nach <b>rechts</b>) brauchst du gleich in Teil 2 beim Drehkran:
+          Dort ist es die Lagerkraft \(\cH{B_H}\) oben an der Säule.</p></div>
+    </div></li>
+
+    <li class="st"><div class="sh">Warum der senkrechte Abstand – und nicht die Armlänge?</div><div class="sb rv">
+      <p>Die Kiste hängt am Ende des 2,5 m langen Arms. Warum rechnen wir dann mit 1,5 m? Dafür gibt es zwei Erklärungen.
+        Beide führen zum selben Ergebnis.</p>
+
+      <p><b>Weg 1: Kraft verschieben.</b> Eine Kraft darf man auf ihrer Wirkungslinie beliebig verschieben – ihre Wirkung auf einen festen
+        (starren) Körper bleibt gleich. Das nennt man den <b>Verschiebesatz</b> (man sagt auch: die Kraft ist <b>linienflüchtig</b>).
+        Beispiel: Ob du ein Auto an einem kurzen oder an einem langen Abschleppseil ziehst, ist egal, solange das Seil in derselben Linie liegt.</p>
+      <p>Wir schieben \(\cF{F}\) also auf der gestrichelten Linie nach unten, bis auf die Höhe des Lagers (Bild 4).
+        Jetzt greift die Kraft am Ende eines <b>gedachten waagerechten Arms</b> an – und dieser gedachte Arm ist genau \(h = 1{,}5\,\text{m}\) lang.
+        An einem waagerechten Arm, an dem eine Kraft senkrecht nach unten zieht, ist die Armlänge der Hebel.</p>
+      <figure class="fig"><svg viewBox="0 0 420 350" width="420" role="img" aria-label="Kraft F entlang ihrer Wirkungslinie bis auf Höhe des Lagers verschoben">
+<line x1="240" y1="18" x2="240" y2="342" class="help"/>
+<line x1="90" y1="250" x2="240" y2="50" class="thin"/>
+<text x="152" y="134" class="ts" text-anchor="end">echter Arm</text>
+<line x1="96" y1="250" x2="236" y2="250" class="ln3 dash"/>
+<text x="165" y="241" class="tv" text-anchor="middle">h = 1,5 m</text>
+<text x="168" y="270" class="ts" text-anchor="middle">(gedachter Arm)</text>
+<path d="M228,250 L228,238 L240,238" class="thin"/>
+<path d="M90,250 L77,270 L103,270 z" class="body"/>
+<rect x="68" y="270" width="44" height="9" class="gnd"/>
+<line x1="68" y1="270" x2="112" y2="270" class="ln"/>
+<circle cx="90" cy="250" r="5" class="pin"/>
+<text x="90" y="298" class="ts" text-anchor="middle">Drehpunkt</text>
+<circle cx="240" cy="50" r="4" class="pin"/>
+<line x1="240" y1="54" x2="240" y2="82" class="ln"/>
+<rect x="222" y="82" width="36" height="30" class="body"/>
+<line x1="240" y1="112" x2="240" y2="183" class="aF dash"/>
+<text x="250" y="156" class="tx tF" text-anchor="start">F (vorher)</text>
+<text x="250" y="212" class="ts" text-anchor="start">↓ entlang der</text>
+<text x="250" y="228" class="ts" text-anchor="start">Wirkungslinie schieben</text>
+<circle cx="240" cy="250" r="4" class="dot"/>
+<line x1="240" y1="250" x2="240" y2="327" class="aF"/>
+<text x="250" y="300" class="tx tF" text-anchor="start">F (verschoben)</text>
+</svg>
+        <figcaption>Bild 4: Weg 1 – F rutscht auf seiner Wirkungslinie nach unten. Danach ist der „Arm“ waagerecht und genau h = 1,5 m lang.</figcaption></figure>
+
+      <p><b>Weg 2: Kraft zerlegen.</b> Wir zerlegen \(\cF{F}\) am Armende in zwei Anteile (wie in <a href="#/thema/zerlegung">Thema 1 · Kräfte zerlegen</a>),
+        diesmal aber nicht waagerecht/senkrecht, sondern passend zum Arm:</p>
+      <ul>
+        <li>\(F_{\parallel}\) (gesprochen „F parallel“) zeigt <b>entlang des Arms</b>, genau auf den Drehpunkt. Dieser Anteil drückt nur ins Lager
+          und <b>dreht nicht</b> – seine Wirkungslinie geht durch den Drehpunkt, sein Hebel ist null.</li>
+        <li>\(\cU{F_{\perp}}\) (gesprochen „F senkrecht“) steht <b>im rechten Winkel zum Arm</b>. Nur dieser Anteil dreht – und für ihn ist der
+          ganze Arm \(l = 2{,}5\,\text{m}\) der Hebel, weil er senkrecht auf dem Arm steht.</li>
+      </ul>
+      <figure class="fig"><svg viewBox="0 115 460 290" width="460" role="img" aria-label="Kraft F am Armende zerlegt in einen Anteil entlang des Arms und einen Anteil senkrecht zum Arm">
+<path d="M230,150 L162.8,239.6 L230,290 z" class="fillF"/>
+<path d="M169.4,230.8 L178.2,237.4 L171.6,246.2" class="thin"/>
+<line x1="80" y1="350" x2="230" y2="150" class="thin"/>
+<line x1="162.8" y1="239.6" x2="230" y2="290" class="help"/>
+<line x1="297.2" y1="200.4" x2="230" y2="290" class="help"/>
+<path d="M206,182 A40,40 0 0 0 230,190" class="arc"/>
+<text x="213" y="206" class="tx" text-anchor="middle">β</text>
+<path d="M223.4,158.8 L232.2,165.4 L238.8,156.6" class="thin"/>
+<line x1="230" y1="150" x2="164.6" y2="237.2" class="aK dash"/>
+<line x1="230" y1="150" x2="294.8" y2="198.6" class="aU"/>
+<line x1="230" y1="150" x2="230" y2="287" class="aF"/>
+<path d="M80,350 L67,370 L93,370 z" class="body"/>
+<rect x="58" y="370" width="44" height="9" class="gnd"/>
+<line x1="58" y1="370" x2="102" y2="370" class="ln"/>
+<circle cx="80" cy="350" r="5" class="pin"/>
+<circle cx="230" cy="150" r="4" class="pin"/>
+<text x="240" y="142" class="ts" text-anchor="start">E (Armende)</text>
+<text x="240" y="303" class="tx tF" text-anchor="start">F = 2 kN</text>
+<text x="305.2" y="198.4" class="tx tU" text-anchor="start">F<tspan dy="4" font-size="74%">⊥</tspan><tspan dy="-4"> = 1,2 kN</tspan></text>
+<text x="180" y="183" class="tx" text-anchor="end">F<tspan dy="4" font-size="74%">∥</tspan><tspan dy="-4"> = 1,6 kN</tspan></text>
+<text x="131" y="311" class="tx" text-anchor="start">l = 2,5 m</text>
+<text x="80" y="396" class="ts" text-anchor="middle">Drehpunkt</text>
+</svg>
+        <figcaption>Bild 5: Weg 2 – F (rot) zerlegt in F<sub>∥</sub> (gestrichelt, entlang des Arms) und F<sub>⊥</sub> (orange, senkrecht zum Arm).
+          Das rot getönte Dreieck ist rechtwinklig; β ist der Winkel zwischen Arm und F.</figcaption></figure>
+      <p>Für \(\cU{F_{\perp}}\) brauchen wir ein rechtwinkliges Dreieck – das rot getönte in Bild 5. Seine Seiten:
+        \(\cF{F}\) liegt gegenüber dem rechten Winkel → <b>Hypotenuse</b>; \(F_{\parallel}\) liegt am Winkel \(\beta\) an → <b>Ankathete</b>;
+        die dritte Seite ist genau so lang wie \(\cU{F_{\perp}}\) und liegt dem Winkel \(\beta\) gegenüber → <b>Gegenkathete</b>.</p>
+      <p>Woher kennen wir \(\beta\)? In Bild 1 bilden Arm, Hebel und Wirkungslinie ein rechtwinkliges Dreieck (Lager – Armende – Punkt auf der
+        Wirkungslinie in Lagerhöhe). Die drei Winkel in einem Dreieck ergeben zusammen immer 180°. Ein Winkel ist 90°, am Lager liegt \(\alpha\),
+        also bleibt am Armende \(180^\circ - 90^\circ - \alpha = 90^\circ - \alpha\). Das ist genau der Winkel zwischen Arm und senkrechter
+        Wirkungslinie – also \(\beta\).</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cos\alpha = \frac{\text{Ankathete}}{\text{Hypotenuse}} = \frac{h}{l} = \frac{1{,}5\,\text{m}}{2{,}5\,\text{m}} = 0{,}6 \]</div><div class="o">\(\cos^{-1}\)</div>
+          <div class="w">Zuerst \(\alpha\) bestimmen. Dreieck aus Bild 1, Winkel \(\alpha\) am Lager: Der Arm \(l\) liegt gegenüber dem rechten Winkel → Hypotenuse.
+            Der Hebel \(h\) liegt am Winkel \(\alpha\) an → Ankathete. Ankathete durch Hypotenuse ist der Kosinus.
+            Um aus dem Kosinus-Wert den Winkel zu bekommen, nimmt man die Umkehrfunktion \(\cos^{-1}\) (Taschenrechner: SHIFT und dann cos).</div></div>
+        <div class="r"><div class="e">\[ \alpha = \cos^{-1}(0{,}6) \approx 53{,}13^\circ \]</div><div class="o">\(\beta = 90^\circ - \alpha\)</div>
+          <div class="w">Winkelsumme im Dreieck, siehe oben.</div></div>
+        <div class="r"><div class="e">\[ \beta = 90^\circ - 53{,}13^\circ = 36{,}87^\circ \]</div><div class="o">sin wählen</div>
+          <div class="w">Jetzt das rot getönte Dreieck aus Bild 5, Winkel \(\beta\) am Armende. Gesucht ist die <b>Gegenkathete</b> von \(\beta\),
+            bekannt ist die <b>Hypotenuse</b> \(\cF{F}\). Gegenkathete durch Hypotenuse ist der Sinus.</div></div>
+        <div class="r"><div class="e">\[ \sin\beta = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} = \frac{\cU{F_{\perp}}}{\cF{F}} \]</div><div class="o">\(\cdot\,\cF{F}\)</div>
+          <div class="w">\(\cU{F_{\perp}}\) steht im Bruch oben und wird durch \(\cF{F}\) geteilt. Um \(\cU{F_{\perp}}\) allein zu haben,
+            nehmen wir beide Seiten mal \(\cF{F}\) – rechts kürzt sich \(\cF{F}\) weg.</div></div>
+        <div class="r"><div class="e">\[ \cU{F_{\perp}} = \cF{F}\cdot\sin\beta = 2\,\text{kN}\cdot\sin 36{,}87^\circ = 2\,\text{kN}\cdot 0{,}6 = 1{,}2\,\text{kN} \]</div><div class="o">\(\cdot\, l\)</div>
+          <div class="w">Taschenrechner auf DEG (Grad): \(\sin 36{,}87^\circ \approx 0{,}6\). Für das Moment nehmen wir \(\cU{F_{\perp}}\) mal seinen Hebel –
+            das ist die ganze Armlänge \(l\), weil \(\cU{F_{\perp}}\) im rechten Winkel auf dem Arm steht.</div></div>
+        <div class="r"><div class="e">\[ \cM{M} = \cU{F_{\perp}}\cdot l = 1{,}2\,\text{kN}\cdot 2{,}5\,\text{m} \]</div><div class="o">ausrechnen</div>
+          <div class="w">\(F_{\parallel}\) liefert nichts dazu: Er zielt genau auf den Drehpunkt, sein Hebel ist 0.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cM{M} = 3\,\text{kNm}}} \;\checkmark \]</div><div class="o"></div></div>
+      </div>
+      <p>Beide Wege liefern 3 kNm. Das gilt auch allgemein:
+        \(\cU{F_{\perp}}\cdot l = \cF{F}\cdot\sin\beta\cdot l = \cF{F}\cdot\cos\alpha\cdot l = \cF{F}\cdot h\).
+        Denn die Seite, die \(\beta\) gegenüberliegt, liegt an \(\alpha\) an – darum ist \(\sin\beta = \cos\alpha\). Und \(l\cdot\cos\alpha = h\)
+        (Ankathete = Hypotenuse mal Kosinus). Die Zerlegung bestätigt also: <b>Kraft mal senkrechter Abstand</b>.</p>
+
+      <p><b>Gegenprobe mit drei Armstellungen.</b> Derselbe Arm (2,5 m), dieselbe Kraft (2 kN) – nur der Winkel ändert sich:</p>
+      <div class="figs">
+        <figure class="fig"><svg viewBox="0 0 230 250" width="230" role="img" aria-label="Arm waagerecht: Hebel gleich Armlänge, M gleich 5 kNm">
+<line x1="190" y1="60" x2="190" y2="246" class="help"/>
+<line x1="40" y1="172" x2="40" y2="144" class="thin"/>
+<line x1="40" y1="150" x2="190" y2="150" class="dim"/>
+<text x="115" y="142" class="tv" text-anchor="middle">h = l = 2,5 m</text>
+<text x="115" y="24" class="tv" text-anchor="middle">M = 2 kN · 2,5 m = 5 kNm</text>
+<text x="115" y="44" class="ts" text-anchor="middle">α = 0°</text>
+<line x1="40" y1="180" x2="190" y2="180" class="ln3"/>
+<path d="M40,180 L27,200 L53,200 z" class="body"/>
+<rect x="18" y="200" width="44" height="9" class="gnd"/>
+<line x1="18" y1="200" x2="62" y2="200" class="ln"/>
+<circle cx="40" cy="180" r="5" class="pin"/>
+<circle cx="190" cy="180" r="4" class="pin"/>
+<line x1="190" y1="184" x2="190" y2="229" class="aF"/>
+<text x="198" y="224" class="tx tF" text-anchor="start">F</text>
+</svg><figcaption>Bild 6a: Arm waagerecht – Hebel = Armlänge, M = 5 kNm. Mehr geht nicht.</figcaption></figure>
+        <figure class="fig"><svg viewBox="0 0 230 250" width="230" role="img" aria-label="Arm schräg: Hebel 1,5 m, M gleich 3 kNm">
+<line x1="130" y1="50" x2="130" y2="246" class="help"/>
+<line x1="46" y1="180" x2="130" y2="180" class="dim"/>
+<text x="90" y="172" class="tv" text-anchor="middle">h = 1,5 m</text>
+<text x="115" y="24" class="tv" text-anchor="middle">M = 2 kN · 1,5 m = 3 kNm</text>
+<text x="60" y="44" class="ts" text-anchor="middle">α ≈ 53°</text>
+<line x1="40" y1="180" x2="130" y2="60" class="ln3"/>
+<path d="M40,180 L27,200 L53,200 z" class="body"/>
+<rect x="18" y="200" width="44" height="9" class="gnd"/>
+<line x1="18" y1="200" x2="62" y2="200" class="ln"/>
+<circle cx="40" cy="180" r="5" class="pin"/>
+<circle cx="130" cy="60" r="4" class="pin"/>
+<line x1="130" y1="64" x2="130" y2="109" class="aF"/>
+<text x="138" y="104" class="tx tF" text-anchor="start">F</text>
+</svg><figcaption>Bild 6b: Arm schräg wie im Aufschrieb – h = 1,5 m, M = 3 kNm.</figcaption></figure>
+        <figure class="fig"><svg viewBox="0 0 230 250" width="230" role="img" aria-label="Arm senkrecht: Wirkungslinie durch den Drehpunkt, M gleich 0">
+<line x1="40" y1="20" x2="40" y2="246" class="help"/>
+<text x="130" y="24" class="tv" text-anchor="middle">M = 2 kN · 0 m = 0</text>
+<text x="130" y="44" class="ts" text-anchor="middle">α = 90°</text>
+<text x="58" y="122" class="tv" text-anchor="start">h = 0</text>
+<text x="58" y="142" class="ts" text-anchor="start">Wirkungslinie geht</text>
+<text x="58" y="158" class="ts" text-anchor="start">durch den Drehpunkt</text>
+<line x1="40" y1="180" x2="40" y2="30" class="ln3"/>
+<path d="M40,180 L27,200 L53,200 z" class="body"/>
+<rect x="18" y="200" width="44" height="9" class="gnd"/>
+<line x1="18" y1="200" x2="62" y2="200" class="ln"/>
+<circle cx="40" cy="180" r="5" class="pin"/>
+<circle cx="40" cy="30" r="4" class="pin"/>
+<line x1="40" y1="34" x2="40" y2="79" class="aF"/>
+<text x="48" y="74" class="tx tF" text-anchor="start">F</text>
+</svg><figcaption>Bild 6c: Arm senkrecht – die Wirkungslinie geht durch den Drehpunkt, M = 0. Die Kiste drückt nur ins Lager.</figcaption></figure>
+      </div>
+      <p>Würde man immer mit der Armlänge rechnen, käme jedes Mal 5 kNm heraus. Aber du spürst sofort: Einen senkrecht nach oben stehenden Arm
+        dreht die Kiste überhaupt nicht. Nur der senkrechte Abstand zur Wirkungslinie erklärt das. Die Tabelle zeigt es mit
+        \(h = l\cdot\cos\alpha\):</p>
+      <div class="doc"><table>
+        <tr><th>Winkel \(\alpha\) des Arms</th><th>Hebel \(h = 2{,}5\,\text{m}\cdot\cos\alpha\)</th><th>Moment \(\cM{M} = 2\,\text{kN}\cdot h\)</th></tr>
+        <tr><td>\(0^\circ\) (waagerecht)</td><td>\(2{,}5\,\text{m}\)</td><td>\(5\,\text{kNm}\)</td></tr>
+        <tr><td>\(30^\circ\)</td><td>\(\approx 2{,}165\,\text{m}\)</td><td>\(\approx 4{,}33\,\text{kNm}\)</td></tr>
+        <tr><td>\(53{,}13^\circ\) (Aufschrieb)</td><td>\(1{,}5\,\text{m}\)</td><td>\(3\,\text{kNm}\)</td></tr>
+        <tr><td>\(60^\circ\)</td><td>\(1{,}25\,\text{m}\)</td><td>\(2{,}5\,\text{kNm}\)</td></tr>
+        <tr><td>\(90^\circ\) (senkrecht)</td><td>\(0\)</td><td>\(0\)</td></tr>
+      </table></div>
+    </div></li>
+
+    <li class="st"><div class="sh">Gleichgewicht: alle Momente zusammen null</div><div class="sb rv">
+      <p>Der zweite Satz im Aufschrieb lautet: „Alle Momente zusammen müssen null sein.“ In Formeln:</p>
+      \[ \sumM M \soll 0 \]
+      <ul>
+        <li>\(\Sigma\) (großes griechisches Sigma) heißt <b>Summe</b>: Alle Momente werden zusammengezählt.</li>
+        <li>Der Drehpfeil mit + darüber sagt: Momente im Uhrzeigersinn zählen plus, die anderen minus.</li>
+        <li>Das Ausrufezeichen über dem Gleichheitszeichen \(\soll\) heißt „<b>muss</b> gleich sein“. Das ist eine <b>Bedingung</b>:
+          Wenn sich nichts dreht, <i>muss</i> die Summe null sein.</li>
+      </ul>
+      <p>Warum? Ruht ein Körper, dann heben sich die Momente gegenseitig auf: Was im Uhrzeigersinn dreht, wird genau von dem ausgeglichen,
+        was gegen den Uhrzeigersinn dreht. Diesen Zustand nennt man <b>Gleichgewicht</b>.</p>
+      <p>Unser Arm mit der Kiste allein wäre <b>nicht</b> im Gleichgewicht: Es gibt nur \(+3\,\text{kNm}\) und nichts dagegen – der Arm würde
+        herunterklappen. Damit er ruhig bleibt, muss etwas ein Gegenmoment von 3 kNm liefern: zum Beispiel ein Gegengewicht, ein Halteseil
+        oder eine feste Einspannung im Lager. Ein Gegengewicht rechnen wir jetzt aus.</p>
+
+      <div class="bsp" id="am-bsp1">
+        <div class="bsp-h">Beispiel 1 · Wie schwer muss das Gegengewicht sein?</div>
+        <div class="bsp-b">
+          <div class="gg"><div><b>Gegeben:</b> \(\cF{F} = 2\,\text{kN}\) mit Hebel \(h_F = 1{,}5\,\text{m}\) (rechts vom Drehpunkt);
+              Gegengewicht \(\cU{G}\) links an einem waagerechten Gegenarm, Hebel \(h_G = 1{,}2\,\text{m}\)</div>
+            <div><b>Gesucht:</b> \(\cU{G}\), damit sich der Hebel nicht dreht</div></div>
+          <figure class="fig"><svg viewBox="0 0 460 350" width="460" role="img" aria-label="Winkelhebel: links Gegengewicht G, rechts Kraft F; beide Hebel eingezeichnet">
+<line x1="340" y1="50" x2="340" y2="345" class="help"/>
+<line x1="124" y1="236" x2="124" y2="345" class="help"/>
+<line x1="220" y1="230" x2="340" y2="70" class="ln3"/>
+<line x1="220" y1="230" x2="124" y2="230" class="ln3"/>
+<line x1="226" y1="230" x2="340" y2="230" class="dim"/>
+<text x="285" y="222" class="tv" text-anchor="middle">h<tspan dy="4" font-size="74%">F</tspan><tspan dy="-4"> = 1,5 m</tspan></text>
+<line x1="124" y1="224" x2="124" y2="198" class="thin"/>
+<line x1="220" y1="222" x2="220" y2="198" class="thin"/>
+<line x1="124" y1="205" x2="220" y2="205" class="dim"/>
+<text x="172" y="197" class="tv" text-anchor="middle">h<tspan dy="4" font-size="74%">G</tspan><tspan dy="-4"> = 1,2 m</tspan></text>
+<path d="M220,230 L207,250 L233,250 z" class="body"/>
+<rect x="198" y="250" width="44" height="9" class="gnd"/>
+<line x1="198" y1="250" x2="242" y2="250" class="ln"/>
+<circle cx="220" cy="230" r="5" class="pin"/>
+<text x="220" y="276" class="ts" text-anchor="middle">Drehpunkt</text>
+<circle cx="340" cy="70" r="4" class="pin"/>
+<line x1="340" y1="74" x2="340" y2="100" class="ln"/>
+<rect x="322" y="100" width="36" height="30" class="body"/>
+<line x1="340" y1="130" x2="340" y2="197" class="aF"/>
+<text x="348" y="168" class="tx tF" text-anchor="start">F = 2 kN</text>
+<text x="348" y="186" class="ts" text-anchor="start">dreht ↻ (+)</text>
+<circle cx="124" cy="230" r="4" class="pin"/>
+<line x1="124" y1="234" x2="124" y2="244" class="ln"/>
+<rect x="106" y="244" width="36" height="30" class="body"/>
+<line x1="124" y1="274" x2="124" y2="331" class="aU"/>
+<text x="132" y="304" class="tx tU" text-anchor="start">G = ?</text>
+<text x="132" y="322" class="ts" text-anchor="start">dreht ↺ (−)</text>
+</svg>
+            <figcaption>Bild 7: Ein Winkelhebel. Rechts dreht F im Uhrzeigersinn, links dreht G gegen den Uhrzeigersinn.
+              Beide Hebel sind waagerecht, weil beide Wirkungslinien senkrecht sind.</figcaption></figure>
+          <div class="calc">
+            <div class="r"><div class="e">\[ \sumM M = \cF{F}\cdot h_F - \cU{G}\cdot h_G \soll 0 \]</div><div class="o">einsetzen</div>
+              <div class="w">F zieht rechts vom Drehpunkt nach unten → Uhrzeigersinn → plus (Fall 1 in Bild 3).
+                G zieht links vom Drehpunkt nach unten → gegen den Uhrzeigersinn → minus (Fall 2).</div></div>
+            <div class="r"><div class="e">\[ 2\cdot 1{,}5 - \cU{G}\cdot 1{,}2 = 0 \]</div><div class="o">\(2\cdot 1{,}5 = 3\)</div>
+              <div class="w">Wir rechnen in kN und m und lassen die Einheiten in der Rechnung weg – wie im Aufschrieb. Das Ergebnis ist dann in kN.</div></div>
+            <div class="r"><div class="e">\[ 3 - 1{,}2\cdot\cU{G} = 0 \]</div><div class="o">\(+\,1{,}2\cdot\cU{G}\)</div>
+              <div class="w">\(\cU{G}\) steht mit Minus da. Wir zählen auf beiden Seiten \(1{,}2\cdot\cU{G}\) dazu: Links hebt es sich weg,
+                rechts steht es dann mit Plus.</div></div>
+            <div class="r"><div class="e">\[ 3 = 1{,}2\cdot\cU{G} \]</div><div class="o">\(:1{,}2\)</div>
+              <div class="w">\(\cU{G}\) ist mit 1,2 malgenommen. Das Gegenteil von „mal 1,2“ ist „geteilt durch 1,2“ → beide Seiten durch 1,2.</div></div>
+            <div class="r"><div class="e">\[ \cU{G} = \frac{3}{1{,}2} = 2{,}5 \]</div><div class="o">Einheit kN</div>
+              <div class="w">\(3 : 1{,}2 = 2{,}5\). Die Einheit ist kN, weil wir Kräfte in kN eingesetzt haben.</div></div>
+            <div class="r res"><div class="e">\[ \underline{\underline{\cU{G} = 2{,}5\,\text{kN}}} \]</div><div class="o"></div></div>
+          </div>
+          <p><b>Probe:</b> \(2\cdot 1{,}5 = 3\) (↻) und \(2{,}5\cdot 1{,}2 = 3\) (↺) – gleich groß, also Gleichgewicht ✓.
+            Das Gegengewicht muss größer sein als F (2,5 kN statt 2 kN), weil sein Hebel kürzer ist (1,2 m statt 1,5 m).</p>
+        </div>
+      </div>
+    </div></li>
+  </ol>
+
+  <div class="box fazit rv"><div class="lbl">✅ Fazit Teil 1</div>
+    <p>Die Kiste dreht den Arm mit \(\cM{M} = \cF{F}\cdot h = 2\,\text{kN}\cdot 1{,}5\,\text{m} = 3\,\text{kNm}\) im Uhrzeigersinn (also +).
+      Damit der Arm ruhig bleibt, muss ein gleich großes Gegenmoment wirken: \(\sumM M \soll 0\).</p></div>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <ul>
+      <li>\(\cM{M} = \cF{F}\cdot h\). Der <b>Hebel h ist der senkrechte Abstand vom Drehpunkt zur Wirkungslinie</b> – nicht einfach die Armlänge.</li>
+      <li>Geht die Wirkungslinie durch den Drehpunkt, ist \(h = 0\) und das Moment null.</li>
+      <li>Vorzeichen: Uhrzeigersinn +, gegen den Uhrzeigersinn −. Einheit: kNm.</li>
+      <li>Gleichgewicht: \(\sumM M \soll 0\) – alle Momente zusammen ergeben null.</li>
+    </ul></div>
+
+  <div class="bsp" id="am-bsp2">
+    <div class="bsp-h">Beispiel 2 · Hebel aus Armlänge und Winkel berechnen</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Kiste \(\cF{F} = 2\,\text{kN}\) am Armende; Arm \(l = 2{,}5\,\text{m}\); Winkel zur Waagerechten \(\alpha = 30^\circ\)</div>
+        <div><b>Gesucht:</b> Hebel \(h\) und Moment \(\cM{M}\)</div></div>
+      <figure class="fig"><svg viewBox="0 74 420 220" width="420" role="img" aria-label="Arm 2,5 m unter 30 Grad: rechtwinkliges Dreieck mit Hypotenuse l und Ankathete h">
+<path d="M60,230 L276.5,105 L276.5,230 z" class="fillF"/>
+<line x1="276.5" y1="80" x2="276.5" y2="288" class="help"/>
+<line x1="66" y1="230" x2="276.5" y2="230" class="ln"/>
+<path d="M264.5,230 L264.5,218 L276.5,218" class="thin"/>
+<line x1="60" y1="230" x2="276.5" y2="105" class="ln3"/>
+<path d="M110,230 A50,50 0 0 0 103.3,205" class="arc"/>
+<text x="118" y="216" class="tx" text-anchor="start">α = 30°</text>
+<path d="M60,230 L47,250 L73,250 z" class="body"/>
+<rect x="38" y="250" width="44" height="9" class="gnd"/>
+<line x1="38" y1="250" x2="82" y2="250" class="ln"/>
+<circle cx="60" cy="230" r="5" class="pin"/>
+<circle cx="276.5" cy="105" r="4" class="pin"/>
+<line x1="276.5" y1="109" x2="276.5" y2="168" class="aF"/>
+<text x="285.5" y="153" class="tx tF" text-anchor="start">F = 2 kN</text>
+<text x="160" y="140" class="ts" text-anchor="end">Hypotenuse</text>
+<text x="160" y="157" class="tx" text-anchor="end">l = 2,5 m</text>
+<text x="168" y="252" class="tv tM" text-anchor="middle">Ankathete = Hebel h</text>
+<text x="285.5" y="208" class="ts" text-anchor="start">Gegenkathete</text>
+<text x="285.5" y="284" class="ts" text-anchor="start">Wirkungslinie</text>
+</svg>
+        <figcaption>Bild 8: Arm, Hebel und Wirkungslinie bilden ein rechtwinkliges Dreieck (rot getönt). Vom Winkel α aus gesehen:
+          l ist die Hypotenuse, h die Ankathete.</figcaption></figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cos\alpha = \frac{\text{Ankathete}}{\text{Hypotenuse}} = \frac{h}{l} \]</div><div class="o">\(\cdot\, l\)</div>
+          <div class="w">Welches Dreieck? Lager – Armende – Punkt auf der Wirkungslinie in Lagerhöhe (Bild 8). Der rechte Winkel liegt unten rechts.
+            Vom Winkel \(\alpha\) am Lager aus: Der Arm \(l\) liegt gegenüber dem rechten Winkel → Hypotenuse. Der Hebel \(h\) liegt am Winkel \(\alpha\) an
+            → Ankathete. Ankathete und Hypotenuse gehören zum Kosinus. Wir wollen \(h\) allein → beide Seiten mal \(l\).</div></div>
+        <div class="r"><div class="e">\[ h = l\cdot\cos\alpha = 2{,}5\,\text{m}\cdot\cos 30^\circ \]</div><div class="o">einsetzen</div>
+          <div class="w">Taschenrechner auf DEG: \(\cos 30^\circ \approx 0{,}8660\).</div></div>
+        <div class="r"><div class="e">\[ h \approx 2{,}5\,\text{m}\cdot 0{,}8660 \approx 2{,}165\,\text{m} \]</div><div class="o">\(\cM{M} = \cF{F}\cdot h\)</div>
+          <div class="w">Das ist der Hebel. Jetzt die Formel für das Moment.</div></div>
+        <div class="r"><div class="e">\[ \cM{M} = 2\,\text{kN}\cdot 2{,}165\,\text{m} \]</div><div class="o">ausrechnen</div>
+          <div class="w">Mit dem ungerundeten Wert aus dem Taschenrechner weiterrechnen (Taste Ans), dann erst runden.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cM{M} \approx 4{,}33\,\text{kNm}}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Vergleich: Der flachere Arm (30° statt 53,13°) hat einen größeren Hebel und damit ein größeres Moment als im Aufschrieb (4,33 kNm statt 3 kNm).</p>
+      <div class="box tr"><div class="lbl">🧮 Taschenrechner</div>
+        <p>Achte auf <b>DEG</b> in der Anzeige (Grad). Steht dort RAD oder GRA, kommen falsche Werte heraus: \(\cos 30\) im RAD-Modus ergibt \(0{,}154\) statt \(0{,}866\).
+          Den Winkel aus einem Kosinus-Wert bekommst du mit SHIFT + cos, also \(\cos^{-1}\).</p></div>
+    </div>
+  </div>
+
+  <details class="probe"><summary>Probier selbst: Arm 3 m lang, 40° zur Waagerechten, Kiste 5 kN am Ende – wie groß ist M?</summary>
+    <div class="pb">
+      <p>Dreieck wie in Bild 8: \(l = 3\,\text{m}\) ist die Hypotenuse, \(h\) die Ankathete von \(\alpha = 40^\circ\) → Kosinus.</p>
+      \[ h = l\cdot\cos\alpha = 3\,\text{m}\cdot\cos 40^\circ \approx 3\,\text{m}\cdot 0{,}7660 \approx 2{,}298\,\text{m} \]
+      \[ \cM{M} = \cF{F}\cdot h = 5\,\text{kN}\cdot 2{,}298\,\text{m} \approx \underline{\underline{11{,}49\,\text{kNm}}} \quad (\text{Uhrzeigersinn, also} +) \]
+    </div></details>
+  <details class="probe"><summary>Probier selbst: Gegengewicht wie in Beispiel 1, aber mit Hebel 0,75 m – wie schwer muss es sein?</summary>
+    <div class="pb">
+      \[ \begin{aligned} 2\cdot 1{,}5 - \cU{G}\cdot 0{,}75 &\soll 0 \\ 3 - 0{,}75\cdot\cU{G} &= 0 &&\big|\; +0{,}75\cdot\cU{G} \\
+        3 &= 0{,}75\cdot\cU{G} &&\big|\; :0{,}75 \\ \cU{G} &= 4 \end{aligned} \]
+      <p>\(\underline{\underline{\cU{G} = 4\,\text{kN}}}\). Halber Hebel (0,75 m statt 1,5 m) → doppelte Kraft (4 kN statt 2 kN).</p>
+    </div></details>
+  <p>Zum Ausprobieren: <a href="#/tool/auflager/hebel">🛠 Werkzeug Momente &amp; Auflagerkräfte – Beispiel Hebel</a>.
+    Mehr dazu in <a href="#/thema/auflager">Thema 4 · Momente &amp; Auflagerkräfte</a>; sin, cos und Umformen in
+    <a href="#/thema/grundlagen">Thema 0 · Mathe-Werkzeugkasten</a>.</p>
+</div></div>
+
+<!-- ============================== TEIL 2 ============================== -->
+<div class="loes" id="am-l2"><div class="lh"><span class="lbl">LÖSUNG</span> · Teil 2: Lagerkräfte am Drehkran</div><div class="lb">
+  <div class="box idee"><div class="lbl">💡 Idee</div>
+    <p>Es gibt drei unbekannte Lagerkräfte (\(\cH{B_H}\), \(\cH{C_H}\), \(\cV{C_V}\)) und genau drei Gleichgewichtsbedingungen:
+      \(\sumM M \soll 0\), \(\sumH F_H \soll 0\) und \(\sumV F_V \soll 0\). Der Trick aus dem Aufschrieb: <b>Zuerst die Momente um C</b>,
+      weil dort zwei Unbekannte angreifen. Die fallen dann heraus, und es bleibt nur \(\cH{B_H}\) übrig.</p></div>
+
+  <ol class="steps">
+    <li class="st"><div class="sh">Die Lager verstehen</div><div class="sb rv">
+      <p>Ein <b>Lager</b> hält ein Bauteil fest. Je nach Bauart kann es Kräfte in eine oder in zwei Richtungen übertragen.
+        Die Kraft, die ein Lager auf das Bauteil ausübt, heißt <b>Lagerkraft</b> (auch Auflagerkraft).</p>
+      <figure class="fig"><svg viewBox="0 0 540 200" width="540" role="img" aria-label="Festlager ersetzt durch zwei Kräfte, Loslager ersetzt durch eine waagerechte Kraft">
+<line x1="270" y1="10" x2="270" y2="192" class="grid"/>
+<line x1="65" y1="92" x2="65" y2="40" class="ln3"/>
+<path d="M65,92 L52,112 L78,112 z" class="body"/>
+<rect x="43" y="112" width="44" height="9" class="gnd"/>
+<line x1="43" y1="112" x2="87" y2="112" class="ln"/>
+<circle cx="65" cy="92" r="5" class="pin"/>
+<text x="65" y="155" class="ts" text-anchor="middle">Festlager C</text>
+<text x="122" y="100" class="tx" text-anchor="middle">⇒</text>
+<line x1="205" y1="92" x2="205" y2="40" class="ln3"/>
+<circle cx="205" cy="92" r="5" class="pin"/>
+<line x1="150" y1="92" x2="197" y2="92" class="aH"/>
+<line x1="205" y1="152" x2="205" y2="100" class="aV"/>
+<text x="162" y="84" class="tx tH" text-anchor="middle">C<tspan dy="4" font-size="74%">H</tspan></text>
+<text x="213" y="142" class="tx tV" text-anchor="start">C<tspan dy="4" font-size="74%">V</tspan></text>
+<text x="135" y="188" class="ts" text-anchor="middle">hält waagerecht UND senkrecht</text>
+<line x1="330" y1="92" x2="330" y2="145" class="ln3"/>
+<path d="M330,92 L312,80 L312,104 z" class="body"/>
+<line x1="306" y1="75" x2="306" y2="109" class="ln"/>
+<rect x="297" y="75" width="9" height="34" class="gnd"/>
+<circle cx="330" cy="92" r="5" class="pin"/>
+<line x1="350" y1="66" x2="350" y2="118" class="dim"/>
+<text x="356" y="84" class="ts" text-anchor="start">rutscht</text>
+<text x="356" y="100" class="ts" text-anchor="start">rauf/runter</text>
+<text x="318" y="165" class="ts" text-anchor="middle">Loslager B</text>
+<text x="445" y="100" class="tx" text-anchor="middle">⇒</text>
+<line x1="515" y1="92" x2="515" y2="150" class="ln3"/>
+<circle cx="515" cy="92" r="5" class="pin"/>
+<line x1="465" y1="92" x2="507" y2="92" class="aH"/>
+<text x="482" y="84" class="tx tH" text-anchor="middle">B<tspan dy="4" font-size="74%">H</tspan></text>
+<text x="405" y="188" class="ts" text-anchor="middle">hält NUR waagerecht</text>
+</svg>
+        <figcaption>Bild 9: Links das Festlager C → zwei Lagerkräfte. Rechts das Loslager B (Rollen an einer senkrechten Wand) → nur eine waagerechte Lagerkraft.</figcaption></figure>
+      <ul>
+        <li><b>C ist ein Festlager</b> (Gelenk am Boden): Die Säule kann sich darin drehen, aber nicht wegrutschen – weder zur Seite noch nach oben
+          oder unten. Darum kann C eine waagerechte Kraft \(\cH{C_H}\) <b>und</b> eine senkrechte Kraft \(\cV{C_V}\) übertragen.</li>
+        <li><b>B ist ein Loslager</b>: Die Säule wird oben nur seitlich geführt, wie von einem Ring. Nach oben und unten kann sie frei gleiten.
+          Darum überträgt B <b>nur eine waagerechte Kraft</b> \(\cH{B_H}\) und keine senkrechte.</li>
+      </ul>
+      <p><small>Beim echten Drehkran heißt das obere Lager <b>Halslager</b> und das untere <b>Spurlager</b>. Die Säule kann sich darin um ihre
+        eigene Achse drehen – daher der Name Drehkran.</small></p>
+      <p>Zusammen sind das <b>3 Unbekannte</b>. In der Ebene gibt es genau <b>3 Gleichgewichtsbedingungen</b> (waagerecht, senkrecht, Momente).
+        Das passt – die Aufgabe ist lösbar.</p>
+    </div></li>
+
+    <li class="st"><div class="sh">Freimachen: das Freikörperbild</div><div class="sb rv">
+      <p><b>Freimachen</b> heißt: Wir denken uns die Lager weg und zeichnen dafür die Kräfte ein, mit denen die Lager auf den Kran wirken.
+        So ein Bild heißt <b>Freikörperbild</b> (Bild 10).</p>
+      <figure class="fig"><svg viewBox="0 0 480 470" width="480" role="img" aria-label="Freikörperbild des Krans: Lager ersetzt durch B_H, C_H und C_V">
+<line x1="150" y1="100" x2="150" y2="52" class="thin"/>
+<line x1="390" y1="100" x2="390" y2="52" class="thin"/>
+<line x1="150" y1="60" x2="390" y2="60" class="dim"/>
+<text x="270" y="52" class="tv" text-anchor="middle">4 m</text>
+<line x1="70" y1="110" x2="34" y2="110" class="thin"/>
+<line x1="70" y1="380" x2="34" y2="380" class="thin"/>
+<line x1="40" y1="110" x2="40" y2="380" class="dim"/>
+<text x="46" y="250" class="tv" text-anchor="start">4,5 m</text>
+<line x1="150" y1="380" x2="150" y2="110" class="ln3"/>
+<line x1="150" y1="200" x2="390" y2="110" class="ln"/>
+<line x1="150" y1="320" x2="390" y2="110" class="ln"/>
+<circle cx="150" cy="200" r="3" class="dot"/>
+<circle cx="150" cy="320" r="3" class="dot"/>
+<circle cx="150" cy="110" r="5" class="pin"/>
+<circle cx="150" cy="380" r="5" class="pin"/>
+<circle cx="390" cy="110" r="5" class="pin"/>
+<text x="400" y="102" class="tx" text-anchor="start">A</text>
+<text x="160" y="102" class="tx" text-anchor="start">B</text>
+<text x="160" y="372" class="tx" text-anchor="start">C</text>
+<line x1="390" y1="116" x2="390" y2="197" class="aF"/>
+<text x="399" y="178" class="tx tF" text-anchor="start">F = 20 kN</text>
+<line x1="84" y1="110" x2="142" y2="110" class="aH"/>
+<text x="100" y="101" class="tx tH" text-anchor="middle">B<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4"> ?</tspan></text>
+<line x1="84" y1="380" x2="142" y2="380" class="aH"/>
+<text x="100" y="371" class="tx tH" text-anchor="middle">C<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4"> ?</tspan></text>
+<line x1="150" y1="452" x2="150" y2="388" class="aV"/>
+<text x="159" y="440" class="tx tV" text-anchor="start">C<tspan dy="4" font-size="74%">V</tspan><tspan dy="-4"> ?</tspan></text>
+<text x="300" y="452" class="ts" text-anchor="middle">angenommen: → und ↑ (positiv)</text>
+</svg>
+        <figcaption>Bild 10: Freikörperbild. Die Lager B und C sind weg, dafür stehen dort die Lagerkräfte. Ihre Richtung ist erst einmal angenommen:
+          nach rechts bzw. nach oben.</figcaption></figure>
+      <p>Wir wissen noch nicht, in welche Richtung die Lagerkräfte wirklich zeigen. Das ist kein Problem: Wir <b>nehmen</b> sie einfach in
+        <b>positiver Richtung an</b> (nach rechts, nach oben) – genau wie im Aufschrieb. Die Rechnung verrät uns später die Wahrheit:
+        Kommt ein <b>Minus</b> heraus, zeigt die Kraft in Wirklichkeit andersherum.</p>
+      <div class="box warum"><div class="lbl">❓ Und die beiden schrägen Stäbe?</div>
+        <p>Die Stäbe verbinden die Säule mit dem Ausleger bei A. Ihre Kräfte wirken <b>innen</b>, zwischen zwei Teilen desselben Krans – für den
+          ganzen Kran heben sie sich gegenseitig auf. Im Freikörperbild des <b>ganzen</b> Krans tauchen sie deshalb nicht auf.
+          Will man die Stabkräfte wissen, macht man die Stelle A frei – das ist Aufgabe <a href="#/aufgaben/a-55">📋 B 55</a>.</p></div>
+    </div></li>
+
+    <li class="st"><div class="sh">Drehpunkt wählen: C</div><div class="sb rv">
+      <p>Momente kann man um <b>jeden</b> Punkt ausrechnen – im Gleichgewicht ist die Summe um jeden Punkt null. Man wählt aber geschickt:
+        den Punkt, durch den <b>möglichst viele unbekannte Kräfte</b> gehen.</p>
+      <p>Durch C gehen gleich zwei Unbekannte: \(\cH{C_H}\) und \(\cV{C_V}\). Ihre Wirkungslinien laufen genau durch C. Also ist ihr Hebel \(h = 0\)
+        und ihr Moment \(0\) – wie beim senkrechten Arm in Bild 6c. Sie fallen aus der Gleichung heraus. Übrig bleibt nur <b>eine</b> Unbekannte:
+        \(\cH{B_H}\). Und eine Gleichung mit einer Unbekannten kann man lösen.</p>
+      <figure class="fig"><svg viewBox="0 0 480 475" width="480" role="img" aria-label="Hebelarme um C: 4,5 m für B_H, 4 m für die Last; C_H und C_V gehen durch C">
+<line x1="60" y1="110" x2="455" y2="110" class="help"/>
+<line x1="390" y1="70" x2="390" y2="462" class="help"/>
+<line x1="60" y1="380" x2="300" y2="380" class="help"/>
+<line x1="34" y1="110" x2="56" y2="110" class="thin"/>
+<line x1="34" y1="380" x2="56" y2="380" class="thin"/>
+<line x1="40" y1="110" x2="40" y2="380" class="dim"/>
+<text x="46" y="238" class="tv tM" text-anchor="start">Hebel</text>
+<text x="46" y="256" class="tv tM" text-anchor="start">4,5 m</text>
+<line x1="150" y1="436" x2="150" y2="462" class="thin"/>
+<line x1="150" y1="452" x2="390" y2="452" class="dim"/>
+<text x="270" y="444" class="tv tM" text-anchor="middle">Hebel 4 m</text>
+<line x1="150" y1="380" x2="150" y2="110" class="ln3"/>
+<line x1="150" y1="200" x2="390" y2="110" class="ln"/>
+<line x1="150" y1="320" x2="390" y2="110" class="ln"/>
+<circle cx="150" cy="200" r="3" class="dot"/>
+<circle cx="150" cy="320" r="3" class="dot"/>
+<circle cx="150" cy="110" r="5" class="pin"/>
+<circle cx="150" cy="380" r="5" class="pin"/>
+<circle cx="390" cy="110" r="5" class="pin"/>
+<text x="400" y="102" class="tx" text-anchor="start">A</text>
+<text x="160" y="102" class="tx" text-anchor="start">B</text>
+<text x="160" y="372" class="tx" text-anchor="start">C</text>
+<line x1="390" y1="116" x2="390" y2="197" class="aF"/>
+<text x="399" y="178" class="tx tF" text-anchor="start">20 kN ↻ +</text>
+<line x1="62" y1="110" x2="142" y2="110" class="aH"/>
+<text x="100" y="100" class="tx tH" text-anchor="middle">B<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4"> ↻ +</tspan></text>
+<line x1="62" y1="380" x2="142" y2="380" class="aH"/>
+<text x="100" y="370" class="tx tH" text-anchor="middle">C<tspan dy="4" font-size="74%">H</tspan></text>
+<line x1="150" y1="430" x2="150" y2="388" class="aV"/>
+<text x="159" y="428" class="tx tV" text-anchor="start">C<tspan dy="4" font-size="74%">V</tspan></text>
+<text x="178" y="398" class="ts" text-anchor="start">C<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4"> und C</tspan><tspan dy="4" font-size="74%">V</tspan><tspan dy="-4"> gehen durch C</tspan></text>
+<text x="178" y="414" class="ts" text-anchor="start">→ Hebel 0, Moment 0</text>
+<circle cx="150" cy="380" r="9" class="thin"/>
+</svg>
+        <figcaption>Bild 11: Hebel um C. Die Wirkungslinie von B<sub>H</sub> ist waagerecht → ihr Hebel ist der senkrechte Abstand 4,5 m.
+          Die Wirkungslinie der Last ist senkrecht → ihr Hebel ist der waagerechte Abstand 4 m. C<sub>H</sub> und C<sub>V</sub> gehen durch C → Hebel 0.</figcaption></figure>
+      <div class="box merke"><div class="lbl">🧠 Merke</div>
+        <p>Den Drehpunkt für \(\sumM M \soll 0\) dorthin legen, wo die <b>meisten Unbekannten</b> angreifen. Dann fallen sie heraus.</p></div>
+    </div></li>
+
+    <li class="st"><div class="sh">Hebel und Drehsinn jeder Kraft</div><div class="sb rv">
+      <div class="doc"><table>
+        <tr><th>Kraft</th><th>Wirkungslinie</th><th>Hebel um C</th><th>Drehsinn um C</th><th>Moment</th></tr>
+        <tr><td>\(\cH{B_H}\) (angenommen →)</td><td>waagerecht durch B</td><td>\(4{,}5\,\text{m}\)</td><td>↻ (Fall 3: oben, nach rechts)</td><td>\(+4{,}5\cdot\cH{B_H}\)</td></tr>
+        <tr><td>Last \(\cF{20\,\text{kN}}\) ↓</td><td>senkrecht durch A</td><td>\(4\,\text{m}\)</td><td>↻ (Fall 1: rechts, nach unten)</td><td>\(+20\cdot 4 = +80\)</td></tr>
+        <tr><td>\(\cH{C_H}\)</td><td>waagerecht durch C</td><td>\(0\)</td><td>–</td><td>\(0\)</td></tr>
+        <tr><td>\(\cV{C_V}\)</td><td>senkrecht durch C</td><td>\(0\)</td><td>–</td><td>\(0\)</td></tr>
+      </table></div>
+      <p><b>Warum ist der Hebel von \(\cH{B_H}\) genau 4,5 m?</b> \(\cH{B_H}\) wirkt waagerecht. Seine Wirkungslinie ist die waagerechte Linie durch B.
+        Der kürzeste Weg von C zu einer waagerechten Linie führt <b>senkrecht nach oben</b> – und das sind genau die 4,5 m von C bis B.</p>
+      <p><b>Warum zählt \(4{,}5\cdot\cH{B_H}\) positiv?</b> Halte in Gedanken C fest und drück oben bei B nach rechts: Die Säule kippt oben nach rechts.
+        Das ist eine Drehung im Uhrzeigersinn (Fall 3 in Bild 3) – also plus. Ob \(\cH{B_H}\) wirklich nach rechts zeigt, wissen wir noch nicht.
+        Wir rechnen so, <i>als ob</i> – das Vorzeichen des Ergebnisses sagt es uns dann.</p>
+      <p><b>Warum ist der Hebel der Last 4 m, obwohl A ganz oben sitzt?</b> Die Last wirkt senkrecht. Ihre Wirkungslinie ist die senkrechte Linie durch A.
+        Der kürzeste Abstand von C zu dieser Linie ist <b>waagerecht</b>: 4 m. Wie hoch A liegt, spielt keine Rolle – du könntest die Last auf ihrer
+        Wirkungslinie bis auf die Höhe von C herunterschieben (Weg 1 aus Teil 1, Bild 4).</p>
+      <p><b>Warum zählt \(20\cdot 4\) positiv?</b> Die Last zieht rechts von C nach unten: Fall 1, Uhrzeigersinn, plus.</p>
+    </div></li>
+
+    <li class="st"><div class="sh">Momentengleichung um C aufstellen und lösen</div><div class="sb rv">
+      \[ \sumM M_C \soll 0 \]
+      <p>Wir rechnen wie im Aufschrieb ohne Einheiten: Kräfte in kN, Längen in m. Dann kommt \(\cH{B_H}\) in kN heraus.
+        \(\cH{B_H}\) ist hier einfach eine unbekannte Zahl – wie das \(x\) in Mathe.</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ 0 = 4{,}5\cdot\cH{B_H} + 20\cdot 4 \]</div><div class="o">\(20\cdot 4 = 80\)</div>
+          <div class="w">Alle Momente aus der Tabelle zusammengezählt. \(\cH{C_H}\) und \(\cV{C_V}\) liefern 0 und fehlen deshalb.
+            Links steht die 0 aus der Bedingung \(\sumM M_C \soll 0\). Das Produkt \(20\cdot 4\) kann man gleich ausrechnen.</div></div>
+        <div class="r"><div class="e">\[ 0 = 4{,}5\cdot\cH{B_H} + 80 \]</div><div class="o">\(-80\)</div>
+          <div class="w">Ziel: \(\cH{B_H}\) allein auf eine Seite bringen. Zuerst muss die 80 weg. Sie steht mit Plus da → auf <b>beiden</b> Seiten 80 abziehen.
+            Links: \(0 - 80 = -80\). Rechts: \(+80 - 80 = 0\), es bleibt \(4{,}5\cdot\cH{B_H}\).</div></div>
+        <div class="r"><div class="e">\[ -80 = 4{,}5\cdot\cH{B_H} \]</div><div class="o">\(:4{,}5\)</div>
+          <div class="w">\(\cH{B_H}\) ist mit 4,5 malgenommen. Das Gegenteil von „mal 4,5“ ist „geteilt durch 4,5“ → beide Seiten durch 4,5.
+            Rechts bleibt \(\cH{B_H}\) allein.</div></div>
+        <div class="r"><div class="e">\[ \frac{-80}{4{,}5} = \cH{B_H} \]</div><div class="o">Seiten tauschen</div>
+          <div class="w">Eine Gleichung darf man umdrehen: \(a = b\) bedeutet dasselbe wie \(b = a\). So steht die Unbekannte links.</div></div>
+        <div class="r"><div class="e">\[ \cH{B_H} = \frac{-80}{4{,}5} = -80\cdot\frac{2}{9} \]</div><div class="o">Kehrwert</div>
+          <div class="w">So steht es im Aufschrieb. Warum \(\tfrac{2}{9}\)? Es ist \(4{,}5 = \tfrac{9}{2}\), denn \(9 : 2 = 4{,}5\).
+            Durch einen Bruch teilt man, indem man mit seinem <b>Kehrwert</b> malnimmt – das ist der umgedrehte Bruch.
+            Der Kehrwert von \(\tfrac{9}{2}\) ist \(\tfrac{2}{9}\). Also: durch 4,5 teilen ist dasselbe wie mal \(\tfrac{2}{9}\) nehmen.</div></div>
+        <div class="r"><div class="e">\[ \cH{B_H} = -\frac{80\cdot 2}{9} = -\frac{160}{9} \approx -17{,}78 \]</div><div class="o">ausrechnen</div>
+          <div class="w">Zahl mal Bruch: Zahl mal Zähler, der Nenner bleibt. \(80\cdot 2 = 160\). Dann \(160 : 9 = 17{,}777\ldots\), gerundet \(17{,}78\).
+            Den Bruch \(-\tfrac{160}{9}\) behalten wir zum Weiterrechnen, weil er genau ist.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cH{B_H} = -\frac{160}{9}\,\text{kN} \approx -17{,}78\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+      <div class="box tr"><div class="lbl">🧮 Taschenrechner</div>
+        <p>Tippe \(-80 \div 4{,}5\) ein → \(-17{,}777\ldots\) Bei vielen Rechnern zeigt die Taste <b>S⇔D</b> das Ergebnis als Bruch: \(-\tfrac{160}{9}\).</p></div>
+    </div></li>
+
+    <li class="st"><div class="sh">Was bedeutet das Minus?</div><div class="sb rv">
+      <p>Wir hatten \(\cH{B_H}\) <b>nach rechts</b> angenommen. Das Ergebnis ist <b>negativ</b>. Das heißt: Die Kraft zeigt in Wirklichkeit
+        <b>andersherum – nach links</b>. Ihre Größe (ihr <b>Betrag</b>) ist 17,78 kN.</p>
+      <p>Das passt zur Anschauung: Die Last hängt rechts am Ausleger. Ohne das Lager B würde der Kran um C im Uhrzeigersinn kippen – oben nach
+        <b>rechts</b>. Das Lager B muss die Säule oben festhalten, also <b>nach links</b> gegen die Säule drücken. Genau das sagt das Minus.</p>
+      <div class="box falle"><div class="lbl">⚠️ Wichtig für die nächsten Schritte</div>
+        <p>Das Freikörperbild bleibt, wie es ist (Pfeil nach rechts). In jede weitere Gleichung setzt du \(\cH{B_H}\) <b>mit</b> seinem Minus ein –
+          und zwar in Klammern: \(\left(-\tfrac{160}{9}\right)\). Erst ganz am Ende sagst du in Worten: zeigt nach links.</p></div>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Waagerechtes Gleichgewicht → \(\cH{C_H}\)</span></div><div class="sb rv">
+      \[ \sumH F_H \soll 0 \]
+      <div class="calc">
+        <div class="r"><div class="e">\[ 0 = \cH{B_H} + \cH{C_H} \]</div><div class="o">\(-\cH{B_H}\)</div>
+          <div class="w">Alle waagerechten Kräfte zusammenzählen. Beide sind nach rechts angenommen → beide mit Plus. Die Last und \(\cV{C_V}\)
+            sind senkrecht und haben keinen waagerechten Anteil. Ziel: \(\cH{C_H}\) allein → auf beiden Seiten \(\cH{B_H}\) abziehen.</div></div>
+        <div class="r"><div class="e">\[ -\cH{B_H} = \cH{C_H} \]</div><div class="o">Seiten tauschen</div>
+          <div class="w">Links: \(0 - \cH{B_H} = -\cH{B_H}\). Rechts bleibt \(\cH{C_H}\). Dann die Seiten tauschen, damit \(\cH{C_H}\) links steht.</div></div>
+        <div class="r"><div class="e">\[ \cH{C_H} = -\cH{B_H} = -\left(-\frac{160}{9}\right) \]</div><div class="o">einsetzen</div>
+          <div class="w">Jetzt den Wert von \(\cH{B_H}\) einsetzen – mit Klammer, weil er negativ ist.</div></div>
+        <div class="r"><div class="e">\[ \cH{C_H} = +\frac{160}{9} \approx 17{,}78 \]</div><div class="o">\(-(-) = +\)</div>
+          <div class="w">Minus vor der Klammer und Minus in der Klammer: Minus mal Minus ergibt Plus.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cH{C_H} = \frac{160}{9}\,\text{kN} \approx 17{,}78\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Das Ergebnis ist positiv → \(\cH{C_H}\) zeigt wirklich nach rechts, wie angenommen. Oben drückt B nach links, unten hält C nach rechts
+        dagegen – zusammen ergeben die waagerechten Kräfte null.</p>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Senkrechtes Gleichgewicht → \(\cV{C_V}\)</span></div><div class="sb rv">
+      \[ \sumV F_V \soll 0 \]
+      <div class="calc">
+        <div class="r"><div class="e">\[ 0 = \cV{C_V} - 20 \]</div><div class="o">\(+20\)</div>
+          <div class="w">Senkrechte Kräfte: \(\cV{C_V}\) ist nach oben angenommen → plus. Die Last zeigt nach unten → minus 20.
+            B hat keine senkrechte Kraft (Loslager!). Damit \(\cV{C_V}\) allein steht, auf beiden Seiten 20 addieren.</div></div>
+        <div class="r"><div class="e">\[ 20 = \cV{C_V} \]</div><div class="o">Seiten tauschen</div>
+          <div class="w">Links: \(0 + 20 = 20\). Rechts: \(-20 + 20 = 0\), es bleibt \(\cV{C_V}\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cV{C_V} = 20\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Positiv → \(\cV{C_V}\) zeigt nach oben. Das ist logisch: Das einzige Lager, das senkrecht halten kann, ist C. Es muss die ganze Last von
+        20 kN tragen. (Das Eigengewicht des Krans lassen wir weg, wie im Aufschrieb.)</p>
+    </div></li>
+
+    <li class="st"><div class="sh">Probe: Momente um B</div><div class="sb rv">
+      <p>Zur Kontrolle rechnen wir die Momente um einen <b>anderen</b> Punkt aus – um B. Im Gleichgewicht muss auch dort null herauskommen.</p>
+      <ul>
+        <li>\(\cH{B_H}\) geht durch B → Hebel 0 → Moment 0.</li>
+        <li>\(\cV{C_V}\) wirkt senkrecht entlang der Säule – und B liegt auf dieser Linie → Hebel 0 → Moment 0.</li>
+        <li>\(\cH{C_H}\) wirkt 4,5 m <b>unter</b> B nach rechts → Fall 4 in Bild 3 → gegen den Uhrzeigersinn → <b>minus</b>.</li>
+        <li>Die Last wirkt 4 m rechts von B nach unten → Fall 1 → <b>plus</b>.</li>
+      </ul>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sumM M_B = -4{,}5\cdot\cH{C_H} + 20\cdot 4 \]</div><div class="o">einsetzen</div>
+          <div class="w">Für \(\cH{C_H}\) den genauen Bruch \(\tfrac{160}{9}\) einsetzen.</div></div>
+        <div class="r"><div class="e">\[ \sumM M_B = -\frac{9}{2}\cdot\frac{160}{9} + 80 \]</div><div class="o">kürzen</div>
+          <div class="w">\(4{,}5 = \tfrac{9}{2}\). Die 9 steht einmal oben und einmal unten und kürzt sich weg. Es bleibt \(\tfrac{160}{2} = 80\).</div></div>
+        <div class="r res"><div class="e">\[ \sumM M_B = -80 + 80 = 0 \;\checkmark \]</div><div class="o"></div></div>
+      </div>
+      <p>Null – die Ergebnisse stimmen.</p>
+    </div></li>
+
+    <li class="st"><div class="sh">Ergebnis-Bild: das Kräftepaar</div><div class="sb rv">
+      <figure class="fig"><svg viewBox="0 0 480 470" width="480" role="img" aria-label="Ergebnis mit echten Richtungen: B 17,78 kN nach links, C_H 17,78 kN nach rechts, C_V 20 kN nach oben">
+<line x1="150" y1="380" x2="150" y2="110" class="ln3"/>
+<line x1="150" y1="200" x2="390" y2="110" class="ln"/>
+<line x1="150" y1="320" x2="390" y2="110" class="ln"/>
+<circle cx="150" cy="200" r="3" class="dot"/>
+<circle cx="150" cy="320" r="3" class="dot"/>
+<circle cx="150" cy="110" r="5" class="pin"/>
+<circle cx="150" cy="380" r="5" class="pin"/>
+<circle cx="390" cy="110" r="5" class="pin"/>
+<text x="400" y="102" class="tx" text-anchor="start">A</text>
+<text x="160" y="102" class="tx" text-anchor="start">B</text>
+<text x="160" y="372" class="tx" text-anchor="start">C</text>
+<line x1="390" y1="116" x2="390" y2="197" class="aF"/>
+<text x="399" y="178" class="tx tF" text-anchor="start">20 kN</text>
+<line x1="145" y1="110" x2="83" y2="110" class="aH"/>
+<text x="36" y="80" class="tx tH" text-anchor="start">B<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4"> nach links:</tspan></text>
+<text x="36" y="98" class="tx tH" text-anchor="start">17,78 kN</text>
+<line x1="84" y1="380" x2="142" y2="380" class="aH"/>
+<text x="36" y="350" class="tx tH" text-anchor="start">C<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4"> nach rechts:</tspan></text>
+<text x="36" y="368" class="tx tH" text-anchor="start">17,78 kN</text>
+<line x1="150" y1="452" x2="150" y2="388" class="aV"/>
+<text x="159" y="440" class="tx tV" text-anchor="start">C<tspan dy="4" font-size="74%">V</tspan><tspan dy="-4"> = 20 kN</tspan></text>
+<path d="M110.4,194.2 A62,62 0 0 0 108.8,294.6" class="arcM"/>
+<text x="74" y="232" class="tv tM" text-anchor="end">80 kNm</text>
+<text x="74" y="250" class="tv tM" text-anchor="end">↺ (−)</text>
+<path d="M258.1,328.4 A34,34 0 0 1 321.2,326.5" class="arcM"/>
+<text x="290" y="395" class="tv tM" text-anchor="middle">80 kNm ↻ (+)</text>
+</svg>
+        <figcaption>Bild 12: Alle Kräfte mit ihren echten Richtungen und Beträgen (die Pfeile zeigen jetzt so, wie die Kräfte wirklich wirken). Die beiden waagerechten Lagerkräfte bilden ein Kräftepaar (80 kNm ↺),
+          Last und C<sub>V</sub> bilden ein zweites (80 kNm ↻). Die beiden heben sich auf.</figcaption></figure>
+      <p>Zwei gleich große, entgegengesetzte Kräfte, die nicht auf derselben Linie liegen, heißen <b>Kräftepaar</b>. Ein Kräftepaar schiebt nicht,
+        es <b>dreht</b> nur. Sein Moment ist: Kraft mal Abstand der beiden Wirkungslinien.</p>
+      \[ \underbrace{17{,}78\,\text{kN}\cdot 4{,}5\,\text{m}}_{\cH{B_H}\ \text{und}\ \cH{C_H}} \approx 80\,\text{kNm}\ \circlearrowleft
+         \qquad\qquad \underbrace{20\,\text{kN}\cdot 4\,\text{m}}_{\text{Last und}\ \cV{C_V}} = 80\,\text{kNm}\ \circlearrowright \]
+      <p>Das ist der Kern der ganzen Aufgabe: Die Last will den Kran mit 80 kNm umkippen, und die beiden Lager B und C halten mit 80 kNm dagegen.
+        Je weiter B und C auseinanderliegen, desto kleiner dürfen \(\cH{B_H}\) und \(\cH{C_H}\) dafür sein (siehe Beispiel 3).</p>
+    </div></li>
+  </ol>
+
+  <div class="box fazit rv"><div class="lbl">✅ Fazit Teil 2</div>
+    <p>\(\cH{B_H} = -\tfrac{160}{9}\,\text{kN} \approx -17{,}78\,\text{kN}\) – zeigt also nach <b>links</b>.
+      \(\cH{C_H} = \tfrac{160}{9}\,\text{kN} \approx 17{,}78\,\text{kN}\) nach rechts. \(\cV{C_V} = 20\,\text{kN}\) nach oben.
+      Die Probe mit den Momenten um B ergibt 0 ✓.</p></div>
+  <div class="box merke"><div class="lbl">🧠 Merke: Rezept für Lagerkräfte</div>
+    <ol>
+      <li>Lagerarten erkennen (Festlager: 2 Kräfte, Loslager: 1 Kraft) und Unbekannte zählen.</li>
+      <li>Freimachen: Lager weg, Lagerkräfte in positiver Richtung annehmen (→, ↑).</li>
+      <li>\(\sumM M \soll 0\) um den Punkt, durch den die meisten Unbekannten gehen.</li>
+      <li>Mit \(\sumH F_H \soll 0\) und \(\sumV F_V \soll 0\) die restlichen Kräfte ausrechnen.</li>
+      <li>Minus im Ergebnis = Kraft zeigt andersherum. Mit dem Minus (in Klammern) weiterrechnen.</li>
+      <li>Probe: Momente um einen anderen Punkt müssen auch 0 ergeben.</li>
+    </ol></div>
+
+  <div class="bsp" id="am-bsp3">
+    <div class="bsp-h">Beispiel 3 · Gleicher Kran, aber Lager B sitzt tiefer (wie auf Blatt B 55)</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Last \(\cF{20\,\text{kN}}\) in \(4\,\text{m}\) Abstand; B liegt jetzt nur \(3\,\text{m}\) über C</div>
+        <div><b>Gesucht:</b> \(\cH{B_H}\), \(\cH{C_H}\), \(\cV{C_V}\)</div></div>
+      <p>Auf dem Aufgabenblatt B 55 sitzt das obere Lager in der Höhe \(l_1 = 3\,\text{m}\), die Last hängt bei A in \(4{,}5\,\text{m}\) Höhe.
+        Die Höhe von A ist für die Momente egal (Schritt 4). Es ändert sich nur der Hebel von \(\cH{B_H}\): 3 m statt 4,5 m.</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sumM M_C = 3\cdot\cH{B_H} + 20\cdot 4 \soll 0 \]</div><div class="o">\(20\cdot 4 = 80\)</div>
+          <div class="w">Gleicher Ansatz wie oben: \(\cH{B_H}\) oben nach rechts → Uhrzeigersinn → plus, jetzt mit Hebel 3 m. Die Last behält ihren Hebel 4 m.</div></div>
+        <div class="r"><div class="e">\[ 3\cdot\cH{B_H} + 80 = 0 \]</div><div class="o">\(-80\)</div>
+          <div class="w">Die 80 auf beiden Seiten abziehen.</div></div>
+        <div class="r"><div class="e">\[ 3\cdot\cH{B_H} = -80 \]</div><div class="o">\(:3\)</div>
+          <div class="w">\(\cH{B_H}\) ist mit 3 malgenommen → beide Seiten durch 3.</div></div>
+        <div class="r"><div class="e">\[ \cH{B_H} = -\frac{80}{3} \approx -26{,}67 \]</div><div class="o">ausrechnen</div>
+          <div class="w">\(80 : 3 = 26{,}666\ldots\) Das Minus heißt wieder: zeigt nach links.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cH{B_H} \approx -26{,}67\,\text{kN}}} \qquad \underline{\underline{\cH{C_H} \approx 26{,}67\,\text{kN}}} \qquad \underline{\underline{\cV{C_V} = 20\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+      <p>\(\cH{C_H} = -\cH{B_H}\) und \(\cV{C_V} = 20\,\text{kN}\) folgen genau wie oben. Die Tabelle zeigt, wie die Lagerkraft vom Abstand
+        der Lager abhängt. Es gilt immer: Betrag von \(\cH{B_H}\) mal Abstand \(= 80\,\text{kNm}\).</p>
+      <div class="doc"><table>
+        <tr><th>Abstand B–C</th><td>\(6\,\text{m}\)</td><td>\(4{,}5\,\text{m}\) (Aufschrieb)</td><td>\(3\,\text{m}\) (B 55)</td><td>\(2\,\text{m}\)</td><td>\(1\,\text{m}\)</td></tr>
+        <tr><th>\(\cH{B_H}\)</th><td>\(\approx -13{,}33\,\text{kN}\)</td><td>\(\approx -17{,}78\,\text{kN}\)</td><td>\(\approx -26{,}67\,\text{kN}\)</td><td>\(-40\,\text{kN}\)</td><td>\(-80\,\text{kN}\)</td></tr>
+      </table></div>
+      <p>Halber Abstand → doppelte Lagerkraft. Darum baut man die Lager eines Krans möglichst weit auseinander.
+        Die eigentliche Frage von B 55 (Kräfte im Zugstab und im Druckstab) findest du hier: <a href="#/aufgaben/a-55">📋 B 55</a>.</p>
+    </div>
+  </div>
+
+  <details class="probe"><summary>Probier selbst: Last 30 kN statt 20 kN (sonst alles wie im Aufschrieb)</summary>
+    <div class="pb">
+      \[ \begin{aligned} 0 &= 4{,}5\cdot\cH{B_H} + 30\cdot 4 \\ 0 &= 4{,}5\cdot\cH{B_H} + 120 &&\big|\; -120 \\
+        -120 &= 4{,}5\cdot\cH{B_H} &&\big|\; :4{,}5 \\ \cH{B_H} &= -\tfrac{120}{4{,}5} = -\tfrac{80}{3} \approx -26{,}67 \end{aligned} \]
+      <p>\(\underline{\underline{\cH{B_H} \approx -26{,}67\,\text{kN}}}\) (nach links), \(\underline{\underline{\cH{C_H} \approx 26{,}67\,\text{kN}}}\),
+        \(\underline{\underline{\cV{C_V} = 30\,\text{kN}}}\) – C trägt jetzt die 30 kN.</p>
+    </div></details>
+  <details class="probe"><summary>Probier selbst: Die Last hängt näher an der Säule, nur 2 m entfernt (20 kN, B–C = 4,5 m)</summary>
+    <div class="pb">
+      \[ \begin{aligned} 0 &= 4{,}5\cdot\cH{B_H} + 20\cdot 2 \\ 0 &= 4{,}5\cdot\cH{B_H} + 40 &&\big|\; -40 \\
+        -40 &= 4{,}5\cdot\cH{B_H} &&\big|\; :4{,}5 \\ \cH{B_H} &= -\tfrac{40}{4{,}5} = -\tfrac{80}{9} \approx -8{,}89 \end{aligned} \]
+      <p>\(\underline{\underline{\cH{B_H} \approx -8{,}89\,\text{kN}}}\), \(\underline{\underline{\cH{C_H} \approx 8{,}89\,\text{kN}}}\),
+        \(\underline{\underline{\cV{C_V} = 20\,\text{kN}}}\). Halber Abstand der Last → halbe waagerechte Lagerkräfte; \(\cV{C_V}\) bleibt gleich.</p>
+    </div></details>
+  <p>Im Werkzeug nachrechnen und selbst verändern: <a href="#/tool/auflager/kran45">🛠 Werkzeug Momente &amp; Auflagerkräfte – Drehkran (B 4,5 m über C)</a>.</p>
+</div></div>
+
+<!-- ============================== ABSCHLUSS ============================== -->
+<div class="box kern"><div class="lbl">🎯 Kernidee</div>
+  <p><b>Moment = Kraft mal senkrechter Abstand</b> zwischen Drehpunkt und Wirkungslinie: \(\cM{M} = \cF{F}\cdot h\).
+    Für Lagerkräfte legt man den Drehpunkt dorthin, wo die meisten Unbekannten angreifen – dann liefert \(\sumM M \soll 0\) sofort eine Unbekannte.
+    Der Rest kommt aus \(\sumH F_H \soll 0\) und \(\sumV F_V \soll 0\). Ein Minus im Ergebnis heißt nur: Die Kraft zeigt andersherum als angenommen.</p></div>
+
+<div class="erg"><div class="lbl">📌 ERGEBNIS AUF EINEN BLICK</div>
+  <p><b>Teil 1:</b> \(\cM{M} = \cF{F}\cdot h = 2\,\text{kN}\cdot 1{,}5\,\text{m} = 3\,\text{kNm}\) (Uhrzeigersinn, also +).
+    Mit der Armlänge gerechnet wäre es falsch (5 kNm).</p>
+  <p><b>Teil 2:</b> \(\cH{B_H} = -\tfrac{160}{9}\,\text{kN} \approx -17{,}78\,\text{kN}\) (zeigt nach links) ·
+    \(\cH{C_H} = \tfrac{160}{9}\,\text{kN} \approx 17{,}78\,\text{kN}\) (nach rechts) · \(\cV{C_V} = 20\,\text{kN}\) (nach oben)</p>
+  <p><small>Variante B 55 (B nur 3 m über C): \(\cH{B_H} \approx -26{,}67\,\text{kN}\), \(\cH{C_H} \approx 26{,}67\,\text{kN}\), \(\cV{C_V} = 20\,\text{kN}\).</small></p>
+</div>
+
+<div class="box falle"><div class="lbl">⚠️ Typische Fallen</div>
+  <ul>
+    <li><b>Armlänge statt Hebel:</b> \(2\,\text{kN}\cdot 2{,}5\,\text{m} = 5\,\text{kNm}\) ist falsch. Der Hebel ist der <b>senkrechte Abstand</b>
+      vom Drehpunkt zur Wirkungslinie (hier 1,5 m).</li>
+    <li><b>Falscher Drehsinn:</b> \(\cH{B_H}\) sitzt oben und zeigt nach rechts → um C im Uhrzeigersinn → plus. Im Zweifel den
+      Reißzwecken-Trick aus Bild 3 benutzen.</li>
+    <li><b>Das Minus weglassen:</b> Das Minus bei \(\cH{B_H}\) ist kein Rechenfehler, sondern eine Information: Die Kraft zeigt nach links.
+      Einfach streichen ist falsch.</li>
+    <li><b>Klammer vergessen:</b> \(\cH{C_H} = -\cH{B_H} = -\left(-\tfrac{160}{9}\right) = +\tfrac{160}{9}\). Ohne Klammer steht schnell
+      \(-\tfrac{160}{9}\) da – das wäre falsch.</li>
+    <li><b>Ungeschickter Drehpunkt:</b> Um A gerechnet stehen \(\cH{C_H}\) und \(\cV{C_V}\) zusammen in einer Gleichung. Das geht auch,
+      ist aber umständlicher. Um C bleibt nur eine Unbekannte.</li>
+    <li><b>Höhe von A mitrechnen:</b> Für die senkrechte Last zählt nur der waagerechte Abstand (4 m). Wie hoch A hängt, ist egal.</li>
+    <li><b>Einheit:</b> Ein Moment hat die Einheit kNm (Kraft mal Länge), eine Kraft nur kN.</li>
+    <li><b>Taschenrechner im falschen Modus:</b> Bei sin und cos muss DEG eingestellt sein.</li>
+    <li><b>Aufschrieb und Blatt B 55 verwechseln:</b> Im Aufschrieb liegt B 4,5 m über C, auf dem Blatt nur 3 m → andere Lagerkräfte.</li>
+  </ul></div>
+
+<p>Weiter im Aufschrieb: Die Seiten 3 bis 5 behandeln den Ansatz zu Aufgabe B 49 – ausführlich erklärt unter <a href="#/aufgaben/a-49">📋 B 49</a>
+  (dort ist auch der Vorzeichenfehler aus dem Aufschrieb als typische Falle beschrieben).</p>

@@ -1,0 +1,673 @@
+<div class="auftext"><div class="lbl">📋 AUFGABE B 50 (Wortlaut des Blattes)</div>
+  <p>Am Knotenpunkt K sind drei Körper mit Seilen befestigt. Das System ist im Gleichgewicht (Ruhezustand), wenn \(\alpha_3 = 80^\circ\)
+    und \(\alpha_2 = 155^\circ\) ist. Die Gewichtskraft des Körpers 1 beträgt 30 N.</p>
+  <p>a) Aus dem Ansatz der Gleichgewichtsbedingungen sind die Gleichungen zur Berechnung der Gewichtskräfte der Körper 2 und 3 zu entwickeln.</p>
+  <p>b) Wie groß sind diese Gewichtskräfte?</p>
+</div>
+
+<div class="gg">
+  <div><b>Gegeben:</b> \(\cF{G_1} = 30\,\text{N}\), \(\alpha_2 = 155^\circ\), \(\alpha_3 = 80^\circ\)<br>
+    (beide Winkel werden bei K <b>ab der Waagerechten nach rechts</b> gegen den Uhrzeigersinn gemessen), zwei Rollen</div>
+  <div><b>Gesucht:</b> a) Formeln (Gleichungen) für \(\cU{G_2}\) und \(\cU{G_3}\)<br>
+    b) Zahlenwerte von \(\cU{G_2}\) und \(\cU{G_3}\) in N</div>
+</div>
+
+<div class="figs">
+  <figure class="fig"><svg viewBox="0 0 600 410" width="600" role="img" aria-label="Skizze: Knotenpunkt K mit drei Seilen, zwei Rollen und drei Körpern">
+  <rect x="54" y="38.2" width="52" height="10" class="gnd"/>
+  <line x1="54" y1="48.2" x2="106" y2="48.2" class="ln"/>
+  <line x1="80" y1="48.2" x2="80" y2="104.2" class="ln"/>
+  <rect x="460" y="38.2" width="52" height="10" class="gnd"/>
+  <line x1="460" y1="48.2" x2="512" y2="48.2" class="ln"/>
+  <line x1="486" y1="48.2" x2="486" y2="104.2" class="ln"/>
+  <line x1="440" y1="250" x2="88.5" y2="86.1" class="ln"/>
+  <path d="M88.5,86.1 A20,20 0 0 0 60,104.2" class="ln"/>
+  <line x1="60" y1="104.2" x2="60" y2="250" class="ln"/>
+  <line x1="440" y1="250" x2="466.3" y2="100.7" class="ln"/>
+  <path d="M466.3,100.7 A20,20 0 0 1 506,104.2" class="ln"/>
+  <line x1="506" y1="104.2" x2="506" y2="318" class="ln"/>
+  <line x1="440" y1="250" x2="440" y2="284" class="ln"/>
+  <circle cx="80" cy="104.2" r="20" class="body"/>
+  <circle cx="80" cy="104.2" r="4" class="pin"/>
+  <circle cx="486" cy="104.2" r="20" class="body"/>
+  <circle cx="486" cy="104.2" r="4" class="pin"/>
+  <rect x="42" y="250" width="36" height="36" class="body"/>
+  <text x="60" y="274" class="tv" text-anchor="middle">2</text>
+  <rect x="422" y="284" width="36" height="36" class="body"/>
+  <text x="440" y="308" class="tv" text-anchor="middle">1</text>
+  <rect x="488" y="318" width="36" height="36" class="body"/>
+  <text x="506" y="342" class="tv" text-anchor="middle">3</text>
+  <line x1="440" y1="320" x2="440" y2="359" class="aF"/>
+  <text x="430" y="352" class="tx tF" text-anchor="end">G<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> = 30 N</tspan></text>
+  <line x1="60" y1="286" x2="60" y2="325" class="aU"/>
+  <text x="70" y="318" class="tx tU" text-anchor="start">G<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = ?</tspan></text>
+  <line x1="506" y1="354" x2="506" y2="393" class="aU"/>
+  <text x="496" y="386" class="tx tU" text-anchor="end">G<tspan dy="4" font-size="74%">3</tspan><tspan dy="-4"> = ?</tspan></text>
+  <line x1="440" y1="250" x2="560" y2="250" class="help"/>
+  <path d="M484,250 A44,44 0 0 0 447.6,206.7" class="arc"/><path d="M447.6,206.7 L456.1,204.8 L454.9,211.3 z" class="dot"/>
+  <path d="M512,250 A72,72 0 0 0 374.7,219.6" class="arc"/><path d="M374.7,219.6 L375.1,210.9 L381.1,213.7 z" class="dot"/>
+  <text x="489.4" y="226.5" class="tx" text-anchor="middle">α<tspan dy="4" font-size="74%">3</tspan></text>
+  <text x="399.6" y="179.1" class="tx" text-anchor="middle">α<tspan dy="4" font-size="74%">2</tspan></text>
+  <circle cx="440" cy="250" r="5" class="pin"/>
+  <text x="428" y="272" class="tx" text-anchor="end">K</text>
+  <text x="110" y="134.2" class="ts" text-anchor="start">Rolle</text>
+  <text x="516" y="90.2" class="ts" text-anchor="start">Rolle</text>
+  <text x="269.2" y="157" class="ts" text-anchor="middle" transform="rotate(25 269.2 157)">Seil 2</text>
+  <text x="443" y="150" class="ts" text-anchor="end">Seil 3</text>
+  <text x="447" y="276" class="ts" text-anchor="start">Seil 1</text>
+</svg>
+    <figcaption>Bild 1: Skizze wie auf dem Blatt. Körper 1 hängt direkt an K. Seil 2 und Seil 3 laufen über je eine Rolle zu den Körpern 2 und 3.
+      Beide Winkel beginnen bei der gestrichelten Waagerechten nach rechts.</figcaption></figure>
+  <figure class="fig"><svg viewBox="0 0 460 330" width="460" role="img" aria-label="Freikörperbild des Knotens K mit den drei Seilkräften">
+  <line x1="40" y1="200" x2="440" y2="200" class="help"/>
+  <path d="M282,200 A42,42 0 0 0 247.3,158.6" class="arc"/>
+  <text x="285.7" y="169.3" class="tv" text-anchor="middle">80°</text>
+  <path d="M166,200 A74,74 0 0 1 172.9,168.7" class="arc"/>
+  <text x="150" y="185.9" class="tv" text-anchor="middle">25°</text>
+  <line x1="240" y1="200" x2="240" y2="309" class="aF"/>
+  <line x1="240" y1="200" x2="93.2" y2="131.5" class="aU"/>
+  <line x1="240" y1="200" x2="268.1" y2="40.5" class="aU"/>
+  <circle cx="240" cy="200" r="5" class="pin"/>
+  <text x="230" y="222" class="tx" text-anchor="end">K</text>
+  <text x="252" y="300" class="tx tF" text-anchor="start">G<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> = 30 N</tspan></text>
+  <text x="150" y="128" class="tx tU" text-anchor="middle">F<tspan dy="4" font-size="74%">S2</tspan><tspan dy="-4"> = G</tspan><tspan dy="4" font-size="74%">2</tspan></text>
+  <text x="280.7" y="70" class="tx tU" text-anchor="start">F<tspan dy="4" font-size="74%">S3</tspan><tspan dy="-4"> = G</tspan><tspan dy="4" font-size="74%">3</tspan></text>
+  <line x1="40" y1="70" x2="85" y2="70" class="aK"/>
+  <line x1="40" y1="70" x2="40" y2="25" class="aK"/>
+  <text x="94" y="75" class="tv" text-anchor="start">+</text>
+  <text x="48" y="30" class="tv" text-anchor="start">+</text>
+  <text x="40" y="96" class="ts" text-anchor="start">Vorzeichen</text>
+  <text x="400" y="192" class="ts" text-anchor="end">Waagerechte</text>
+</svg>
+    <figcaption>Bild 2: Freikörperbild von K (nicht maßstäblich). Jedes Seil zieht <b>von K weg</b>, genau in Richtung des Seils.
+      Eingezeichnet sind die Winkel zur Waagerechten: 25° bei Seil 2, 80° bei Seil 3.</figcaption></figure>
+</div>
+
+<p>Theorie dazu: <a href="#/thema/seilkraefte">Thema 3 · Seilkräfte &amp; Gleichgewicht</a>, <a href="#/thema/zerlegung">Thema 1 · Kräfte zerlegen</a>
+  und sin, cos, tan im <a href="#/thema/grundlagen">Mathe-Werkzeugkasten</a>.
+  Zum Ausprobieren mit Reglern: <a href="#/tool/knoten/a50">🛠 Werkzeug zum Knotenpunkt mit den Zahlen von B 50</a>.
+  Ähnliche Aufgaben: <a href="#/aufgaben/a-49">B 49</a> und <a href="#/aufgaben/a-57">B 57</a>.</p>
+
+<div class="box alltag"><div class="lbl">🌍 Worum geht es? (in Alltagssprache)</div>
+  <p>Stell dir einen Ring vor, an dem drei Leute an drei Seilen ziehen. Wenn der Ring stillhält, steht das Tauziehen „unentschieden“:
+    Was einer nach links zieht, zieht ein anderer genauso stark nach rechts. Was nach unten zieht, wird von den anderen genauso stark nach oben gehalten.
+    Genau das schreiben wir in dieser Aufgabe als zwei Gleichungen auf — und rechnen damit aus, wie schwer die Körper 2 und 3 sein müssen.</p>
+</div>
+
+<div class="box merke"><div class="lbl">🧠 Wörter, die du hier brauchst</div>
+  <ul>
+    <li><b>Knotenpunkt K</b> — der Punkt, an dem die drei Seile zusammengeknotet sind.</li>
+    <li><b>Gewichtskraft</b> \(G\) — die Kraft, mit der die Erde einen Körper nach unten zieht. Einheit: Newton (N).</li>
+    <li><b>Seilkraft</b> \(F_S\) — die Kraft, mit der ein gespanntes Seil zieht. Sie wirkt immer <b>entlang des Seils</b>. Ein Seil kann nur ziehen, nie drücken.</li>
+    <li><b>Gleichgewicht</b> — alles bleibt in Ruhe. Alle Kräfte heben sich gegenseitig auf.</li>
+    <li><b>Freimachen</b> — ein Teil gedanklich herausschneiden und alle Kräfte einzeichnen, die von außen daran ziehen oder drücken.
+      Die Zeichnung heißt <b>Freikörperbild</b>.</li>
+    <li><b>ideale Rolle</b> — eine Rolle ohne Reibung, deren eigenes Gewicht keine Rolle spielt. Sie lenkt das Seil nur um.</li>
+  </ul>
+</div>
+
+<!-- ============================================================ Teil a) -->
+<div class="loes" id="a50-l1"><div class="lh"><span class="lbl">LÖSUNG</span> · a) Die Gleichungen aus den Gleichgewichtsbedingungen entwickeln</div><div class="lb">
+  <div class="box idee"><div class="lbl">💡 Idee</div>
+    <p>Wir schauen nur auf den Punkt K. An K ziehen drei Seile. Weil K stillhält, müssen sich die Kräfte aufheben: einmal alles Waagerechte,
+      einmal alles Senkrechte. Das gibt <b>zwei Gleichungen</b> mit den <b>zwei Unbekannten</b> \(\cU{G_2}\) und \(\cU{G_3}\).</p>
+    <p>Der Trick dabei: Wegen der Rollen ist die Kraft im Seil 2 genau so groß wie \(\cU{G_2}\) und die Kraft im Seil 3 genau so groß wie \(\cU{G_3}\).</p>
+  </div>
+
+  <ol class="steps">
+    <li class="st"><div class="sh"><span>Was heißt „Gleichgewicht“?</span></div><div class="sb rv">
+      <p>„Das System ist im Gleichgewicht (Ruhezustand)“ heißt: Nichts bewegt sich. Ein Punkt bleibt nur dann in Ruhe,
+        wenn sich alle Kräfte an ihm <b>gegenseitig aufheben</b>.</p>
+      <p>Alle drei Seile greifen im <b>selben Punkt</b> K an. So etwas heißt <b>zentrales Kräftesystem</b>. Alle Kräfte gehen durch K,
+        es gibt also keinen Hebelarm und kein Drehmoment um K. Darum brauchen wir nur zwei Bedingungen:</p>
+      <div class="formel"><div class="lbl">Gleichgewichtsbedingungen (zentrales Kräftesystem)</div>
+        \[ \sumH F_H \soll 0 \qquad\qquad \sumV F_V \soll 0 \]</div>
+      <p>So liest du die Zeichen:</p>
+      <ul>
+        <li>\(\sum\) (griechischer Buchstabe „Sigma“) heißt <b>Summe</b>: Alle Kräfte einer Richtung werden zusammengezählt.</li>
+        <li>\(\rightarrow +\) über dem Summenzeichen: Kräfte <b>nach rechts</b> zählen <b>positiv</b>, Kräfte nach links negativ.</li>
+        <li>\(\uparrow +\) über dem Summenzeichen: Kräfte <b>nach oben</b> zählen <b>positiv</b>, Kräfte nach unten negativ.</li>
+        <li>\(\soll\) heißt „soll gleich sein“. Das Ausrufezeichen zeigt: Das ist eine <b>Bedingung</b>, die erfüllt sein muss — kein Ergebnis, das schon feststeht.</li>
+      </ul>
+      <p>Zwei Gleichungen und zwei Unbekannte (\(\cU{G_2}\) und \(\cU{G_3}\)) — das passt zusammen. Drei Unbekannte könnten wir damit nicht ausrechnen.</p>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Welche Kraft zieht in welchem Seil? (Die Rollen!)</span></div><div class="sb rv">
+      <p><b>Seil 1:</b> Körper 1 hängt direkt an K. Er hängt still, also hält Seil 1 ihn genau mit seinem Gewicht.
+        Seil 1 zieht an K deshalb mit \(\cF{G_1} = 30\,\text{N}\) senkrecht nach unten.</p>
+      <p><b>Seil 2:</b> Körper 2 hängt an einem Seil, das über eine Rolle zu K läuft. Schau zuerst nur den Körper 2 an (Bild 3, links):
+        Nach unten zieht sein Gewicht \(\cU{G_2}\), nach oben zieht das Seil mit der Seilkraft \(\cU{F_{S2}}\). Der Körper hängt still, also:</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sumV F_V = \cU{F_{S2}} - \cU{G_2} \soll 0 \]</div><div class="o">\(+\,\cU{G_2}\)</div>
+          <div class="w">Gleichgewicht am Körper 2: Die Seilkraft zeigt nach oben (plus), das Gewicht nach unten (minus).
+            Wir wollen \(\cU{F_{S2}}\) allein haben. Darum zählen wir auf beiden Seiten \(\cU{G_2}\) dazu — links fällt \(-\cU{G_2}\) dann weg.</div></div>
+        <div class="r res"><div class="e">\[ \cU{F_{S2}} = \cU{G_2} \]</div><div class="o"></div></div>
+      </div>
+      <figure class="fig"><svg viewBox="0 0 520 300" width="520" role="img" aria-label="Ideale Rolle: Die Seilkraft ist auf beiden Seiten gleich groß">
+  <rect x="84" y="22" width="52" height="10" class="gnd"/>
+  <line x1="84" y1="32" x2="136" y2="32" class="ln"/>
+  <line x1="110" y1="32" x2="110" y2="82" class="ln"/>
+  <line x1="120.1" y1="60.2" x2="470" y2="223.4" class="ln"/>
+  <path d="M120.1,60.2 A24,24 0 0 0 86,82" class="ln"/>
+  <line x1="86" y1="82" x2="86" y2="196" class="ln"/>
+  <circle cx="110" cy="82" r="24" class="body"/>
+  <circle cx="110" cy="82" r="4" class="pin"/>
+  <rect x="68" y="196" width="36" height="36" class="body"/>
+  <text x="86" y="220" class="tv" text-anchor="middle">2</text>
+  <line x1="86" y1="232" x2="86" y2="281" class="aU"/>
+  <text x="96" y="276" class="tx tU" text-anchor="start">G<tspan dy="4" font-size="74%">2</tspan></text>
+  <line x1="86" y1="196" x2="86" y2="143" class="aU"/>
+  <text x="77" y="162" class="tx tU" text-anchor="end">F<tspan dy="4" font-size="74%">S2</tspan></text>
+  <line x1="470" y1="223.4" x2="382.1" y2="182.4" class="aU"/>
+  <circle cx="470" cy="223.4" r="5" class="pin"/>
+  <text x="480" y="229.4" class="tx" text-anchor="start">K</text>
+  <text x="430" y="251.4" class="tx tU" text-anchor="middle">F<tspan dy="4" font-size="74%">S2</tspan></text>
+  <text x="300" y="58" class="ts" text-anchor="middle">ideale Rolle: lenkt die Kraft nur um,</text>
+  <text x="300" y="76" class="ts" text-anchor="middle">der Betrag bleibt überall gleich</text>
+  <text x="144" y="118" class="ts" text-anchor="start">Rolle</text>
+</svg>
+        <figcaption>Bild 3: Die Rolle lenkt das Seil von „senkrecht“ nach „schräg zu K“ um. Die Kraft im Seil ist überall gleich groß:
+          am Körper 2 und am Knoten K jeweils \(F_{S2} = G_2\).</figcaption></figure>
+      <p>Die Rolle ist eine <b>ideale Rolle</b>. Sie <b>lenkt das Seil nur um</b>: Aus „senkrecht nach oben“ wird „schräg zu K hin“.
+        Der <b>Betrag</b> (die Größe) der Kraft bleibt im ganzen Seil gleich. Darum zieht Seil 2 an K mit genau \(\cU{F_{S2}} = \cU{G_2}\).</p>
+      <p><b>Seil 3:</b> genauso. Körper 3 hängt still, die Rolle lenkt nur um, also zieht Seil 3 an K mit \(\cU{F_{S3}} = \cU{G_3}\).</p>
+      <div class="box warum"><div class="lbl">❓ Warum ändert die Rolle die Größe der Kraft nicht?</div>
+        <p>Die Rolle dreht sich nicht (Ruhezustand). Links und rechts zieht je ein Seilstück an ihrem Rand, also beide mit demselben
+          Hebelarm \(r\) (dem Radius der Rolle). Bei der linken Rolle will das Seilstück zu K die Rolle <b>im</b> Uhrzeigersinn drehen,
+          das Seilstück zum Körper 2 <b>gegen</b> den Uhrzeigersinn. Damit sich nichts dreht, müssen sich die beiden Momente aufheben
+          (Moment = Kraft mal Hebelarm, siehe <a href="#/thema/auflager">Thema 4</a>):</p>
+        <div class="calc">
+          <div class="r"><div class="e">\[ \sumM M = F_{\text{zu K}}\cdot r - F_{\text{zum Körper}}\cdot r \soll 0 \]</div><div class="o">\(+\,F_{\text{zum Körper}}\cdot r\)</div>
+            <div class="w">Im Uhrzeigersinn zählt plus, gegen den Uhrzeigersinn minus. Das Minus-Glied bringen wir auf die rechte Seite.</div></div>
+          <div class="r"><div class="e">\[ F_{\text{zu K}}\cdot r = F_{\text{zum Körper}}\cdot r \]</div><div class="o">\(:r\)</div>
+            <div class="w">Auf beiden Seiten wird mit \(r\) malgenommen. Das Gegenteil von „mal \(r\)“ ist „geteilt durch \(r\)“ — dann ist \(r\) auf beiden Seiten weg.</div></div>
+          <div class="r res"><div class="e">\[ F_{\text{zu K}} = F_{\text{zum Körper}} \]</div><div class="o"></div></div>
+        </div>
+        <p>Die Rolle ändert also nur die <b>Richtung</b> der Kraft, nicht ihre <b>Größe</b>. Das gilt, solange keine Reibung bremst — und davon gehen wir hier aus.</p>
+      </div>
+      <div class="box falle"><div class="lbl">⚠️ Achtung</div>
+        <p>\(\cU{G_2}\) ist eine Gewichtskraft und zeigt am Körper 2 senkrecht nach unten. An K zieht Seil 2 aber <b>schräg</b> (in Richtung 155°).
+          Gleich ist nur die <b>Größe</b>, nicht die Richtung! Am Knoten K wird \(\cU{G_2}\) also schräg eingezeichnet, nicht nach unten.</p>
+      </div>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Knoten K freimachen (Freikörperbild)</span></div><div class="sb rv">
+      <p><b>Freimachen</b> heißt: Wir schneiden den Knoten K gedanklich aus dem System heraus. Jedes durchgeschnittene Seil ersetzen wir
+        durch die Kraft, mit der es an K zieht. Das Ergebnis ist das Freikörperbild (Bild 2 oben).</p>
+      <ul>
+        <li>Ein Seil kann nur <b>ziehen</b>. Darum zeigt jeder Kraftpfeil <b>von K weg</b>, genau entlang des Seils.</li>
+        <li>Seil 1: \(\cF{G_1} = 30\,\text{N}\), senkrecht nach unten.</li>
+        <li>Seil 2: \(\cU{G_2}\), nach links oben, in Richtung \(\alpha_2 = 155^\circ\).</li>
+        <li>Seil 3: \(\cU{G_3}\), nach rechts oben, in Richtung \(\alpha_3 = 80^\circ\).</li>
+      </ul>
+      <p>Von \(\cU{G_2}\) und \(\cU{G_3}\) kennen wir die <b>Richtungen</b> (die Winkel), aber nicht die <b>Größen</b>. Genau die suchen wir.</p>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Winkel zur Waagerechten bestimmen (155° → 25°)</span></div><div class="sb rv">
+      <p>Zum Zerlegen brauchen wir für jedes schräge Seil den <b>spitzen Winkel</b> (kleiner als 90°) zwischen Seil und <b>Waagerechter</b>.
+        Nur dann bilden Seilkraft, waagerechter Anteil und senkrechter Anteil ein rechtwinkliges Dreieck, in dem dieser Winkel eine Ecke ist.</p>
+      <p><b>Seil 3:</b> \(\alpha_3 = 80^\circ\) wird ab der Waagerechten nach rechts gemessen, und Seil 3 zeigt nach rechts oben.
+        Der Winkel ist schon spitz. Wir können ihn direkt benutzen.</p>
+      <p><b>Seil 2:</b> \(\alpha_2 = 155^\circ\) ist größer als 90°. Auch dieser Winkel beginnt bei „nach rechts“, aber Seil 2 zeigt nach <b>links</b> oben.
+        Bis zur linken Waagerechten fehlt noch ein Stück — das ist der Winkel \(\beta_2\), den wir brauchen (Bild 4):</p>
+      <figure class="fig"><svg viewBox="0 0 460 186" width="460" role="img" aria-label="Winkel umrechnen: 180 Grad minus 155 Grad ergibt 25 Grad">
+  <line x1="30" y1="120" x2="430" y2="120" class="help"/>
+  <line x1="262" y1="120" x2="67.1" y2="29.1" class="ln"/>
+  <path d="M302,120 A40,40 0 0 0 225.7,103.1" class="arc"/><path d="M225.7,103.1 L226.1,94.5 L232.1,97.2 z" class="dot"/>
+  <text x="280.5" y="65.9" class="tx" text-anchor="start">α<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = 155°</tspan></text>
+  <path d="M144,120 A118,118 0 0 1 155.1,70.1" class="arc"/><path d="M155.1,70.1 L154.7,78.8 L148.7,76 z" class="dot"/>
+  <text x="130.9" y="97.1" class="tx" text-anchor="middle">25°</text>
+  <circle cx="262" cy="120" r="5" class="pin"/>
+  <text x="270" y="142" class="tx" text-anchor="start">K</text>
+  <text x="428" y="142" class="ts" text-anchor="end">nach rechts (0°)</text>
+  <text x="32" y="142" class="ts" text-anchor="start">nach links (180°)</text>
+  <text x="108.4" y="35" class="ts" text-anchor="middle" transform="rotate(25 108.4 35)">Seil 2</text>
+  <text x="230" y="172" class="ts" text-anchor="middle">25° + 155° = 180° (gerade Linie)</text>
+</svg>
+        <figcaption>Bild 4: Rechte und linke Waagerechte bilden zusammen eine gerade Linie (180°). Davon belegt \(\alpha_2\) schon 155°, es bleiben 25°.</figcaption></figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \beta_2 + \alpha_2 = 180^\circ \]</div><div class="o">\(-\,\alpha_2\)</div>
+          <div class="w">Ein Winkel über eine gerade Linie heißt <b>gestreckter Winkel</b> und ist immer \(180^\circ\) groß.
+            \(\alpha_2\) (ab rechts bis Seil 2) und \(\beta_2\) (ab Seil 2 bis links) ergeben zusammen diesen gestreckten Winkel.
+            Wir wollen \(\beta_2\) allein haben, also ziehen wir auf beiden Seiten \(\alpha_2\) ab.</div></div>
+        <div class="r"><div class="e">\[ \beta_2 = 180^\circ - \alpha_2 = 180^\circ - 155^\circ \]</div><div class="o">einsetzen</div>
+          <div class="w">Den Wert \(\alpha_2 = 155^\circ\) vom Blatt einsetzen.</div></div>
+        <div class="r res"><div class="e">\[ \beta_2 = 25^\circ \]</div><div class="o"></div></div>
+      </div>
+      <p>Seil 2 steigt also nur \(25^\circ\) über die Waagerechte an — es ist ziemlich <b>flach</b>. Seil 3 mit \(80^\circ\) ist dagegen fast <b>senkrecht</b>.</p>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Seilkraft \(\cU{G_2}\) zerlegen (Winkel 25°)</span></div><div class="sb rv">
+      <p>Wir zerlegen \(\cU{G_2}\) in einen waagerechten Anteil \(\cH{G_{2H}}\) und einen senkrechten Anteil \(\cV{G_{2V}}\).
+        Die drei Pfeile bilden ein <b>rechtwinkliges Dreieck</b> (Bild 5), denn waagerecht und senkrecht stehen im rechten Winkel (90°) aufeinander.</p>
+      <figure class="fig"><svg viewBox="0 0 440 232" width="440" role="img" aria-label="Seilkraft G2 zerlegt: rechtwinkliges Dreieck mit dem 25-Grad-Winkel">
+  <path d="M392,176 L174.5,176 L174.5,74.6 z" class="fillF"/>
+  <path d="M185.5,176 L185.5,165 L174.5,165" class="thin"/>
+  <line x1="392" y1="176" x2="177.5" y2="176" class="aH dash"/>
+  <line x1="174.5" y1="176" x2="174.5" y2="77.6" class="aV dash"/>
+  <line x1="392" y1="176" x2="177.2" y2="75.8" class="aU"/>
+  <path d="M336,176 A56,56 0 0 1 341.2,152.3" class="arc"/>
+  <text x="321.6" y="166" class="tv" text-anchor="middle">25°</text>
+  <circle cx="392" cy="176" r="4" class="pin"/>
+  <text x="400" y="196" class="tx" text-anchor="start">K</text>
+  <text x="287.9" y="115.3" class="tx tU" text-anchor="middle" transform="rotate(25 287.9 115.3)">G<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4" class="ts"> = Hypotenuse</tspan></text>
+  <text x="283.2" y="200" class="tx tH" text-anchor="middle">G<tspan dy="4" font-size="74%">2H</tspan><tspan dy="-4"> = G</tspan><tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> · cos 25°</tspan></text>
+  <text x="283.2" y="217" class="ts" text-anchor="middle">Ankathete (liegt am 25°-Winkel an)</text>
+  <text x="165.5" y="116" class="tx tV" text-anchor="end">G<tspan dy="4" font-size="74%">2V</tspan><tspan dy="-4"> = G</tspan><tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> · sin 25°</tspan></text>
+  <text x="165.5" y="133" class="ts" text-anchor="end">Gegen-</text>
+  <text x="165.5" y="148" class="ts" text-anchor="end">kathete</text>
+</svg>
+        <figcaption>Bild 5: Das Kräftedreieck von Seil 2. Der 25°-Winkel sitzt bei K, der rechte Winkel links unten.</figcaption></figure>
+      <p>Jetzt benennen wir die Seiten <b>vom 25°-Winkel aus gesehen</b>:</p>
+      <ul>
+        <li><b>Hypotenuse</b> = die längste Seite, sie liegt dem rechten Winkel gegenüber → \(\cU{G_2}\).</li>
+        <li><b>Ankathete</b> = die Seite, die <b>am</b> 25°-Winkel anliegt (sie bildet den Winkel mit) → \(\cH{G_{2H}}\).</li>
+        <li><b>Gegenkathete</b> = die Seite, die dem 25°-Winkel <b>gegenüber</b>liegt → \(\cV{G_{2V}}\).</li>
+      </ul>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cos 25^\circ = \frac{\text{Ankathete}}{\text{Hypotenuse}} = \frac{\cH{G_{2H}}}{\cU{G_2}} \]</div><div class="o">\(\cdot\,\cU{G_2}\)</div>
+          <div class="w">Ankathete und Hypotenuse kommen vor → das ist der <b>Kosinus</b>. Gesucht ist \(\cH{G_{2H}}\); es steht im Bruch über \(\cU{G_2}\).
+            Wir nehmen beide Seiten mal \(\cU{G_2}\). Rechts kürzt sich \(\cU{G_2}\) dann weg.</div></div>
+        <div class="r res"><div class="e">\[ \cH{G_{2H}} = \cU{G_2}\cdot\cos 25^\circ \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \sin 25^\circ = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} = \frac{\cV{G_{2V}}}{\cU{G_2}} \]</div><div class="o">\(\cdot\,\cU{G_2}\)</div>
+          <div class="w">Gegenkathete und Hypotenuse kommen vor → das ist der <b>Sinus</b>. Wieder mal \(\cU{G_2}\), damit \(\cV{G_{2V}}\) allein steht.</div></div>
+        <div class="r res"><div class="e">\[ \cV{G_{2V}} = \cU{G_2}\cdot\sin 25^\circ \]</div><div class="o"></div></div>
+      </div>
+      <p><b>Richtung (Vorzeichen):</b> \(\cH{G_{2H}}\) zeigt nach <b>links</b> → in der waagerechten Summe bekommt er ein <b>Minus</b>.
+        \(\cV{G_{2V}}\) zeigt nach <b>oben</b> → <b>Plus</b>. Die Formeln mit sin und cos liefern nur die Länge (den Betrag).
+        Das Vorzeichen holen wir uns immer aus dem Bild.</p>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Seilkraft \(\cU{G_3}\) zerlegen (Winkel 80°)</span></div><div class="sb rv">
+      <p>Genauso bei Seil 3 (Bild 6). Der 80°-Winkel sitzt bei K zwischen der Waagerechten (nach rechts) und dem Seil.</p>
+      <figure class="fig"><svg viewBox="0 0 320 330" width="320" role="img" aria-label="Seilkraft G3 zerlegt: rechtwinkliges Dreieck mit dem 80-Grad-Winkel">
+  <path d="M54,262 L95.7,262 L95.7,25.6 z" class="fillF"/>
+  <path d="M85.7,262 L85.7,252 L95.7,252" class="thin"/>
+  <line x1="54" y1="262" x2="92.7" y2="262" class="aH dash"/>
+  <line x1="95.7" y1="262" x2="95.7" y2="28.6" class="aV dash"/>
+  <line x1="54" y1="262" x2="95.2" y2="28.6" class="aU"/>
+  <path d="M76,262 A22,22 0 0 0 57.8,240.3" class="arc"/>
+  <line x1="68" y1="246" x2="48" y2="216" class="thin"/>
+  <text x="46" y="210" class="tv" text-anchor="middle">80°</text>
+  <circle cx="54" cy="262" r="4" class="pin"/>
+  <text x="46" y="282" class="tx" text-anchor="end">K</text>
+  <text x="66" y="114.3" class="tx tU" text-anchor="end">G<tspan dy="4" font-size="74%">3</tspan></text>
+  <text x="66" y="130.3" class="ts" text-anchor="end">Hypo-</text>
+  <text x="66" y="145.3" class="ts" text-anchor="end">tenuse</text>
+  <text x="50" y="302" class="tx tH" text-anchor="start">G<tspan dy="4" font-size="74%">3H</tspan><tspan dy="-4"> = G</tspan><tspan dy="4" font-size="74%">3</tspan><tspan dy="-4"> · cos 80°</tspan></text>
+  <text x="50" y="319" class="ts" text-anchor="start">Ankathete (liegt am 80°-Winkel an)</text>
+  <text x="107.7" y="128" class="tx tV" text-anchor="start">G<tspan dy="4" font-size="74%">3V</tspan><tspan dy="-4"> = G</tspan><tspan dy="4" font-size="74%">3</tspan><tspan dy="-4"> · sin 80°</tspan></text>
+  <text x="107.7" y="145" class="ts" text-anchor="start">Gegenkathete</text>
+  <text x="107.7" y="160" class="ts" text-anchor="start">(liegt dem 80°-Winkel</text>
+  <text x="107.7" y="175" class="ts" text-anchor="start">gegenüber)</text>
+</svg>
+        <figcaption>Bild 6: Das Kräftedreieck von Seil 3 ist sehr schmal: Der waagerechte Anteil ist klein, der senkrechte groß.</figcaption></figure>
+      <ul>
+        <li>Hypotenuse: \(\cU{G_3}\) (liegt dem rechten Winkel gegenüber).</li>
+        <li>Ankathete vom 80°-Winkel: \(\cH{G_{3H}}\) (liegt waagerecht am Winkel an).</li>
+        <li>Gegenkathete vom 80°-Winkel: \(\cV{G_{3V}}\) (liegt dem Winkel gegenüber).</li>
+      </ul>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cos 80^\circ = \frac{\text{Ankathete}}{\text{Hypotenuse}} = \frac{\cH{G_{3H}}}{\cU{G_3}} \]</div><div class="o">\(\cdot\,\cU{G_3}\)</div>
+          <div class="w">Ankathete durch Hypotenuse = Kosinus. Mal \(\cU{G_3}\), damit \(\cH{G_{3H}}\) allein steht.</div></div>
+        <div class="r res"><div class="e">\[ \cH{G_{3H}} = \cU{G_3}\cdot\cos 80^\circ \qquad (\text{nach rechts} \Rightarrow +) \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \sin 80^\circ = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} = \frac{\cV{G_{3V}}}{\cU{G_3}} \]</div><div class="o">\(\cdot\,\cU{G_3}\)</div>
+          <div class="w">Gegenkathete durch Hypotenuse = Sinus. Mal \(\cU{G_3}\), damit \(\cV{G_{3V}}\) allein steht.</div></div>
+        <div class="r res"><div class="e">\[ \cV{G_{3V}} = \cU{G_3}\cdot\sin 80^\circ \qquad (\text{nach oben} \Rightarrow +) \]</div><div class="o"></div></div>
+      </div>
+      <div class="box idee"><div class="lbl">💡 Schon jetzt erkennbar</div>
+        <p>\(\cos 80^\circ \approx 0{,}17\) ist klein, \(\sin 80^\circ \approx 0{,}98\) ist fast 1. Seil 3 zieht also fast nur nach oben
+          und kaum zur Seite — es ist ja fast senkrecht.</p></div>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Seil 1 und Übersicht aller Anteile</span></div><div class="sb rv">
+      <p>Seil 1 hängt genau senkrecht. Da gibt es nichts zu zerlegen: Der waagerechte Anteil ist 0, der senkrechte ist \(-\cF{G_1}\)
+        (Minus, weil er nach unten zeigt).</p>
+      \[ \def\arraystretch{1.5}
+        \begin{array}{l|l|c|c|c}
+          \text{Kraft} & \text{Richtung} & \text{Winkel zur Waagerechten} & \text{waagerecht } (\rightarrow +) & \text{senkrecht } (\uparrow +) \\ \hline
+          \cF{G_1} & \text{senkrecht nach unten} & 90^\circ & 0 & -\cF{G_1} \\
+          \cU{G_2} & \text{nach links oben} & 25^\circ & -\cU{G_2}\cdot\cos 25^\circ & +\cU{G_2}\cdot\sin 25^\circ \\
+          \cU{G_3} & \text{nach rechts oben} & 80^\circ & +\cU{G_3}\cdot\cos 80^\circ & +\cU{G_3}\cdot\sin 80^\circ
+        \end{array} \]
+      <p>Die beiden rechten Spalten dieser Übersicht sind schon fast die Gleichgewichtsgleichungen: Man zählt jede Spalte zusammen und setzt die Summe gleich null.</p>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Gleichung I: waagerecht</span></div><div class="sb rv">
+      <p>Alle waagerechten Anteile zusammenzählen (nach rechts +). Die Summe soll null sein:</p>
+      \[ \sumH F_H = -\cU{G_2}\cdot\cos 25^\circ + \cU{G_3}\cdot\cos 80^\circ \soll 0 \qquad (\text{I}) \]
+      <p>In Worten: Seil 2 zieht genauso stark nach links, wie Seil 3 nach rechts zieht.</p>
+      <div class="box warum"><div class="lbl">❓ Und wenn man direkt mit 155° rechnet?</div>
+        <p>Man kann auch mit dem vollen Winkel \(\alpha_2 = 155^\circ\) rechnen. Dann lautet Gleichung I:</p>
+        \[ \sumH F_H = \cU{G_2}\cdot\cos 155^\circ + \cU{G_3}\cdot\cos 80^\circ \soll 0 \]
+        <p>Das ist <b>dieselbe</b> Gleichung, denn</p>
+        \[ \cos 155^\circ = -\cos 25^\circ \approx -0{,}9063 \]
+        <p>Warum? Am <b>Einheitskreis</b> (Kreis mit Radius 1 um den Nullpunkt) ist der Kosinus die waagerechte Koordinate des Punktes auf dem Kreis.
+          Der Punkt bei 155° liegt genau spiegelbildlich zum Punkt bei 25° — gleich weit von der Mitte weg, aber auf der <b>linken</b> Seite.
+          Also: gleiche Zahl, aber mit Minus. Der volle Winkel bringt das Minus selbst mit.
+          Probier es mit dem Taschenrechner: \(\cos 155^\circ\) und \(-\cos 25^\circ\) zeigen beide \(-0{,}9063\).</p>
+        <p><b>Wichtig:</b> Entweder Minus <b>und</b> 25° — oder kein Minus <b>und</b> 155°. Nie beides zusammen!
+          \(-\cU{G_2}\cdot\cos 155^\circ\) wäre doppelt negativ und damit falsch.</p>
+      </div>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Gleichung II: senkrecht</span></div><div class="sb rv">
+      <p>Alle senkrechten Anteile zusammenzählen (nach oben +). Die Summe soll null sein:</p>
+      \[ \sumV F_V = \cU{G_2}\cdot\sin 25^\circ + \cU{G_3}\cdot\sin 80^\circ - \cF{G_1} \soll 0 \qquad (\text{II}) \]
+      <p>In Worten: Die beiden schrägen Seile ziehen zusammen genau so stark nach oben, wie Körper 1 nach unten zieht.</p>
+      <p>Auch hier passt der volle Winkel: \(\sin 155^\circ = \sin 25^\circ \approx 0{,}4226\). Der gespiegelte Punkt am Einheitskreis liegt
+        gleich hoch — gleiche senkrechte Koordinate, diesmal ohne Minus.</p>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Gleichung I nach \(\cU{G_3}\) umstellen</span></div><div class="sb rv">
+      <p>Jetzt haben wir zwei Gleichungen mit zwei Unbekannten. Wir lösen sie mit dem <b>Einsetzungsverfahren</b>: Eine Gleichung nach einer
+        Unbekannten umstellen und das Ergebnis in die andere Gleichung einsetzen. Gleichung I ist kürzer (nur zwei Glieder), darum stellen wir sie um.</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ -\cU{G_2}\cdot\cos 25^\circ + \cU{G_3}\cdot\cos 80^\circ = 0 \]</div><div class="o">\(+\,\cU{G_2}\cdot\cos 25^\circ\)</div>
+          <div class="w">Das Glied mit \(\cU{G_3}\) soll allein links stehen. Das Minus-Glied verschwindet links, wenn wir auf beiden Seiten dasselbe dazuzählen.</div></div>
+        <div class="r"><div class="e">\[ \cU{G_3}\cdot\cos 80^\circ = \cU{G_2}\cdot\cos 25^\circ \]</div><div class="o">\(:\cos 80^\circ\)</div>
+          <div class="w">\(\cU{G_3}\) wird noch mit \(\cos 80^\circ\) malgenommen. Das Gegenteil von „mal“ ist „geteilt durch“.
+            \(\cos 80^\circ\) ist einfach eine Zahl (etwa 0,17, nicht null), also dürfen wir dadurch teilen.</div></div>
+        <div class="r res"><div class="e">\[ \cU{G_3} = \cU{G_2}\cdot\frac{\cos 25^\circ}{\cos 80^\circ} \qquad (\text{III}) \]</div><div class="o"></div></div>
+      </div>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>In Gleichung II einsetzen und nach \(\cU{G_2}\) auflösen</span></div><div class="sb rv">
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{G_2}\cdot\sin 25^\circ + \cU{G_3}\cdot\sin 80^\circ - \cF{G_1} = 0 \]</div><div class="o">III einsetzen</div>
+          <div class="w">Das ist Gleichung II. Statt \(\cU{G_3}\) schreiben wir den Ausdruck aus III hinein. Dann kommt nur noch eine Unbekannte vor: \(\cU{G_2}\).</div></div>
+        <div class="r"><div class="e">\[ \cU{G_2}\cdot\sin 25^\circ + \cU{G_2}\cdot\frac{\cos 25^\circ}{\cos 80^\circ}\cdot\sin 80^\circ - \cF{G_1} = 0 \]</div><div class="o">\(+\,\cF{G_1}\)</div>
+          <div class="w">Die bekannte Kraft \(\cF{G_1}\) bringen wir auf die rechte Seite: Auf beiden Seiten \(\cF{G_1}\) dazuzählen.</div></div>
+        <div class="r"><div class="e">\[ \cU{G_2}\cdot\sin 25^\circ + \cU{G_2}\cdot\cos 25^\circ\cdot\frac{\sin 80^\circ}{\cos 80^\circ} = \cF{G_1} \]</div><div class="o">\(\frac{\sin}{\cos} = \tan\)</div>
+          <div class="w">Im zweiten Glied nur umsortiert: \(\frac{\cos 25^\circ}{\cos 80^\circ}\cdot\sin 80^\circ = \cos 25^\circ\cdot\frac{\sin 80^\circ}{\cos 80^\circ}\).
+            Beim Malnehmen ist die Reihenfolge egal; \(\cos 80^\circ\) bleibt im Nenner. Und \(\frac{\sin 80^\circ}{\cos 80^\circ}\) ist genau \(\tan 80^\circ\)
+            (warum, steht im Kasten unten).</div></div>
+        <div class="r"><div class="e">\[ \cU{G_2}\cdot\sin 25^\circ + \cU{G_2}\cdot\cos 25^\circ\cdot\tan 80^\circ = \cF{G_1} \]</div><div class="o">\(\cU{G_2}\) ausklammern</div>
+          <div class="w">Beide Glieder links enthalten den Faktor \(\cU{G_2}\). Den ziehen wir vor eine Klammer (<b>ausklammern</b>):
+            \(a\cdot b + a\cdot c = a\cdot(b + c)\). Das ist das Distributivgesetz, nur rückwärts gelesen.</div></div>
+        <div class="r"><div class="e">\[ \cU{G_2}\cdot\left(\sin 25^\circ + \cos 25^\circ\cdot\tan 80^\circ\right) = \cF{G_1} \]</div><div class="o">\(:\left(\sin 25^\circ + \cos 25^\circ\cdot\tan 80^\circ\right)\)</div>
+          <div class="w">\(\cU{G_2}\) wird mit der ganzen Klammer malgenommen. Die Klammer ist nur eine (etwas lange) Zahl. Wir teilen beide Seiten durch die Klammer
+            — dann steht \(\cU{G_2}\) allein.</div></div>
+        <div class="r res"><div class="e">\[ \cU{G_2} = \frac{\cF{G_1}}{\sin 25^\circ + \cos 25^\circ\cdot\tan 80^\circ} \]</div><div class="o"></div></div>
+      </div>
+      <div class="box warum"><div class="lbl">❓ Warum ist sin geteilt durch cos gleich tan?</div>
+        <p>Im rechtwinkligen Dreieck gilt, vom Winkel \(\alpha\) aus gesehen:</p>
+        \[ \frac{\sin\alpha}{\cos\alpha} = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} : \frac{\text{Ankathete}}{\text{Hypotenuse}}
+           = \frac{\text{Gegenkathete}}{\text{Hypotenuse}}\cdot\frac{\text{Hypotenuse}}{\text{Ankathete}} = \frac{\text{Gegenkathete}}{\text{Ankathete}} = \tan\alpha \]
+        <p>Durch einen Bruch teilt man, indem man mit dem <b>Kehrwert</b> malnimmt (Zähler und Nenner vertauscht). Dann steht die Hypotenuse einmal oben
+          und einmal unten und kürzt sich weg. Übrig bleibt Gegenkathete durch Ankathete — und das ist genau der Tangens.</p>
+      </div>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Formel für \(\cU{G_3}\)</span></div><div class="sb rv">
+      <p>Für \(\cU{G_3}\) nehmen wir Gleichung III. Dort steht \(\cU{G_3}\) schon allein:</p>
+      \[ \cU{G_3} = \cU{G_2}\cdot\frac{\cos 25^\circ}{\cos 80^\circ} \]
+      <p>Also: erst \(\cU{G_2}\) ausrechnen, dann hier einsetzen.</p>
+      <details class="probe"><summary>Es geht auch andersherum: eine Formel für G₃ ganz ohne G₂</summary><div class="pb">
+        <p>Stellt man Gleichung I zuerst nach \(\cU{G_2}\) um, bekommt man \(\cU{G_2} = \cU{G_3}\cdot\frac{\cos 80^\circ}{\cos 25^\circ}\).
+          Das setzt man in II ein, bringt \(\cF{G_1}\) nach rechts, klammert \(\cU{G_3}\) aus und teilt durch die Klammer — genau dieselben Schritte wie oben.
+          Mit \(\frac{\sin 25^\circ}{\cos 25^\circ} = \tan 25^\circ\) kommt heraus:</p>
+        \[ \cU{G_3} = \frac{\cF{G_1}}{\sin 80^\circ + \cos 80^\circ\cdot\tan 25^\circ} \]
+        <p>Damit kannst du \(\cU{G_3}\) unabhängig von \(\cU{G_2}\) ausrechnen — gut als Kontrolle in Teil b).</p>
+      </div></details>
+    </div></li>
+  </ol>
+
+  <div class="box fazit rv"><div class="lbl">✅ Fazit a)</div>
+    <p>Aus den beiden Gleichgewichtsbedingungen</p>
+    \[ (\text{I})\;\; -\cU{G_2}\cdot\cos 25^\circ + \cU{G_3}\cdot\cos 80^\circ \soll 0 \qquad\quad (\text{II})\;\; \cU{G_2}\cdot\sin 25^\circ + \cU{G_3}\cdot\sin 80^\circ - \cF{G_1} \soll 0 \]
+    <p>folgen die gesuchten Gleichungen:</p>
+    <div class="formel"><div class="lbl">Gleichungen für die Gewichtskräfte</div>
+      \[ \cU{G_2} = \frac{\cF{G_1}}{\sin 25^\circ + \cos 25^\circ\cdot\tan 80^\circ} \qquad\qquad \cU{G_3} = \cU{G_2}\cdot\frac{\cos 25^\circ}{\cos 80^\circ} \]</div>
+  </div>
+  <div class="box merke"><div class="lbl">🧠 Merke: Rezept für jeden Knotenpunkt</div>
+    <ol>
+      <li>Seilkräfte klären: Über eine ideale Rolle bleibt die Kraft gleich groß (hier \(F_{S2} = G_2\), \(F_{S3} = G_3\)).</li>
+      <li>Knoten freimachen: Jedes Seil zieht von K weg, entlang des Seils.</li>
+      <li>Für jede schräge Kraft den Winkel zur <b>Waagerechten</b> bestimmen (hier \(180^\circ - 155^\circ = 25^\circ\)).</li>
+      <li>Zerlegen: waagerecht = Kraft · cos, senkrecht = Kraft · sin (weil der Winkel an der Waagerechten anliegt). Vorzeichen aus dem Bild.</li>
+      <li>\(\sumH F_H \soll 0\) und \(\sumV F_V \soll 0\) aufschreiben.</li>
+      <li>Gleichungssystem lösen: eine Gleichung umstellen, in die andere einsetzen, ausklammern, teilen.</li>
+    </ol>
+  </div>
+</div></div>
+<!-- ============================================================ Teil b) -->
+<div class="loes" id="a50-l2"><div class="lh"><span class="lbl">LÖSUNG</span> · b) Die Gewichtskräfte ausrechnen</div><div class="lb">
+  <div class="box idee"><div class="lbl">💡 Idee</div>
+    <p>Jetzt setzen wir \(\cF{G_1} = 30\,\text{N}\) und die Winkel in die Gleichungen aus a) ein. Reihenfolge: erst die sin-, cos- und tan-Werte,
+      dann den Nenner, dann \(\cU{G_2}\), dann \(\cU{G_3}\). Zum Schluss machen wir die Probe und schauen, ob das Ergebnis Sinn ergibt.</p>
+  </div>
+
+  <ol class="steps">
+    <li class="st"><div class="sh"><span>Taschenrechner auf DEG, Winkelwerte</span></div><div class="sb rv">
+      <div class="box tr"><div class="lbl">🧮 Taschenrechner</div>
+        <p>Stell den Taschenrechner auf <b>DEG</b> (Grad). Steht im Display „R“ oder „RAD“, kommen falsche Zahlen heraus
+          (zum Beispiel wäre dann \(\cos 80 \approx -0{,}110\) statt \(0{,}1736\)). Schneller Test: \(\sin 30^\circ\) muss genau \(0{,}5\) ergeben.</p></div>
+      \[ \def\arraystretch{1.4}
+        \begin{array}{l|l|l}
+          \text{Wert} & \text{Taschenrechner zeigt} & \text{gerundet} \\ \hline
+          \sin 25^\circ & 0{,}422618\ldots & 0{,}4226 \\
+          \cos 25^\circ & 0{,}906307\ldots & 0{,}9063 \\
+          \sin 80^\circ & 0{,}984807\ldots & 0{,}9848 \\
+          \cos 80^\circ & 0{,}173648\ldots & 0{,}1736 \\
+          \tan 80^\circ & 5{,}671281\ldots & 5{,}6713
+        \end{array} \]
+      <p>Die Werte sind hier gerundet aufgeschrieben, damit man sie lesen kann. Im Taschenrechner rechnest du aber mit allen Stellen weiter
+        (Taste <b>Ans</b> oder Speicher). Warum das wichtig ist, steht unten bei den Fallen.</p>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Nenner von \(\cU{G_2}\) ausrechnen</span></div><div class="sb rv">
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sin 25^\circ + \cos 25^\circ\cdot\tan 80^\circ \approx 0{,}4226 + 0{,}9063\cdot 5{,}6713 \]</div><div class="o">Punkt vor Strich</div>
+          <div class="w">Werte aus der Tabelle einsetzen. Erst wird malgenommen, dann addiert („Punkt vor Strich“).</div></div>
+        <div class="r"><div class="e">\[ \approx 0{,}4226 + 5{,}1399 \]</div><div class="o">addieren</div>
+          <div class="w">\(0{,}906308\cdot 5{,}671282 \approx 5{,}1399\).</div></div>
+        <div class="r res"><div class="e">\[ \approx 5{,}5625 \]</div><div class="o"></div></div>
+      </div>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>\(\cU{G_2}\) ausrechnen</span></div><div class="sb rv">
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{G_2} = \frac{\cF{G_1}}{\sin 25^\circ + \cos 25^\circ\cdot\tan 80^\circ} \approx \frac{30\,\text{N}}{5{,}5625} \]</div><div class="o">teilen</div>
+          <div class="w">Gleichung aus a), den Nenner von eben einsetzen. Der Nenner hat keine Einheit (sin, cos und tan sind reine Zahlen),
+            darum bleibt die Einheit N stehen.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{G_2} \approx 5{,}39\,\text{N}}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Genauer zeigt der Taschenrechner \(5{,}3932\ldots\,\text{N}\). Mit diesem ungerundeten Wert rechnen wir weiter.</p>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>\(\cU{G_3}\) ausrechnen</span></div><div class="sb rv">
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{G_3} = \cU{G_2}\cdot\frac{\cos 25^\circ}{\cos 80^\circ} \approx 5{,}3932\,\text{N}\cdot\frac{0{,}9063}{0{,}1736} \]</div><div class="o">Bruch ausrechnen</div>
+          <div class="w">Gleichung III, mit dem ungerundeten \(\cU{G_2}\) aus dem Taschenrechner.</div></div>
+        <div class="r"><div class="e">\[ \approx 5{,}3932\,\text{N}\cdot 5{,}2192 \]</div><div class="o">malnehmen</div>
+          <div class="w">\(0{,}906308 : 0{,}173648 \approx 5{,}2192\). Seil 3 muss also gut fünfmal so stark ziehen wie Seil 2.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{G_3} \approx 28{,}15\,\text{N}}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Kontrolle mit der Formel ohne \(\cU{G_2}\) (aufklappbar in Teil a):</p>
+      \[ \cU{G_3} = \frac{\cF{G_1}}{\sin 80^\circ + \cos 80^\circ\cdot\tan 25^\circ} \approx \frac{30\,\text{N}}{0{,}9848 + 0{,}1736\cdot 0{,}4663}
+         \approx \frac{30\,\text{N}}{0{,}9848 + 0{,}0810} = \frac{30\,\text{N}}{1{,}0658} \approx 28{,}15\,\text{N} \;\checkmark \]
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Probe: Stimmen beide Gleichungen?</span></div><div class="sb rv">
+      <p>Wir setzen die Ergebnisse in die <b>ursprünglichen</b> Gleichungen I und II ein. Kommt (bis auf Rundung) 0 heraus, ist alles richtig.</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ (\text{I})\;\; -5{,}3932\,\text{N}\cdot 0{,}9063 + 28{,}148\,\text{N}\cdot 0{,}1736 \approx -4{,}888\,\text{N} + 4{,}888\,\text{N} = 0 \;\checkmark \]</div><div class="o"></div>
+          <div class="w">Waagerecht: Seil 2 zieht mit etwa 4,89 N nach links, Seil 3 mit etwa 4,89 N nach rechts. Gleich stark → hebt sich auf.</div></div>
+        <div class="r"><div class="e">\[ (\text{II})\;\; 5{,}3932\,\text{N}\cdot 0{,}4226 + 28{,}148\,\text{N}\cdot 0{,}9848 - 30\,\text{N} \approx 2{,}279\,\text{N} + 27{,}721\,\text{N} - 30\,\text{N} = 0 \;\checkmark \]</div><div class="o"></div>
+          <div class="w">Senkrecht: Beide Seile ziehen zusammen mit 30 N nach oben — genau das Gewicht von Körper 1.</div></div>
+      </div>
+      <figure class="fig"><svg viewBox="0 0 560 300" width="560" role="img" aria-label="Bilanz: waagerechte Anteile heben sich auf, senkrechte Anteile ergeben zusammen 30 N">
+  <text x="140" y="28" class="ts" text-anchor="middle">waagerecht (nach rechts +)</text>
+  <line x1="140" y1="118" x2="55" y2="118" class="aH"/>
+  <line x1="140" y1="118" x2="225" y2="118" class="aH"/>
+  <circle cx="140" cy="118" r="4" class="pin"/>
+  <text x="128" y="102" class="tx tH" text-anchor="end">G<tspan dy="4" font-size="74%">2H</tspan></text>
+  <text x="152" y="102" class="tx tH" text-anchor="start">G<tspan dy="4" font-size="74%">3H</tspan></text>
+  <text x="52" y="144" class="tv tH" text-anchor="middle">−4,89 N</text>
+  <text x="228" y="144" class="tv tH" text-anchor="middle">+4,89 N</text>
+  <text x="140" y="186" class="tv" text-anchor="middle">−4,89 N + 4,89 N = 0</text>
+  <text x="140" y="206" class="ts" text-anchor="middle">Die beiden Seile ziehen gleich</text>
+  <text x="140" y="222" class="ts" text-anchor="middle">stark seitlich gegeneinander.</text>
+  <text x="430" y="28" class="ts" text-anchor="middle">senkrecht (nach oben +)</text>
+  <line x1="374" y1="44" x2="488" y2="44" class="help"/>
+  <line x1="374" y1="254" x2="488" y2="254" class="help"/>
+  <line x1="392" y1="254" x2="392" y2="63" class="aV"/>
+  <line x1="392" y1="60" x2="392" y2="47" class="aV"/>
+  <line x1="470" y1="44" x2="470" y2="251" class="aF"/>
+  <text x="380" y="160" class="tx tV" text-anchor="end">G<tspan dy="4" font-size="74%">3V</tspan></text>
+  <text x="380" y="178" class="tv tV" text-anchor="end">+27,72 N</text>
+  <text x="380" y="57" class="tx tV" text-anchor="end">G<tspan dy="4" font-size="74%">2V</tspan><tspan dy="-4"> +2,28 N</tspan></text>
+  <text x="482" y="160" class="tx tF" text-anchor="start">G<tspan dy="4" font-size="74%">1</tspan></text>
+  <text x="482" y="178" class="tv tF" text-anchor="start">−30 N</text>
+  <text x="430" y="280" class="tv" text-anchor="middle">2,28 N + 27,72 N − 30 N = 0</text>
+</svg>
+        <figcaption>Bild 7: Die Probe als Bild (maßstäblich). Links: Die waagerechten Anteile sind gleich lang und zeigen in entgegengesetzte Richtungen.
+          Rechts: Die beiden grünen Pfeile zusammen sind genau so lang wie der rote Pfeil \(G_1\).</figcaption></figure>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Passt das Ergebnis? (Plausibilität)</span></div><div class="sb rv">
+      <ul>
+        <li><b>Seil 3 ist fast senkrecht</b> (80°). Fast seine ganze Kraft zeigt nach oben (\(\sin 80^\circ \approx 0{,}98\)).
+          Darum trägt Seil 3 fast das ganze Gewicht: Sein senkrechter Anteil ist 27,72 N von 30 N.</li>
+        <li><b>Seil 2 ist flach</b> (25°). Seine Hauptaufgabe ist, den kleinen Seitenzug von Seil 3 (4,89 N nach rechts) auszugleichen.
+          Dafür reichen gut 5 N, weil ein flaches Seil vor allem zur Seite zieht (\(\cos 25^\circ \approx 0{,}91\)).</li>
+        <li><b>Gedankenexperiment:</b> Wäre Seil 3 ganz senkrecht (90°), würde es allein alles tragen: \(\cU{G_3} = 30\,\text{N}\) und \(\cU{G_2} = 0\).
+          Unser Seil 3 ist <b>fast</b> senkrecht → \(\cU{G_3}\) knapp unter 30 N, \(\cU{G_2}\) klein. Passt!</li>
+      </ul>
+      <div class="box warum"><div class="lbl">❓ G₂ + G₃ ≈ 33,54 N — das ist mehr als 30 N. Ist das ein Fehler?</div>
+        <p>Nein! Nur die <b>senkrechten Anteile</b> müssen zusammen 30 N ergeben: \(2{,}28\,\text{N} + 27{,}72\,\text{N} = 30\,\text{N}\).
+          Schräge Seile ziehen aber auch zur Seite. Diese Seitenkräfte (je 4,89 N) heben sich gegenseitig auf — sie stecken aber trotzdem zusätzlich in den Seilen.
+          Darum sind schräge Seile zusammen immer stärker belastet als die Last allein.</p></div>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Zeichnerische Kontrolle: das Krafteck</span></div><div class="sb rv">
+      <p>Im Gleichgewicht kann man die Kräfte auch <b>zeichnen</b>: Man hängt die Pfeile maßstäblich hintereinander — den Anfang des nächsten Pfeils
+        immer an die Spitze des vorigen. Heben sich alle Kräfte auf, landet man am Ende wieder genau am Startpunkt. Das Krafteck ist dann <b>geschlossen</b>.</p>
+      <figure class="fig"><svg viewBox="0 0 360 392" width="360" role="img" aria-label="Maßstäbliches Krafteck: die drei Kräfte bilden ein geschlossenes Dreieck">
+  <path d="M210,26 L210,356 L156.2,330.9 z" class="fillF"/>
+  <line x1="156.2" y1="330.9" x2="210" y2="330.9" class="help"/>
+  <line x1="210" y1="26" x2="210" y2="353" class="aF"/>
+  <line x1="210" y1="356" x2="159" y2="332.2" class="aU"/>
+  <line x1="156.2" y1="330.9" x2="209.5" y2="29" class="aU"/>
+  <text x="222" y="190" class="tx tF" text-anchor="start">1. G<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> = 30 N</tspan></text>
+  <text x="167.1" y="178.5" class="tx tU" text-anchor="end">3. G<tspan dy="4" font-size="74%">3</tspan><tspan dy="-4"> ≈ 28,15 N</tspan></text>
+  <text x="150.2" y="376" class="tx tU" text-anchor="end">2. G<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> ≈ 5,39 N</tspan></text>
+  <text x="148.2" y="326.9" class="tv tH" text-anchor="end">4,89 N</text>
+  <circle cx="210" cy="26" r="3" class="dot"/>
+  <text x="200" y="30" class="ts" text-anchor="end">Start = Ende</text>
+</svg>
+        <figcaption>Bild 8: Maßstäbliches Krafteck (Pfeillänge passt zur Kraft). Erst \(G_1\) nach unten, dann \(G_2\) in Richtung 155°, dann \(G_3\)
+          in Richtung 80° — und man ist wieder am Start. Gestrichelt: \(G_2\) führt 4,89 N nach links, \(G_3\) führt dieselben 4,89 N wieder nach rechts.</figcaption></figure>
+      <p>Auf Papier geht das mit Lineal und Geodreieck, zum Beispiel mit dem Maßstab \(1\,\text{cm} \mathrel{\widehat{=}} 2\,\text{N}\):
+        \(\cF{G_1}\) wird 15 cm lang (senkrecht nach unten). An seiner Spitze trägst du die Richtung von Seil 2 an (25° über der Waagerechten nach links),
+        an seinem Anfang die Richtung von Seil 3 (80° zur Waagerechten). Wo sich die beiden Linien schneiden, enden die Pfeile.
+        Du misst etwa 2,7 cm für \(\cU{G_2}\) (also ≈ 5,4 N) und etwa 14,1 cm für \(\cU{G_3}\) (also ≈ 28,2 N). Zeichnen ist weniger genau als Rechnen,
+        aber eine gute Kontrolle.</p>
+    </div></li>
+  </ol>
+
+  <div class="box fazit rv"><div class="lbl">✅ Fazit b)</div>
+    <p>Körper 2 wiegt \(\cU{G_2} \approx 5{,}39\,\text{N}\), Körper 3 wiegt \(\cU{G_3} \approx 28{,}15\,\text{N}\).
+      Beide Gleichgewichtsbedingungen sind damit erfüllt.</p></div>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p>Die Probe immer in die <b>Ausgangsgleichungen</b> (I und II) einsetzen, nicht in umgeformte Gleichungen.
+      Nur so findest du auch Fehler, die beim Umformen passiert sind.</p></div>
+</div></div>
+
+<!-- ============================================================ Für Profis -->
+<div class="loes" id="a50-l3"><div class="lh"><span class="lbl">FÜR PROFIS</span> · Kürzere Formeln (freiwillig)</div><div class="lb">
+  <p>Das hier brauchst du für die Aufgabe nicht. Es zeigt nur, dass man die Formeln aus a) noch schöner schreiben kann.</p>
+  <details class="probe"><summary>Allgemeine Formel mit dem Additionstheorem</summary><div class="pb">
+    <div class="calc">
+      <div class="r"><div class="e">\[ \cU{G_2} = \frac{\cF{G_1}}{\sin 25^\circ + \cos 25^\circ\cdot\frac{\sin 80^\circ}{\cos 80^\circ}} \]</div><div class="o">\(\text{Bruch}\cdot\frac{\cos 80^\circ}{\cos 80^\circ}\)</div>
+        <div class="w">\(\tan 80^\circ\) wieder als \(\frac{\sin 80^\circ}{\cos 80^\circ}\) geschrieben. Jetzt Zähler und Nenner des großen Bruchs mit \(\cos 80^\circ\) malnehmen.
+          Das ändert den Wert nicht (wir nehmen mit 1 mal), aber der kleine Bruch im Nenner verschwindet.</div></div>
+      <div class="r"><div class="e">\[ \cU{G_2} = \frac{\cF{G_1}\cdot\cos 80^\circ}{\sin 25^\circ\cdot\cos 80^\circ + \cos 25^\circ\cdot\sin 80^\circ} \]</div><div class="o">Additionstheorem</div>
+        <div class="w">Der Nenner hat genau die Form des <b>Additionstheorems</b> \(\sin(x + y) = \sin x\cdot\cos y + \cos x\cdot\sin y\) mit \(x = 25^\circ\) und \(y = 80^\circ\).</div></div>
+      <div class="r"><div class="e">\[ \cU{G_2} = \frac{\cF{G_1}\cdot\cos 80^\circ}{\sin 105^\circ} = \frac{\cF{G_1}\cdot\cos 80^\circ}{\sin 75^\circ} \]</div><div class="o">einsetzen</div>
+        <div class="w">\(25^\circ + 80^\circ = 105^\circ\), und \(\sin 105^\circ = \sin(180^\circ - 105^\circ) = \sin 75^\circ\).
+          Schön: \(75^\circ = 155^\circ - 80^\circ = \alpha_2 - \alpha_3\) ist genau der Winkel zwischen Seil 2 und Seil 3.</div></div>
+      <div class="r res"><div class="e">\[ \cU{G_2} \approx \frac{30\,\text{N}\cdot 0{,}1736}{0{,}9659} \approx 5{,}39\,\text{N} \;\checkmark \]</div><div class="o"></div></div>
+    </div>
+    <p>Genauso wird aus Gleichung III: \(\cU{G_3} = \cU{G_2}\cdot\frac{\cos 25^\circ}{\cos 80^\circ} = \frac{\cF{G_1}\cdot\cos 25^\circ}{\sin 75^\circ}
+      \approx \frac{30\,\text{N}\cdot 0{,}9063}{0{,}9659} \approx 28{,}15\,\text{N}\) ✓ (das \(\cos 80^\circ\) kürzt sich weg).
+      Allgemein, mit den Winkeln vom Blatt (beide ab „nach rechts“ gemessen):</p>
+    <div class="formel"><div class="lbl">Allgemeine Formel</div>
+      \[ \cU{G_2} = \frac{\cF{G_1}\cdot\cos\alpha_3}{\sin(\alpha_2 - \alpha_3)} \qquad\qquad \cU{G_3} = \frac{-\cF{G_1}\cdot\cos\alpha_2}{\sin(\alpha_2 - \alpha_3)} \]</div>
+    <p>Das Minus bei \(\cU{G_3}\) ist richtig: \(\cos 155^\circ\) ist negativ, und Minus mal Minus ergibt Plus.</p>
+  </div></details>
+  <details class="probe"><summary>Krafteck mit dem Sinussatz</summary><div class="pb">
+    <p>Das Krafteck (Bild 8) ist ein Dreieck mit den Seiten \(\cF{G_1}\), \(\cU{G_2}\) und \(\cU{G_3}\). Seine Innenwinkel:</p>
+    <ul>
+      <li>gegenüber von \(\cF{G_1}\): \(180^\circ - 75^\circ = 105^\circ\) (75° ist der Winkel zwischen Seil 2 und Seil 3),</li>
+      <li>gegenüber von \(\cU{G_2}\): \(90^\circ - 80^\circ = 10^\circ\) (der Winkel zwischen Seil 3 und der Senkrechten),</li>
+      <li>gegenüber von \(\cU{G_3}\): \(90^\circ - 25^\circ = 65^\circ\) (der Winkel zwischen Seil 2 und der Senkrechten).</li>
+    </ul>
+    <p>Probe: \(105^\circ + 10^\circ + 65^\circ = 180^\circ\) ✓. Der <b>Sinussatz</b> sagt: In jedem Dreieck ergibt „Seite geteilt durch den Sinus
+      des gegenüberliegenden Winkels“ immer dieselbe Zahl:</p>
+    \[ \frac{\cF{G_1}}{\sin 105^\circ} = \frac{\cU{G_2}}{\sin 10^\circ} = \frac{\cU{G_3}}{\sin 65^\circ} \]
+    <p>Nach \(\cU{G_2}\) bzw. \(\cU{G_3}\) umstellen (mal \(\sin 10^\circ\) bzw. mal \(\sin 65^\circ\)):</p>
+    \[ \cU{G_2} = 30\,\text{N}\cdot\frac{\sin 10^\circ}{\sin 105^\circ} \approx 5{,}39\,\text{N} \qquad\qquad \cU{G_3} = 30\,\text{N}\cdot\frac{\sin 65^\circ}{\sin 105^\circ} \approx 28{,}15\,\text{N} \;\checkmark \]
+  </div></details>
+</div></div>
+
+<div class="box kern"><div class="lbl">🎯 Kernidee</div>
+  <p>Ideale Rollen lenken nur um: Die Kraft im Seil 2 ist so groß wie \(\cU{G_2}\), die Kraft im Seil 3 so groß wie \(\cU{G_3}\).
+    Danach ist es eine ganz normale Knotenpunkt-Aufgabe: K freimachen, die Winkel zur Waagerechten bestimmen (\(155^\circ \to 25^\circ\)),
+    die schrägen Seilkräfte mit cos (waagerecht) und sin (senkrecht) zerlegen, \(\sumH F_H \soll 0\) und \(\sumV F_V \soll 0\) aufstellen
+    und das Gleichungssystem durch Einsetzen lösen.</p>
+</div>
+
+<div class="erg"><div class="lbl">📌 ERGEBNIS AUF EINEN BLICK</div>
+  <p>a) \(\;(\text{I})\; -\cU{G_2}\cdot\cos 25^\circ + \cU{G_3}\cdot\cos 80^\circ \soll 0 \qquad (\text{II})\; \cU{G_2}\cdot\sin 25^\circ + \cU{G_3}\cdot\sin 80^\circ - \cF{G_1} \soll 0\)</p>
+  \[ \cU{G_2} = \frac{\cF{G_1}}{\sin 25^\circ + \cos 25^\circ\cdot\tan 80^\circ} \qquad\qquad \cU{G_3} = \cU{G_2}\cdot\frac{\cos 25^\circ}{\cos 80^\circ} \]
+  <p>b) \(\;\underline{\underline{\cU{G_2} \approx 5{,}39\,\text{N}}}\) \(\qquad \underline{\underline{\cU{G_3} \approx 28{,}15\,\text{N}}}\)</p>
+</div>
+
+<div class="box falle"><div class="lbl">⚠️ Typische Fallen</div>
+  <ul>
+    <li><b>Winkel 155° falsch umgerechnet:</b> Der Winkel zur <b>Waagerechten</b> ist \(180^\circ - 155^\circ = 25^\circ\).
+      Wer \(155^\circ - 90^\circ = 65^\circ\) rechnet, hat den Winkel zur <b>Senkrechten</b> — dann tauschen sin und cos die Plätze!</li>
+    <li><b>Doppeltes Minus:</b> Entweder \(-\cU{G_2}\cdot\cos 25^\circ\) oder \(+\cU{G_2}\cdot\cos 155^\circ\). Wer \(-\cU{G_2}\cdot\cos 155^\circ\) schreibt,
+      macht aus „links“ wieder „rechts“.</li>
+    <li><b>Seilkraft und Gewichtskraft verwechselt:</b> Dass im Seil 2 die Kraft \(\cU{G_2}\) wirkt, liegt nur an der idealen Rolle und daran,
+      dass Körper 2 stillhängt. Gleich ist dabei nur die <b>Größe</b>: An K zieht \(\cU{G_2}\) schräg unter 155°, nicht senkrecht nach unten.</li>
+    <li><b>Vorzeichen vergessen:</b> \(\cF{G_1}\) zeigt nach unten → minus. \(\cH{G_{2H}}\) zeigt nach links → minus. Schreibt man überall plus,
+      kommt eine negative Seilkraft heraus. Ein Seil kann aber nicht drücken — eine negative Seilkraft ist immer ein Warnsignal.</li>
+    <li><b>sin und cos vertauscht:</b> waagerecht → cos (Ankathete), senkrecht → sin (Gegenkathete). Das gilt nur, weil der Winkel an der Waagerechten liegt.</li>
+    <li><b>Taschenrechner auf RAD:</b> \(\cos 80\) im Bogenmaß ist etwa \(-0{,}110\) — völlig falsch. Immer DEG einstellen.</li>
+    <li><b>Zu früh gerundet:</b> Mit \(\cos 80^\circ \approx 0{,}17\) statt \(0{,}1736\) kommt \(\cU{G_3} \approx 28{,}75\,\text{N}\) heraus — 0,6 N zu viel.
+      Eine kleine Zahl im Nenner reagiert empfindlich aufs Runden.</li>
+    <li><b>\(G_2 + G_3 = G_1\) erwartet:</b> Das gilt bei schrägen Seilen nicht. Nur die senkrechten Anteile ergeben zusammen \(G_1\).</li>
+  </ul>
+</div>
+
+<!-- ============================================================ Üben -->
+<div class="loes" id="a50-ueben"><div class="lh"><span class="lbl">ÜBEN</span> · Probier selbst</div><div class="lb">
+  <p>Zum Nachprüfen kannst du alle Fälle auch im <a href="#/tool/knoten/a50">🛠 Werkzeug zum Knotenpunkt</a> einstellen.</p>
+  <details class="probe"><summary>Probier selbst: gleiche Winkel, aber \(G_1 = 50\,\text{N}\)</summary><div class="pb">
+    <p>Die Gleichungen aus a) bleiben gleich, nur \(\cF{G_1}\) ändert sich. Der Nenner bleibt \(\approx 5{,}5625\):</p>
+    \[ \cU{G_2} = \frac{50\,\text{N}}{5{,}5625} \approx 8{,}99\,\text{N} \qquad\qquad \cU{G_3} \approx 8{,}9887\,\text{N}\cdot 5{,}2192 \approx 46{,}91\,\text{N} \]
+    <p>Beobachtung: Alle Seilkräfte wachsen im selben Verhältnis wie die Last (\(50 : 30 = 5 : 3\)). Zum Beispiel \(5{,}3932\,\text{N}\cdot\frac{5}{3} \approx 8{,}99\,\text{N}\).</p>
+  </div></details>
+  <details class="probe"><summary>Probier selbst: \(\alpha_2 = 150^\circ\), \(\alpha_3 = 60^\circ\), \(G_1 = 30\,\text{N}\)</summary><div class="pb">
+    <p>Winkel zur Waagerechten: Seil 2 hat \(180^\circ - 150^\circ = 30^\circ\), Seil 3 hat \(60^\circ\).</p>
+    \[ \begin{aligned}
+      (\text{I})\;\; -\cU{G_2}\cdot\cos 30^\circ + \cU{G_3}\cdot\cos 60^\circ &= 0 &&\big|\; +\cU{G_2}\cdot\cos 30^\circ \;\big|\; :\cos 60^\circ \\
+      \cU{G_3} &= \cU{G_2}\cdot\frac{0{,}8660}{0{,}5} \approx 1{,}7321\cdot\cU{G_2} \\
+      (\text{II})\;\; \cU{G_2}\cdot\sin 30^\circ + \cU{G_3}\cdot\sin 60^\circ &= 30\,\text{N} &&\big|\; \cU{G_3}\text{ einsetzen} \\
+      \cU{G_2}\cdot 0{,}5 + 1{,}7321\cdot\cU{G_2}\cdot 0{,}8660 &= 30\,\text{N} &&\big|\; 1{,}7321\cdot 0{,}8660 \approx 1{,}5 \\
+      0{,}5\cdot\cU{G_2} + 1{,}5\cdot\cU{G_2} &= 30\,\text{N} &&\big|\; \text{zusammenfassen} \\
+      2\cdot\cU{G_2} &= 30\,\text{N} &&\big|\; :2 \\
+      \cU{G_2} &= 15\,\text{N}, \qquad \cU{G_3} \approx 1{,}7321\cdot 15\,\text{N} \approx 25{,}98\,\text{N}
+    \end{aligned} \]
+    <p>Hier stehen die Seile genau im rechten Winkel zueinander (\(150^\circ - 60^\circ = 90^\circ\)), deshalb kommen so glatte Zahlen heraus.</p>
+  </div></details>
+  <details class="probe"><summary>Probier selbst: Was passiert bei \(\alpha_3 = 90^\circ\)?</summary><div class="pb">
+    <p>Dann hängt Seil 3 genau senkrecht: \(\cos 90^\circ = 0\) und \(\sin 90^\circ = 1\).</p>
+    \[ (\text{I})\;\; -\cU{G_2}\cdot\cos 25^\circ + \cU{G_3}\cdot 0 = 0 \;\Rightarrow\; \cU{G_2} = 0 \qquad\qquad (\text{II})\;\; 0 + \cU{G_3}\cdot 1 - 30\,\text{N} = 0 \;\Rightarrow\; \cU{G_3} = 30\,\text{N} \]
+    <p>Seil 3 trägt alles allein, Seil 2 hängt schlaff. Achtung: Die Formel aus a) funktioniert hier nicht, denn \(\tan 90^\circ\) gibt es nicht
+      (man müsste durch \(\cos 90^\circ = 0\) teilen). In so einem Sonderfall rechnest du direkt mit den Gleichungen I und II.</p>
+  </div></details>
+</div></div>

@@ -1,0 +1,727 @@
+<!-- Aufgabe B 49 (Blatt 21, oberste Aufgabe) — Präfix a49- -->
+<div class="auftext"><div class="lbl">📋 AUFGABE B 49 (Wortlaut des Blattes)</div>
+  <p>Einer rechtwinklig wirkenden Kraft \(F = 17\,\text{kN}\) soll das Gleichgewicht durch zwei Kräfte \(F_1\) und \(F_2\) gehalten werden,
+    die unter den Winkeln \(\beta_1 = 30^\circ\) und \(\beta_2 = 60^\circ\) zur Waagerechten wirken.
+    Die Beträge der beiden Gleichgewichtskräfte sind zu ermitteln.</p></div>
+
+<div class="box warum"><div class="lbl">❓ Was heißt das in normalen Worten?</div>
+  <ul>
+    <li><b>„rechtwinklig wirkend“</b>: Die Kraft \(\cF{F}\) steht im rechten Winkel (90°) zur Waagerechten — sie zeigt also genau <b>senkrecht</b>.
+      In der Skizze zeigt sie nach <b>oben</b>.</li>
+    <li><b>„das Gleichgewicht halten“</b>: Die beiden Kräfte \(\cU{F_1}\) und \(\cU{F_2}\) sollen so ziehen, dass sich der Punkt in der Mitte
+      (der <b>Knoten</b>) <b>nicht bewegt</b>. Alle drei Kräfte zusammen heben sich dann genau auf.</li>
+    <li><b>„Beträge“</b>: Der <b>Betrag</b> einer Kraft ist nur ihre Größe in kN — ohne Richtung, also immer eine positive Zahl.
+      Die Richtungen kennen wir ja schon aus der Skizze.</li>
+    <li>Alle drei Kräfte greifen im <b>selben Punkt</b> an. So etwas nennt man ein <b>zentrales Kräftesystem</b> (so heißt auch das Aufgabenblatt).</li>
+  </ul></div>
+
+<div class="gg"><div><b>Gegeben:</b> \(\cF{F} = 17\,\text{kN}\), senkrecht nach oben<br>
+    \(\beta_1 = 30^\circ\): \(\cU{F_1}\) zeigt nach links unten, \(30^\circ\) unter der Waagerechten<br>
+    \(\beta_2 = 60^\circ\): \(\cU{F_2}\) zeigt nach rechts unten, \(60^\circ\) unter der Waagerechten</div>
+  <div><b>Gesucht:</b> die Beträge \(\cU{F_1}\) und \(\cU{F_2}\) (in kN)</div></div>
+
+<div class="figs">
+  <figure class="fig">
+    <svg viewBox="0 0 300 275" width="340" role="img" aria-label="Skizze: F senkrecht nach oben, F1 nach links unten unter 30 Grad, F2 nach rechts unten unter 60 Grad">
+      <line x1="40" y1="140" x2="262" y2="140" class="thin"/>
+      <path d="M88,140 A62,62 0 0 0 96.3,171" class="arc"/>
+      <path d="M179,190.2 A58,58 0 0 0 208,140" class="arc"/>
+      <line x1="150" y1="140" x2="150" y2="22" class="aF"/>
+      <line x1="150" y1="140" x2="53" y2="196" class="aU"/>
+      <line x1="150" y1="140" x2="214" y2="250.9" class="aU"/>
+      <circle cx="150" cy="140" r="6" class="pin"/>
+      <text x="160" y="36" class="tx tF">F = 17 kN</text>
+      <text x="75" y="164" class="tx" text-anchor="middle">β<tspan dy="4" font-size="74%">1</tspan></text>
+      <text x="212" y="185" class="tx" text-anchor="middle">β<tspan dy="4" font-size="74%">2</tspan></text>
+      <text x="48" y="220" class="tx tU" text-anchor="middle">F<tspan dy="4" font-size="74%">1</tspan></text>
+      <text x="228" y="258" class="tx tU">F<tspan dy="4" font-size="74%">2</tspan></text>
+    </svg>
+    <figcaption>Bild 1: Skizze vom Aufgabenblatt (nachgezeichnet). \(\beta_1 = 30^\circ\) und \(\beta_2 = 60^\circ\) werden beide ab der Waagerechten gemessen.</figcaption>
+  </figure>
+  <figure class="fig">
+    <svg viewBox="0 0 440 405" width="440" role="img" aria-label="Freikörperbild mit waagerechten und senkrechten Anteilen von F1 und F2">
+      <path d="M230,234 L141.7,234 L141.7,285 z" class="fillF"/>
+      <path d="M230,234 L318.3,234 L318.3,387 z" class="fillF"/>
+      <line x1="30" y1="234" x2="420" y2="234" class="thin"/>
+      <path d="M153.7,234 L153.7,246 L141.7,246" class="thin"/>
+      <path d="M306.3,234 L306.3,246 L318.3,246" class="thin"/>
+      <path d="M190,234 A40,40 0 0 0 195.4,254" class="arc"/>
+      <path d="M254,275.6 A48,48 0 0 0 278,234" class="arc"/>
+      <line x1="230" y1="234" x2="141.7" y2="234" class="aH dash"/>
+      <line x1="141.7" y1="234" x2="141.7" y2="285" class="aV dash"/>
+      <line x1="230" y1="234" x2="318.3" y2="234" class="aH dash"/>
+      <line x1="318.3" y1="234" x2="318.3" y2="387" class="aV dash"/>
+      <line x1="230" y1="234" x2="230" y2="30" class="aF"/>
+      <line x1="230" y1="234" x2="141.7" y2="285" class="aU"/>
+      <line x1="230" y1="234" x2="318.3" y2="387" class="aU"/>
+      <circle cx="230" cy="234" r="5" class="pin"/>
+      <text x="240" y="60" class="tx tF">F = 17 kN</text>
+      <text x="186" y="224" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">1H</tspan></text>
+      <text x="274" y="224" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">2H</tspan></text>
+      <text x="133" y="264" class="tx tV" text-anchor="end">F<tspan dy="4" font-size="74%">1V</tspan></text>
+      <text x="327" y="315" class="tx tV">F<tspan dy="4" font-size="74%">2V</tspan></text>
+      <text x="190" y="294" class="tx tU" text-anchor="middle">F<tspan dy="4" font-size="74%">1</tspan></text>
+      <text x="258" y="336" class="tx tU" text-anchor="end">F<tspan dy="4" font-size="74%">2</tspan></text>
+      <text x="172" y="253" class="tv" text-anchor="middle">30°</text>
+      <text x="282" y="279" class="tv" text-anchor="middle">60°</text>
+    </svg>
+    <figcaption>Bild 2: Freikörperbild mit Anteilen, maßstäblich (1 kN ≙ 12 Pixel). Waagerechte Anteile magenta, senkrechte grün — wie im Aufschrieb.</figcaption>
+  </figure>
+</div>
+
+<div class="box idee"><div class="lbl">💡 Fahrplan: drei Wege zum selben Ergebnis</div>
+  <p><b>Weg 1 — wie im Aufschrieb vom 01.12.:</b> Wir rechnen nur mit den Anteilen \(\cH{F_{1H}}\), \(\cV{F_{1V}}\), \(\cH{F_{2H}}\), \(\cV{F_{2V}}\)
+    und verbinden sie mit \(\tan\). Am Ende holen wir \(\cU{F_1}\) und \(\cU{F_2}\) mit Pythagoras. Das ist der längste Weg, aber jeder Schritt ist klein.</p>
+  <p><b>Weg 2 — direkt mit sin und cos:</b> Wir schreiben die Anteile gleich als \(\cU{F_1}\cdot\cos 30^\circ\) usw. Dann gibt es nur zwei Unbekannte.
+    Das ist der Standardweg für Seilkraft-Aufgaben.</p>
+  <p><b>Weg 3 — Abkürzung mit dem Krafteck:</b> Hier stehen \(\cU{F_1}\) und \(\cU{F_2}\) genau im rechten Winkel zueinander. Dann geht es in zwei Zeilen.
+    Gut zur Kontrolle.</p>
+</div>
+
+<!-- ============================ WEG 1 ============================ -->
+<div class="loes" id="a49-l1"><div class="lh"><span class="lbl">LÖSUNG</span> · Weg 1: wie im Aufschrieb — mit den Anteilen und \(\tan\)</div><div class="lb">
+  <div class="box idee"><div class="lbl">💡 Idee</div>
+    <p>Wir ersetzen jede schräge Kraft durch ihre zwei Anteile (Bild 2). Unbekannt sind dann vier Zahlen: \(\cH{F_{1H}}\), \(\cV{F_{1V}}\), \(\cH{F_{2H}}\), \(\cV{F_{2V}}\).
+      Für vier Unbekannte brauchen wir vier Gleichungen:</p>
+    <ul><li>zwei <b>tan-Beziehungen</b> — je eine aus dem Dreieck von \(\cU{F_1}\) und aus dem Dreieck von \(\cU{F_2}\),</li>
+      <li>zwei <b>Gleichgewichtsbedingungen</b> — eine für waagerecht, eine für senkrecht.</li></ul>
+    <p>Ganz am Ende setzen wir die Anteile mit dem <b>Satz des Pythagoras</b> wieder zu \(\cU{F_1}\) und \(\cU{F_2}\) zusammen.</p></div>
+
+  <ol class="steps">
+    <li class="st"><div class="sh"><span>Was bedeutet „Gleichgewicht“?</span></div><div class="sb rv">
+      <p>Am Knoten ziehen drei Kräfte. Er bleibt nur dann in Ruhe, wenn sich die Kräfte <b>in jeder Richtung</b> aufheben:
+        Alles, was nach rechts zieht, muss genauso groß sein wie alles, was nach links zieht. Und alles, was nach oben zieht, genauso groß wie alles, was nach unten zieht.</p>
+      <div class="formel"><div class="lbl">Gleichgewicht am Knoten</div>
+        \[ \sumH F_H \soll 0 \qquad\qquad \sumV F_V \soll 0 \]
+        <p>\(\sum\) (Sigma) heißt „Summe“: alles zusammenzählen. Der kleine Pfeil über dem \(\sum\) sagt, welche Richtung <b>positiv</b> zählt:
+          \(\rightarrow +\) heißt nach rechts positiv (nach links also negativ), \(\uparrow +\) heißt nach oben positiv (nach unten negativ).
+          Das Ausrufezeichen über dem Gleichheitszeichen \(\soll\) heißt „<b>soll</b> gleich sein“: Wir <b>fordern</b>, dass die Summe null ist —
+          weil der Knoten ja in Ruhe bleiben soll.</p></div>
+      <div class="box alltag"><div class="lbl">🌍 Aus dem Alltag</div>
+        <p>Stell dir drei Leute vor, die an drei Seilen ziehen. Die Seile sind an einem Ring zusammengeknotet. Der Ring bleibt nur dann stehen,
+          wenn keiner „gewinnt“ — weder nach links oder rechts noch nach oben oder unten.</p></div>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Anteile einzeichnen und Vorzeichen aus dem Bild ablesen</span></div><div class="sb rv">
+      <p>Die Kraft \(\cF{F}\) zeigt schon genau senkrecht — die müssen wir nicht zerlegen. Die schrägen Kräfte \(\cU{F_1}\) und \(\cU{F_2}\) zerlegen wir in einen
+        <b>waagerechten Anteil</b> (Index H, magenta) und einen <b>senkrechten Anteil</b> (Index V, grün), so wie in Bild 2.
+        Wie das Zerlegen genau geht, steht im Thema <a href="#/thema/zerlegung">Kräfte zerlegen</a>.</p>
+      <div class="doc"><table>
+        <tr><th>Kraft</th><th>waagerechter Anteil</th><th>Vorzeichen (→ +)</th><th>senkrechter Anteil</th><th>Vorzeichen (↑ +)</th></tr>
+        <tr><td>\(\cF{F} = 17\,\text{kN}\)</td><td>keiner (zeigt genau nach oben)</td><td>—</td><td>die ganze Kraft, nach oben</td><td>\(+\)</td></tr>
+        <tr><td>\(\cU{F_1}\) (links unten)</td><td>\(\cH{F_{1H}}\) nach <b>links</b></td><td>\(-\)</td><td>\(\cV{F_{1V}}\) nach <b>unten</b></td><td>\(-\)</td></tr>
+        <tr><td>\(\cU{F_2}\) (rechts unten)</td><td>\(\cH{F_{2H}}\) nach <b>rechts</b></td><td>\(+\)</td><td>\(\cV{F_{2V}}\) nach <b>unten</b></td><td>\(-\)</td></tr>
+      </table></div>
+      <div class="box merke"><div class="lbl">🧠 Merke</div>
+        <p>Die Buchstaben \(\cH{F_{1H}}\), \(\cV{F_{1V}}\) usw. stehen für die <b>Längen</b> der Pfeile, also für positive Zahlen.
+          Die Richtung steckt im <b>Vorzeichen</b>, das wir in der Gleichgewichtsgleichung <b>davor</b> schreiben — abgelesen aus dem Bild.
+          So ist es auch im Aufschrieb gemacht.</p></div>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Dreieck von \(F_1\): Beziehung mit \(\tan 30^\circ\)</span></div><div class="sb rv">
+      <figure class="fig">
+        <svg viewBox="0 0 350 172" width="430" role="img" aria-label="Rechtwinkliges Dreieck aus F1 und seinen Anteilen, Winkel 30 Grad am Knoten">
+          <path d="M305,50 L121,50 L121,156.2 z" class="fillF"/>
+          <path d="M134,50 L134,63 L121,63" class="thin"/>
+          <path d="M247,50 A58,58 0 0 0 254.8,79" class="arc"/>
+          <line x1="305" y1="50" x2="121" y2="50" class="aH dash"/>
+          <line x1="121" y1="50" x2="121" y2="156.2" class="aV dash"/>
+          <line x1="305" y1="50" x2="121" y2="156.2" class="aU"/>
+          <circle cx="305" cy="50" r="5" class="pin"/>
+          <text x="232" y="74" class="tv" text-anchor="middle">30°</text>
+          <text x="213" y="40" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">1H</tspan></text>
+          <text x="213" y="18" class="ts" text-anchor="middle">Ankathete (liegt am 30°-Winkel an)</text>
+          <text x="112" y="100" class="tx tV" text-anchor="end">F<tspan dy="4" font-size="74%">1V</tspan></text>
+          <text x="112" y="120" class="ts" text-anchor="end">Gegenkathete</text>
+          <text x="226" y="124" class="tx tU">F<tspan dy="4" font-size="74%">1</tspan></text>
+          <text x="236" y="142" class="ts">Hypotenuse</text>
+          <text x="305" y="34" class="ts" text-anchor="middle">Knoten</text>
+        </svg>
+        <figcaption>Bild 3: Das Dreieck von \(\cU{F_1}\), vergrößert. Der rechte Winkel liegt dort, wo der waagerechte und der senkrechte Anteil zusammenstoßen.</figcaption>
+      </figure>
+      <p><b>Welches Dreieck?</b> Der Pfeil \(\cU{F_1}\) und seine beiden Anteile \(\cH{F_{1H}}\) und \(\cV{F_{1V}}\) bilden ein Dreieck.
+        Es ist <b>rechtwinklig</b>, weil waagerecht und senkrecht immer im 90°-Winkel aufeinander stehen.</p>
+      <p><b>Welcher Winkel?</b> Der Winkel \(\beta_1 = 30^\circ\) am Knoten, zwischen der Waagerechten und \(\cU{F_1}\).</p>
+      <p><b>Welche Seite ist was?</b> Immer vom 30°-Winkel aus gesehen:</p>
+      <ul><li><b>Hypotenuse</b> = die längste Seite, sie liegt dem rechten Winkel gegenüber → \(\cU{F_1}\)</li>
+        <li><b>Ankathete</b> = die Kathete, die <b>am</b> Winkel anliegt (sie berührt ihn) → \(\cH{F_{1H}}\)</li>
+        <li><b>Gegenkathete</b> = die Kathete, die dem Winkel <b>gegenüber</b> liegt → \(\cV{F_{1V}}\)</li></ul>
+      <p><b>Warum gerade tan?</b> Der Tangens verbindet genau die beiden <b>Katheten</b>: \(\tan = \dfrac{\text{Gegenkathete}}{\text{Ankathete}}\).
+        Die Hypotenuse \(\cU{F_1}\) kommt darin gar nicht vor. Das ist praktisch, denn \(\cU{F_1}\) kennen wir noch nicht — wir rechnen es erst ganz am Ende aus.
+        Mehr zu sin, cos und tan im <a href="#/thema/grundlagen">Mathe-Werkzeugkasten</a>.</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \tan 30^\circ = \frac{\text{Gegenkathete}}{\text{Ankathete}} = \frac{\cV{F_{1V}}}{\cH{F_{1H}}} \]</div><div class="o">\(\cdot\,\cH{F_{1H}}\)</div>
+          <div class="w">So steht es oben links im Aufschrieb. Wir wollen \(\cV{F_{1V}}\) allein haben. Im Moment wird \(\cV{F_{1V}}\) durch \(\cH{F_{1H}}\) <b>geteilt</b>.
+            Das Gegenteil von „geteilt durch“ ist „mal“ → beide Seiten mal \(\cH{F_{1H}}\).</div></div>
+        <div class="r"><div class="e">\[ \tan 30^\circ\cdot\cH{F_{1H}} = \frac{\cV{F_{1V}}}{\cH{F_{1H}}}\cdot\cH{F_{1H}} = \cV{F_{1V}} \]</div><div class="o">Seiten tauschen</div>
+          <div class="w">Rechts kürzt sich \(\cH{F_{1H}}\) weg, denn \(\dfrac{\cH{F_{1H}}}{\cH{F_{1H}}} = 1\).
+            Die Seiten einer Gleichung darf man immer tauschen: \(a = b\) bedeutet dasselbe wie \(b = a\).</div></div>
+        <div class="r res"><div class="e">\[ \cV{F_{1V}} = \tan 30^\circ\cdot\cH{F_{1H}} \qquad\text{(I)} \]</div><div class="o"></div></div>
+      </div>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Dreieck von \(F_2\): Beziehung mit \(\tan 60^\circ\)</span></div><div class="sb rv">
+      <figure class="fig">
+        <svg viewBox="0 0 280 245" width="340" role="img" aria-label="Rechtwinkliges Dreieck aus F2 und seinen Anteilen, Winkel 60 Grad am Knoten und 30 Grad an der Pfeilspitze">
+          <path d="M60,50 L163.1,50 L163.1,228.5 z" class="fillF"/>
+          <path d="M150.1,50 L150.1,63 L163.1,63" class="thin"/>
+          <path d="M83,89.8 A46,46 0 0 0 106,50" class="arc"/>
+          <path d="M163.1,188.5 A40,40 0 0 0 143.1,193.9" class="arc"/>
+          <line x1="60" y1="50" x2="163.1" y2="50" class="aH dash"/>
+          <line x1="163.1" y1="50" x2="163.1" y2="228.5" class="aV dash"/>
+          <line x1="60" y1="50" x2="163.1" y2="228.5" class="aU"/>
+          <circle cx="60" cy="50" r="5" class="pin"/>
+          <text x="112" y="82" class="tv" text-anchor="middle">60°</text>
+          <text x="159" y="182" class="ts" text-anchor="end">30°</text>
+          <text x="111.5" y="40" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">2H</tspan></text>
+          <text x="111.5" y="18" class="ts" text-anchor="middle">Ankathete (am 60°-Winkel)</text>
+          <text x="172" y="140" class="tx tV">F<tspan dy="4" font-size="74%">2V</tspan></text>
+          <text x="172" y="160" class="ts">Gegenkathete</text>
+          <text x="92" y="160" class="tx tU" text-anchor="end">F<tspan dy="4" font-size="74%">2</tspan></text>
+          <text x="88" y="180" class="ts" text-anchor="end">Hypotenuse</text>
+        </svg>
+        <figcaption>Bild 4: Das Dreieck von \(\cU{F_2}\). Am Knoten liegt \(\beta_2 = 60^\circ\); unten an der Pfeilspitze bleibt ein 30°-Winkel übrig.</figcaption>
+      </figure>
+      <p>Genau dasselbe Vorgehen wie bei \(\cU{F_1}\): Das rechtwinklige Dreieck besteht aus \(\cU{F_2}\), \(\cH{F_{2H}}\) und \(\cV{F_{2V}}\); der Winkel \(\beta_2 = 60^\circ\) liegt am Knoten.
+        Vom 60°-Winkel aus gesehen: \(\cH{F_{2H}}\) liegt an → <b>Ankathete</b>; \(\cV{F_{2V}}\) liegt gegenüber → <b>Gegenkathete</b>;
+        \(\cU{F_2}\) liegt dem rechten Winkel gegenüber → <b>Hypotenuse</b>. Wieder brauchen wir die zwei Katheten → \(\tan\).</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \tan 60^\circ = \frac{\text{Gegenkathete}}{\text{Ankathete}} = \frac{\cV{F_{2V}}}{\cH{F_{2H}}} \]</div><div class="o">\(\cdot\,\cH{F_{2H}}\)</div>
+          <div class="w">Wieder soll \(\cV{F_{2V}}\) allein stehen. Es wird durch \(\cH{F_{2H}}\) geteilt → beide Seiten mal \(\cH{F_{2H}}\).</div></div>
+        <div class="r"><div class="e">\[ \tan 60^\circ\cdot\cH{F_{2H}} = \cV{F_{2V}} \]</div><div class="o">Seiten tauschen</div>
+          <div class="w">Rechts hat sich \(\cH{F_{2H}}\) weggekürzt. So steht es oben rechts im Aufschrieb.</div></div>
+        <div class="r res"><div class="e">\[ \cV{F_{2V}} = \tan 60^\circ\cdot\cH{F_{2H}} \qquad\text{(II)} \]</div><div class="o"></div></div>
+      </div>
+      <div class="box warum"><div class="lbl">❓ Aufschrieb Seite 5: Es geht auch mit dem 30°-Winkel unten</div>
+        <p>In jedem Dreieck sind alle drei Winkel zusammen \(180^\circ\). Im Dreieck von \(\cU{F_2}\) kennen wir \(90^\circ\) (rechter Winkel) und \(60^\circ\) (am Knoten).
+          Für den dritten Winkel an der Pfeilspitze bleibt \(180^\circ - 90^\circ - 60^\circ = 30^\circ\).</p>
+        <p>Von <b>diesem</b> Winkel aus gesehen ist alles vertauscht: \(\cV{F_{2V}}\) liegt an (Ankathete), \(\cH{F_{2H}}\) liegt gegenüber (Gegenkathete).
+          Darum steht im Aufschrieb auf Seite 5 \(\tan 30^\circ = \dfrac{\cH{F_{2H}}}{\cV{F_{2V}}}\). Umgestellt:</p>
+        \[ \begin{aligned} \tan 30^\circ &= \frac{\cH{F_{2H}}}{\cV{F_{2V}}} &&\big|\; \cdot\cV{F_{2V}} \\
+           \tan 30^\circ\cdot\cV{F_{2V}} &= \cH{F_{2H}} &&\big|\; :\tan 30^\circ \\
+           \cV{F_{2V}} &= \frac{\cH{F_{2H}}}{\tan 30^\circ} \end{aligned} \]
+        <p>Weil \(\dfrac{1}{\tan 30^\circ} = \sqrt3 = \tan 60^\circ\) ist (siehe Schritt 11), ist das <b>genau dieselbe</b> Gleichung wie (II).
+          Beide Wege sind richtig — wichtig ist nur, dass Gegen- und Ankathete zu dem Winkel passen, den du gerade benutzt.</p></div>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Gleichgewicht waagerecht</span></div><div class="sb rv">
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sumH F_H = -\cH{F_{1H}} + \cH{F_{2H}} \soll 0 \]</div><div class="o">\(+\cH{F_{1H}}\)</div>
+          <div class="w">Alle waagerechten Anteile zusammenzählen: \(\cH{F_{1H}}\) zeigt nach links → Minus. \(\cH{F_{2H}}\) zeigt nach rechts → Plus.
+            \(\cF{F}\) zeigt genau nach oben und hat <b>keinen</b> waagerechten Anteil — sie kommt hier gar nicht vor.
+            Um \(-\cH{F_{1H}}\) loszuwerden, rechnen wir auf beiden Seiten \(+\cH{F_{1H}}\) (wie im Aufschrieb).</div></div>
+        <div class="r res"><div class="e">\[ \cH{F_{2H}} = \cH{F_{1H}} \qquad\text{(III)} \]</div><div class="o"></div>
+          <div class="w">Links: \(-\cH{F_{1H}} + \cH{F_{1H}} = 0\), es bleibt \(\cH{F_{2H}}\). Rechts: \(0 + \cH{F_{1H}} = \cH{F_{1H}}\).
+            <b>Bedeutung:</b> Beide Kräfte ziehen gleich stark zur Seite — die eine nach links, die andere nach rechts. Sonst würde der Knoten seitlich wegrutschen.</div></div>
+      </div>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Gleichgewicht senkrecht</span></div><div class="sb rv">
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sumV F_V = -\cV{F_{1V}} + \cF{17\,\text{kN}} - \cV{F_{2V}} \soll 0 \qquad\text{(IV)} \]</div><div class="o"></div>
+          <div class="w">Alle senkrechten Anteile zusammenzählen: \(\cV{F_{1V}}\) zeigt nach unten → Minus. \(\cF{F} = 17\,\text{kN}\) zeigt nach oben → Plus.
+            \(\cV{F_{2V}}\) zeigt nach unten → Minus. Die 17 kN müssen wir nicht zerlegen: \(\cF{F}\) ist schon ganz senkrecht, ihr senkrechter Anteil ist die ganze Kraft.</div></div>
+      </div>
+      <div class="box merke"><div class="lbl">🧠 Merke</div>
+        <p>In Gleichung (IV) stehen <b>zwei Minuszeichen</b> — eins vor \(\cV{F_{1V}}\) und eins vor \(\cV{F_{2V}}\). Beide müssen bis zum Schluss mitgenommen werden.</p>
+        <p>In Worten sagt (IV): Was nach unten zieht, ist zusammen genauso groß wie das, was nach oben zieht:
+          \(\cV{F_{1V}} + \cV{F_{2V}} = 17\,\text{kN}\). So steht es auch unten auf Seite 5 des Aufschriebs.</p></div>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Einsetzen: am Ende nur noch eine Unbekannte</span></div><div class="sb rv">
+      <p>Jetzt kommt der wichtigste Trick: Wir ersetzen in (IV) die senkrechten Anteile durch das, was wir in (I) und (II) gefunden haben.
+        Danach ersetzen wir \(\cH{F_{2H}}\) mit Hilfe von (III). Dann bleibt nur noch \(\cH{F_{1H}}\) als Unbekannte übrig.</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ 0 = -\cV{F_{1V}} + 17 - \cV{F_{2V}} \]</div><div class="o">(I) und (II) einsetzen</div>
+          <div class="w">Das ist Gleichung (IV), nur von rechts nach links gelesen (so steht es im Aufschrieb). Die Einheit kN lassen wir in den nächsten Zeilen weg,
+            damit es übersichtlich bleibt — am Ende schreiben wir sie wieder dazu.</div></div>
+        <div class="r"><div class="e">\[ 0 = -\bigl(\tan 30^\circ\cdot\cH{F_{1H}}\bigr) + 17 - \bigl(\tan 60^\circ\cdot\cH{F_{2H}}\bigr) \]</div><div class="o">Klammern weglassen</div>
+          <div class="w">Wir tauschen <b>nur den Buchstaben</b> aus: Statt \(\cV{F_{1V}}\) steht jetzt \(\tan 30^\circ\cdot\cH{F_{1H}}\), statt \(\cV{F_{2V}}\) steht \(\tan 60^\circ\cdot\cH{F_{2H}}\).
+            Das Minus <b>davor</b> bleibt stehen! Die Klammern zeigen genau, was ausgetauscht wurde — so geht kein Vorzeichen verloren.</div></div>
+        <div class="r"><div class="e">\[ 0 = -\tan 30^\circ\cdot\cH{F_{1H}} + 17 - \tan 60^\circ\cdot\cH{F_{2H}} \]</div><div class="o">(III) einsetzen</div>
+          <div class="w">In den Klammern wird nur malgenommen (darin steht kein Plus und kein Minus). Darum darf man die Klammern einfach weglassen — das Minus bleibt vorne stehen.</div></div>
+        <div class="r res"><div class="e">\[ 0 = -\tan 30^\circ\cdot\cH{F_{1H}} + 17 - \tan 60^\circ\cdot\cH{F_{1H}} \]</div><div class="o"></div>
+          <div class="w">Nach (III) sind \(\cH{F_{2H}}\) und \(\cH{F_{1H}}\) gleich groß. Also schreiben wir \(\cH{F_{1H}}\) statt \(\cH{F_{2H}}\).
+            Jetzt steht nur noch <b>eine</b> Unbekannte in der Gleichung (im Aufschrieb grau eingekreist).</div></div>
+      </div>
+      <div class="box falle"><div class="lbl">⚠️ Achtung — genau hier ist im Aufschrieb ein Fehler passiert</div>
+        <p>Im Aufschrieb vom 01.12. wurde aus \(0 = -\cV{F_{1V}} + 17 - \cV{F_{2V}}\) beim Abschreiben die Zeile \(0 = -\cV{F_{1V}} + 17 \;\boldsymbol{+}\; \cV{F_{2V}}\).
+          Das Minus vor \(\cV{F_{2V}}\) ist verloren gegangen. Darum kam dort am Ende ein negatives — und falsches — Ergebnis heraus.
+          Was genau passiert und woran man so etwas merkt, steht weiter unten bei <b>⚠️ Typische Falle Nr. 1</b>.</p></div>
+    </div></li>
+    <li class="st"><div class="sh"><span>Alle Glieder mit \(F_{1H}\) auf eine Seite bringen</span></div><div class="sb rv">
+      <div class="calc">
+        <div class="r"><div class="e">\[ 0 = -\tan 30^\circ\cdot\cH{F_{1H}} + 17 - \tan 60^\circ\cdot\cH{F_{1H}} \]</div><div class="o">\(+\tan 30^\circ\cdot\cH{F_{1H}} + \tan 60^\circ\cdot\cH{F_{1H}}\)</div>
+          <div class="w">Wie im Aufschrieb: Die beiden Glieder mit \(\cH{F_{1H}}\) haben ein Minus. Wir zählen sie auf <b>beiden</b> Seiten dazu.
+            Dann verschwinden sie rechts und tauchen links mit Plus auf.</div></div>
+        <div class="r res"><div class="e">\[ \tan 30^\circ\cdot\cH{F_{1H}} + \tan 60^\circ\cdot\cH{F_{1H}} = 17 \]</div><div class="o"></div>
+          <div class="w">Links: \(0 + \tan 30^\circ\cdot\cH{F_{1H}} + \tan 60^\circ\cdot\cH{F_{1H}}\). Rechts: \(-\tan 30^\circ\cdot\cH{F_{1H}} + \tan 30^\circ\cdot\cH{F_{1H}} = 0\)
+            und \(-\tan 60^\circ\cdot\cH{F_{1H}} + \tan 60^\circ\cdot\cH{F_{1H}} = 0\) — übrig bleibt nur die 17.
+            Die Gleichung sagt in Worten: Die beiden senkrechten Anteile \(\cV{F_{1V}} + \cV{F_{2V}}\) zusammen sind 17 kN.</div></div>
+      </div>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Ausklammern und durch die Klammer teilen</span></div><div class="sb rv">
+      <p>Beide Glieder links enthalten \(\cH{F_{1H}}\). Wir fassen sie zusammen, indem wir \(\cH{F_{1H}}\) <b>ausklammern</b> (vor die Klammer ziehen).
+        Das kennst du von Zahlen und Buchstaben: \(3\cdot x + 5\cdot x = (3 + 5)\cdot x = 8\cdot x\). Hier steht statt 3 und 5 eben \(\tan 30^\circ\) und \(\tan 60^\circ\).</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \tan 30^\circ\cdot\cH{F_{1H}} + \tan 60^\circ\cdot\cH{F_{1H}} = 17 \]</div><div class="o">ausklammern</div>
+          <div class="w">\(\cH{F_{1H}}\) kommt in beiden Gliedern vor → vor die Klammer damit. In der Klammer bleibt, womit \(\cH{F_{1H}}\) jeweils malgenommen wurde.</div></div>
+        <div class="r"><div class="e">\[ \cH{F_{1H}}\cdot\bigl(\tan 30^\circ + \tan 60^\circ\bigr) = 17 \]</div><div class="o">\(:\bigl(\tan 30^\circ + \tan 60^\circ\bigr)\)</div>
+          <div class="w">Probe: Ausmultiplizieren ergibt wieder \(\tan 30^\circ\cdot\cH{F_{1H}} + \tan 60^\circ\cdot\cH{F_{1H}}\). ✓
+            Jetzt wird \(\cH{F_{1H}}\) mit der ganzen Klammer <b>malgenommen</b>. Das Gegenteil von „mal“ ist „geteilt durch“ → beide Seiten durch die Klammer teilen.
+            Die Klammer sieht kompliziert aus, ist aber einfach eine Zahl (ungefähr 2,31).</div></div>
+        <div class="r res"><div class="e">\[ \cH{F_{1H}} = \frac{17\,\text{kN}}{\tan 30^\circ + \tan 60^\circ} \]</div><div class="o"></div>
+          <div class="w">Links hat sich die Klammer weggekürzt. Die Einheit kN schreiben wir jetzt wieder dazu.</div></div>
+      </div>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Ausrechnen mit dem Taschenrechner</span></div><div class="sb rv">
+      <div class="calc">
+        <div class="r"><div class="e">\[ \tan 30^\circ \approx 0{,}57735 \qquad \tan 60^\circ \approx 1{,}73205 \]</div><div class="o">Modus DEG</div>
+          <div class="w">Der Taschenrechner muss auf <b>DEG</b> (Grad) stehen — sonst kommen völlig andere Zahlen heraus.</div></div>
+        <div class="r"><div class="e">\[ \cH{F_{1H}} = \frac{17\,\text{kN}}{0{,}57735 + 1{,}73205} = \frac{17\,\text{kN}}{2{,}30940} \]</div><div class="o">teilen</div>
+          <div class="w">Erst den Nenner zusammenzählen, dann 17 durch das Ergebnis teilen.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cH{F_{1H}} \approx 7{,}36\,\text{kN}}} \]</div><div class="o"></div>
+          <div class="w">Genauer: \(7{,}3612\ldots\,\text{kN}\). Mit dem ungerundeten Wert weiterrechnen (im Speicher lassen) und erst ganz am Ende runden.</div></div>
+      </div>
+      <div class="box tr"><div class="lbl">🧮 Taschenrechner</div>
+        <p>Eingabe: <code>17 ÷ ( tan(30) + tan(60) ) =</code> — Anzeige: \(7{,}3612\ldots\)</p>
+        <p>Die Klammer um den Nenner ist Pflicht! Ohne Klammer rechnet der Taschenrechner „Punkt vor Strich“: erst \(17 : \tan 30^\circ \approx 29{,}44\),
+          dann \(+\tan 60^\circ\) — heraus kommt \(\approx 31{,}18\). Das ist falsch.</p>
+        <p>Schnelltest für den Modus: \(\sin(30)\) muss genau \(0{,}5\) ergeben. Sonst steht der Rechner nicht auf DEG.</p></div>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Exakt rechnen mit Wurzeln (wie im Aufschrieb)</span></div><div class="sb rv">
+      <p>Im Aufschrieb wurde mit <b>exakten</b> Werten gerechnet, also mit Wurzeln statt mit Kommazahlen. Dafür braucht man
+        \(\tan 30^\circ = \dfrac{\sqrt3}{3}\) und \(\tan 60^\circ = \sqrt3\). Woher kommen diese Werte? Aus einem <b>halben gleichseitigen Dreieck</b>:</p>
+      <figure class="fig">
+        <svg viewBox="0 0 280 235" width="330" role="img" aria-label="Gleichseitiges Dreieck mit Seitenlänge 2, durch die Höhe halbiert: Winkel 30 und 60 Grad, Seiten 1, Wurzel 3 und 2">
+          <path d="M140,205 L230,205 L140,49.1 z" class="fillR"/>
+          <path d="M50,205 L230,205 L140,49.1 z" class="ln"/>
+          <line x1="140" y1="49.1" x2="140" y2="205" class="ln"/>
+          <path d="M152,205 L152,193 L140,193" class="thin"/>
+          <path d="M213,175.6 A34,34 0 0 0 196,205" class="arc"/>
+          <path d="M140,89.1 A40,40 0 0 0 160,83.8" class="arc"/>
+          <text x="186" y="187" class="tv" text-anchor="middle">60°</text>
+          <text x="153" y="108" class="tv" text-anchor="middle">30°</text>
+          <text x="201" y="120" class="tv">2</text>
+          <text x="80" y="120" class="tv" text-anchor="end">2</text>
+          <text x="95" y="224" class="tv" text-anchor="middle">1</text>
+          <text x="185" y="224" class="tv" text-anchor="middle">1</text>
+          <text x="146" y="152" class="tv">√3</text>
+        </svg>
+        <figcaption>Bild 5: Gleichseitiges Dreieck mit Seitenlänge 2, durch die Höhe halbiert. Die rechte Hälfte (blau) hat die Winkel 30°, 60° und 90°.</figcaption>
+      </figure>
+      <ul>
+        <li>Im <b>gleichseitigen</b> Dreieck sind alle Seiten gleich lang (hier 2) und alle Winkel gleich groß: \(180^\circ : 3 = 60^\circ\).</li>
+        <li>Die Höhe teilt es in zwei gleiche Hälften: Unten wird die Seite 2 in \(1 + 1\) geteilt, oben wird der 60°-Winkel in \(30^\circ + 30^\circ\) geteilt.</li>
+        <li>Die Höhe \(h\) mit Pythagoras: \(h^2 + 1^2 = 2^2\) → \(h^2 = 4 - 1 = 3\) → \(h = \sqrt3\).</li>
+        <li>In der rechten Hälfte, vom <b>30°-Winkel</b> (oben) aus: Gegenkathete \(= 1\), Ankathete \(= \sqrt3\), Hypotenuse \(= 2\).
+          Vom <b>60°-Winkel</b> (unten rechts) aus: Gegenkathete \(= \sqrt3\), Ankathete \(= 1\), Hypotenuse \(= 2\).</li>
+      </ul>
+      <div class="doc"><table>
+        <tr><th>Winkel</th><th>\(\sin = \dfrac{\text{Gegenkathete}}{\text{Hypotenuse}}\)</th><th>\(\cos = \dfrac{\text{Ankathete}}{\text{Hypotenuse}}\)</th><th>\(\tan = \dfrac{\text{Gegenkathete}}{\text{Ankathete}}\)</th></tr>
+        <tr><td>\(30^\circ\)</td><td>\(\dfrac{1}{2} = 0{,}5\)</td><td>\(\dfrac{\sqrt3}{2} \approx 0{,}866\)</td><td>\(\dfrac{1}{\sqrt3} = \dfrac{\sqrt3}{3} \approx 0{,}577\)</td></tr>
+        <tr><td>\(60^\circ\)</td><td>\(\dfrac{\sqrt3}{2} \approx 0{,}866\)</td><td>\(\dfrac{1}{2} = 0{,}5\)</td><td>\(\dfrac{\sqrt3}{1} = \sqrt3 \approx 1{,}732\)</td></tr>
+      </table></div>
+      <div class="box warum"><div class="lbl">❓ Warum ist 1/√3 dasselbe wie √3/3?</div>
+        <p>Man <b>erweitert</b> den Bruch mit \(\sqrt3\) (oben und unten mal \(\sqrt3\) — das ändert den Wert nicht, weil \(\dfrac{\sqrt3}{\sqrt3} = 1\) ist):
+          \(\dfrac{1}{\sqrt3} = \dfrac{1\cdot\sqrt3}{\sqrt3\cdot\sqrt3} = \dfrac{\sqrt3}{3}\), denn eine Wurzel mal sich selbst ergibt die Zahl darunter: \(\sqrt3\cdot\sqrt3 = 3\).
+          Man macht das, weil man üblicherweise keine Wurzel im Nenner stehen lässt.</p></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \tan 30^\circ + \tan 60^\circ = \frac{\sqrt3}{3} + \sqrt3 \]</div><div class="o">\(\sqrt3 = \dfrac{3\sqrt3}{3}\)</div>
+          <div class="w">Werte aus der Tabelle eingesetzt. Brüche kann man nur addieren, wenn sie den gleichen Nenner haben. \(\sqrt3\) ist dasselbe wie \(\dfrac{\sqrt3}{1}\);
+            mit 3 erweitert wird daraus \(\dfrac{3\sqrt3}{3}\).</div></div>
+        <div class="r"><div class="e">\[ \tan 30^\circ + \tan 60^\circ = \frac{\sqrt3}{3} + \frac{3\sqrt3}{3} = \frac{4\sqrt3}{3} \]</div><div class="o">in \(\cH{F_{1H}}\) einsetzen</div>
+          <div class="w">Gleicher Nenner → Zähler addieren: \(1\cdot\sqrt3 + 3\cdot\sqrt3 = 4\cdot\sqrt3\) — so wie 1 Apfel + 3 Äpfel = 4 Äpfel.</div></div>
+        <div class="r"><div class="e">\[ \cH{F_{1H}} = \frac{17}{\;\dfrac{4\sqrt3}{3}\;}\,\text{kN} = 17\cdot\frac{3}{4\sqrt3}\,\text{kN} = \frac{51}{4\sqrt3}\,\text{kN} \]</div><div class="o">mit \(\sqrt3\) erweitern</div>
+          <div class="w">Durch einen Bruch teilt man, indem man mit seinem <b>Kehrwert</b> (dem umgedrehten Bruch) malnimmt: \(: \dfrac{4\sqrt3}{3}\) wird zu \(\cdot\dfrac{3}{4\sqrt3}\).
+            Dann \(17\cdot 3 = 51\).</div></div>
+        <div class="r"><div class="e">\[ \cH{F_{1H}} = \frac{51\cdot\sqrt3}{4\sqrt3\cdot\sqrt3}\,\text{kN} = \frac{51\sqrt3}{4\cdot 3}\,\text{kN} = \frac{51\sqrt3}{12}\,\text{kN} \]</div><div class="o">kürzen durch 3</div>
+          <div class="w">Die Wurzel soll aus dem Nenner verschwinden: oben und unten mal \(\sqrt3\). Unten wird \(\sqrt3\cdot\sqrt3 = 3\), also \(4\cdot 3 = 12\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cH{F_{1H}} = \frac{17\sqrt3}{4}\,\text{kN} \approx 7{,}36\,\text{kN}}} \]</div><div class="o"></div>
+          <div class="w">\(51 : 3 = 17\) und \(12 : 3 = 4\). Zur Kontrolle in den Taschenrechner: \(17\cdot\sqrt3 : 4 \approx 7{,}3612\) — genau dasselbe wie im Schritt davor. ✓</div></div>
+      </div>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Die anderen drei Anteile</span></div><div class="sb rv">
+      <div class="calc">
+        <div class="r res"><div class="e">\[ \cH{F_{2H}} = \cH{F_{1H}} = \frac{17\sqrt3}{4}\,\text{kN} \approx 7{,}36\,\text{kN} \]</div><div class="o">(III)</div>
+          <div class="w">Aus dem waagerechten Gleichgewicht wissen wir: Beide waagerechten Anteile sind gleich groß.</div></div>
+        <div class="r"><div class="e">\[ \cV{F_{1V}} = \tan 30^\circ\cdot\cH{F_{1H}} = \frac{\sqrt3}{3}\cdot\frac{17\sqrt3}{4}\,\text{kN} = \frac{17\cdot 3}{3\cdot 4}\,\text{kN} \]</div><div class="o">(I), kürzen</div>
+          <div class="w">Gleichung (I) benutzen. Brüche malnehmen: Zähler mal Zähler, Nenner mal Nenner. Im Zähler steht \(\sqrt3\cdot 17\sqrt3 = 17\cdot\sqrt3\cdot\sqrt3 = 17\cdot 3\).
+            Die 3 oben und die 3 unten kürzen sich weg.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cV{F_{1V}} = \frac{17}{4}\,\text{kN} = 4{,}25\,\text{kN}}} \]</div><div class="o"></div>
+          <div class="w">Dezimal zur Kontrolle: \(0{,}57735\cdot 7{,}3612 \approx 4{,}25\). ✓</div></div>
+        <div class="r"><div class="e">\[ \cV{F_{2V}} = \tan 60^\circ\cdot\cH{F_{2H}} = \sqrt3\cdot\frac{17\sqrt3}{4}\,\text{kN} = \frac{17\cdot 3}{4}\,\text{kN} = \frac{51}{4}\,\text{kN} \]</div><div class="o">(II)</div>
+          <div class="w">Gleichung (II) benutzen, wieder \(\sqrt3\cdot\sqrt3 = 3\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cV{F_{2V}} = 12{,}75\,\text{kN}}} \]</div><div class="o"></div>
+          <div class="w">Dezimal: \(1{,}73205\cdot 7{,}3612 \approx 12{,}75\). ✓ Auffällig: \(\cV{F_{2V}}\) ist genau dreimal so groß wie \(\cV{F_{1V}}\), weil \(\tan 60^\circ = 3\cdot\tan 30^\circ\) ist.
+            Die steilere Kraft \(\cU{F_2}\) trägt also den größeren Teil der 17 kN.</div></div>
+      </div>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Probe: Stimmt das Gleichgewicht?</span></div><div class="sb rv">
+      <p>Wir setzen alle Anteile in die beiden Gleichgewichtsbedingungen ein. Es muss jeweils genau null herauskommen.</p>
+      \[ \sumH F_H = -\cH{7{,}36\,\text{kN}} + \cH{7{,}36\,\text{kN}} = 0 \;\checkmark \]
+      \[ \sumV F_V = -\cV{4{,}25\,\text{kN}} + \cF{17\,\text{kN}} - \cV{12{,}75\,\text{kN}} = 17\,\text{kN} - 17\,\text{kN} = 0 \;\checkmark \]
+      <p>In Worten: Nach unten ziehen \(4{,}25 + 12{,}75 = 17\) kN, nach oben ziehen 17 kN. Das passt.</p>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Die Beträge \(F_1\) und \(F_2\) mit Pythagoras</span></div><div class="sb rv">
+      <p>Im Aufschrieb steht am Ende noch offen: \(\cU{F_1} = \sqrt{\cH{F_{1H}^2} + \cV{F_{1V}^2}} = \ldots\) Das rechnen wir jetzt aus.</p>
+      <p><b>Warum Pythagoras?</b> In jedem rechtwinkligen Dreieck gilt: Kathete² + Kathete² = Hypotenuse². Im Dreieck von \(\cU{F_1}\) (Bild 3)
+        sind \(\cH{F_{1H}}\) und \(\cV{F_{1V}}\) die Katheten und \(\cU{F_1}\) die Hypotenuse.</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{F_1^2} = \cH{F_{1H}^2} + \cV{F_{1V}^2} \]</div><div class="o">\(\sqrt{\phantom{x}}\)</div>
+          <div class="w">Satz des Pythagoras im Dreieck von Bild 3. Wir wollen \(\cU{F_1}\), nicht \(\cU{F_1^2}\) → auf beiden Seiten die Wurzel ziehen.
+            Es zählt nur die positive Wurzel, weil ein Betrag nie negativ ist.</div></div>
+        <div class="r"><div class="e">\[ \cU{F_1} = \sqrt{\cH{F_{1H}^2} + \cV{F_{1V}^2}} = \sqrt{(7{,}3612\,\text{kN})^2 + (4{,}25\,\text{kN})^2} \]</div><div class="o">quadrieren</div>
+          <div class="w">Zahlen einsetzen. Achtung: Erst jede Zahl quadrieren, dann addieren, dann erst die Wurzel ziehen.</div></div>
+        <div class="r"><div class="e">\[ \cU{F_1} \approx \sqrt{54{,}1875 + 18{,}0625}\,\text{kN} = \sqrt{72{,}25}\,\text{kN} \]</div><div class="o">Wurzel</div>
+          <div class="w">\(7{,}3612^2 \approx 54{,}1875\) (mit dem ungerundeten Wert aus dem Speicher genau 54,1875) und \(4{,}25^2 = 18{,}0625\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_1} = 8{,}5\,\text{kN}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \cU{F_2} = \sqrt{\cH{F_{2H}^2} + \cV{F_{2V}^2}} = \sqrt{(7{,}3612\,\text{kN})^2 + (12{,}75\,\text{kN})^2} \]</div><div class="o">quadrieren</div>
+          <div class="w">Dasselbe im Dreieck von \(\cU{F_2}\) (Bild 4): \(\cH{F_{2H}}\) und \(\cV{F_{2V}}\) sind die Katheten, \(\cU{F_2}\) ist die Hypotenuse.</div></div>
+        <div class="r"><div class="e">\[ \cU{F_2} \approx \sqrt{54{,}1875 + 162{,}5625}\,\text{kN} = \sqrt{216{,}75}\,\text{kN} \]</div><div class="o">Wurzel</div>
+          <div class="w">\(12{,}75^2 = 162{,}5625\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_2} \approx 14{,}72\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+      <details class="probe"><summary>Für Profis: dasselbe exakt mit Brüchen und Wurzeln</summary><div class="pb">
+        <p>Mit \(\cH{F_{1H}} = \dfrac{17\sqrt3}{4}\), \(\cV{F_{1V}} = \dfrac{17}{4}\), \(\cV{F_{2V}} = \dfrac{51}{4}\) (alles in kN):</p>
+        \[ \cH{F_{1H}^2} = \frac{17^2\cdot(\sqrt3)^2}{4^2} = \frac{289\cdot 3}{16} = \frac{867}{16}, \qquad \cV{F_{1V}^2} = \frac{289}{16}, \qquad \cV{F_{2V}^2} = \frac{2601}{16} \]
+        \[ \cU{F_1} = \sqrt{\frac{867 + 289}{16}} = \sqrt{\frac{1156}{16}} = \frac{\sqrt{1156}}{\sqrt{16}} = \frac{34}{4} = 8{,}5\,\text{kN} \]
+        \[ \cU{F_2} = \sqrt{\frac{867 + 2601}{16}} = \frac{\sqrt{3468}}{4} = \frac{\sqrt{1156\cdot 3}}{4} = \frac{34\sqrt3}{4} = \frac{17\sqrt3}{2}\,\text{kN} \approx 14{,}72\,\text{kN} \]
+        <p>Dabei hilft: \(34^2 = 1156\), und eine Wurzel aus einem Produkt darf man aufteilen: \(\sqrt{1156\cdot 3} = \sqrt{1156}\cdot\sqrt3 = 34\sqrt3\).</p>
+      </div></details>
+      <div class="box idee"><div class="lbl">💡 Kontrolle mit cos</div>
+        <p>Im Dreieck von \(\cU{F_1}\) gilt auch \(\cos 30^\circ = \dfrac{\cH{F_{1H}}}{\cU{F_1}}\) (Ankathete durch Hypotenuse). Umgestellt (mal \(\cU{F_1}\), dann geteilt durch \(\cos 30^\circ\)):
+          \(\cU{F_1} = \dfrac{\cH{F_{1H}}}{\cos 30^\circ} = \dfrac{7{,}3612\,\text{kN}}{0{,}8660} \approx 8{,}5\,\text{kN}\) ✓.
+          Genauso \(\cU{F_2} = \dfrac{\cH{F_{2H}}}{\cos 60^\circ} = \dfrac{7{,}3612\,\text{kN}}{0{,}5} \approx 14{,}72\,\text{kN}\) ✓.</p></div>
+    </div></li>
+  </ol>
+  <div class="box fazit rv"><div class="lbl">✅ Fazit Weg 1</div>
+    <p>\(\cU{F_1} = 8{,}5\,\text{kN}\) und \(\cU{F_2} \approx 14{,}72\,\text{kN}\). Die Anteile sind \(\cH{F_{1H}} = \cH{F_{2H}} \approx 7{,}36\,\text{kN}\), \(\cV{F_{1V}} = 4{,}25\,\text{kN}\) und \(\cV{F_{2V}} = 12{,}75\,\text{kN}\).</p></div>
+  <div class="box merke"><div class="lbl">🧠 Merke — das Rezept von Weg 1</div>
+    <ol>
+      <li>Freikörperbild zeichnen, jede schräge Kraft in H- und V-Anteil zerlegen.</li>
+      <li>Vorzeichen aus dem Bild ablesen (→ +, ↑ +).</li>
+      <li>Für jede schräge Kraft eine tan-Beziehung aus ihrem Dreieck aufschreiben.</li>
+      <li>\(\sumH F_H \soll 0\) und \(\sumV F_V \soll 0\) aufstellen.</li>
+      <li>Einsetzen — <b>mit Klammern</b>, damit kein Minus verloren geht.</li>
+      <li>Sortieren, ausklammern, durch die Klammer teilen.</li>
+      <li>Mit Pythagoras aus den Anteilen die Beträge berechnen. Probe machen.</li>
+    </ol></div>
+</div></div>
+
+<!-- ============================ WEG 2 ============================ -->
+<div class="loes" id="a49-l2"><div class="lh"><span class="lbl">LÖSUNG</span> · Weg 2: direkt mit \(F_1\) und \(F_2\) — mit sin und cos</div><div class="lb">
+  <div class="box idee"><div class="lbl">💡 Idee</div>
+    <p>Statt vier Unbekannter (den Anteilen) nehmen wir gleich die zwei gesuchten Beträge \(\cU{F_1}\) und \(\cU{F_2}\) als Unbekannte.
+      Jeden Anteil schreiben wir als „Betrag mal cos“ oder „Betrag mal sin“. Dann haben wir zwei Gleichungen (waagerecht und senkrecht) für zwei Unbekannte.</p></div>
+  <ol class="steps">
+    <li class="st"><div class="sh"><span>Anteile mit sin und cos ausdrücken</span></div><div class="sb rv">
+      <figure class="fig">
+        <svg viewBox="0 0 460 405" width="460" role="img" aria-label="Freikörperbild, die Anteile sind als F1 mal cos 30 Grad usw. beschriftet">
+          <path d="M230,234 L141.7,234 L141.7,285 z" class="fillF"/>
+          <path d="M230,234 L318.3,234 L318.3,387 z" class="fillF"/>
+          <line x1="30" y1="234" x2="430" y2="234" class="thin"/>
+          <path d="M153.7,234 L153.7,246 L141.7,246" class="thin"/>
+          <path d="M306.3,234 L306.3,246 L318.3,246" class="thin"/>
+          <path d="M190,234 A40,40 0 0 0 195.4,254" class="arc"/>
+          <path d="M254,275.6 A48,48 0 0 0 278,234" class="arc"/>
+          <line x1="230" y1="234" x2="141.7" y2="234" class="aH dash"/>
+          <line x1="141.7" y1="234" x2="141.7" y2="285" class="aV dash"/>
+          <line x1="230" y1="234" x2="318.3" y2="234" class="aH dash"/>
+          <line x1="318.3" y1="234" x2="318.3" y2="387" class="aV dash"/>
+          <line x1="230" y1="234" x2="230" y2="30" class="aF"/>
+          <line x1="230" y1="234" x2="141.7" y2="285" class="aU"/>
+          <line x1="230" y1="234" x2="318.3" y2="387" class="aU"/>
+          <circle cx="230" cy="234" r="5" class="pin"/>
+          <text x="240" y="60" class="tx tF">F = 17 kN</text>
+          <text x="222" y="223" class="tx tH" text-anchor="end">F<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4">·cos 30°</tspan></text>
+          <text x="238" y="223" class="tx tH">F<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4">·cos 60°</tspan></text>
+          <text x="133" y="264" class="tx tV" text-anchor="end">F<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4">·sin 30°</tspan></text>
+          <text x="327" y="315" class="tx tV">F<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4">·sin 60°</tspan></text>
+          <text x="190" y="294" class="tx tU" text-anchor="middle">F<tspan dy="4" font-size="74%">1</tspan></text>
+          <text x="258" y="336" class="tx tU" text-anchor="end">F<tspan dy="4" font-size="74%">2</tspan></text>
+          <text x="172" y="253" class="tv" text-anchor="middle">30°</text>
+          <text x="282" y="279" class="tv" text-anchor="middle">60°</text>
+        </svg>
+        <figcaption>Bild 6: Dasselbe Freikörperbild wie Bild 2 — die Anteile sind jetzt als „Betrag mal cos bzw. sin“ beschriftet.</figcaption>
+      </figure>
+      <p>Wir benutzen dieselben rechtwinkligen Dreiecke wie in Weg 1 (Bild 3 und Bild 4). Jetzt aber nehmen wir die <b>Hypotenuse</b> mit dazu,
+        denn \(\cU{F_1}\) und \(\cU{F_2}\) sind ja genau das, was wir suchen. Hypotenuse und Ankathete → \(\cos\); Hypotenuse und Gegenkathete → \(\sin\).</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cos 30^\circ = \frac{\text{Ankathete}}{\text{Hypotenuse}} = \frac{\cH{F_{1H}}}{\cU{F_1}} \]</div><div class="o">\(\cdot\,\cU{F_1}\)</div>
+          <div class="w">Dreieck von \(\cU{F_1}\), Winkel 30° am Knoten: \(\cH{F_{1H}}\) liegt am Winkel an (Ankathete), \(\cU{F_1}\) ist die Hypotenuse. Ankathete durch Hypotenuse ist der Kosinus.
+            \(\cH{F_{1H}}\) wird durch \(\cU{F_1}\) geteilt → beide Seiten mal \(\cU{F_1}\).</div></div>
+        <div class="r res"><div class="e">\[ \cH{F_{1H}} = \cU{F_1}\cdot\cos 30^\circ \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \sin 30^\circ = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} = \frac{\cV{F_{1V}}}{\cU{F_1}} \]</div><div class="o">\(\cdot\,\cU{F_1}\)</div>
+          <div class="w">Gleiches Dreieck, gleicher Winkel: \(\cV{F_{1V}}\) liegt dem 30°-Winkel gegenüber (Gegenkathete). Gegenkathete durch Hypotenuse ist der Sinus.</div></div>
+        <div class="r res"><div class="e">\[ \cV{F_{1V}} = \cU{F_1}\cdot\sin 30^\circ \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \cos 60^\circ = \frac{\text{Ankathete}}{\text{Hypotenuse}} = \frac{\cH{F_{2H}}}{\cU{F_2}} \]</div><div class="o">\(\cdot\,\cU{F_2}\)</div>
+          <div class="w">Dreieck von \(\cU{F_2}\), Winkel 60° am Knoten: \(\cH{F_{2H}}\) liegt an → Ankathete → \(\cos\).</div></div>
+        <div class="r res"><div class="e">\[ \cH{F_{2H}} = \cU{F_2}\cdot\cos 60^\circ \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \sin 60^\circ = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} = \frac{\cV{F_{2V}}}{\cU{F_2}} \]</div><div class="o">\(\cdot\,\cU{F_2}\)</div>
+          <div class="w">\(\cV{F_{2V}}\) liegt dem 60°-Winkel gegenüber → Gegenkathete → \(\sin\).</div></div>
+        <div class="r res"><div class="e">\[ \cV{F_{2V}} = \cU{F_2}\cdot\sin 60^\circ \]</div><div class="o"></div></div>
+      </div>
+      <div class="box merke"><div class="lbl">🧠 Merke</div>
+        <p>Ist der Winkel zur <b>Waagerechten</b> gegeben, dann gilt: <b>waagerechter</b> Anteil mit \(\cos\), <b>senkrechter</b> Anteil mit \(\sin\).
+          Ist der Winkel zur <b>Senkrechten</b> gegeben, ist es genau umgekehrt! Im Zweifel immer neu überlegen: Welche Seite liegt am Winkel an?</p></div>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Gleichgewicht waagerecht → Zusammenhang zwischen \(F_1\) und \(F_2\)</span></div><div class="sb rv">
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sumH F_H = -\cU{F_1}\cdot\cos 30^\circ + \cU{F_2}\cdot\cos 60^\circ \soll 0 \]</div><div class="o">\(+\cU{F_1}\cdot\cos 30^\circ\)</div>
+          <div class="w">Vorzeichen wie in Weg 1: Anteil von \(\cU{F_1}\) nach links → Minus, Anteil von \(\cU{F_2}\) nach rechts → Plus. Nur steht jetzt statt \(\cH{F_{1H}}\) der Ausdruck \(\cU{F_1}\cdot\cos 30^\circ\).
+            Den Minus-Teil bringen wir auf die andere Seite, indem wir ihn auf beiden Seiten dazuzählen.</div></div>
+        <div class="r"><div class="e">\[ \cU{F_2}\cdot\cos 60^\circ = \cU{F_1}\cdot\cos 30^\circ \]</div><div class="o">\(:\cos 60^\circ\)</div>
+          <div class="w">Wir wollen \(\cU{F_2}\) allein. Es wird mit \(\cos 60^\circ\) malgenommen → beide Seiten durch \(\cos 60^\circ\) teilen.</div></div>
+        <div class="r"><div class="e">\[ \cU{F_2} = \cU{F_1}\cdot\frac{\cos 30^\circ}{\cos 60^\circ} = \cU{F_1}\cdot\dfrac{\;\dfrac{\sqrt3}{2}\;}{\;\dfrac{1}{2}\;} = \cU{F_1}\cdot\frac{\sqrt3}{2}\cdot\frac{2}{1} \]</div><div class="o">kürzen</div>
+          <div class="w">Werte aus der Tabelle (Bild 5): \(\cos 30^\circ = \dfrac{\sqrt3}{2}\), \(\cos 60^\circ = \dfrac12\). Durch einen Bruch teilen heißt: mit dem Kehrwert malnehmen —
+            aus \(:\dfrac12\) wird \(\cdot\dfrac21\). Dann kürzt sich die 2 weg.</div></div>
+        <div class="r res"><div class="e">\[ \cU{F_2} = \sqrt3\cdot\cU{F_1} \approx 1{,}732\cdot\cU{F_1} \qquad\text{(V)} \]</div><div class="o"></div>
+          <div class="w"><b>Bedeutung:</b> \(\cU{F_2}\) ist rund 1,7-mal so groß wie \(\cU{F_1}\). Das passt zum Bild: \(\cU{F_2}\) ist steiler und muss deshalb stärker ziehen,
+            um seitlich genauso viel zu schaffen wie das flachere \(\cU{F_1}\).</div></div>
+      </div>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Gleichgewicht senkrecht</span></div><div class="sb rv">
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sumV F_V = -\cU{F_1}\cdot\sin 30^\circ + \cF{17\,\text{kN}} - \cU{F_2}\cdot\sin 60^\circ \soll 0 \qquad\text{(VI)} \]</div><div class="o"></div>
+          <div class="w">Genau wie Gleichung (IV) aus Weg 1 — nur stehen statt \(\cV{F_{1V}}\) und \(\cV{F_{2V}}\) jetzt die sin-Ausdrücke. Beide zeigen nach unten → beide mit Minus.</div></div>
+      </div>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Einsetzen und nach \(F_1\) auflösen</span></div><div class="sb rv">
+      <div class="calc">
+        <div class="r"><div class="e">\[ 0 = -\cU{F_1}\cdot\sin 30^\circ + 17 - \bigl(\sqrt3\cdot\cU{F_1}\bigr)\cdot\sin 60^\circ \]</div><div class="o">Werte einsetzen</div>
+          <div class="w">(VI) von rechts gelesen und (V) eingesetzt: Statt \(\cU{F_2}\) steht jetzt \(\sqrt3\cdot\cU{F_1}\) — in Klammern, damit das Minus davor sicher erhalten bleibt.
+            Die Einheit kN lassen wir bis zum Ergebnis weg.</div></div>
+        <div class="r"><div class="e">\[ 0 = -\cU{F_1}\cdot\frac12 + 17 - \sqrt3\cdot\cU{F_1}\cdot\frac{\sqrt3}{2} \]</div><div class="o">\(\sqrt3\cdot\sqrt3 = 3\)</div>
+          <div class="w">\(\sin 30^\circ = \dfrac12\) und \(\sin 60^\circ = \dfrac{\sqrt3}{2}\) (Tabelle bei Bild 5).</div></div>
+        <div class="r"><div class="e">\[ 0 = -\frac12\,\cU{F_1} + 17 - \frac32\,\cU{F_1} \]</div><div class="o">zusammenfassen</div>
+          <div class="w">\(\sqrt3\cdot\dfrac{\sqrt3}{2} = \dfrac{\sqrt3\cdot\sqrt3}{2} = \dfrac32\). Eine Wurzel mal sich selbst ergibt die Zahl darunter.</div></div>
+        <div class="r"><div class="e">\[ 0 = -2\,\cU{F_1} + 17 \]</div><div class="o">\(+2\,\cU{F_1}\)</div>
+          <div class="w">\(-\dfrac12 - \dfrac32 = -\dfrac42 = -2\). Also \(-\dfrac12\cU{F_1} - \dfrac32\cU{F_1} = -2\,\cU{F_1}\). Den Minus-Teil auf die andere Seite bringen.</div></div>
+        <div class="r"><div class="e">\[ 2\,\cU{F_1} = 17\,\text{kN} \]</div><div class="o">\(:2\)</div>
+          <div class="w">\(\cU{F_1}\) wird mit 2 malgenommen → durch 2 teilen.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_1} = 8{,}5\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>\(F_2\) ausrechnen</span></div><div class="sb rv">
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{F_2} = \sqrt3\cdot\cU{F_1} = \sqrt3\cdot 8{,}5\,\text{kN} \]</div><div class="o">(V)</div>
+          <div class="w">Gleichung (V) aus dem waagerechten Gleichgewicht, jetzt mit der Zahl für \(\cU{F_1}\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_2} = 8{,}5\sqrt3\,\text{kN} = \frac{17\sqrt3}{2}\,\text{kN} \approx 14{,}72\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Kontrolle über die Anteile</span></div><div class="sb rv">
+      \[ \begin{aligned}
+        \cH{F_{1H}} &= 8{,}5\,\text{kN}\cdot\cos 30^\circ \approx 7{,}36\,\text{kN} & \cV{F_{1V}} &= 8{,}5\,\text{kN}\cdot\sin 30^\circ = 4{,}25\,\text{kN} \\
+        \cH{F_{2H}} &= 14{,}72\,\text{kN}\cdot\cos 60^\circ \approx 7{,}36\,\text{kN} & \cV{F_{2V}} &= 14{,}72\,\text{kN}\cdot\sin 60^\circ \approx 12{,}75\,\text{kN}
+      \end{aligned} \]
+      <p>Genau dieselben Anteile wie in Weg 1. ✓ Waagerecht: \(-7{,}36 + 7{,}36 = 0\). Senkrecht: \(-4{,}25 + 17 - 12{,}75 = 0\). ✓</p>
+    </div></li>
+  </ol>
+  <div class="box fazit rv"><div class="lbl">✅ Fazit Weg 2</div>
+    <p>\(\cU{F_1} = 8{,}5\,\text{kN}\), \(\cU{F_2} \approx 14{,}72\,\text{kN}\) — dasselbe wie in Weg 1, aber mit weniger Zwischenschritten, weil wir nur zwei Unbekannte hatten.</p></div>
+  <div class="box merke"><div class="lbl">🧠 Merke — der Standardweg für Seil- und Stabkräfte</div>
+    <p>1. Freikörperbild. 2. Jeden Anteil als „Betrag · cos“ bzw. „Betrag · sin“ schreiben. 3. \(\sumH F_H \soll 0\) und \(\sumV F_V \soll 0\).
+      4. Eine Gleichung nach einer Unbekannten umstellen und in die andere einsetzen (<b>Einsetzungsverfahren</b>). 5. Probe.
+      Im <a href="#/tool/knoten/a49">Werkzeug „Knotenpunkt“</a> kannst du genau diese Rechnung mit eigenen Zahlen mitlaufen lassen.
+      Mehr dazu im Thema <a href="#/thema/seilkraefte">Seilkräfte &amp; Gleichgewicht</a>.</p></div>
+</div></div>
+
+<!-- ============================ WEG 3 ============================ -->
+<div class="loes" id="a49-l3"><div class="lh"><span class="lbl">LÖSUNG</span> · Weg 3: Abkürzung mit dem Krafteck</div><div class="lb">
+  <div class="box idee"><div class="lbl">💡 Idee</div>
+    <p>Sind drei Kräfte im Gleichgewicht, kann man ihre Pfeile <b>aneinanderhängen</b> (der nächste Pfeil beginnt an der Spitze des vorigen).
+      Dann entsteht ein <b>geschlossenes Dreieck</b>, das <b>Krafteck</b>. In dieser Aufgabe ist das Krafteck sogar <b>rechtwinklig</b> —
+      und dann reichen \(\sin\) und \(\cos\) mit der bekannten Kraft \(\cF{F} = 17\,\text{kN}\) als Hypotenuse.</p></div>
+  <ol class="steps">
+    <li class="st"><div class="sh"><span>Winkel zwischen \(F_1\) und \(F_2\)</span></div><div class="sb rv">
+      <figure class="fig">
+        <svg viewBox="0 0 320 205" width="390" role="img" aria-label="Unter der Waagerechten liegen 30 Grad, 90 Grad und 60 Grad nebeneinander">
+          <line x1="30" y1="70" x2="290" y2="70" class="ln"/>
+          <path d="M90,70 A70,70 0 0 0 99.4,105" class="arc"/>
+          <path d="M188,118.5 A56,56 0 0 0 216,70" class="arc"/>
+          <path d="M146.1,78 L154.1,91.9 L168,83.9" class="thin"/>
+          <line x1="160" y1="70" x2="56.1" y2="130" class="aU"/>
+          <line x1="160" y1="70" x2="225" y2="182.6" class="aU"/>
+          <circle cx="160" cy="70" r="5" class="pin"/>
+          <text x="160" y="40" class="ts" text-anchor="middle">gerade Linie = gestreckter Winkel = 180°</text>
+          <text x="77" y="97" class="tv" text-anchor="middle">30°</text>
+          <text x="221" y="113" class="tv" text-anchor="middle">60°</text>
+          <text x="150" y="120" class="tv" text-anchor="middle">γ = 90°</text>
+          <text x="46" y="152" class="tx tU" text-anchor="middle">F<tspan dy="4" font-size="74%">1</tspan></text>
+          <text x="236" y="195" class="tx tU">F<tspan dy="4" font-size="74%">2</tspan></text>
+        </svg>
+        <figcaption>Bild 7: Unterhalb der Waagerechten liegen drei Winkel lückenlos nebeneinander: \(30^\circ + \gamma + 60^\circ = 180^\circ\).</figcaption>
+      </figure>
+      <p>Die Waagerechte durch den Knoten ist eine gerade Linie. Eine gerade Linie bildet einen <b>gestreckten Winkel</b> von \(180^\circ\).
+        Unterhalb der Linie liegen drei Winkel lückenlos nebeneinander: \(\beta_1\) (links), der Winkel \(\gamma\) zwischen \(\cU{F_1}\) und \(\cU{F_2}\), und \(\beta_2\) (rechts).</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ 30^\circ + \gamma + 60^\circ = 180^\circ \]</div><div class="o">\(-90^\circ\)</div>
+          <div class="w">Die drei Winkel ergeben zusammen den gestreckten Winkel. Links zusammengefasst: \(30^\circ + 60^\circ = 90^\circ\); die ziehen wir auf beiden Seiten ab.</div></div>
+        <div class="r res"><div class="e">\[ \gamma = 90^\circ \]</div><div class="o"></div>
+          <div class="w">\(\cU{F_1}\) und \(\cU{F_2}\) stehen also genau <b>senkrecht</b> aufeinander. Das ist der Schlüssel für die Abkürzung.</div></div>
+      </div>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Krafteck zeichnen</span></div><div class="sb rv">
+      <figure class="fig">
+        <svg viewBox="0 0 300 240" width="370" role="img" aria-label="Geschlossenes rechtwinkliges Krafteck aus F, F2 und F1">
+          <path d="M110,215 L110,45 L183.6,172.5 z" class="fillF"/>
+          <path d="M177.6,162.1 L167.2,168.1 L173.2,178.5" class="thin"/>
+          <path d="M110,87 A42,42 0 0 0 131,81.4" class="arc"/>
+          <path d="M139.4,198 A34,34 0 0 0 110,181" class="arc"/>
+          <line x1="110" y1="215" x2="110" y2="45" class="aF"/>
+          <line x1="110" y1="45" x2="183.6" y2="172.5" class="aU"/>
+          <line x1="183.6" y1="172.5" x2="110" y2="215" class="aU"/>
+          <circle cx="110" cy="215" r="3.5" class="dot"/>
+          <text x="124" y="105" class="tv" text-anchor="middle">30°</text>
+          <text x="133" y="178" class="tv" text-anchor="middle">60°</text>
+          <text x="100" y="125" class="tx tF" text-anchor="end">F = 17 kN</text>
+          <text x="100" y="143" class="ts" text-anchor="end">Hypotenuse</text>
+          <text x="168" y="98" class="tx tU">F<tspan dy="4" font-size="74%">2</tspan></text>
+          <text x="174" y="116" class="ts">Ankathete von 30°</text>
+          <text x="158" y="216" class="tx tU">F<tspan dy="4" font-size="74%">1</tspan></text>
+          <text x="140" y="234" class="ts">Gegenkathete von 30°</text>
+          <text x="96" y="226" class="ts" text-anchor="end">Start = Ziel</text>
+        </svg>
+        <figcaption>Bild 8: Krafteck (1 kN ≙ 10 Pixel). \(\cF{F}\) nach oben, daran \(\cU{F_2}\) nach rechts unten, daran \(\cU{F_1}\) nach links unten — der letzte Pfeil endet genau am Start.</figcaption>
+      </figure>
+      <ul>
+        <li>Wir zeichnen \(\cF{F}\) (17 kN nach oben). An ihre Spitze hängen wir \(\cU{F_2}\) — mit <b>derselben Richtung</b> wie im Freikörperbild, nur parallel verschoben.
+          An die Spitze von \(\cU{F_2}\) hängen wir \(\cU{F_1}\).</li>
+        <li><b>Gleichgewicht heißt:</b> Der letzte Pfeil endet genau dort, wo der erste angefangen hat. Das Krafteck ist <b>geschlossen</b>.
+          (Bliebe eine Lücke, wäre die Lücke die Resultierende — mehr dazu im Thema <a href="#/thema/resultierende">Resultierende</a>.)</li>
+        <li>Beim Parallelverschieben ändern sich die Richtungen nicht. Darum bleibt der Winkel zwischen \(\cU{F_2}\) und \(\cU{F_1}\) auch im Krafteck \(90^\circ\).</li>
+        <li>Also ist das Krafteck ein <b>rechtwinkliges Dreieck</b>. Dem rechten Winkel gegenüber liegt \(\cF{F}\). Also ist \(\cF{F} = 17\,\text{kN}\) die <b>Hypotenuse</b> — die einzige Seite, die wir schon kennen.</li>
+      </ul>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>Winkel im Krafteck</span></div><div class="sb rv">
+      <p><b>Oben</b> (zwischen \(\cF{F}\) und \(\cU{F_2}\)): \(\cF{F}\) ist senkrecht. \(\cU{F_2}\) ist \(60^\circ\) gegen die Waagerechte geneigt.
+        Waagerechte und Senkrechte stehen im rechten Winkel, also ist \(\cU{F_2}\) gegen die Senkrechte um \(90^\circ - 60^\circ = 30^\circ\) geneigt.</p>
+      <p><b>Unten</b> (zwischen \(\cF{F}\) und \(\cU{F_1}\)): Winkelsumme im Dreieck: \(180^\circ - 90^\circ - 30^\circ = 60^\circ\).
+        Kontrolle: \(\cU{F_1}\) ist \(30^\circ\) gegen die Waagerechte geneigt, also \(90^\circ - 30^\circ = 60^\circ\) gegen die Senkrechte. ✓</p>
+    </div></li>
+
+    <li class="st"><div class="sh"><span>sin und cos im Krafteck</span></div><div class="sb rv">
+      <p>Wir nehmen den <b>30°-Winkel oben</b>. Von dort aus gesehen: \(\cU{F_1}\) liegt gegenüber → <b>Gegenkathete</b>. \(\cU{F_2}\) liegt am Winkel an → <b>Ankathete</b>.
+        \(\cF{F} = 17\,\text{kN}\) ist die <b>Hypotenuse</b>. Die Hypotenuse kennen wir — also passen \(\sin\) (Gegenkathete) und \(\cos\) (Ankathete).</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sin 30^\circ = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} = \frac{\cU{F_1}}{\cF{17\,\text{kN}}} \]</div><div class="o">\(\cdot\, 17\,\text{kN}\)</div>
+          <div class="w">\(\cU{F_1}\) wird durch 17 kN geteilt → beide Seiten mal 17 kN.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_1} = 17\,\text{kN}\cdot\sin 30^\circ = 17\,\text{kN}\cdot 0{,}5 = 8{,}5\,\text{kN}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \cos 30^\circ = \frac{\text{Ankathete}}{\text{Hypotenuse}} = \frac{\cU{F_2}}{\cF{17\,\text{kN}}} \]</div><div class="o">\(\cdot\, 17\,\text{kN}\)</div>
+          <div class="w">\(\cU{F_2}\) liegt am 30°-Winkel an → Kosinus. Wieder mal 17 kN.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_2} = 17\,\text{kN}\cdot\cos 30^\circ = 17\,\text{kN}\cdot\frac{\sqrt3}{2} \approx 14{,}72\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+    </div></li>
+  </ol>
+  <div class="box fazit rv"><div class="lbl">✅ Fazit Weg 3</div>
+    <p>Gleiches Ergebnis in vier Zeilen: \(\cU{F_1} = 8{,}5\,\text{kN}\), \(\cU{F_2} \approx 14{,}72\,\text{kN}\).</p></div>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p>Die Abkürzung klappt nur, weil die beiden unbekannten Kräfte <b>genau senkrecht</b> aufeinander stehen (\(\beta_1 + \beta_2 = 90^\circ\)).
+      Ist das Krafteck nicht rechtwinklig, nimmst du Weg 2 (oder Weg 1). Als <b>Kontrolle</b> ist das Krafteck aber immer gut: Schon eine grobe Skizze zeigt,
+      ob deine Ergebnisse ungefähr stimmen können.</p></div>
+</div></div>
+
+<!-- ============================ ZUSAMMENFASSUNG ============================ -->
+<div class="box kern" id="a49-kern"><div class="lbl">🎯 Kernidee</div>
+  <p><b>Gleichgewicht am Knoten</b> heißt: \(\sumH F_H \soll 0\) und \(\sumV F_V \soll 0\). Jede schräge Kraft wird über ihr rechtwinkliges Dreieck in einen waagerechten
+    und einen senkrechten Anteil zerlegt (Winkel zur Waagerechten: waagerecht \(\cos\), senkrecht \(\sin\); nur die beiden Katheten: \(\tan\)).
+    Die Vorzeichen kommen aus dem Bild. Zwei Gleichungen → zwei Unbekannte.</p></div>
+
+<div class="erg" id="a49-erg"><div class="lbl">📌 ERGEBNIS AUF EINEN BLICK</div>
+  \[ \underline{\underline{\cU{F_1} = 8{,}5\,\text{kN}}} \qquad\qquad \underline{\underline{\cU{F_2} = \frac{17\sqrt3}{2}\,\text{kN} \approx 14{,}72\,\text{kN}}} \]
+  <p>Anteile: \(\cH{F_{1H}} = \cH{F_{2H}} = \dfrac{17\sqrt3}{4}\,\text{kN} \approx 7{,}36\,\text{kN}\), \(\cV{F_{1V}} = 4{,}25\,\text{kN}\), \(\cV{F_{2V}} = 12{,}75\,\text{kN}\).
+    Probe: \(-7{,}36 + 7{,}36 = 0\) ✓ und \(-4{,}25 + 17 - 12{,}75 = 0\) ✓. Die steilere Kraft \(\cU{F_2}\) trägt den größeren Teil der Last.</p></div>
+
+<div class="box falle" id="a49-falle1"><div class="lbl">⚠️ Typische Falle Nr. 1 — das verlorene Minus (Aufschrieb vom 01.12.)</div>
+  <p>Kein Grund, sich zu ärgern: Dieser Fehler passiert sehr vielen, auch Profis. Es lohnt sich aber, ihn einmal ganz genau anzuschauen.</p>
+  <p><b>Was passiert ist:</b> Beim Einsetzen wurde aus der richtigen Gleichung \(0 = -\cV{F_{1V}} + 17 - \cV{F_{2V}}\) die Zeile
+    \(0 = -\cV{F_{1V}} + 17 + \cV{F_{2V}}\). Ab da wurde sauber weitergerechnet — aber eben mit einer falschen Gleichung:</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ 0 = -\tan 30^\circ\cdot\cH{F_{1H}} + 17 \;\underbrace{+\;\tan 60^\circ\cdot\cH{F_{1H}}}_{\text{hier müsste ein Minus stehen}} \]</div><div class="o">\(+\tan 30^\circ\cdot\cH{F_{1H}} - \tan 60^\circ\cdot\cH{F_{1H}}\)</div>
+      <div class="w">Die Umformung selbst ist richtig (so steht sie auf Seite 4 des Aufschriebs) — nur die Ausgangszeile war schon falsch.</div></div>
+    <div class="r"><div class="e">\[ \cH{F_{1H}}\cdot\bigl(\tan 30^\circ - \tan 60^\circ\bigr) = 17 \]</div><div class="o">\(:\bigl(\tan 30^\circ - \tan 60^\circ\bigr)\)</div>
+      <div class="w">In der Klammer steht jetzt ein <b>Minus</b>. Weil \(\tan 60^\circ\) größer ist als \(\tan 30^\circ\), ist die Klammer negativ:
+        \(\dfrac{\sqrt3}{3} - \sqrt3 = -\dfrac{2\sqrt3}{3} \approx -1{,}1547\).</div></div>
+    <div class="r res"><div class="e">\[ \cH{F_{1H}} = \frac{17}{\tan 30^\circ - \tan 60^\circ} = -\frac{17\sqrt3}{2} \approx -14{,}72 \qquad\text{(falsch!)} \]</div><div class="o"></div></div>
+  </div>
+  <p><b>Woran merkst du, dass etwas nicht stimmt?</b></p>
+  <ol>
+    <li><b>Ein Betrag kann nicht negativ sein.</b> \(\cH{F_{1H}}\) steht für die Länge des Pfeils. Die Richtung steckt schon im Vorzeichen in der Gleichung.
+      Ein Minus im Ergebnis würde heißen: Der Pfeil zeigt in Wirklichkeit andersherum als gezeichnet.</li>
+    <li><b>Das Bild passt nicht mehr.</b> Mit den falschen Zahlen wären auch \(\cV{F_{1V}} = \tan 30^\circ\cdot(-14{,}72) = -8{,}5\) und
+      \(\cV{F_{2V}} = \tan 60^\circ\cdot(-14{,}72) = -25{,}5\) negativ. Alle vier Anteile zeigten andersherum: \(\cU{F_1}\) nach rechts <b>oben</b>, \(\cU{F_2}\) nach links <b>oben</b> (Bild 9).
+      Zusammen mit \(\cF{F}\) zögen dann alle drei Kräfte nach oben. Nichts hält dagegen — Gleichgewicht ist unmöglich.</li>
+    <li><b>Die Probe geht schief.</b> Setzt man die falschen Werte in die <b>richtige</b> Gleichung (IV) ein, kommt nicht null heraus:
+      \[ -\cV{F_{1V}} + 17 - \cV{F_{2V}} = -(-8{,}5) + 17 - (-25{,}5) = 8{,}5 + 17 + 25{,}5 = 51 \neq 0 \]</li>
+  </ol>
+  <figure class="fig">
+    <svg viewBox="0 0 300 228" width="350" role="img" aria-label="Falsches Ergebnis: F1 und F2 würden nach oben zeigen, genau wie F">
+      <line x1="40" y1="175" x2="260" y2="175" class="thin"/>
+      <line x1="150" y1="175" x2="150" y2="55" class="aF"/>
+      <line x1="150" y1="175" x2="219.3" y2="135" class="aU dash"/>
+      <line x1="150" y1="175" x2="95" y2="79.7" class="aU dash"/>
+      <circle cx="150" cy="175" r="5" class="pin"/>
+      <text x="160" y="68" class="tx tF">F = 17 kN</text>
+      <text x="226" y="134" class="tx tU">F<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> ?</tspan></text>
+      <text x="88" y="80" class="tx tU" text-anchor="end">F<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> ?</tspan></text>
+      <text x="150" y="200" class="ts" text-anchor="middle">Alle drei Pfeile zeigen nach oben —</text>
+      <text x="150" y="218" class="ts" text-anchor="middle">nichts zieht nach unten: unmöglich!</text>
+    </svg>
+    <figcaption>Bild 9: So sähe das falsche Ergebnis aus. Negative Anteile drehen die Pfeile von \(\cU{F_1}\) und \(\cU{F_2}\) um.</figcaption>
+  </figure>
+  <p><b>So vermeidest du den Fehler:</b> Beim Einsetzen immer Klammern setzen: \(-\cV{F_{2V}}\) wird zu \(-\bigl(\tan 60^\circ\cdot\cH{F_{2H}}\bigr)\).
+    Und vor und nach jedem Einsetzen kurz die Minuszeichen zählen: Vorher stehen zwei (vor \(\cV{F_{1V}}\) und vor \(\cV{F_{2V}}\)) — nachher müssen es auch zwei sein.
+    Am Schluss immer die Probe in der <b>Ausgangsgleichung</b> machen.</p>
+</div>
+
+<div class="box falle" id="a49-fallen"><div class="lbl">⚠️ Weitere typische Fallen</div>
+  <ul>
+    <li><b>sin und cos vertauscht.</b> Wer \(\cH{F_{1H}} = \cU{F_1}\cdot\sin 30^\circ\) schreibt, bekommt 4,25 kN statt 7,36 kN — und das Gleichgewicht stimmt nicht mehr.
+      Immer vom Winkel aus fragen: Liegt die Seite am Winkel an (cos) oder gegenüber (sin)? Schnellkontrolle: Ein flacher Pfeil (kleiner Winkel zur Waagerechten)
+      hat einen <b>großen</b> waagerechten Anteil. Bei \(\cU{F_1}\) (30°) muss also \(\cH{F_{1H}}\) größer sein als \(\cV{F_{1V}}\): \(7{,}36 > 4{,}25\) ✓.</li>
+    <li><b>Taschenrechner auf RAD statt DEG.</b> Im Bogenmaß ist \(\tan(30) \approx -6{,}4053\) und \(\tan(60) \approx 0{,}3200\). Heraus käme \(\cH{F_{1H}} \approx -2{,}79\) — Unsinn.
+      Test: \(\sin(30)\) muss \(0{,}5\) ergeben.</li>
+    <li><b>Klammer im Taschenrechner vergessen.</b> <code>17 ÷ tan(30) + tan(60)</code> ergibt \(\approx 31{,}18\) statt \(7{,}36\). Der Nenner gehört in Klammern.</li>
+    <li><b>\(\tan 30^\circ\) und \(\tan 60^\circ\) vertauscht.</b> Passiert, wenn man den Winkel an der falschen Stelle misst (z. B. zur Senkrechten).
+      Kontrolle mit dem Bild: \(\cU{F_1}\) ist flach → \(\cV{F_{1V}}\) ist kleiner als \(\cH{F_{1H}}\) → der Faktor muss kleiner als 1 sein (\(\tan 30^\circ \approx 0{,}58\)).</li>
+    <li><b>Zu früh gerundet.</b> Mit \(\tan 30^\circ \approx 0{,}58\) und \(\tan 60^\circ \approx 1{,}73\) kommt \(\cH{F_{1H}} \approx 7{,}359\) heraus statt \(7{,}3612\).
+      Das ist noch nah dran, aber bei längeren Rechnungen wachsen solche Fehler. Ungerundet weiterrechnen, erst am Ende runden.</li>
+    <li><b>Pythagoras falsch angewendet.</b> \(\sqrt{a^2 + b^2}\) ist <b>nicht</b> \(a + b\)! \(7{,}36 + 4{,}25 = 11{,}61\), aber \(\cU{F_1} = 8{,}5\,\text{kN}\).
+      Erst quadrieren, dann addieren, dann die Wurzel.</li>
+    <li><b>Die 17 kN zerlegen wollen.</b> \(\cF{F}\) zeigt schon genau senkrecht. Sie hat keinen waagerechten Anteil und kommt in \(\sumH F_H\) gar nicht vor.</li>
+  </ul></div>
+
+<!-- ============================ ÜBEN ============================ -->
+<details class="probe" id="a49-p1"><summary>Probier selbst: gleiche Winkel, aber \(F = 20\,\text{kN}\)</summary><div class="pb">
+  <p>Die Winkel sind gleich, also steht \(\cU{F_1}\) wieder senkrecht auf \(\cU{F_2}\) (\(30^\circ + 60^\circ = 90^\circ\)). Das Krafteck ist rechtwinklig mit Hypotenuse 20 kN (Weg 3):</p>
+  \[ \cU{F_1} = 20\,\text{kN}\cdot\sin 30^\circ = 10\,\text{kN} \qquad \cU{F_2} = 20\,\text{kN}\cdot\cos 30^\circ \approx 17{,}32\,\text{kN} \]
+  <p>Mit Weg 2 ginge es genauso: \(2\,\cU{F_1} = 20\,\text{kN}\) → \(\cU{F_1} = 10\,\text{kN}\), \(\cU{F_2} = \sqrt3\cdot 10\,\text{kN} \approx 17{,}32\,\text{kN}\).</p>
+</div></details>
+<details class="probe" id="a49-p2"><summary>Probier selbst: \(F = 17\,\text{kN}\), aber \(\beta_1 = \beta_2 = 45^\circ\)</summary><div class="pb">
+  <p>Wieder \(45^\circ + 45^\circ = 90^\circ\) → \(\cU{F_1}\) und \(\cU{F_2}\) stehen senkrecht aufeinander. Weil beide Winkel gleich sind, sind auch beide Kräfte gleich groß.</p>
+  <p>Weg 1: \(\tan 45^\circ = 1\) → \(\cH{F_{1H}} = \dfrac{17\,\text{kN}}{1 + 1} = 8{,}5\,\text{kN}\), und \(\cV{F_{1V}} = 1\cdot 8{,}5\,\text{kN} = 8{,}5\,\text{kN}\).
+    Pythagoras: \(\cU{F_1} = \sqrt{8{,}5^2 + 8{,}5^2}\,\text{kN} = 8{,}5\sqrt2\,\text{kN} \approx 12{,}02\,\text{kN}\).</p>
+  <p>Weg 3: \(\cU{F_1} = \cU{F_2} = 17\,\text{kN}\cdot\sin 45^\circ \approx 12{,}02\,\text{kN}\).</p>
+</div></details>
+<details class="probe" id="a49-p3"><summary>Probier selbst: \(F = 17\,\text{kN}\), Winkel vertauscht: \(\beta_1 = 60^\circ\), \(\beta_2 = 30^\circ\)</summary><div class="pb">
+  <p>Jetzt ist \(\cU{F_1}\) die steile Kraft. Sie trägt den größeren Teil: \(\cU{F_1} \approx 14{,}72\,\text{kN}\) und \(\cU{F_2} = 8{,}5\,\text{kN}\).
+    Die waagerechten Anteile bleiben gleich: \(\cH{F_{1H}} = \cH{F_{2H}} \approx 7{,}36\,\text{kN}\). Die senkrechten tauschen: \(\cV{F_{1V}} = 12{,}75\,\text{kN}\), \(\cV{F_{2V}} = 4{,}25\,\text{kN}\).</p>
+</div></details>
+
+<p><b>Nachrechnen im Werkzeug:</b> <a href="#/tool/knoten/a49">Knotenpunkt mit den Zahlen von B 49</a> (ganze Rechnung läuft mit) ·
+  <a href="#/tool/zerlegung/a49F1">Kraft \(F_1\) zerlegen</a> · <a href="#/tool/zerlegung/a49F2">Kraft \(F_2\) zerlegen</a>.
+  Grundlagen: <a href="#/thema/grundlagen">Mathe-Werkzeugkasten</a> · <a href="#/thema/zerlegung">Kräfte zerlegen</a> · <a href="#/thema/seilkraefte">Seilkräfte &amp; Gleichgewicht</a>.</p>

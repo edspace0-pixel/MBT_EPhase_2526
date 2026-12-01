@@ -1,0 +1,1835 @@
+<p class="kurz">Hängt etwas still an Seilen oder Stäben, dann heben sich am Aufhängepunkt alle Kräfte gegenseitig auf.
+  Genau das nutzen wir aus: Aus „alles hebt sich auf“ machen wir zwei Gleichungen — und rechnen damit die unbekannten Seil- und Stabkräfte aus.</p>
+
+<div class="box idee"><div class="lbl">💡 Worum geht es in diesem Kapitel?</div>
+  <p>Über deinen Aufgabenblättern steht: <b>„Zentrales Kräftesystem: Rechnerische Ermittlung unbekannter Kräfte“</b>.
+    Das ist genau dieses Thema. Du lernst hier:</p>
+  <ul>
+    <li>was <b>Gleichgewicht</b> bedeutet und warum daraus zwei Gleichungen werden (Abschnitt 1),</li>
+    <li>wie man einen Knoten <b>freimacht</b>, also alle Kräfte richtig einzeichnet (Abschnitt 2),</li>
+    <li>ein festes <b>Rezept in 9 Schritten</b>, mit dem du fast jede Aufgabe lösen kannst (Abschnitt 3),</li>
+    <li>viele durchgerechnete Beispiele: Lampen, eine Ampel, eine Kiste am Kran, Rollen, Flaschenzüge und Wandkräne (Abschnitte 4 bis 6),</li>
+    <li>zwei Kontrollen: das <b>Krafteck</b> und den <b>Sinussatz</b> (Abschnitte 7 und 8),</li>
+    <li>und was an den Aufgaben B 49, B 50, B 55 und B 57 jeweils besonders ist (Abschnitt 9).</li>
+  </ul>
+  <p>Du brauchst dafür: sin, cos und tan im rechtwinkligen Dreieck (<a href="#/thema/grundlagen">Thema 0</a>) und das Zerlegen von Kräften
+    (<a href="#/thema/zerlegung">Thema 1</a>). Zum Ausprobieren gibt es das <a href="#/tool/knoten/lampe">Werkzeug „Knotenpunkt“</a>:
+    Dort kannst du Winkel und Kräfte verändern, und die ganze Rechnung läuft daneben mit.</p>
+</div>
+
+<!-- ============================================================ 1 -->
+<section class="sec" id="s-gleichgewicht">
+  <h2>1 · Gleichgewicht: Alle Kräfte heben sich auf</h2>
+  <p>Stell dir eine Lampe vor, die an der Decke hängt. Sie hängt <b>still</b>: Sie fällt nicht herunter, sie fliegt nicht weg, sie schaukelt nicht.
+    Trotzdem wirken Kräfte auf sie. Die Erde zieht sie nach unten (das ist die <b>Gewichtskraft</b>), und das Seil zieht sie nach oben (die <b>Seilkraft</b>).
+    Beide Kräfte sind <b>gleich groß</b> und zeigen in <b>entgegengesetzte Richtungen</b>. Darum heben sie sich auf.</p>
+  <p>Diesen Zustand nennt man <b>Gleichgewicht</b>: Ein Körper ist im Gleichgewicht, wenn sich alle Kräfte, die auf ihn wirken, gegenseitig aufheben.
+    Ein Körper im Gleichgewicht, der ruht, bleibt in Ruhe.</p>
+
+  <div class="box warum"><div class="lbl">❓ Warum hilft uns das beim Rechnen?</div>
+    <p>Ein Körper ändert seine Bewegung nur dann, wenn eine Kraft „übrig bleibt“ (das hat Isaac Newton herausgefunden). Bleibt nichts übrig —
+      ist also die <b>Resultierende</b> (die Ersatzkraft aller Kräfte, siehe <a href="#/thema/resultierende">Thema 2</a>) gleich null —,
+      dann bleibt der Körper, wie er ist: in Ruhe.</p>
+    <p>Das funktioniert auch andersherum: Wenn wir <b>sehen</b>, dass etwas ruht, dann <b>wissen</b> wir, dass sich alle Kräfte aufheben.
+      Dieses Wissen schreiben wir als Gleichung auf. Und aus Gleichungen kann man Unbekannte ausrechnen.</p>
+  </div>
+
+  <h3 id="s-knoten">Der Knoten: Hier treffen sich die Kräfte</h3>
+  <p>Ein <b>Knoten</b> (auch <b>Knotenpunkt</b>) ist ein Punkt, an dem mehrere Seile, Stäbe oder Kräfte zusammenkommen —
+    zum Beispiel der Punkt, an dem zwei Seile und die Lampenschnur zusammengeknotet sind. In Zeichnungen heißt er oft \(K\) oder \(A\).</p>
+  <p>Gehen alle Kräfte durch <b>einen einzigen Punkt</b>, spricht man von einem <b>zentralen Kräftesystem</b>. Das ist der einfachste Fall:
+    Die Kräfte können den Knoten nur <b>verschieben</b>, aber nicht <b>verdrehen</b>. Darum brauchen wir in diesem Kapitel noch keine Drehmomente —
+    die kommen erst in <a href="#/thema/auflager">Thema 4</a>.</p>
+
+  <figure class="fig">
+<svg viewBox="0 0 560 280" width="560" role="img" aria-label="Knoten mit drei Kräften; daneben heben sich die waagerechten und die senkrechten Anteile auf">
+<text x="108" y="22" class="ts" text-anchor="middle">die Kräfte am Knoten</text>
+<text x="305" y="22" class="ts" text-anchor="middle">nur waagerecht</text>
+<text x="478" y="22" class="ts" text-anchor="middle">nur senkrecht</text>
+<line x1="215" y1="8" x2="215" y2="272" class="grid"/>
+<line x1="395" y1="8" x2="395" y2="272" class="grid"/>
+<line x1="110" y1="150" x2="49.2" y2="114.9" class="aU"/>
+<line x1="110" y1="150" x2="171.3" y2="88.7" class="aU"/>
+<line x1="110" y1="150" x2="110" y2="247" class="aF"/>
+<circle cx="110" cy="150" r="4" class="dot"/>
+<text x="34.5" y="111.4" class="tx tU" text-anchor="end">F<tspan dy="4" font-size="74%">1</tspan></text>
+<text x="183.3" y="81.7" class="tx tU" text-anchor="start">F<tspan dy="4" font-size="74%">2</tspan></text>
+<text x="120" y="225" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">G</tspan></text>
+<text x="96" y="166" class="tx" text-anchor="end">K</text>
+<line x1="305" y1="150" x2="244.6" y2="150" class="aH"/>
+<line x1="305" y1="150" x2="365.4" y2="150" class="aH"/>
+<circle cx="305" cy="150" r="4" class="dot"/>
+<text x="272" y="138" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">1H</tspan></text>
+<text x="338" y="138" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">2H</tspan></text>
+<text x="272" y="172" class="tv" text-anchor="middle">63,4 N</text>
+<text x="338" y="172" class="tv" text-anchor="middle">63,4 N</text>
+<text x="305" y="215" class="ts" text-anchor="middle">−63,4 N + 63,4 N = 0</text>
+<line x1="440" y1="150" x2="440" y2="116.4" class="aV"/>
+<line x1="440" y1="113.4" x2="440" y2="53" class="aV"/>
+<circle cx="440" cy="150" r="4" class="dot"/>
+<text x="452" y="138" class="tx tV" text-anchor="start">F<tspan dy="4" font-size="74%">1V</tspan><tspan dy="-4"> = 36,6 N</tspan></text>
+<text x="452" y="90" class="tx tV" text-anchor="start">F<tspan dy="4" font-size="74%">2V</tspan><tspan dy="-4"> = 63,4 N</tspan></text>
+<line x1="540" y1="150" x2="540" y2="247" class="aF"/>
+<circle cx="540" cy="150" r="3" class="dot"/>
+<text x="530" y="215" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">G</tspan><tspan dy="-4"> = 100 N</tspan></text>
+<text x="478" y="272" class="ts" text-anchor="middle">36,6 N + 63,4 N − 100 N = 0</text>
+</svg>
+    <figcaption>Bild 1: Links drei Kräfte am Knoten K (die Zahlen stammen aus Beispiel 5). Mitte: Die waagerechten Anteile sind gleich groß und zeigen
+      gegeneinander — sie heben sich auf. Rechts: Die beiden senkrechten Anteile nach oben ergeben zusammen genau so viel wie die Gewichtskraft nach unten.</figcaption>
+  </figure>
+
+  <h3 id="s-bedingungen">Die zwei Gleichgewichtsbedingungen</h3>
+  <p>Schräge Kräfte zerlegt man in einen <b>waagerechten</b> und einen <b>senkrechten</b> Anteil (wie das geht, steht in <a href="#/thema/zerlegung">Thema 1</a>).
+    Dann prüft man getrennt:</p>
+  <ul>
+    <li>Heben sich alle <b>waagerechten</b> Anteile auf? (Alles, was nach rechts zieht, ist genau so viel wie alles, was nach links zieht.)</li>
+    <li>Heben sich alle <b>senkrechten</b> Anteile auf? (Alles, was nach oben zieht, ist genau so viel wie alles, was nach unten zieht.)</li>
+  </ul>
+  <p>Nur wenn <b>beides</b> stimmt, ist der Knoten im Gleichgewicht. Als Formel sieht das so aus:</p>
+  <div class="formel"><div class="lbl">Gleichgewicht am Knoten</div>
+    \[ \sumH F_H \soll 0 \qquad\qquad\qquad \sumV F_V \soll 0 \]
+    <p>In Worten: Die Summe aller waagerechten Kräfte soll null sein. Und die Summe aller senkrechten Kräfte soll null sein.</p>
+  </div>
+  <p>Was die einzelnen Zeichen bedeuten:</p>
+  <table>
+    <tr><th>Zeichen</th><th>gesprochen</th><th>Bedeutung</th></tr>
+    <tr><td>\(\sum\)</td><td>„Summe“ (griechischer Buchstabe Sigma)</td><td>Alle Kräfte dieser Richtung zusammenzählen.</td></tr>
+    <tr><td>\(\sumH\)</td><td>„Summe waagerecht“</td><td>Der Pfeil zeigt, welche Richtung <b>positiv</b> zählt: nach <b>rechts +</b>, nach links −.</td></tr>
+    <tr><td>\(\sumV\)</td><td>„Summe senkrecht“</td><td>nach <b>oben +</b>, nach unten −.</td></tr>
+    <tr><td>\(F_H\), \(F_V\)</td><td>„F horizontal“, „F vertikal“</td><td>waagerechter Anteil (magenta) und senkrechter Anteil (grün) einer Kraft.</td></tr>
+    <tr><td>\(\soll\)</td><td>„soll gleich sein“</td><td>Das Ausrufezeichen sagt: Das ist eine <b>Bedingung</b>. Wir <b>fordern</b>, dass null herauskommt, weil der Knoten ja ruht.
+      Aus dieser Forderung rechnen wir dann die Unbekannten aus.</td></tr>
+  </table>
+  <p>Rechnen wir Bild 1 damit nach. Kräfte, die nach links oder nach unten zeigen, bekommen ein Minus:</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \sumH F_H = -\cH{F_{1H}} + \cH{F_{2H}} = -63{,}4\,\text{N} + 63{,}4\,\text{N} = 0 \;\checkmark \]</div><div class="o">prüfen</div>
+      <div class="w">\(\cH{F_{1H}}\) zeigt nach links → Minus. \(\cH{F_{2H}}\) zeigt nach rechts → Plus. Zusammen null: waagerecht ist alles im Gleichgewicht.</div></div>
+    <div class="r"><div class="e">\[ \sumV F_V = \cV{F_{1V}} + \cV{F_{2V}} - \cF{F_G} = 36{,}6\,\text{N} + 63{,}4\,\text{N} - 100\,\text{N} = 0 \;\checkmark \]</div><div class="o">prüfen</div>
+      <div class="w">Beide senkrechten Anteile der Seilkräfte zeigen nach oben → Plus. Die Gewichtskraft zeigt nach unten → Minus. Zusammen null: auch senkrecht im Gleichgewicht.</div></div>
+  </div>
+  <div class="box merke"><div class="lbl">🧠 Merke: Vorzeichen</div>
+    <p>Nach <b>rechts</b> und nach <b>oben</b>: <b>Plus</b>. Nach <b>links</b> und nach <b>unten</b>: <b>Minus</b>.<br>
+      In die Gleichung schreibst du die Größe der Kraft (eine positive Zahl, den <b>Betrag</b>) und setzt das Vorzeichen davor —
+      je nachdem, wohin der Pfeil im Bild zeigt.</p>
+  </div>
+
+  <h3 id="s-zwei">Zwei Gleichungen — höchstens zwei Unbekannte</h3>
+  <p>Mit <b>einer</b> Gleichung kann man <b>eine</b> Unbekannte ausrechnen. Beispiel: \(x + 3 = 5\) ergibt \(x = 2\).</p>
+  <p>Mit einer Gleichung und <b>zwei</b> Unbekannten klappt das nicht: \(x + y = 5\) hat ganz viele Lösungen (1 und 4, 2 und 3, 2,5 und 2,5 …).
+    Erst eine <b>zweite</b> Gleichung, zum Beispiel \(x - y = 1\), legt beide fest: \(x = 3\), \(y = 2\).</p>
+  <p>Am Knoten haben wir genau <b>zwei</b> Gleichungen: \(\sumH\) und \(\sumV\). Darum gilt:</p>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p>An einem Knoten kann man <b>höchstens zwei unbekannte Kräfte</b> ausrechnen.<br>
+      Typisch für deine Aufgaben: <b>eine</b> Kraft ist bekannt (z. B. eine Gewichtskraft), <b>zwei</b> Seil- oder Stabkräfte sind gesucht.</p>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle</div>
+    <p>Drei unbekannte Kräfte an einem Knoten (z. B. drei Seile, von denen man keins kennt)? Dann reichen die zwei Gleichungen nicht.
+      Such dir dann einen anderen Knoten aus, an dem nur zwei Unbekannte sind — oder rechne erst etwas anderes aus, das eine der drei Kräfte liefert.</p>
+  </div>
+
+  <div class="bsp" id="s-bsp1">
+    <div class="bsp-h">Beispiel 1 · Lampe an einem Seil</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Lampe mit der Gewichtskraft \(\cF{F_G} = 40\,\text{N}\), sie hängt an einem senkrechten Seil.</div>
+        <div><b>Gesucht:</b> die Seilkraft \(\cU{F_S}\)</div></div>
+      <figure class="fig">
+<svg viewBox="0 0 420 255" width="420" role="img" aria-label="Lampe an einem Seil: Lageplan und Freikörperbild">
+<rect x="60" y="20" width="100" height="10" class="gnd"/>
+<line x1="60" y1="30" x2="160" y2="30" class="ln"/>
+<line x1="110" y1="30" x2="110" y2="110" class="ln"/>
+<rect x="106" y="110" width="8" height="7" class="body"/>
+<path d="M102,117 L118,117 L134,140 L86,140 z" class="body"/>
+<path d="M101,140 A9,9 0 0 0 119,140" class="body"/>
+<text x="110" y="245" class="ts" text-anchor="middle">Lageplan</text>
+<text x="205" y="135" class="ts" text-anchor="middle">freimachen</text>
+<line x1="175" y1="145" x2="232" y2="145" class="aK"/>
+<line x1="300" y1="30" x2="300" y2="108" class="help"/>
+<rect x="296" y="110" width="8" height="7" class="body"/>
+<path d="M292,117 L308,117 L324,140 L276,140 z" class="body"/>
+<path d="M291,140 A9,9 0 0 0 309,140" class="body"/>
+<line x1="300" y1="110" x2="300" y2="35" class="aU"/>
+<line x1="300" y1="128" x2="300" y2="203" class="aF"/>
+<text x="312" y="62" class="tx tU" text-anchor="start">F<tspan dy="4" font-size="74%">S</tspan><tspan dy="-4"> (Seil zieht)</tspan></text>
+<text x="312" y="196" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">G</tspan><tspan dy="-4"> (Gewicht)</tspan></text>
+<text x="300" y="245" class="ts" text-anchor="middle">Freikörperbild</text>
+</svg>
+        <figcaption>Bild 2: Links der Aufbau (Lageplan). Rechts ist die Lampe freigemacht: Das Seil ist weggeschnitten und durch die Seilkraft \(\cU{F_S}\) ersetzt.</figcaption>
+      </figure>
+      <p>Am Freikörperbild sehen wir: Es gibt nur zwei Kräfte, beide senkrecht. Waagerecht wirkt gar nichts, also ist \(\sumH F_H = 0\) von selbst erfüllt.
+        Bleibt die senkrechte Richtung:</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sumV F_V = \cU{F_S} - \cF{F_G} \soll 0 \]</div><div class="o">ansetzen</div>
+          <div class="w">\(\cU{F_S}\) zeigt nach oben → Plus. \(\cF{F_G}\) zeigt nach unten → Minus. Die Summe soll null sein, weil die Lampe ruht.</div></div>
+        <div class="r"><div class="e">\[ \cU{F_S} - 40\,\text{N} = 0 \]</div><div class="o">\(+\,40\,\text{N}\)</div>
+          <div class="w">\(\cF{F_G} = 40\,\text{N}\) eingesetzt. Wir wollen \(\cU{F_S}\) allein haben. Dazu muss das „\(-40\,\text{N}\)“ weg: Wir rechnen auf <b>beiden</b> Seiten \(+40\,\text{N}\).
+            Links wird \(-40\,\text{N} + 40\,\text{N} = 0\), rechts wird \(0 + 40\,\text{N} = 40\,\text{N}\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_S} = 40\,\text{N}}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Das Seil zieht genau so stark nach oben, wie die Lampe nach unten zieht. Das klingt selbstverständlich — aber genau dieses Vorgehen
+        (freimachen, Summe ansetzen, umstellen) benutzen wir gleich auch für die schwierigen Fälle.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 2 -->
+<section class="sec" id="s-freimachen">
+  <h2>2 · Freimachen: das Freikörperbild</h2>
+  <p>Bevor man rechnen kann, muss man wissen, <b>welche</b> Kräfte am Knoten überhaupt wirken und <b>in welche Richtung</b> sie zeigen.
+    Dafür gibt es einen festen Trick, das <b>Freimachen</b>:</p>
+  <div class="formel"><div class="lbl">Freimachen in drei Schritten</div>
+    <ol>
+      <li><b>Aussuchen:</b> Welchen Knoten (oder welchen Körper) will ich untersuchen?</li>
+      <li><b>Herausschneiden:</b> In Gedanken schneidest du ihn ringsherum aus. Jedes Seil, jeder Stab, jeder Boden, der ihn berührt, wird durchgeschnitten.</li>
+      <li><b>Ersetzen:</b> An jeder Schnittstelle zeichnest du die Kraft ein, die das weggeschnittene Teil vorher ausgeübt hat. Dazu kommt die Gewichtskraft.</li>
+    </ol>
+  </div>
+  <p>Das Ergebnis heißt <b>Freikörperbild</b> (manchmal auch Freischnitt oder Freischneiden): eine Zeichnung, auf der <b>nur</b> der Knoten und <b>alle</b> Kräfte auf ihn
+    zu sehen sind — sonst nichts. Die Zeichnung mit dem ganzen Aufbau (Wände, Decke, Seile, Lasten) heißt <b>Lageplan</b>.</p>
+  <div class="box warum"><div class="lbl">❓ Warum darf man einfach etwas wegschneiden?</div>
+    <p>Stell dir vor, du schneidest das Seil einer Lampe wirklich durch: Die Lampe fällt herunter. Damit sie <b>nicht</b> fällt, müsstest du genau
+      an der Schnittstelle mit der Hand so ziehen, wie vorher das Seil gezogen hat. Die Kraft im Freikörperbild ist genau diese „Ersatz-Hand“.
+      Für den Knoten macht es keinen Unterschied, ob ein Seil zieht oder eine Hand, die genau gleich zieht.</p>
+  </div>
+  <p>Wie die Ersatzkraft aussieht, hängt davon ab, <b>was</b> du weggeschnitten hast. Das musst du für jede Art von Verbindung wissen.</p>
+
+  <h3 id="s-seil">Das Seil — kann nur ziehen</h3>
+  <figure class="fig">
+<svg viewBox="0 0 520 215" width="520" role="img" aria-label="Seil am Knoten: richtig gezeichnet zieht die Seilkraft vom Knoten weg; falsch wäre ein Pfeil zum Knoten hin">
+<text x="85" y="22" class="ts" text-anchor="middle">Seil am Knoten</text>
+<text x="260" y="22" class="ts" text-anchor="middle">richtig: Zug</text>
+<text x="435" y="22" class="ts" text-anchor="middle">falsch: Druck</text>
+<line x1="175" y1="8" x2="175" y2="207" class="grid"/>
+<line x1="350" y1="8" x2="350" y2="207" class="grid"/>
+<rect x="94" y="40" width="60" height="10" class="gnd"/>
+<line x1="94" y1="50" x2="154" y2="50" class="ln"/>
+<line x1="40" y1="170" x2="124" y2="50" class="ln"/>
+<circle cx="40" cy="170" r="4" class="dot"/>
+<text x="30" y="190" class="tx" text-anchor="middle">K</text>
+<line x1="68.2" y1="114.1" x2="82.9" y2="124.4" class="ln3"/>
+<text x="89.6" y="131.2" class="ts" text-anchor="start">Schnitt</text>
+<line x1="215" y1="170" x2="298.7" y2="50.4" class="help"/>
+<line x1="215" y1="170" x2="267.8" y2="94.6" class="aU"/>
+<circle cx="215" cy="170" r="4" class="dot"/>
+<text x="279.5" y="106.2" class="tx tU" text-anchor="start">F<tspan dy="4" font-size="74%">S</tspan></text>
+<text x="262" y="196" class="ts" text-anchor="middle">zieht vom Knoten weg</text>
+<line x1="390" y1="170" x2="473.7" y2="50.4" class="help"/>
+<line x1="444.5" y1="92.2" x2="394" y2="164.3" class="aU"/>
+<circle cx="390" cy="170" r="4" class="dot"/>
+<text x="454.5" y="106.2" class="tx tU" text-anchor="start">F<tspan dy="4" font-size="74%">S</tspan><tspan dy="-4"> ?</tspan></text>
+<text x="437" y="196" class="ts" text-anchor="middle">ein Seil kann nicht drücken</text>
+</svg>
+    <figcaption>Bild 3: Das Seil wird am Knoten K durchgeschnitten. Richtig: Die Seilkraft zeigt vom Knoten weg, in Richtung des Seils. Falsch: ein Pfeil, der auf den Knoten drückt.</figcaption>
+  </figure>
+  <ul>
+    <li>Ein Seil (genauso: Kette, Draht, Gurt, Schnur) kann nur <b>ziehen</b>, niemals drücken. Versuch mal, mit einem Seil etwas wegzuschieben: Es knickt einfach ein.</li>
+    <li>Die Seilkraft liegt immer <b>genau in Richtung des Seils</b>. Man sagt: Sie wirkt <b>längs</b> des Seils.</li>
+    <li>Im Freikörperbild zeigt der Pfeil deshalb <b>vom Knoten weg, in das Seil hinein</b>.</li>
+    <li>Die Seilkraft heißt meistens \(F_S\) (S für Seil). Bei mehreren Seilen nummeriert man: \(F_{S1}\), \(F_{S2}\) oder kurz \(F_1\), \(F_2\).</li>
+  </ul>
+  <div class="box merke"><div class="lbl">🧠 Merke: Seil</div><p>Seilkraft: <b>längs des Seils</b>, Pfeil <b>vom Knoten weg</b>. Immer <b>Zug</b>.</p></div>
+
+  <h3 id="s-stab">Der Stab — kann ziehen oder drücken</h3>
+  <p>Ein <b>Stab</b> ist ein gerades, festes Bauteil (zum Beispiel ein Stahlrohr oder ein Profil), das an beiden Enden mit einem <b>Gelenk</b> befestigt ist
+    (in der Zeichnung ein kleiner Kreis, in Wirklichkeit ein Bolzen) und nur an seinen Enden belastet wird. Für so einen Stab gilt:</p>
+  <ul>
+    <li>Die Stabkraft liegt immer <b>längs des Stabes</b>, also auf der Linie zwischen seinen beiden Gelenken.</li>
+    <li>Anders als ein Seil kann ein Stab auch <b>drücken</b>.</li>
+    <li>Ein Stab, der gezogen wird, heißt <b>Zugstab</b>. Ein Stab, der zusammengedrückt wird, heißt <b>Druckstab</b> (bei Kränen oft „Strebe“).</li>
+    <li>Stabkräfte heißen meistens \(S_1\), \(S_2\) … — oder, wie in Aufgabe B 55, \(Z\) (Zugstab) und \(D\) (Druckstab).</li>
+  </ul>
+  <figure class="fig">
+<svg viewBox="0 0 500 250" width="500" role="img" aria-label="Zugstab und Druckstab: was mit dem Stab passiert und wie die Stabkraft am Knoten aussieht">
+<text x="130" y="20" class="ts" text-anchor="middle">der Stab im Bauteil</text>
+<text x="390" y="20" class="ts" text-anchor="middle">Kraft des Stabs auf den Knoten</text>
+<line x1="265" y1="8" x2="265" y2="242" class="grid"/>
+<line x1="10" y1="128" x2="490" y2="128" class="grid"/>
+<rect x="30" y="46" width="10" height="40" class="gnd"/>
+<line x1="40" y1="46" x2="40" y2="86" class="ln"/>
+<line x1="40" y1="70" x2="220" y2="70" class="ln3"/>
+<circle cx="40" cy="70" r="5" class="pin"/>
+<circle cx="220" cy="70" r="5" class="pin"/>
+<line x1="95" y1="54" x2="58" y2="54" class="aK"/>
+<line x1="165" y1="54" x2="202" y2="54" class="aK"/>
+<text x="135" y="106" class="ts" text-anchor="middle">Zugstab: wird auseinandergezogen</text>
+<line x1="300" y1="70" x2="440" y2="70" class="help"/>
+<line x1="435" y1="70" x2="348" y2="70" class="aU"/>
+<text x="392" y="106" class="ts" text-anchor="middle">Pfeil zeigt vom Knoten weg</text>
+<circle cx="440" cy="70" r="5" class="pin"/>
+<text x="392" y="58" class="tx tU" text-anchor="middle">S</text>
+<text x="452" y="75" class="tx" text-anchor="start">K</text>
+<rect x="30" y="161" width="10" height="40" class="gnd"/>
+<line x1="40" y1="161" x2="40" y2="201" class="ln"/>
+<line x1="40" y1="185" x2="220" y2="185" class="ln3"/>
+<circle cx="40" cy="185" r="5" class="pin"/>
+<circle cx="220" cy="185" r="5" class="pin"/>
+<line x1="55" y1="169" x2="92" y2="169" class="aK"/>
+<line x1="205" y1="169" x2="168" y2="169" class="aK"/>
+<text x="135" y="221" class="ts" text-anchor="middle">Druckstab: wird zusammengedrückt</text>
+<line x1="300" y1="185" x2="440" y2="185" class="help"/>
+<line x1="340" y1="185" x2="432" y2="185" class="aU"/>
+<text x="392" y="221" class="ts" text-anchor="middle">Pfeil drückt auf den Knoten</text>
+<circle cx="440" cy="185" r="5" class="pin"/>
+<text x="392" y="173" class="tx tU" text-anchor="middle">S</text>
+<text x="452" y="190" class="tx" text-anchor="start">K</text>
+</svg>
+    <figcaption>Bild 4: Oben ein Zugstab: Er wird auseinandergezogen und zieht den Knoten K zu sich hin — der Pfeil zeigt vom Knoten weg.
+      Unten ein Druckstab: Er wird zusammengedrückt und drückt den Knoten K von sich weg — der Pfeil drückt auf den Knoten.</figcaption>
+  </figure>
+  <div class="box idee"><div class="lbl">💡 Zug oder Druck — muss ich das vorher wissen?</div>
+    <p>Nein. Oft weiß man es vorher nicht. Dann tut man erst einmal so, als wäre jeder Stab ein <b>Zugstab</b> (Pfeil vom Knoten weg), und rechnet.
+      Kommt eine <b>negative</b> Zahl heraus, war es in Wirklichkeit ein <b>Druckstab</b>. Wie das genau geht, steht in
+      <a href="#/thema/seilkraefte/s-staebe">Abschnitt 6</a>.</p>
+  </div>
+
+  <h3 id="s-rolle">Die Rolle — lenkt nur um</h3>
+  <p>Eine <b>Rolle</b> ist ein drehbares Rad, über das ein Seil läuft. In der Schule rechnet man fast immer mit einer <b>idealen Rolle</b>:
+    Sie dreht sich ganz ohne Reibung, und ihr eigenes Gewicht wird nicht beachtet. Für die ideale Rolle gilt:</p>
+  <ul>
+    <li>Sie <b>lenkt die Seilkraft nur um</b>, das heißt, sie ändert nur die Richtung des Seils.</li>
+    <li>Die <b>Seilkraft ist auf beiden Seiten der Rolle gleich groß</b>.</li>
+    <li>Hängt am einen Seilende ein Körper mit der Gewichtskraft \(\cF{F_G}\) und ist alles in Ruhe, dann gilt im <b>ganzen Seil</b>: \(F_S = \cF{F_G}\).
+      Das gilt auch für das schräge Seilstück auf der anderen Seite der Rolle!</li>
+  </ul>
+  <figure class="fig">
+<svg viewBox="0 0 300 285" width="300" role="img" aria-label="Ideale Rolle: auf beiden Seiten des Seils wirkt dieselbe Kraft">
+<rect x="110" y="10" width="80" height="10" class="gnd"/>
+<line x1="110" y1="20" x2="190" y2="20" class="ln"/>
+<line x1="150" y1="20" x2="150" y2="60" class="ln"/>
+<circle cx="150" cy="60" r="28" class="body"/>
+<circle cx="150" cy="60" r="10.6" class="thin"/>
+<circle cx="150" cy="60" r="3" class="pin"/>
+<path d="M122,60 A28,28 0 0 1 178,60" class="ln"/>
+<line x1="122" y1="60" x2="122" y2="175" class="ln"/>
+<line x1="178" y1="60" x2="178" y2="185" class="ln"/>
+<line x1="122" y1="175" x2="122" y2="242" class="aU"/>
+<rect x="158" y="185" width="40" height="35" class="body"/>
+<line x1="178" y1="202" x2="178" y2="269" class="aF"/>
+<text x="112" y="225" class="tx tU" text-anchor="end"><tspan dy="0">F = F</tspan><tspan dy="4" font-size="74%">G</tspan></text>
+<text x="188" y="262" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">G</tspan></text>
+<text x="112" y="128" class="tx tU" text-anchor="end">F<tspan dy="4" font-size="74%">S</tspan></text>
+<text x="188" y="128" class="tx tU" text-anchor="start">F<tspan dy="4" font-size="74%">S</tspan></text>
+<text x="150" y="128" class="tv" text-anchor="middle">=</text>
+</svg>
+    <figcaption>Bild 5: Ideale Rolle. Links und rechts der Rolle ist die Seilkraft gleich groß. Damit die Last ruht, muss man links mit \(F = F_G\) ziehen.</figcaption>
+  </figure>
+  <div class="box warum"><div class="lbl">❓ Warum ist die Seilkraft auf beiden Seiten gleich?</div>
+    <p>Wäre die Kraft auf einer Seite größer, würde sie die Rolle in ihre Richtung drehen. Das Seil würde laufen, und die Last würde sich bewegen.
+      Ruht aber alles, müssen beide Seiten gleich stark ziehen. (Genauer: Beide Seilkräfte greifen im gleichen Abstand \(r\) von der Achse an.
+      Ihre Drehwirkungen \(F_{\text{links}}\cdot r\) und \(F_{\text{rechts}}\cdot r\) heben sich nur auf, wenn die Kräfte gleich sind — mehr dazu in
+      <a href="#/thema/auflager">Thema 4</a>.)</p>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Achtung</div>
+    <p>Echte Rollen haben etwas Reibung. Dann muss man auf der ziehenden Seite etwas mehr Kraft aufbringen. Das gehört zum
+      <a href="#/thema/wirkungsgrad">Wirkungsgrad (Thema 5)</a>. In den Aufgaben B 50 usw. sind die Rollen ideal.</p>
+  </div>
+
+  <h3 id="s-boden">Boden und Auflage — drücken senkrecht</h3>
+  <p>Liegt ein Körper auf dem Boden (oder auf einem Tisch, einer Rampe …), dann drückt der Boden ihn nach oben. Diese Kraft heißt <b>Normalkraft</b> \(F_N\).
+    „Normal“ bedeutet in der Mathematik „senkrecht“: Die Normalkraft steht immer <b>senkrecht auf der Berührfläche</b> und <b>drückt in den Körper hinein</b>.
+    Ziehen kann ein Boden nicht — der Körper könnte ja einfach abheben.</p>
+  <figure class="fig">
+<svg viewBox="0 0 450 235" width="450" role="img" aria-label="Kiste auf dem Boden: Gewichtskraft nach unten, Normalkraft des Bodens nach oben">
+<rect x="20" y="170" width="150" height="10" class="gnd"/>
+<line x1="20" y1="170" x2="170" y2="170" class="ln"/>
+<rect x="55" y="100" width="80" height="70" class="body"/>
+<circle cx="95" cy="135" r="3" class="dot"/>
+<text x="103" y="131" class="tx" text-anchor="start">S</text>
+<text x="95" y="222" class="ts" text-anchor="middle">Lageplan</text>
+<text x="197" y="110" class="ts" text-anchor="middle">freimachen</text>
+<line x1="175" y1="120" x2="219" y2="120" class="aK"/>
+<line x1="222" y1="142" x2="318" y2="142" class="help"/>
+<rect x="230" y="40" width="80" height="100" class="body"/>
+<circle cx="270" cy="90" r="3" class="dot"/>
+<text x="258" y="86" class="tx" text-anchor="end">S</text>
+<line x1="270" y1="90" x2="270" y2="134" class="aF"/>
+<line x1="270" y1="196" x2="270" y2="147" class="aV"/>
+<text x="278" y="126" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">G</tspan></text>
+<text x="280" y="182" class="tx tV" text-anchor="start">F<tspan dy="4" font-size="74%">N</tspan></text>
+<text x="270" y="222" class="ts" text-anchor="middle">Freikörperbild</text>
+<text x="325" y="150" class="ts" text-anchor="start">(hier war der Boden)</text>
+</svg>
+    <figcaption>Bild 6: Eine Kiste auf dem Boden. Im Freikörperbild ist der Boden weg und durch die Normalkraft \(F_N\) ersetzt. Sie ist genau so groß wie \(\cF{F_G}\).</figcaption>
+  </figure>
+
+  <h3 id="s-gewicht">Die Gewichtskraft — immer senkrecht nach unten</h3>
+  <p>Die Erde zieht jeden Körper an. Diese Kraft heißt <b>Gewichtskraft</b> \(\cF{F_G}\). Sie zeigt <b>immer senkrecht nach unten</b>
+    und greift im <b>Schwerpunkt S</b> an (bei einem gleichmäßig gebauten Körper ist das die Mitte). Man berechnet sie aus der Masse:</p>
+  <div class="formel"><div class="lbl">Gewichtskraft</div>
+    \[ \cF{F_G} = m\cdot g \qquad\text{mit}\qquad g = 9{,}81\,\tfrac{\text{N}}{\text{kg}} \]
+    <p>\(m\) = Masse in kg, \(g\) = Fallbeschleunigung (auch Ortsfaktor). Pro Kilogramm zieht die Erde mit etwa 9,81 N.</p>
+  </div>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \cF{F_G} = m\cdot g = 50\,\text{kg}\cdot 9{,}81\,\tfrac{\text{N}}{\text{kg}} \]</div><div class="o">einsetzen</div>
+      <div class="w">Beispiel: ein Sack Zement mit \(m = 50\,\text{kg}\). Die Einheit kg steht einmal oben und einmal unten im Bruch — sie kürzt sich weg, übrig bleibt N.</div></div>
+    <div class="r res"><div class="e">\[ \underline{\underline{\cF{F_G} = 490{,}5\,\text{N} \approx 0{,}49\,\text{kN}}} \]</div><div class="o"></div></div>
+  </div>
+  <div class="box tr"><div class="lbl">🧮 Einheiten</div>
+    <p>\(1\,\text{kN} = 1000\,\text{N}\) (k heißt „Kilo“ = tausend). Von N nach kN: durch 1000 teilen. Von kN nach N: mal 1000.<br>
+      Im Alltag sagt man „der Sack wiegt 50 Kilo“. Das ist die <b>Masse</b> (in kg), nicht die Kraft! Die Kraft (in N) ist etwa zehnmal so groß wie die Zahl in kg.</p>
+  </div>
+
+  <h3 id="s-ueberblick">Alle Verbindungen auf einen Blick</h3>
+  <table>
+    <tr><th>Was wird weggeschnitten?</th><th>Richtung der Kraft</th><th>Zug oder Druck?</th><th>Pfeil im Freikörperbild</th></tr>
+    <tr><td>Seil, Kette, Draht</td><td>längs des Seils</td><td>nur Zug</td><td>vom Knoten weg</td></tr>
+    <tr><td>Stab (Gelenke an beiden Enden)</td><td>längs des Stabs</td><td>Zug oder Druck</td><td>erst als Zug ansetzen: vom Knoten weg</td></tr>
+    <tr><td>ideale Rolle</td><td>Seilkraft wird nur umgelenkt</td><td>Zug, auf beiden Seiten gleich groß</td><td>wie beim Seil</td></tr>
+    <tr><td>Boden, Auflage</td><td>senkrecht zur Berührfläche</td><td>nur Druck</td><td>in den Körper hinein</td></tr>
+    <tr><td>(Erde)</td><td>senkrecht nach unten</td><td>—</td><td>Gewichtskraft vom Schwerpunkt nach unten</td></tr>
+  </table>
+
+  <div class="bsp" id="s-bsp2">
+    <div class="bsp-h">Beispiel 2 · Freikörperbild eines Knotens mit Seil, Stab und Last</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Am Knoten K hängt eine Last. Ein Seil geht unter \(35^\circ\) zur Wand, ein waagerechter Stab geht ebenfalls zur Wand.</div>
+        <div><b>Gesucht:</b> das Freikörperbild des Knotens K (noch ohne Rechnung)</div></div>
+      <div class="figs">
+        <figure class="fig">
+<svg viewBox="0 0 300 255" width="300" role="img" aria-label="Knoten K mit schrägem Seil zur Wand, waagerechtem Stab und angehängter Last">
+<rect x="30" y="12" width="10" height="203" class="gnd"/>
+<line x1="40" y1="12" x2="40" y2="215" class="ln"/>
+<line x1="40" y1="27" x2="230" y2="160" class="ln"/>
+<circle cx="43" cy="27" r="3" class="dot"/>
+<line x1="40" y1="160" x2="230" y2="160" class="ln3"/>
+<circle cx="40" cy="160" r="5" class="pin"/>
+<line x1="230" y1="160" x2="230" y2="195" class="ln"/>
+<rect x="205" y="195" width="50" height="40" class="body"/>
+<text x="230" y="220" class="tv" text-anchor="middle">Last</text>
+<circle cx="230" cy="160" r="5" class="pin"/>
+<path d="M195.6,135.9 A42,42 0 0 0 188,160" class="arc"/>
+<text x="176.6" y="148.2" class="tv" text-anchor="middle">35°</text>
+<text x="140" y="78" class="ts" text-anchor="middle">Seil</text>
+<text x="130" y="180" class="ts" text-anchor="middle">Stab</text>
+<text x="244" y="150" class="tx" text-anchor="start">K</text>
+</svg>
+          <figcaption>Bild 7: Lageplan</figcaption>
+        </figure>
+        <figure class="fig">
+<svg viewBox="0 0 300 245" width="300" role="img" aria-label="Freikörperbild des Knotens K: Seilkraft, Stabkraft und Gewichtskraft">
+<line x1="190" y1="105" x2="75.3" y2="24.7" class="help"/>
+<line x1="190" y1="105" x2="40" y2="105" class="help"/>
+<line x1="185.9" y1="102.1" x2="110.5" y2="49.4" class="aU"/>
+<line x1="185" y1="105" x2="108" y2="105" class="aU"/>
+<line x1="190" y1="110" x2="190" y2="182" class="aF"/>
+<circle cx="190" cy="105" r="5" class="pin"/>
+<path d="M157.2,82.1 A40,40 0 0 0 150,105" class="arc"/>
+<text x="139.5" y="94.1" class="tv" text-anchor="middle">35°</text>
+<text x="96.6" y="44.6" class="tx tU" text-anchor="end">F<tspan dy="4" font-size="74%">S</tspan></text>
+<text x="97" y="110" class="tx tU" text-anchor="end">S</text>
+<text x="70" y="131" class="ts" text-anchor="middle">(als Zug angesetzt)</text>
+<text x="200" y="175" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">G</tspan></text>
+<text x="202" y="98" class="tx" text-anchor="start">K</text>
+</svg>
+          <figcaption>Bild 8: Freikörperbild des Knotens K</figcaption>
+        </figure>
+      </div>
+      <ol>
+        <li><b>Aussuchen:</b> Wir nehmen den Knoten K, denn dort treffen sich alle drei Verbindungen.</li>
+        <li><b>Herausschneiden:</b> Wir schneiden das schräge Seil, den Stab und das Seil zur Last durch.</li>
+        <li><b>Ersetzen:</b>
+          <ul>
+            <li>Schräges Seil → Seilkraft \(\cU{F_S}\): längs des Seils, vom Knoten weg, also schräg nach links oben unter \(35^\circ\).</li>
+            <li>Stab → Stabkraft \(\cU{S}\): längs des Stabs, also waagerecht. Ob der Stab zieht oder drückt, wissen wir noch nicht.
+              Deshalb setzen wir ihn als <b>Zug</b> an: Pfeil vom Knoten weg, nach links.</li>
+            <li>Seil zur Last → Es zieht senkrecht nach unten, und zwar mit der Gewichtskraft der Last \(\cF{F_G}\) (das Seil gibt die Gewichtskraft einfach weiter).</li>
+          </ul></li>
+      </ol>
+      <div class="box merke"><div class="lbl">🧠 Merke</div>
+        <p>Im Freikörperbild stehen <b>nur Kräfte, die auf den Knoten wirken</b>. Wand, Decke und Last werden nicht mehr gezeichnet — sie sind durch ihre Kräfte ersetzt.</p>
+      </div>
+      <p>Wenn du die Aufgabe ausrechnest (Probier selbst, unten), kommt für \(\cU{S}\) eine <b>negative</b> Zahl heraus. Der Stab drückt also in Wirklichkeit.
+        Das kann man sich auch überlegen: Das schräge Seil zieht den Knoten auch ein Stück nach links zur Wand. Damit er nicht gegen die Wand gezogen wird,
+        muss der Stab ihn nach rechts wegdrücken.</p>
+      <details class="probe"><summary>Probier selbst: Rechne Beispiel 2 mit \(\cF{F_G} = 2\,\text{kN}\) aus</summary>
+        <div class="pb">
+          <div class="calc">
+            <div class="r"><div class="e">\[ \sumV F_V = \cU{F_S}\cdot\sin 35^\circ - \cF{F_G} \soll 0 \]</div><div class="o">\(+\,\cF{F_G}\)</div>
+              <div class="w">Nur \(\cU{F_S}\) hat einen senkrechten Anteil (Gegenkathete zum \(35^\circ\)-Winkel → sin). Der Stab liegt waagerecht und hat keinen.</div></div>
+            <div class="r"><div class="e">\[ \cU{F_S}\cdot\sin 35^\circ = 2\,\text{kN} \]</div><div class="o">\(:\sin 35^\circ\)</div></div>
+            <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_S} = \frac{2\,\text{kN}}{0{,}5736} \approx 3{,}49\,\text{kN}}} \]</div><div class="o"></div></div>
+            <div class="r"><div class="e">\[ \sumH F_H = -\cU{F_S}\cdot\cos 35^\circ - \cU{S} \soll 0 \]</div><div class="o">\(+\,\cU{S}\)</div>
+              <div class="w">Beide Pfeile zeigen nach links → beide Minus. Den waagerechten Anteil von \(\cU{F_S}\) bekommt man mit cos (Ankathete).</div></div>
+            <div class="r"><div class="e">\[ \cU{S} = -\cU{F_S}\cdot\cos 35^\circ = -3{,}487\,\text{kN}\cdot 0{,}8192 \]</div><div class="o">ausrechnen</div></div>
+            <div class="r res"><div class="e">\[ \underline{\underline{\cU{S} \approx -2{,}86\,\text{kN}}} \]</div><div class="o"></div></div>
+          </div>
+          <p>Minus → der Stab ist ein <b>Druckstab</b> und drückt mit 2,86 kN gegen den Knoten.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 3 -->
+<section class="sec" id="s-rezept">
+  <h2>3 · Das Rezept in 9 Schritten</h2>
+  <p>Fast jede Aufgabe zu Seil- und Stabkräften löst du mit demselben Ablauf. Lern ihn wie ein Kochrezept — dann weißt du in jeder Klassenarbeit,
+    womit du anfangen musst.</p>
+  <ol class="steps">
+    <li class="st"><div class="sh">Skizze (Lageplan)</div><div class="sb">Zeichne den Aufbau ab und trag alles ein, was gegeben ist: Kräfte, Winkel, Längen.
+      Eine eigene Skizze ist kein Zeitverlust — fast alle Fehler entstehen, weil man sich die Richtungen nicht klargemacht hat.</div></li>
+    <li class="st"><div class="sh">Freimachen</div><div class="sb">Wähle den Knoten, an dem die <b>bekannte</b> Kraft angreift und an dem höchstens <b>zwei Unbekannte</b> sind.
+      Zeichne das Freikörperbild (Abschnitt 2): Seile ziehen vom Knoten weg, Stäbe erst einmal als Zug.</div></li>
+    <li class="st"><div class="sh">Achsen und Vorzeichen</div><div class="sb">Leg fest: nach rechts \(+\), nach oben \(+\). Schreib dir \(\sumH\) und \(\sumV\) an den Rand,
+      dann vergisst du es nicht.</div></li>
+    <li class="st"><div class="sh">Winkel bestimmen</div><div class="sb">Für jede schräge Kraft brauchst du den Winkel <b>zur Waagerechten</b>.
+      Ist ein Winkel zur Senkrechten gegeben, rechne erst \(\alpha = 90^\circ - (\text{Winkel zur Senkrechten})\).
+      Sind nur <b>Längen</b> gegeben, nimm das rechtwinklige Dreieck aus senkrechter und waagerechter Strecke:
+      \(\tan\alpha = \frac{\text{Gegenkathete}}{\text{Ankathete}} = \frac{\text{senkrechte Strecke}}{\text{waagerechte Strecke}}\) und dann \(\alpha = \tan^{-1}(\ldots)\).</div></li>
+    <li class="st"><div class="sh">Jede schräge Kraft zerlegen</div><div class="sb">Mit \(\alpha\) zur Waagerechten gilt: \(\cH{F_H} = F\cdot\cos\alpha\) (Ankathete) und
+      \(\cV{F_V} = F\cdot\sin\alpha\) (Gegenkathete). Die Vorzeichen liest du am Bild ab. Ausführlich: <a href="#/thema/zerlegung">Thema 1</a>.</div></li>
+    <li class="st"><div class="sh">Gleichgewicht waagerecht</div><div class="sb">Alle waagerechten Anteile mit Vorzeichen addieren und gleich null setzen: \(\sumH F_H \soll 0\). Das ist Gleichung (I).</div></li>
+    <li class="st"><div class="sh">Gleichgewicht senkrecht</div><div class="sb">Alle senkrechten Anteile mit Vorzeichen addieren und gleich null setzen: \(\sumV F_V \soll 0\). Das ist Gleichung (II).</div></li>
+    <li class="st"><div class="sh">Lösen</div><div class="sb">Zwei Gleichungen, zwei Unbekannte. Oft steht in einer Gleichung nur <b>eine</b> Unbekannte — die löst du zuerst.
+      Sonst stellst du eine Gleichung nach einer Unbekannten um und setzt das Ergebnis in die andere Gleichung ein (<b>Einsetzungsverfahren</b>).
+      Mit ungerundeten Zahlen weiterrechnen, erst am Ende runden.</div></li>
+    <li class="st"><div class="sh">Probe und Deutung</div><div class="sb">Setz die Ergebnisse in beide Gleichungen ein — kommt (fast genau) null heraus? Dann deute die Vorzeichen:
+      <b>positiv</b> → der Pfeil war richtig herum gezeichnet. <b>Negativ</b> → die Kraft zeigt andersherum. Beim <b>Stab</b> heißt das: <b>Druck statt Zug</b>.
+      Beim <b>Seil</b> ist ein negatives Ergebnis <b>unmöglich</b> (Seile können nicht drücken) — dann steckt irgendwo ein Fehler.
+      Zum Schluss: Ist die Zahl ungefähr vernünftig?</div></li>
+  </ol>
+  <div class="box falle"><div class="lbl">⚠️ Negatives Ergebnis — was nun?</div>
+    <p>Ein Minus im Ergebnis ist <b>kein Rechenfehler</b>, sondern eine Nachricht: „Der Pfeil zeigt in Wirklichkeit in die andere Richtung.“
+      Die Größe der Kraft ist der Betrag (die Zahl ohne Minus). Beispiel: \(S_2 = -20\,\text{kN}\) bedeutet: Stab 2 ist ein Druckstab mit 20 kN.</p>
+    <p>Nur bei <b>Seilen</b> darf das nicht passieren. Kommt für ein Seil eine negative Kraft heraus, prüfe zuerst die Vorzeichen in deinen Gleichungen.
+      Stimmen sie, dann kann der Aufbau mit einem Seil an dieser Stelle gar nicht halten — dort müsste ein Stab hin.</p>
+  </div>
+  <div class="box tr"><div class="lbl">🧮 Taschenrechner</div>
+    <p>Der Rechner muss auf <b>DEG</b> (Grad) stehen, nicht auf RAD! Test: \(\sin 30\) muss \(0{,}5\) ergeben.<br>
+      Winkel aus einem tan-Wert: Taste <b>SHIFT</b> (oder 2nd), dann <b>tan</b> → auf dem Display steht \(\tan^{-1}(\). Zahl eintippen, schließen, Ergebnis in Grad.</p>
+  </div>
+
+  <div class="bsp" id="s-bsp3">
+    <div class="bsp-h">Beispiel 3 · Last an einem waagerechten und einem schrägen Seil — das Rezept Schritt für Schritt</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Last \(\cF{F_G} = 600\,\text{N}\); Seil 1 waagerecht zur Wand; Seil 2 unter \(\alpha = 40^\circ\) gegen die Waagerechte zur Decke.</div>
+        <div><b>Gesucht:</b> die Seilkräfte \(\cU{F_1}\) und \(\cU{F_2}\)</div></div>
+      <div class="figs">
+        <figure class="fig">
+<svg viewBox="0 0 420 245" width="420" role="img" aria-label="Knoten K: Seil 1 waagerecht zur Wand, Seil 2 unter 40 Grad zur Decke, Last 600 N">
+<rect x="30" y="100" width="10" height="100" class="gnd"/>
+<line x1="40" y1="100" x2="40" y2="200" class="ln"/>
+<rect x="298" y="20" width="90" height="10" class="gnd"/>
+<line x1="298" y1="30" x2="388" y2="30" class="ln"/>
+<line x1="40" y1="150" x2="200" y2="150" class="ln"/>
+<line x1="200" y1="150" x2="343" y2="30" class="ln"/>
+<line x1="200" y1="150" x2="200" y2="185" class="ln"/>
+<rect x="172" y="185" width="56" height="40" class="body"/>
+<text x="200" y="210" class="tv" text-anchor="middle">600 N</text>
+<line x1="200" y1="150" x2="300" y2="150" class="help"/>
+<circle cx="200" cy="150" r="4" class="dot"/>
+<path d="M248,150 A48,48 0 0 0 236.8,119.1" class="arc"/>
+<text x="259.2" y="133.5" class="tv" text-anchor="middle">40°</text>
+<text x="120" y="140" class="ts" text-anchor="middle">Seil 1</text>
+<text x="290" y="112" class="ts" text-anchor="start">Seil 2</text>
+<text x="188" y="142" class="tx" text-anchor="end">K</text>
+</svg>
+          <figcaption>Bild 9: Schritt 1 — der Lageplan</figcaption>
+        </figure>
+        <figure class="fig">
+<svg viewBox="0 0 390 265" width="390" role="img" aria-label="Freikörperbild zu Beispiel 3 mit der Zerlegung der schrägen Seilkraft">
+<path d="M150,150 L257.3,150 L257.3,60 z" class="fillF"/>
+<line x1="150" y1="150" x2="254.3" y2="150" class="aH dash"/>
+<line x1="257.3" y1="150" x2="257.3" y2="63" class="aV dash"/>
+<path d="M257.3,139 L246.3,139 L246.3,150" class="thin"/>
+<line x1="150" y1="150" x2="45.7" y2="150" class="aU"/>
+<line x1="150" y1="150" x2="150" y2="237" class="aF"/>
+<line x1="150" y1="150" x2="255" y2="61.9" class="aU"/>
+<circle cx="150" cy="150" r="4" class="dot"/>
+<path d="M192,150 A42,42 0 0 0 182.2,123" class="arc"/>
+<text x="202.6" y="135.8" class="tv" text-anchor="middle">40°</text>
+<text x="268" y="56" class="tx tU" text-anchor="start">F<tspan dy="4" font-size="74%">2</tspan></text>
+<text x="96" y="140" class="tx tU" text-anchor="middle">F<tspan dy="4" font-size="74%">1</tspan></text>
+<text x="160" y="222" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">G</tspan><tspan dy="-4"> = 600 N</tspan></text>
+<text x="215.6" y="172" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">2H</tspan></text>
+<text x="267.3" y="110" class="tx tV" text-anchor="start">F<tspan dy="4" font-size="74%">2V</tspan></text>
+<text x="138" y="170" class="tx" text-anchor="end">K</text>
+</svg>
+          <figcaption>Bild 10: Schritt 2 — Freikörperbild von K, mit der Zerlegung von \(\cU{F_2}\) (Längen maßstäblich mit den Ergebnissen)</figcaption>
+        </figure>
+      </div>
+      <p><b>Schritt 2 — Freimachen:</b> Am Knoten K treffen sich drei Seile. Seil 1 wird durch \(\cU{F_1}\) ersetzt (zeigt vom Knoten weg zur Wand, also nach links).
+        Seil 2 wird durch \(\cU{F_2}\) ersetzt (zeigt vom Knoten weg, schräg nach rechts oben). Das Lastseil zieht mit \(\cF{F_G} = 600\,\text{N}\) nach unten.
+        Zwei Unbekannte, zwei Gleichungen — das passt.</p>
+      <p><b>Schritt 3 — Vorzeichen:</b> nach rechts \(+\), nach oben \(+\).</p>
+      <p><b>Schritt 4 — Winkel:</b> \(\alpha = 40^\circ\) ist schon der Winkel zur Waagerechten. \(\cU{F_1}\) liegt genau waagerecht und \(\cF{F_G}\) genau senkrecht — diese beiden muss man nicht zerlegen.</p>
+      <p><b>Schritt 5 — Zerlegen von \(\cU{F_2}\):</b> In Bild 10 bilden \(\cU{F_2}\), \(\cH{F_{2H}}\) und \(\cV{F_{2V}}\) ein rechtwinkliges Dreieck (rot getönt).
+        \(\cU{F_2}\) liegt dem rechten Winkel gegenüber → <b>Hypotenuse</b>. Vom \(40^\circ\)-Winkel aus gesehen liegt \(\cH{F_{2H}}\) <b>am Winkel an</b> → <b>Ankathete</b>,
+        und \(\cV{F_{2V}}\) liegt <b>gegenüber</b> → <b>Gegenkathete</b>.</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cos 40^\circ = \frac{\text{Ankathete}}{\text{Hypotenuse}} = \frac{\cH{F_{2H}}}{\cU{F_2}} \]</div><div class="o">\(\cdot\,\cU{F_2}\)</div>
+          <div class="w">Ankathete durch Hypotenuse ist der Kosinus. \(\cH{F_{2H}}\) steht im Bruch unter einem Bruchstrich durch \(\cU{F_2}\). Um es allein zu haben,
+            nehmen wir beide Seiten mal \(\cU{F_2}\) — rechts kürzt sich \(\cU{F_2}\) dann weg.</div></div>
+        <div class="r"><div class="e">\[ \cH{F_{2H}} = \cU{F_2}\cdot\cos 40^\circ \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \sin 40^\circ = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} = \frac{\cV{F_{2V}}}{\cU{F_2}} \]</div><div class="o">\(\cdot\,\cU{F_2}\)</div>
+          <div class="w">Gegenkathete durch Hypotenuse ist der Sinus. Wieder mal \(\cU{F_2}\), damit \(\cV{F_{2V}}\) allein steht.</div></div>
+        <div class="r"><div class="e">\[ \cV{F_{2V}} = \cU{F_2}\cdot\sin 40^\circ \]</div><div class="o"></div></div>
+      </div>
+      <p><b>Schritte 6 und 7 — die beiden Gleichgewichtsbedingungen:</b></p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \text{(I)}\quad \sumH F_H = -\cU{F_1} + \cU{F_2}\cdot\cos 40^\circ \soll 0 \]</div><div class="o">ansetzen</div>
+          <div class="w">\(\cU{F_1}\) zeigt nach links → Minus. \(\cH{F_{2H}} = \cU{F_2}\cdot\cos 40^\circ\) zeigt nach rechts → Plus. \(\cF{F_G}\) ist senkrecht und kommt hier nicht vor.</div></div>
+        <div class="r"><div class="e">\[ \text{(II)}\quad \sumV F_V = \cU{F_2}\cdot\sin 40^\circ - 600\,\text{N} \soll 0 \]</div><div class="o">ansetzen</div>
+          <div class="w">\(\cV{F_{2V}}\) zeigt nach oben → Plus. \(\cF{F_G}\) zeigt nach unten → Minus. \(\cU{F_1}\) ist waagerecht und kommt hier nicht vor.</div></div>
+      </div>
+      <p><b>Schritt 8 — Lösen:</b> In Gleichung (II) steckt nur <b>eine</b> Unbekannte, nämlich \(\cU{F_2}\). Also fangen wir mit (II) an.</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{F_2}\cdot\sin 40^\circ - 600\,\text{N} = 0 \]</div><div class="o">\(+\,600\,\text{N}\)</div>
+          <div class="w">Die \(-600\,\text{N}\) sollen auf die andere Seite: auf beiden Seiten \(+600\,\text{N}\).</div></div>
+        <div class="r"><div class="e">\[ \cU{F_2}\cdot\sin 40^\circ = 600\,\text{N} \]</div><div class="o">\(:\sin 40^\circ\)</div>
+          <div class="w">\(\cU{F_2}\) ist mit \(\sin 40^\circ\) <b>malgenommen</b>. Das Gegenteil von „mal“ ist „geteilt“: Wir teilen beide Seiten durch \(\sin 40^\circ\).</div></div>
+        <div class="r"><div class="e">\[ \cU{F_2} = \frac{600\,\text{N}}{\sin 40^\circ} = \frac{600\,\text{N}}{0{,}6428} \]</div><div class="o">ausrechnen</div>
+          <div class="w">Taschenrechner (DEG): \(\sin 40^\circ \approx 0{,}6428\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_2} \approx 933{,}43\,\text{N}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ -\cU{F_1} + \cU{F_2}\cdot\cos 40^\circ = 0 \]</div><div class="o">\(+\,\cU{F_1}\)</div>
+          <div class="w">Jetzt Gleichung (I). \(\cU{F_1}\) hat ein Minus davor. Wir rechnen auf beiden Seiten \(+\cU{F_1}\): links fällt es weg, rechts steht es dann mit Plus.</div></div>
+        <div class="r"><div class="e">\[ \cU{F_2}\cdot\cos 40^\circ = \cU{F_1} \quad\Rightarrow\quad \cU{F_1} = 933{,}43\,\text{N}\cdot 0{,}7660 \]</div><div class="o">einsetzen</div>
+          <div class="w">Seiten getauscht (eine Gleichung darf man immer „umdrehen“) und den Wert von \(\cU{F_2}\) eingesetzt. \(\cos 40^\circ \approx 0{,}7660\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_1} \approx 715{,}05\,\text{N}}} \]</div><div class="o"></div></div>
+      </div>
+      <p><b>Schritt 9 — Probe und Deutung:</b></p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \text{(I)}\quad -715{,}05\,\text{N} + 933{,}43\,\text{N}\cdot 0{,}7660 = -715{,}05\,\text{N} + 715{,}05\,\text{N} = 0 \;\checkmark \]</div><div class="o">Probe</div></div>
+        <div class="r"><div class="e">\[ \text{(II)}\quad 933{,}43\,\text{N}\cdot 0{,}6428 - 600\,\text{N} = 600{,}0\,\text{N} - 600\,\text{N} = 0 \;\checkmark \]</div><div class="o">Probe</div></div>
+      </div>
+      <p>Beide Kräfte sind <b>positiv</b> → beide Seile werden gezogen. Das muss bei Seilen so sein. ✓<br>
+        Ist das vernünftig? \(\cU{F_2}\) ist größer als die Last (933 N statt 600 N). Das liegt daran, dass nur der senkrechte Anteil von \(\cU{F_2}\) die Last trägt.
+        Der waagerechte Anteil (715 N) zieht nur gegen Seil 1 — er ist für das Tragen „verschenkt“.</p>
+      <div class="box idee"><div class="lbl">💡 Abkürzung mit tan</div>
+        <p>Im roten Dreieck von Bild 10 ist \(\cV{F_{2V}} = 600\,\text{N}\) (Gegenkathete) und \(\cH{F_{2H}} = \cU{F_1}\) (Ankathete).
+          Gegenkathete durch Ankathete ist der Tangens: \(\tan 40^\circ = \frac{600\,\text{N}}{\cU{F_1}}\). Umgestellt (mal \(\cU{F_1}\), dann durch \(\tan 40^\circ\)):
+          \(\cU{F_1} = \frac{600\,\text{N}}{\tan 40^\circ} = \frac{600\,\text{N}}{0{,}8391} \approx 715{,}05\,\text{N}\) — dasselbe Ergebnis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============================================================ 4 -->
+<section class="sec" id="s-lampe">
+  <h2>4 · Lampe an zwei Seilen</h2>
+  <p>Der Klassiker: Eine Last hängt in der Mitte zwischen zwei Seilen. So hängen Straßenlampen, Ampeln, Schilder oder Lasten am Kran.
+    Wir fangen mit dem symmetrischen Fall an (beide Seile gleich steil) und leiten eine Formel her, die man sich merken kann.</p>
+
+  <h3 id="s-symm">Symmetrisch: beide Seile unter demselben Winkel</h3>
+  <p>Beide Seile sind um denselben Winkel \(\alpha\) gegen die Waagerechte geneigt. Am Knoten wirken: \(\cU{F_1}\) (schräg nach links oben),
+    \(\cU{F_2}\) (schräg nach rechts oben) und die Gewichtskraft \(\cF{F_G}\) (nach unten). Wir zerlegen beide Seilkräfte. Für jedes Seil gilt im
+    rechtwinkligen Kräftedreieck: Seilkraft = Hypotenuse, waagerechter Anteil = Ankathete von \(\alpha\) (→ cos), senkrechter Anteil = Gegenkathete von \(\alpha\) (→ sin).</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \sumH F_H = -\cU{F_1}\cdot\cos\alpha + \cU{F_2}\cdot\cos\alpha \soll 0 \]</div><div class="o">\(+\,\cU{F_1}\cdot\cos\alpha\)</div>
+      <div class="w">\(\cH{F_{1H}} = \cU{F_1}\cdot\cos\alpha\) zeigt nach links → Minus; \(\cH{F_{2H}} = \cU{F_2}\cdot\cos\alpha\) zeigt nach rechts → Plus.
+        Wir bringen den Minus-Teil auf die andere Seite.</div></div>
+    <div class="r"><div class="e">\[ \cU{F_2}\cdot\cos\alpha = \cU{F_1}\cdot\cos\alpha \]</div><div class="o">\(:\cos\alpha\)</div>
+      <div class="w">Auf beiden Seiten steht „mal \(\cos\alpha\)“. Teilt man beide Seiten durch \(\cos\alpha\), fällt es auf beiden Seiten weg.</div></div>
+    <div class="r"><div class="e">\[ \cU{F_2} = \cU{F_1} \]</div><div class="o"></div>
+      <div class="w">Bei symmetrischer Aufhängung ziehen <b>beide Seile gleich stark</b>. Wir nennen diese Kraft ab jetzt einfach \(\cU{F_S}\).</div></div>
+    <div class="r"><div class="e">\[ \sumV F_V = \cU{F_S}\cdot\sin\alpha + \cU{F_S}\cdot\sin\alpha - \cF{F_G} \soll 0 \]</div><div class="o">zusammenfassen</div>
+      <div class="w">Beide senkrechten Anteile zeigen nach oben → Plus. Die Gewichtskraft zeigt nach unten → Minus.
+        Zweimal dasselbe ergibt das Doppelte (so wie \(a + a = 2a\)).</div></div>
+    <div class="r"><div class="e">\[ 2\cdot\cU{F_S}\cdot\sin\alpha - \cF{F_G} = 0 \]</div><div class="o">\(+\,\cF{F_G}\)</div>
+      <div class="w">Die Gewichtskraft auf die rechte Seite bringen.</div></div>
+    <div class="r"><div class="e">\[ 2\cdot\cU{F_S}\cdot\sin\alpha = \cF{F_G} \]</div><div class="o">\(:(2\cdot\sin\alpha)\)</div>
+      <div class="w">\(\cU{F_S}\) ist mit 2 <b>und</b> mit \(\sin\alpha\) malgenommen. Beides wird man auf einmal los, indem man durch das Produkt \(2\cdot\sin\alpha\) teilt.</div></div>
+    <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_S} = \frac{\cF{F_G}}{2\cdot\sin\alpha}}} \]</div><div class="o"></div></div>
+  </div>
+  <div class="formel"><div class="lbl">Symmetrisch aufgehängte Last</div>
+    \[ \cU{F_S} = \frac{\cF{F_G}}{2\cdot\sin\alpha} \qquad\qquad \alpha = \text{Winkel jedes Seils gegen die Waagerechte} \]
+    <p>Jedes Seil trägt senkrecht die <b>Hälfte</b> der Last: \(\cV{F_{SV}} = \cU{F_S}\cdot\sin\alpha = \tfrac{1}{2}\cF{F_G}\).</p>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle</div>
+    <p>Die Formel gilt nur, wenn \(\alpha\) gegen die <b>Waagerechte</b> gemessen ist. Ist der Winkel \(\gamma\) gegen die <b>Senkrechte</b> gegeben
+      (zwischen Seil und Lotlinie), dann steht unten \(\cos\gamma\) statt \(\sin\alpha\): \(\cU{F_S} = \frac{\cF{F_G}}{2\cdot\cos\gamma}\). Grund: \(\gamma = 90^\circ - \alpha\) und \(\sin\alpha = \cos(90^\circ - \alpha)\).</p>
+  </div>
+
+  <div class="bsp" id="s-bsp4">
+    <div class="bsp-h">Beispiel 4 · Lampe symmetrisch aufgehängt</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cF{F_G} = 80\,\text{N}\), beide Seilhälften unter \(\alpha = 15^\circ\) gegen die Waagerechte</div>
+        <div><b>Gesucht:</b> Seilkraft \(\cU{F_S}\) in jeder Seilhälfte</div></div>
+      <div class="figs">
+        <figure class="fig">
+<svg viewBox="0 0 440 200" width="440" role="img" aria-label="Lampe hängt in der Mitte eines Seils, beide Seilhälften 15 Grad gegen die Waagerechte">
+<rect x="30" y="15" width="10" height="60" class="gnd"/>
+<line x1="40" y1="15" x2="40" y2="75" class="ln"/>
+<rect x="400" y="15" width="10" height="60" class="gnd"/>
+<line x1="400" y1="15" x2="400" y2="75" class="ln"/>
+<line x1="40" y1="40" x2="400" y2="40" class="help"/>
+<line x1="40" y1="40" x2="220" y2="88.2" class="ln"/>
+<line x1="220" y1="88.2" x2="400" y2="40" class="ln"/>
+<line x1="220" y1="88.2" x2="220" y2="100.2" class="ln"/>
+<rect x="216" y="100.2" width="8" height="7" class="body"/>
+<path d="M212,107.2 L228,107.2 L244,130.2 L196,130.2 z" class="body"/>
+<path d="M211,130.2 A9,9 0 0 0 229,130.2" class="body"/>
+<circle cx="220" cy="88.2" r="3" class="dot"/>
+<path d="M112.4,59.4 A75,75 0 0 0 115,40" class="arc"/>
+<text x="126.3" y="56.4" class="tv" text-anchor="middle">α</text>
+<path d="M325,40 A75,75 0 0 0 327.6,59.4" class="arc"/>
+<text x="313.7" y="56.4" class="tv" text-anchor="middle">α</text>
+<text x="232" y="82.2" class="tx" text-anchor="start">K</text>
+<text x="220" y="188" class="ts" text-anchor="middle"><tspan dy="0">F</tspan><tspan dy="4" font-size="74%">G</tspan><tspan dy="-4"> = 80 N,  α = 15°</tspan></text>
+</svg>
+          <figcaption>Bild 11: Lageplan. Der Winkel α ist am Wandhaken eingezeichnet; am Knoten K ist er genauso groß (Wechselwinkel an der Waagerechten).</figcaption>
+        </figure>
+        <figure class="fig">
+<svg viewBox="0 0 480 265" width="480" role="img" aria-label="Freikörperbild der symmetrisch aufgehängten Lampe mit Zerlegung beider Seilkräfte">
+<line x1="240" y1="140" x2="416.1" y2="140" class="aH dash"/>
+<line x1="419.1" y1="140" x2="419.1" y2="95" class="aV dash"/>
+<line x1="240" y1="140" x2="63.9" y2="140" class="aH dash"/>
+<line x1="60.9" y1="140" x2="60.9" y2="95" class="aV dash"/>
+<line x1="240" y1="140" x2="416.2" y2="92.8" class="aU"/>
+<line x1="240" y1="140" x2="63.8" y2="92.8" class="aU"/>
+<line x1="240" y1="140" x2="240" y2="233" class="aF"/>
+<circle cx="240" cy="140" r="4" class="dot"/>
+<path d="M292,140 A52,52 0 0 0 290.2,126.5" class="arc"/>
+<text x="303.5" y="136.6" class="tv" text-anchor="middle">α</text>
+<path d="M189.8,126.5 A52,52 0 0 0 188,140" class="arc"/>
+<text x="176.5" y="136.6" class="tv" text-anchor="middle">α</text>
+<text x="47.3" y="93.4" class="tx tU" text-anchor="end">F<tspan dy="4" font-size="74%">1</tspan></text>
+<text x="432.7" y="93.4" class="tx tU" text-anchor="start">F<tspan dy="4" font-size="74%">2</tspan></text>
+<text x="52.9" y="126" class="tx tV" text-anchor="end">F<tspan dy="4" font-size="74%">1V</tspan></text>
+<text x="427.1" y="126" class="tx tV" text-anchor="start">F<tspan dy="4" font-size="74%">2V</tspan></text>
+<text x="150" y="160" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">1H</tspan></text>
+<text x="330" y="160" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">2H</tspan></text>
+<text x="250" y="215" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">G</tspan><tspan dy="-4"> = 80 N</tspan></text>
+</svg>
+          <figcaption>Bild 12: Freikörperbild von K mit beiden zerlegten Seilkräften (maßstäblich)</figcaption>
+        </figure>
+      </div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{F_S} = \frac{\cF{F_G}}{2\cdot\sin\alpha} = \frac{80\,\text{N}}{2\cdot\sin 15^\circ} \]</div><div class="o">einsetzen</div>
+          <div class="w">Die eben hergeleitete Formel. Die Aufhängung ist symmetrisch (beide Seiten \(15^\circ\)), also dürfen wir sie benutzen.</div></div>
+        <div class="r"><div class="e">\[ \cU{F_S} = \frac{80\,\text{N}}{2\cdot 0{,}2588} = \frac{80\,\text{N}}{0{,}5176} \]</div><div class="o">ausrechnen</div>
+          <div class="w">\(\sin 15^\circ \approx 0{,}2588\) (DEG!). Erst den Nenner ausrechnen, dann teilen.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_S} \approx 154{,}55\,\text{N}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \cV{F_{SV}} = \cU{F_S}\cdot\sin 15^\circ = 154{,}55\,\text{N}\cdot 0{,}2588 = 40\,\text{N} \;\checkmark \]</div><div class="o">Probe</div>
+          <div class="w">Jedes Seil trägt senkrecht genau die Hälfte von 80 N. Passt.</div></div>
+      </div>
+      <p><b>Deutung:</b> Jedes Seil zieht mit rund 155 N — fast <b>doppelt so viel</b>, wie die ganze Lampe wiegt! Der Grund: Die Seile hängen flach.
+        Der größte Teil ihrer Kraft (\(\cH{F_{SH}} = \cU{F_S}\cdot\cos 15^\circ \approx 149\,\text{N}\)) zieht waagerecht nach außen und trägt gar nichts.</p>
+    </div>
+  </div>
+
+  <h3 id="s-flach">Warum man ein Seil nie ganz straff spannen kann</h3>
+  <p>Was passiert, wenn man die Seile immer flacher macht? Wir lassen die Lampe gleich schwer (\(\cF{F_G} = 100\,\text{N}\)) und rechnen mit
+    \(\cU{F_S} = \frac{100\,\text{N}}{2\cdot\sin\alpha}\) für verschiedene Winkel:</p>
+  <table>
+    <tr><th>\(\alpha\)</th><th>\(\sin\alpha\)</th><th>\(2\cdot\sin\alpha\)</th><th>\(\cU{F_S} = \frac{100\,\text{N}}{2\sin\alpha}\)</th><th>im Vergleich zur Last</th></tr>
+    <tr><td>\(90^\circ\)</td><td>\(1\)</td><td>\(2\)</td><td>\(50\,\text{N}\)</td><td>halb so groß (Seile senkrecht: jedes trägt die Hälfte)</td></tr>
+    <tr><td>\(60^\circ\)</td><td>\(0{,}8660\)</td><td>\(1{,}7321\)</td><td>\(57{,}74\,\text{N}\)</td><td>etwas mehr als die Hälfte</td></tr>
+    <tr><td>\(30^\circ\)</td><td>\(0{,}5\)</td><td>\(1\)</td><td>\(100\,\text{N}\)</td><td>genau so groß wie die Last</td></tr>
+    <tr><td>\(10^\circ\)</td><td>\(0{,}1736\)</td><td>\(0{,}3473\)</td><td>\(287{,}94\,\text{N}\)</td><td>fast 3-mal so groß</td></tr>
+    <tr><td>\(5^\circ\)</td><td>\(0{,}0872\)</td><td>\(0{,}1743\)</td><td>\(573{,}69\,\text{N}\)</td><td>fast 6-mal so groß</td></tr>
+    <tr><td>\(1^\circ\)</td><td>\(0{,}0175\)</td><td>\(0{,}0349\)</td><td>\(2864{,}93\,\text{N}\)</td><td>fast 29-mal so groß</td></tr>
+  </table>
+  <figure class="fig">
+<svg viewBox="0 0 470 300" width="470" role="img" aria-label="Kurve: Seilkraft geteilt durch Gewichtskraft in Abhängigkeit vom Winkel alpha">
+<line x1="60" y1="250" x2="60" y2="40" class="grid"/>
+<text x="60" y="268" class="ts" text-anchor="middle">0°</text>
+<line x1="100" y1="250" x2="100" y2="40" class="grid"/>
+<text x="100" y="268" class="ts" text-anchor="middle">10°</text>
+<line x1="140" y1="250" x2="140" y2="40" class="grid"/>
+<text x="140" y="268" class="ts" text-anchor="middle">20°</text>
+<line x1="180" y1="250" x2="180" y2="40" class="grid"/>
+<text x="180" y="268" class="ts" text-anchor="middle">30°</text>
+<line x1="220" y1="250" x2="220" y2="40" class="grid"/>
+<text x="220" y="268" class="ts" text-anchor="middle">40°</text>
+<line x1="260" y1="250" x2="260" y2="40" class="grid"/>
+<text x="260" y="268" class="ts" text-anchor="middle">50°</text>
+<line x1="300" y1="250" x2="300" y2="40" class="grid"/>
+<text x="300" y="268" class="ts" text-anchor="middle">60°</text>
+<line x1="340" y1="250" x2="340" y2="40" class="grid"/>
+<text x="340" y="268" class="ts" text-anchor="middle">70°</text>
+<line x1="380" y1="250" x2="380" y2="40" class="grid"/>
+<text x="380" y="268" class="ts" text-anchor="middle">80°</text>
+<line x1="420" y1="250" x2="420" y2="40" class="grid"/>
+<text x="420" y="268" class="ts" text-anchor="middle">90°</text>
+<line x1="60" y1="250" x2="420" y2="250" class="grid"/>
+<text x="52" y="254" class="ts" text-anchor="end">0</text>
+<line x1="60" y1="215" x2="420" y2="215" class="grid"/>
+<text x="52" y="219" class="ts" text-anchor="end">1</text>
+<line x1="60" y1="180" x2="420" y2="180" class="grid"/>
+<text x="52" y="184" class="ts" text-anchor="end">2</text>
+<line x1="60" y1="145" x2="420" y2="145" class="grid"/>
+<text x="52" y="149" class="ts" text-anchor="end">3</text>
+<line x1="60" y1="110" x2="420" y2="110" class="grid"/>
+<text x="52" y="114" class="ts" text-anchor="end">4</text>
+<line x1="60" y1="75" x2="420" y2="75" class="grid"/>
+<text x="52" y="79" class="ts" text-anchor="end">5</text>
+<line x1="60" y1="40" x2="420" y2="40" class="grid"/>
+<text x="52" y="44" class="ts" text-anchor="end">6</text>
+<line x1="60" y1="250" x2="428" y2="250" class="axis"/>
+<line x1="60" y1="250" x2="60" y2="33" class="axis"/>
+<path d="M79.1,40 L80.1,50.4 L81.1,59.8 L82.1,68.4 L83.1,76.2 L84.1,83.4 L85.1,90 L86.1,96.1 L87.1,101.8 L88.1,107 L89.1,111.9 L90.1,116.5 L91.1,120.7 L92.1,124.7 L93.1,128.5 L94.1,132 L95.1,135.4 L96.1,138.5 L97.1,141.5 L98.1,144.3 L99.1,147 L100.1,149.5 L101.1,151.9 L102.1,154.2 L103.1,156.4 L104.1,158.5 L105.1,160.5 L106.1,162.4 L107.1,164.3 L108.1,166 L109.1,167.7 L110.1,169.3 L111.1,170.9 L112.1,172.4 L113.1,173.8 L114.1,175.2 L115.1,176.5 L116.1,177.8 L117.1,179.1 L118.1,180.2 L119.1,181.4 L120.1,182.5 L121.1,183.6 L122.1,184.6 L123.1,185.6 L124.1,186.6 L125.1,187.6 L126.1,188.5 L127.1,189.4 L128.1,190.2 L129.1,191.1 L130.1,191.9 L131.1,192.7 L132.1,193.5 L133.1,194.2 L134.1,194.9 L135.1,195.6 L136.1,196.3 L137.1,197 L138.1,197.7 L139.1,198.3 L140.1,198.9 L141.1,199.5 L142.1,200.1 L143.1,200.7 L144.1,201.2 L145.1,201.8 L146.1,202.3 L147.1,202.8 L148.1,203.3 L149.1,203.8 L150.1,204.3 L151.1,204.8 L152.1,205.3 L153.1,205.7 L154.1,206.2 L155.1,206.6 L156.1,207 L157.1,207.4 L158.1,207.8 L159.1,208.2 L160.1,208.6 L161.1,209 L162.1,209.4 L163.1,209.8 L164.1,210.1 L165.1,210.5 L166.1,210.8 L167.1,211.2 L168.1,211.5 L169.1,211.8 L170.1,212.1 L171.1,212.5 L172.1,212.8 L173.1,213.1 L174.1,213.4 L175.1,213.7 L176.1,213.9 L177.1,214.2 L178.1,214.5 L179.1,214.8 L180.1,215 L181.1,215.3 L182.1,215.6 L183.1,215.8 L184.1,216.1 L185.1,216.3 L186.1,216.5 L187.1,216.8 L188.1,217 L189.1,217.2 L190.1,217.5 L191.1,217.7 L192.1,217.9 L193.1,218.1 L194.1,218.3 L195.1,218.5 L196.1,218.7 L197.1,218.9 L198.1,219.1 L199.1,219.3 L200.1,219.5 L201.1,219.7 L202.1,219.9 L203.1,220.1 L204.1,220.2 L205.1,220.4 L206.1,220.6 L207.1,220.8 L208.1,220.9 L209.1,221.1 L210.1,221.3 L211.1,221.4 L212.1,221.6 L213.1,221.8 L214.1,221.9 L215.1,222.1 L216.1,222.2 L217.1,222.4 L218.1,222.5 L219.1,222.6 L220.1,222.8 L221.1,222.9 L222.1,223.1 L223.1,223.2 L224.1,223.3 L225.1,223.5 L226.1,223.6 L227.1,223.7 L228.1,223.9 L229.1,224 L230.1,224.1 L231.1,224.2 L232.1,224.4 L233.1,224.5 L234.1,224.6 L235.1,224.7 L236.1,224.8 L237.1,224.9 L238.1,225 L239.1,225.2 L240.1,225.3 L241.1,225.4 L242.1,225.5 L243.1,225.6 L244.1,225.7 L245.1,225.8 L246.1,225.9 L247.1,226 L248.1,226.1 L249.1,226.2 L250.1,226.3 L251.1,226.4 L252.1,226.5 L253.1,226.6 L254.1,226.6 L255.1,226.7 L256.1,226.8 L257.1,226.9 L258.1,227 L259.1,227.1 L260.1,227.2 L261.1,227.2 L262.1,227.3 L263.1,227.4 L264.1,227.5 L265.1,227.6 L266.1,227.6 L267.1,227.7 L268.1,227.8 L269.1,227.9 L270.1,228 L271.1,228 L272.1,228.1 L273.1,228.2 L274.1,228.2 L275.1,228.3 L276.1,228.4 L277.1,228.4 L278.1,228.5 L279.1,228.6 L280.1,228.6 L281.1,228.7 L282.1,228.8 L283.1,228.8 L284.1,228.9 L285.1,229 L286.1,229 L287.1,229.1 L288.1,229.1 L289.1,229.2 L290.1,229.3 L291.1,229.3 L292.1,229.4 L293.1,229.4 L294.1,229.5 L295.1,229.5 L296.1,229.6 L297.1,229.6 L298.1,229.7 L299.1,229.7 L300.1,229.8 L301.1,229.8 L302.1,229.9 L303.1,229.9 L304.1,230 L305.1,230 L306.1,230.1 L307.1,230.1 L308.1,230.2 L309.1,230.2 L310.1,230.3 L311.1,230.3 L312.1,230.4 L313.1,230.4 L314.1,230.5 L315.1,230.5 L316.1,230.5 L317.1,230.6 L318.1,230.6 L319.1,230.7 L320.1,230.7 L321.1,230.7 L322.1,230.8 L323.1,230.8 L324.1,230.8 L325.1,230.9 L326.1,230.9 L327.1,231 L328.1,231 L329.1,231 L330.1,231.1 L331.1,231.1 L332.1,231.1 L333.1,231.2 L334.1,231.2 L335.1,231.2 L336.1,231.3 L337.1,231.3 L338.1,231.3 L339.1,231.4 L340.1,231.4 L341.1,231.4 L342.1,231.4 L343.1,231.5 L344.1,231.5 L345.1,231.5 L346.1,231.5 L347.1,231.6 L348.1,231.6 L349.1,231.6 L350.1,231.7 L351.1,231.7 L352.1,231.7 L353.1,231.7 L354.1,231.8 L355.1,231.8 L356.1,231.8 L357.1,231.8 L358.1,231.8 L359.1,231.9 L360.1,231.9 L361.1,231.9 L362.1,231.9 L363.1,231.9 L364.1,232 L365.1,232 L366.1,232 L367.1,232 L368.1,232 L369.1,232.1 L370.1,232.1 L371.1,232.1 L372.1,232.1 L373.1,232.1 L374.1,232.1 L375.1,232.2 L376.1,232.2 L377.1,232.2 L378.1,232.2 L379.1,232.2 L380.1,232.2 L381.1,232.2 L382.1,232.3 L383.1,232.3 L384.1,232.3 L385.1,232.3 L386.1,232.3 L387.1,232.3 L388.1,232.3 L389.1,232.3 L390.1,232.4 L391.1,232.4 L392.1,232.4 L393.1,232.4 L394.1,232.4 L395.1,232.4 L396.1,232.4 L397.1,232.4 L398.1,232.4 L399.1,232.4 L400.1,232.4 L401.1,232.4 L402.1,232.4 L403.1,232.5 L404.1,232.5 L405.1,232.5 L406.1,232.5 L407.1,232.5 L408.1,232.5 L409.1,232.5 L410.1,232.5 L411.1,232.5 L412.1,232.5 L413.1,232.5 L414.1,232.5 L415.1,232.5 L416.1,232.5 L417.1,232.5 L418.1,232.5 L419.1,232.5" class="ln3"/>
+<line x1="60" y1="215" x2="180" y2="215" class="help"/>
+<line x1="180" y1="250" x2="180" y2="215" class="help"/>
+<circle cx="300" cy="229.8" r="4" class="dot"/>
+<text x="306" y="219.8" class="tv" text-anchor="start">60°: 0,58</text>
+<circle cx="180" cy="215" r="4" class="dot"/>
+<text x="188" y="205" class="tv" text-anchor="start">30°: 1,00</text>
+<circle cx="100" cy="149.2" r="4" class="dot"/>
+<text x="108" y="151.2" class="tv" text-anchor="start">10°: 2,88</text>
+<circle cx="80" cy="49.2" r="4" class="dot"/>
+<text x="88" y="53.2" class="tv" text-anchor="start">5°: 5,74</text>
+<text x="420" y="222.5" class="tv" text-anchor="end">90°: 0,5</text>
+<text x="66" y="30" class="tx" text-anchor="start"><tspan dy="0">F</tspan><tspan dy="4" font-size="74%">S</tspan><tspan dy="-4"> : F</tspan><tspan dy="4" font-size="74%">G</tspan></text>
+<text x="250" y="292" class="ts" text-anchor="middle">Winkel α des Seils gegen die Waagerechte</text>
+<text x="160" y="75" class="ts" text-anchor="start">Seil flach → riesige Kraft</text>
+<text x="330" y="195" class="ts" text-anchor="middle">Seil steil → kleine Kraft</text>
+</svg>
+    <figcaption>Bild 13: Wie viel mal größer als die Last ist die Seilkraft? Unter 30° wird die Kurve immer steiler — bei 0° würde sie unendlich hoch.</figcaption>
+  </figure>
+  <div class="box warum"><div class="lbl">❓ Warum wird die Kraft so riesig?</div>
+    <p>In der Formel steht \(\sin\alpha\) <b>unten im Bruch</b>. Je flacher das Seil, desto kleiner \(\sin\alpha\) — und durch eine kleine Zahl zu teilen gibt eine große Zahl:
+      \(100 : 1 = 100\), \(100 : 0{,}1 = 1000\), \(100 : 0{,}01 = 10\,000\).</p>
+    <p>Bei \(\alpha = 0^\circ\) (Seil ganz waagerecht) wäre \(\sin 0^\circ = 0\), und durch null kann man nicht teilen. Anschaulich: Ein ganz waagerechtes Seil
+      hat <b>gar keinen</b> senkrechten Anteil. Es kann also nichts nach oben halten — egal, wie fest man zieht. Sobald eine Last daran hängt,
+      zieht sie das Seil ein Stück nach unten. Ein Seil mit Last hängt <b>immer</b> etwas durch.</p>
+  </div>
+  <div class="box alltag"><div class="lbl">🌍 Aus dem Alltag</div>
+    <p>Eine Wäscheleine, die ganz straff gespannt ist, kann beim Aufhängen nasser Wäsche den Haken aus der Wand reißen. Hängematten und Slacklines
+      hängen nie ganz gerade. Hochspannungsleitungen hängen absichtlich zwischen den Masten durch — straff gespannt würden riesige Kräfte an den Masten ziehen.</p>
+  </div>
+
+  <h3 id="s-unsymm">Unsymmetrisch: zwei verschiedene Winkel</h3>
+  <p>Sind die Seile unterschiedlich steil, ziehen sie <b>nicht</b> gleich stark. Die fertige Formel von oben gilt dann nicht mehr — wir müssen das Rezept vollständig anwenden.</p>
+  <div class="bsp" id="s-bsp5">
+    <div class="bsp-h">Beispiel 5 · Lampe unsymmetrisch: 30° und 45°</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cF{F_G} = 100\,\text{N}\); Seil 1 unter \(\alpha_1 = 30^\circ\) nach links oben, Seil 2 unter \(\alpha_2 = 45^\circ\) nach rechts oben</div>
+        <div><b>Gesucht:</b> \(\cU{F_1}\), \(\cU{F_2}\)</div></div>
+      <div class="figs">
+        <figure class="fig">
+<svg viewBox="0 0 400 245" width="400" role="img" aria-label="Lampe an zwei unterschiedlich geneigten Seilen: 30 Grad links, 45 Grad rechts">
+<rect x="40" y="20" width="320" height="10" class="gnd"/>
+<line x1="40" y1="30" x2="360" y2="30" class="ln"/>
+<line x1="56.8" y1="30" x2="230" y2="130" class="ln"/>
+<line x1="330" y1="30" x2="230" y2="130" class="ln"/>
+<line x1="130" y1="130" x2="320" y2="130" class="help"/>
+<line x1="230" y1="130" x2="230" y2="152" class="ln"/>
+<rect x="226" y="152" width="8" height="7" class="body"/>
+<path d="M222,159 L238,159 L254,182 L206,182 z" class="body"/>
+<path d="M221,182 A9,9 0 0 0 239,182" class="body"/>
+<circle cx="230" cy="130" r="3" class="dot"/>
+<path d="M188.4,106 A48,48 0 0 0 182,130" class="arc"/>
+<text x="168.2" y="118.4" class="tv" text-anchor="middle">30°</text>
+<path d="M278,130 A48,48 0 0 0 263.9,96.1" class="arc"/>
+<text x="289.1" y="110.5" class="tv" text-anchor="middle">45°</text>
+<text x="128" y="52" class="ts" text-anchor="middle">Seil 1</text>
+<text x="302" y="88" class="ts" text-anchor="start">Seil 2</text>
+<text x="242" y="148" class="tx" text-anchor="start">K</text>
+<text x="290" y="210" class="ts" text-anchor="start"><tspan dy="0">F</tspan><tspan dy="4" font-size="74%">G</tspan><tspan dy="-4"> = 100 N</tspan></text>
+</svg>
+          <figcaption>Bild 14: Lageplan</figcaption>
+        </figure>
+        <figure class="fig">
+<svg viewBox="0 0 400 290" width="400" role="img" aria-label="Freikörperbild zu Beispiel 5 mit den Anteilen beider Seilkräfte">
+<path d="M200,150 L123.9,150 L123.9,106.1 z" class="fillF"/>
+<path d="M200,150 L276.1,150 L276.1,73.9 z" class="fillF"/>
+<line x1="200" y1="150" x2="126.9" y2="150" class="aH dash"/>
+<line x1="123.9" y1="150" x2="123.9" y2="109.1" class="aV dash"/>
+<line x1="200" y1="150" x2="273.1" y2="150" class="aH dash"/>
+<line x1="276.1" y1="150" x2="276.1" y2="76.9" class="aV dash"/>
+<path d="M132.9,150 L132.9,141 L123.9,141" class="thin"/>
+<path d="M276.1,141 L267.1,141 L267.1,150" class="thin"/>
+<line x1="200" y1="150" x2="126.5" y2="107.6" class="aU"/>
+<line x1="200" y1="150" x2="274" y2="76" class="aU"/>
+<line x1="200" y1="150" x2="200" y2="267" class="aF"/>
+<circle cx="200" cy="150" r="4" class="dot"/>
+<path d="M168.8,132 A36,36 0 0 0 164,150" class="arc"/>
+<text x="150.7" y="141.8" class="tv" text-anchor="middle">30°</text>
+<path d="M236,150 A36,36 0 0 0 225.5,124.5" class="arc"/>
+<text x="247.1" y="135.5" class="tv" text-anchor="middle">45°</text>
+<text x="111.8" y="104.1" class="tx tU" text-anchor="end">F<tspan dy="4" font-size="74%">1</tspan></text>
+<text x="286" y="69" class="tx tU" text-anchor="start">F<tspan dy="4" font-size="74%">2</tspan></text>
+<text x="115.9" y="134" class="tx tV" text-anchor="end">F<tspan dy="4" font-size="74%">1V</tspan></text>
+<text x="284.1" y="118" class="tx tV" text-anchor="start">F<tspan dy="4" font-size="74%">2V</tspan></text>
+<text x="160" y="172" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">1H</tspan></text>
+<text x="240" y="172" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">2H</tspan></text>
+<text x="210" y="245" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">G</tspan><tspan dy="-4"> = 100 N</tspan></text>
+</svg>
+          <figcaption>Bild 15: Freikörperbild von K mit zwei rechtwinkligen Kräftedreiecken (maßstäblich)</figcaption>
+        </figure>
+      </div>
+      <p><b>Zerlegen:</b> In beiden roten Dreiecken ist die Seilkraft die Hypotenuse, der waagerechte Anteil liegt am Winkel an (Ankathete → cos),
+        der senkrechte liegt gegenüber (Gegenkathete → sin):</p>
+      \[ \cH{F_{1H}} = \cU{F_1}\cos 30^\circ \qquad \cV{F_{1V}} = \cU{F_1}\sin 30^\circ \qquad\qquad \cH{F_{2H}} = \cU{F_2}\cos 45^\circ \qquad \cV{F_{2V}} = \cU{F_2}\sin 45^\circ \]
+      <div class="calc">
+        <div class="r"><div class="e">\[ \text{(I)}\quad \sumH F_H = -\cU{F_1}\cdot\cos 30^\circ + \cU{F_2}\cdot\cos 45^\circ \soll 0 \]</div><div class="o">ansetzen</div>
+          <div class="w">\(\cH{F_{1H}}\) zeigt nach links → Minus, \(\cH{F_{2H}}\) nach rechts → Plus.</div></div>
+        <div class="r"><div class="e">\[ \text{(II)}\quad \sumV F_V = \cU{F_1}\cdot\sin 30^\circ + \cU{F_2}\cdot\sin 45^\circ - 100\,\text{N} \soll 0 \]</div><div class="o">ansetzen</div>
+          <div class="w">Beide senkrechten Anteile zeigen nach oben → Plus. Die Gewichtskraft nach unten → Minus.</div></div>
+      </div>
+      <p>Jetzt stecken in <b>beiden</b> Gleichungen <b>beide</b> Unbekannten. Wir stellen (I) nach \(\cU{F_2}\) um und setzen das in (II) ein:</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ -\cU{F_1}\cdot\cos 30^\circ + \cU{F_2}\cdot\cos 45^\circ = 0 \]</div><div class="o">\(+\,\cU{F_1}\cos 30^\circ\)</div>
+          <div class="w">Gleichung (I). Den Teil mit \(\cU{F_1}\) auf die rechte Seite bringen.</div></div>
+        <div class="r"><div class="e">\[ \cU{F_2}\cdot\cos 45^\circ = \cU{F_1}\cdot\cos 30^\circ \]</div><div class="o">\(:\cos 45^\circ\)</div>
+          <div class="w">\(\cU{F_2}\) ist mit \(\cos 45^\circ\) malgenommen → durch \(\cos 45^\circ\) teilen.</div></div>
+        <div class="r"><div class="e">\[ \cU{F_2} = \cU{F_1}\cdot\frac{\cos 30^\circ}{\cos 45^\circ} = \cU{F_1}\cdot\frac{0{,}8660}{0{,}7071} = 1{,}2247\cdot\cU{F_1} \]</div><div class="o">ausrechnen</div>
+          <div class="w">Den Zahlenbruch kann man schon ausrechnen. Jetzt wissen wir: \(\cU{F_2}\) ist etwa 1,22-mal so groß wie \(\cU{F_1}\).</div></div>
+        <div class="r"><div class="e">\[ \cU{F_1}\cdot 0{,}5 + 1{,}2247\cdot\cU{F_1}\cdot 0{,}7071 - 100\,\text{N} = 0 \]</div><div class="o">in (II) einsetzen</div>
+          <div class="w">In Gleichung (II) steht statt \(\cU{F_2}\) jetzt \(1{,}2247\cdot\cU{F_1}\). Außerdem \(\sin 30^\circ = 0{,}5\) und \(\sin 45^\circ \approx 0{,}7071\). Jetzt gibt es nur noch eine Unbekannte!</div></div>
+        <div class="r"><div class="e">\[ 0{,}5\cdot\cU{F_1} + 0{,}8660\cdot\cU{F_1} - 100\,\text{N} = 0 \]</div><div class="o">ausmultiplizieren</div>
+          <div class="w">\(1{,}2247\cdot 0{,}7071 \approx 0{,}8660\).</div></div>
+        <div class="r"><div class="e">\[ 1{,}3660\cdot\cU{F_1} - 100\,\text{N} = 0 \]</div><div class="o">\(+\,100\,\text{N}\)</div>
+          <div class="w">\(\cU{F_1}\) ausklammern: \(0{,}5\cdot\cU{F_1} + 0{,}8660\cdot\cU{F_1} = (0{,}5 + 0{,}8660)\cdot\cU{F_1} = 1{,}3660\cdot\cU{F_1}\).</div></div>
+        <div class="r"><div class="e">\[ 1{,}3660\cdot\cU{F_1} = 100\,\text{N} \]</div><div class="o">\(:1{,}3660\)</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_1} \approx 73{,}21\,\text{N}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \cU{F_2} = 1{,}2247\cdot\cU{F_1} = 1{,}2247\cdot 73{,}21\,\text{N} \]</div><div class="o">einsetzen</div>
+          <div class="w">Zurück in die umgestellte Gleichung (I).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_2} \approx 89{,}66\,\text{N}}} \]</div><div class="o"></div></div>
+      </div>
+      <p><b>Probe:</b> waagerecht \(-73{,}21\cdot 0{,}8660 + 89{,}66\cdot 0{,}7071 = -63{,}40 + 63{,}40 = 0\) ✓;
+        senkrecht \(73{,}21\cdot 0{,}5 + 89{,}66\cdot 0{,}7071 - 100 = 36{,}60 + 63{,}40 - 100 = 0\) ✓.
+        Das sind genau die Zahlen aus Bild 1.</p>
+      <div class="box merke"><div class="lbl">🧠 Merke</div><p>Das <b>steilere</b> Seil trägt mehr. Hier: Seil 2 (45°) zieht mit 89,66 N, Seil 1 (30°) nur mit 73,21 N.</p></div>
+    </div>
+  </div>
+
+  <h3 id="s-ampel">Winkel aus Maßen: die Ampel über der Straße</h3>
+  <div class="bsp" id="s-bsp6">
+    <div class="bsp-h">Beispiel 6 · Ampel über der Straße</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Ampel mit \(\cF{F_G} = 300\,\text{N}\) hängt in der Mitte eines Seils; Abstand der Masten 14 m; Durchhang (wie tief die Mitte unter den Befestigungen liegt) \(f = 0{,}6\,\text{m}\)</div>
+        <div><b>Gesucht:</b> Winkel \(\alpha\) und Seilkraft \(\cU{F_S}\)</div></div>
+      <figure class="fig">
+<svg viewBox="0 0 520 270" width="520" role="img" aria-label="Ampel hängt in der Mitte eines 14 m langen Seils über der Straße, Durchhang 0,6 m (maßstäblich)">
+<rect x="30" y="220" width="460" height="10" class="gnd"/>
+<line x1="30" y1="220" x2="490" y2="220" class="ln"/>
+<line x1="60" y1="60" x2="60" y2="220" class="ln3"/>
+<line x1="460" y1="60" x2="460" y2="220" class="ln3"/>
+<line x1="60" y1="60" x2="460" y2="60" class="help"/>
+<line x1="60" y1="60" x2="260" y2="77.1" class="ln"/>
+<line x1="260" y1="77.1" x2="460" y2="60" class="ln"/>
+<line x1="260" y1="77.1" x2="260" y2="88" class="ln"/>
+<rect x="249" y="88" width="22" height="54" class="body"/>
+<circle cx="260" cy="100" r="5.5" class="pin"/>
+<circle cx="260" cy="115" r="5.5" class="pin"/>
+<circle cx="260" cy="130" r="5.5" class="pin"/>
+<circle cx="260" cy="77.1" r="3" class="dot"/>
+<line x1="278" y1="60" x2="278" y2="77.1" class="dim"/>
+<text x="278" y="62.6" class="ts" text-anchor="middle"></text>
+<text x="284" y="53" class="ts" text-anchor="start">f = 0,6 m</text>
+<line x1="60" y1="245" x2="460" y2="245" class="dim"/>
+<text x="260" y="239" class="ts" text-anchor="middle">14 m</text>
+<path d="M149.7,67.7 A90,90 0 0 0 150,60" class="arc"/>
+<text x="158" y="52" class="tv" text-anchor="middle">α</text>
+<text x="260" y="165" class="ts" text-anchor="middle">Ampel</text>
+</svg>
+        <figcaption>Bild 16: Lageplan, maßstäblich gezeichnet. So wenig Durchhang sieht man kaum — und gerade das macht die Seilkraft riesig.</figcaption>
+      </figure>
+      <p>Hier ist kein Winkel gegeben, sondern nur Längen. Also bestimmen wir den Winkel aus einem rechtwinkligen Dreieck:
+        linker Mast oben → Knoten (Ampel) → Punkt genau über der Ampel auf Höhe der Befestigung. Die Ampel hängt in der Mitte, also ist die waagerechte Seite
+        <b>halb so lang</b> wie der Mastabstand: \(14\,\text{m} : 2 = 7\,\text{m}\). Die senkrechte Seite ist der Durchhang \(0{,}6\,\text{m}\).</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \tan\alpha = \frac{\text{Gegenkathete}}{\text{Ankathete}} = \frac{0{,}6\,\text{m}}{7\,\text{m}} = 0{,}08571 \]</div><div class="o">\(\tan^{-1}\)</div>
+          <div class="w">Vom Winkel \(\alpha\) am Mast aus gesehen liegt der Durchhang \(0{,}6\,\text{m}\) <b>gegenüber</b> (Gegenkathete), die \(7\,\text{m}\) liegen <b>am Winkel an</b> (Ankathete).
+            Gegenkathete und Ankathete kennen wir — dazu gehört der Tangens. Um aus dem tan-Wert den Winkel zu bekommen, nimmt man die Umkehrfunktion \(\tan^{-1}\) (SHIFT tan).</div></div>
+        <div class="r"><div class="e">\[ \alpha = \tan^{-1}(0{,}08571) \approx 4{,}90^\circ \]</div><div class="o"></div>
+          <div class="w">Am Knoten ist der Winkel zwischen Seil und Waagerechter genauso groß wie am Mast: Die beiden Waagerechten sind parallel, und das Seil schneidet beide unter
+            demselben Winkel (Wechselwinkel, „Z-Winkel“).</div></div>
+        <div class="r"><div class="e">\[ \cU{F_S} = \frac{\cF{F_G}}{2\cdot\sin\alpha} = \frac{300\,\text{N}}{2\cdot\sin 4{,}90^\circ} = \frac{300\,\text{N}}{2\cdot 0{,}08540} = \frac{300\,\text{N}}{0{,}17080} \]</div><div class="o">einsetzen</div>
+          <div class="w">Die Ampel hängt in der Mitte, beide Seilhälften sind gleich steil → symmetrisch → unsere Formel gilt.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_S} \approx 1756\,\text{N} \approx 1{,}76\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+      <figure class="fig">
+<svg viewBox="0 0 480 150" width="480" role="img" aria-label="Freikörperbild der Ampel: zwei sehr flache, sehr große Seilkräfte halten eine kleine Gewichtskraft">
+<line x1="40" y1="70" x2="440" y2="70" class="help"/>
+<line x1="240" y1="70" x2="50.5" y2="53.8" class="aU"/>
+<line x1="240" y1="70" x2="429.5" y2="53.8" class="aU"/>
+<line x1="240" y1="70" x2="240" y2="100" class="aF"/>
+<circle cx="240" cy="70" r="4" class="dot"/>
+<path d="M370,70 A130,130 0 0 0 369.5,58.9" class="arc"/>
+<path d="M110.5,58.9 A130,130 0 0 0 110,70" class="arc"/>
+<text x="372" y="92" class="ts" text-anchor="middle">α ≈ 4,9°</text>
+<text x="108" y="92" class="ts" text-anchor="middle">α ≈ 4,9°</text>
+<text x="60" y="40" class="tx tU" text-anchor="start">F<tspan dy="4" font-size="74%">S1</tspan><tspan dy="-4"> ≈ 1756 N</tspan></text>
+<text x="420" y="40" class="tx tU" text-anchor="end">F<tspan dy="4" font-size="74%">S2</tspan><tspan dy="-4"> ≈ 1756 N</tspan></text>
+<text x="250" y="112" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">G</tspan><tspan dy="-4"> = 300 N</tspan></text>
+</svg>
+        <figcaption>Bild 17: Freikörperbild der Ampel (maßstäblich): zwei riesige, fast waagerechte Seilkräfte halten eine kleine Gewichtskraft.</figcaption>
+      </figure>
+      <p><b>Deutung:</b> Das Seil zieht mit fast dem <b>Sechsfachen</b> des Ampelgewichts. Fast alles davon zieht waagerecht: \(\cH{F_{SH}} = \cU{F_S}\cdot\cos\alpha \approx 1750\,\text{N}\).
+        Diese Kraft zieht die beiden Masten zur Straße hin — deshalb müssen sie sehr stabil sein oder werden zusätzlich abgespannt.</p>
+      <div class="box idee"><div class="lbl">💡 Geht es auch ohne Winkel?</div>
+        <p>Ja. Die Seilhälfte ist die Hypotenuse des Dreiecks. Mit Pythagoras: \(\sqrt{(7\,\text{m})^2 + (0{,}6\,\text{m})^2} \approx 7{,}0257\,\text{m}\).
+          Dann direkt \(\sin\alpha = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} = \frac{0{,}6\,\text{m}}{7{,}0257\,\text{m}} \approx 0{,}08540\) — derselbe Wert wie oben.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 id="s-masse">Unsymmetrisch mit Maßen: Kiste am Kranhaken</h3>
+  <p>Diese Art Aufgabe ist genau wie <a href="#/aufgaben/a-57">B 57</a>: Eine Last hängt mit zwei Seilen am Kranhaken, gegeben sind nur Längen.</p>
+  <div class="bsp" id="s-bsp7">
+    <div class="bsp-h">Beispiel 7 · Kiste an zwei Seilen, Winkel über tan</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cF{F_G} = 10\,\text{kN}\); der Haken liegt \(h = 1{,}2\,\text{m}\) über den beiden Anschlagpunkten;
+          waagerecht \(l_1 = 0{,}9\,\text{m}\) bis Anschlagpunkt 1 und \(l_2 = 1{,}6\,\text{m}\) bis Anschlagpunkt 2</div>
+        <div><b>Gesucht:</b> Seilkräfte \(\cU{F_1}\) und \(\cU{F_2}\)</div></div>
+      <figure class="fig">
+<svg viewBox="0 0 520 395" width="520" role="img" aria-label="Kiste hängt mit zwei Seilen am Kranhaken; Maße 0,9 m, 1,6 m und 1,2 m">
+<line x1="74" y1="238" x2="74" y2="24" class="thin"/>
+<line x1="424" y1="238" x2="424" y2="24" class="thin"/>
+<line x1="200" y1="70" x2="478" y2="70" class="thin"/>
+<line x1="450" y1="238" x2="478" y2="238" class="thin"/>
+<rect x="50" y="238" width="400" height="72" class="body"/>
+<line x1="200" y1="10" x2="200" y2="70" class="ln"/>
+<line x1="200" y1="70" x2="74" y2="238" class="ln"/>
+<line x1="200" y1="70" x2="424" y2="238" class="ln"/>
+<circle cx="74" cy="238" r="5" class="pin"/>
+<circle cx="424" cy="238" r="5" class="pin"/>
+<circle cx="200" cy="70" r="6" class="pin"/>
+<line x1="74" y1="30" x2="200" y2="30" class="dim"/>
+<text x="137" y="24" class="ts" text-anchor="middle">l₁ = 0,9 m</text>
+<line x1="200" y1="30" x2="424" y2="30" class="dim"/>
+<text x="312" y="24" class="ts" text-anchor="middle">l₂ = 1,6 m</text>
+<line x1="470" y1="70" x2="470" y2="238" class="dim"/>
+<text x="470" y="148" class="ts" text-anchor="middle"></text>
+<text x="462" y="158" class="ts" text-anchor="end">h = 1,2 m</text>
+<path d="M116,238 A42,42 0 0 0 99.2,204.4" class="arc"/>
+<text x="123.2" y="218.4" class="tv" text-anchor="middle">α₁</text>
+<path d="M380,205 A55,55 0 0 0 369,238" class="arc"/>
+<text x="359.5" y="221.5" class="tv" text-anchor="middle">α₂</text>
+<circle cx="200" cy="274" r="3" class="dot"/>
+<text x="190" y="270" class="tx" text-anchor="end">S</text>
+<line x1="200" y1="274" x2="200" y2="371" class="aF"/>
+<text x="210" y="362" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">G</tspan><tspan dy="-4"> = 10 kN</tspan></text>
+<text x="212" y="64" class="ts" text-anchor="start">Haken</text>
+<text x="105" y="150" class="ts" text-anchor="end">Seil 1</text>
+<text x="330" y="140" class="ts" text-anchor="start">Seil 2</text>
+</svg>
+        <figcaption>Bild 18: Lageplan. Der Schwerpunkt S liegt genau unter dem Haken — sonst würde sich die Kiste so lange schräg stellen, bis er es tut.</figcaption>
+      </figure>
+      <p><b>Welcher Knoten?</b> Wir machen den <b>Haken</b> frei. Dort treffen sich beide Seile und das Kranseil. Das Kranseil zieht nach oben, und zwar genau mit
+        \(\cF{F_G} = 10\,\text{kN}\): Schneidet man nämlich Kiste und Seile zusammen frei, wirken darauf nur zwei Kräfte — die Gewichtskraft nach unten und die
+        Hakenkraft nach oben. Die müssen gleich groß sein (wie in Beispiel 1).</p>
+      <p><b>Winkel:</b> Für Seil 1 betrachten wir das rechtwinklige Dreieck aus Anschlagpunkt 1, Haken und dem Punkt senkrecht unter dem Haken.</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \tan\alpha_1 = \frac{\text{Gegenkathete}}{\text{Ankathete}} = \frac{h}{l_1} = \frac{1{,}2\,\text{m}}{0{,}9\,\text{m}} = 1{,}3333 \]</div><div class="o">\(\tan^{-1}\)</div>
+          <div class="w">Vom Winkel \(\alpha_1\) am Anschlagpunkt aus: \(h\) liegt gegenüber (Gegenkathete), \(l_1\) liegt am Winkel an (Ankathete). Beide Längen bekannt → tan.</div></div>
+        <div class="r"><div class="e">\[ \alpha_1 = \tan^{-1}(1{,}3333) \approx 53{,}13^\circ \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \tan\alpha_2 = \frac{h}{l_2} = \frac{1{,}2\,\text{m}}{1{,}6\,\text{m}} = 0{,}75 \quad\Rightarrow\quad \alpha_2 = \tan^{-1}(0{,}75) \approx 36{,}87^\circ \]</div><div class="o">\(\tan^{-1}\)</div>
+          <div class="w">Genauso für Seil 2. Am Haken sind die Winkel zwischen Seil und Waagerechter genauso groß (Wechselwinkel).</div></div>
+      </div>
+      <figure class="fig">
+<svg viewBox="0 0 340 265" width="340" role="img" aria-label="Freikörperbild des Kranhakens: Hakenkraft nach oben, zwei Seilkräfte schräg nach unten">
+<line x1="60" y1="140" x2="280" y2="140" class="help"/>
+<line x1="165" y1="134" x2="165" y2="33" class="aF"/>
+<line x1="161.4" y1="144.8" x2="114" y2="208" class="aU"/>
+<line x1="169.8" y1="143.6" x2="215.4" y2="177.8" class="aU"/>
+<circle cx="165" cy="140" r="6" class="pin"/>
+<path d="M129,140 A36,36 0 0 0 143.4,168.8" class="arc"/>
+<text x="121.2" y="166.9" class="tv" text-anchor="middle">α₁</text>
+<path d="M205,170 A50,50 0 0 0 215,140" class="arc"/>
+<text x="224.8" y="164.9" class="tv" text-anchor="middle">α₂</text>
+<text x="175" y="45" class="tx tF" text-anchor="start"><tspan dy="0">F = F</tspan><tspan dy="4" font-size="74%">G</tspan><tspan dy="-4"> = 10 kN</tspan></text>
+<text x="103.8" y="226.6" class="tx tU" text-anchor="end">F<tspan dy="4" font-size="74%">1</tspan></text>
+<text x="229" y="193" class="tx tU" text-anchor="start">F<tspan dy="4" font-size="74%">2</tspan></text>
+</svg>
+        <figcaption>Bild 19: Freikörperbild des Hakens (maßstäblich mit den Ergebnissen). Die Seilkräfte zeigen vom Haken weg, also schräg nach unten.</figcaption>
+      </figure>
+      <p><b>Gleichungen:</b> \(\cU{F_1}\) zeigt nach links unten, \(\cU{F_2}\) nach rechts unten, die Hakenkraft nach oben. Mit
+        \(\cos\alpha_1 = 0{,}6\), \(\sin\alpha_1 = 0{,}8\), \(\cos\alpha_2 = 0{,}8\), \(\sin\alpha_2 = 0{,}6\) (der Rechner zeigt hier glatte Werte):</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \text{(I)}\quad \sumH F_H = -\cU{F_1}\cdot\cos\alpha_1 + \cU{F_2}\cdot\cos\alpha_2 = -0{,}6\cdot\cU{F_1} + 0{,}8\cdot\cU{F_2} \soll 0 \]</div><div class="o">ansetzen</div>
+          <div class="w">Waagerechter Anteil = Ankathete → cos. \(\cU{F_1}\) nach links → Minus, \(\cU{F_2}\) nach rechts → Plus.</div></div>
+        <div class="r"><div class="e">\[ \text{(II)}\quad \sumV F_V = 10\,\text{kN} - 0{,}8\cdot\cU{F_1} - 0{,}6\cdot\cU{F_2} \soll 0 \]</div><div class="o">ansetzen</div>
+          <div class="w">Senkrechter Anteil = Gegenkathete → sin. Beide Seilkräfte zeigen nach unten → Minus. Die Hakenkraft nach oben → Plus.</div></div>
+        <div class="r"><div class="e">\[ 0{,}6\cdot\cU{F_1} = 0{,}8\cdot\cU{F_2} \]</div><div class="o">\(:0{,}6\)</div>
+          <div class="w">Aus (I): auf beiden Seiten \(+0{,}6\cdot\cU{F_1}\) und die Seiten getauscht. Dann durch 0,6 teilen, damit \(\cU{F_1}\) allein steht.</div></div>
+        <div class="r"><div class="e">\[ \cU{F_1} = \frac{0{,}8}{0{,}6}\cdot\cU{F_2} = 1{,}3333\cdot\cU{F_2} \]</div><div class="o">in (II)</div></div>
+        <div class="r"><div class="e">\[ 10\,\text{kN} - 0{,}8\cdot 1{,}3333\cdot\cU{F_2} - 0{,}6\cdot\cU{F_2} = 0 \]</div><div class="o">zusammenfassen</div>
+          <div class="w">\(0{,}8\cdot 1{,}3333 = 1{,}0667\). Zusammen mit \(0{,}6\): \(1{,}0667 + 0{,}6 = 1{,}6667\).</div></div>
+        <div class="r"><div class="e">\[ 10\,\text{kN} - 1{,}6667\cdot\cU{F_2} = 0 \]</div><div class="o">\(+\,1{,}6667\cdot\cU{F_2}\)</div></div>
+        <div class="r"><div class="e">\[ 1{,}6667\cdot\cU{F_2} = 10\,\text{kN} \]</div><div class="o">\(:1{,}6667\)</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_2} = 6\,\text{kN}}} \qquad \underline{\underline{\cU{F_1} = 1{,}3333\cdot 6\,\text{kN} = 8\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+      <p><b>Probe:</b> (I) \(-0{,}6\cdot 8 + 0{,}8\cdot 6 = -4{,}8 + 4{,}8 = 0\) ✓; (II) \(10 - 0{,}8\cdot 8 - 0{,}6\cdot 6 = 10 - 6{,}4 - 3{,}6 = 0\) ✓.
+        Wieder trägt das <b>steilere</b> Seil 1 mehr.</p>
+      <div class="box idee"><div class="lbl">💡 Zwei Abkürzungen</div>
+        <ul>
+          <li><b>Ohne Winkel:</b> Die Seillängen bekommt man mit Pythagoras: Seil 1 \(\sqrt{0{,}9^2 + 1{,}2^2} = 1{,}5\,\text{m}\), Seil 2 \(\sqrt{1{,}6^2 + 1{,}2^2} = 2{,}0\,\text{m}\).
+            Dann ist \(\cos\alpha_1 = \frac{0{,}9}{1{,}5} = 0{,}6\) und \(\sin\alpha_1 = \frac{1{,}2}{1{,}5} = 0{,}8\) — ganz ohne Winkel.</li>
+          <li><b>Sonderfall:</b> Hier ist \(53{,}13^\circ + 36{,}87^\circ = 90^\circ\). Die beiden Seile stehen also genau senkrecht aufeinander, und das Krafteck
+            (Abschnitt 7) ist ein rechtwinkliges Dreieck. Darum gilt sogar Pythagoras für die Kräfte: \(6^2 + 8^2 = 36 + 64 = 100 = 10^2\) ✓.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <p>Probier die Lampen-Beispiele im <a href="#/tool/knoten/lampe">Werkzeug „Knotenpunkt“</a> aus: Zieh die Seile flacher und schau zu, wie die Seilkräfte wachsen.</p>
+</section>
+
+<!-- ============================================================ 5 -->
+<section class="sec" id="s-rollen">
+  <h2>5 · Rollen und Flaschenzug</h2>
+  <p>Rollen sind die zweite große Gruppe in den Aufgaben. Man unterscheidet die <b>feste Rolle</b>, die <b>lose Rolle</b> und den <b>Flaschenzug</b> (mehrere Rollen kombiniert).
+    Überall gilt (ideale Rolle): Die Seilkraft ist im ganzen Seil gleich groß.</p>
+  <div class="figs">
+    <figure class="fig">
+<svg viewBox="0 0 220 290" width="220" role="img" aria-label="Feste Rolle: die Kraft F ist so groß wie die Gewichtskraft">
+<rect x="70" y="10" width="80" height="10" class="gnd"/>
+<line x1="70" y1="20" x2="150" y2="20" class="ln"/>
+<line x1="110" y1="20" x2="110" y2="70" class="ln"/>
+<circle cx="110" cy="70" r="26" class="body"/>
+<circle cx="110" cy="70" r="9.9" class="thin"/>
+<circle cx="110" cy="70" r="3" class="pin"/>
+<path d="M84,70 A26,26 0 0 1 136,70" class="ln"/>
+<line x1="84" y1="70" x2="84" y2="180" class="ln"/>
+<line x1="136" y1="70" x2="136" y2="185" class="ln"/>
+<line x1="84" y1="180" x2="84" y2="247" class="aU"/>
+<rect x="116" y="185" width="40" height="35" class="body"/>
+<line x1="136" y1="202" x2="136" y2="269" class="aF"/>
+<text x="74" y="222" class="tx tU" text-anchor="end">F</text>
+<text x="146" y="262" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">G</tspan></text>
+</svg>
+      <figcaption>Bild 20: feste Rolle — \(F = F_G\)</figcaption>
+    </figure>
+    <figure class="fig">
+<svg viewBox="0 0 220 310" width="220" role="img" aria-label="Lose Rolle: zwei Seilstränge tragen die Last, die Kraft F ist die halbe Gewichtskraft">
+<rect x="40" y="10" width="80" height="10" class="gnd"/>
+<line x1="40" y1="20" x2="120" y2="20" class="ln"/>
+<circle cx="110" cy="170" r="26" class="body"/>
+<circle cx="110" cy="170" r="9.9" class="thin"/>
+<circle cx="110" cy="170" r="3" class="pin"/>
+<path d="M84,170 A26,26 0 0 0 136,170" class="ln"/>
+<line x1="84" y1="20" x2="84" y2="170" class="ln"/>
+<line x1="136" y1="170" x2="136" y2="90" class="ln"/>
+<line x1="136" y1="90" x2="136" y2="58" class="aU"/>
+<line x1="110" y1="170" x2="110" y2="215" class="ln"/>
+<rect x="90" y="215" width="40" height="35" class="body"/>
+<line x1="110" y1="232" x2="110" y2="299" class="aF"/>
+<text x="146" y="66" class="tx tU" text-anchor="start">F</text>
+<text x="120" y="292" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">G</tspan></text>
+<text x="74" y="110" class="tx tU" text-anchor="end">F<tspan dy="4" font-size="74%">S</tspan></text>
+<text x="146" y="130" class="tx tU" text-anchor="start">F<tspan dy="4" font-size="74%">S</tspan></text>
+</svg>
+      <figcaption>Bild 21: lose Rolle — \(F = F_G : 2\)</figcaption>
+    </figure>
+    <figure class="fig">
+<svg viewBox="0 0 220 340" width="220" role="img" aria-label="Flaschenzug mit vier tragenden Seilsträngen: die Kraft F ist ein Viertel der Gewichtskraft">
+<rect x="30" y="10" width="150" height="10" class="gnd"/>
+<line x1="30" y1="20" x2="180" y2="20" class="ln"/>
+<line x1="88" y1="20" x2="88" y2="60" class="ln"/>
+<line x1="152" y1="20" x2="152" y2="60" class="ln"/>
+<circle cx="88" cy="60" r="16" class="body"/>
+<circle cx="88" cy="60" r="6.1" class="thin"/>
+<circle cx="88" cy="60" r="3" class="pin"/>
+<circle cx="152" cy="60" r="16" class="body"/>
+<circle cx="152" cy="60" r="6.1" class="thin"/>
+<circle cx="152" cy="60" r="3" class="pin"/>
+<circle cx="56" cy="170" r="16" class="body"/>
+<circle cx="56" cy="170" r="6.1" class="thin"/>
+<circle cx="56" cy="170" r="3" class="pin"/>
+<circle cx="120" cy="170" r="16" class="body"/>
+<circle cx="120" cy="170" r="6.1" class="thin"/>
+<circle cx="120" cy="170" r="3" class="pin"/>
+<path d="M40,20 L40,170 A16,16 0 0 0 72,170 L72,60 A16,16 0 0 1 104,60 L104,170 A16,16 0 0 0 136,170 L136,60 A16,16 0 0 1 168,60 L168,215" class="ln"/>
+<line x1="168" y1="215" x2="168" y2="237" class="aU"/>
+<line x1="56" y1="170" x2="56" y2="198" class="ln"/>
+<line x1="120" y1="170" x2="120" y2="198" class="ln"/>
+<line x1="50" y1="198" x2="126" y2="198" class="ln3"/>
+<line x1="88" y1="198" x2="88" y2="215" class="ln"/>
+<rect x="66" y="215" width="44" height="35" class="body"/>
+<line x1="88" y1="232" x2="88" y2="329" class="aF"/>
+<text x="45" y="120" class="ts" text-anchor="start">1</text>
+<text x="77" y="120" class="ts" text-anchor="start">2</text>
+<text x="109" y="120" class="ts" text-anchor="start">3</text>
+<text x="141" y="120" class="ts" text-anchor="start">4</text>
+<text x="176" y="236" class="tx tU" text-anchor="start">F</text>
+<text x="98" y="315" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">G</tspan></text>
+</svg>
+      <figcaption>Bild 22: Flaschenzug mit 4 tragenden Strängen — \(F = F_G : 4\)</figcaption>
+    </figure>
+  </div>
+
+  <h3 id="s-feste">Die feste Rolle: lenkt nur um</h3>
+  <p>Bei der <b>festen Rolle</b> ist die Achse fest (zum Beispiel an der Decke). Die Rolle bewegt sich nicht mit der Last mit. Das Seil läuft über die Rolle,
+    an einem Ende hängt die Last, am anderen zieht man. Weil die Seilkraft überall gleich ist, gilt: \(F = \cF{F_G}\).
+    Man spart also <b>keine</b> Kraft. Der Vorteil: Man kann <b>nach unten</b> ziehen statt nach oben heben — und dabei sein eigenes Körpergewicht einsetzen.</p>
+
+  <h3 id="s-lose">Die lose Rolle: halbiert die Kraft</h3>
+  <p>Bei der <b>losen Rolle</b> hängt die Last an der Achse der Rolle, und die Rolle hängt im Seil. Ein Seilende ist oben fest, am anderen zieht man nach oben.
+    Wir machen die lose Rolle (mit der Last) frei: Zwei Seilstränge ziehen nach oben, jeder mit \(F_S\). Die Gewichtskraft zieht nach unten.</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \sumV F_V = \cU{F_S} + \cU{F_S} - \cF{F_G} \soll 0 \]</div><div class="o">zusammenfassen</div>
+      <div class="w">Zwei Seilstränge tragen die Rolle → zweimal \(\cU{F_S}\) nach oben (Plus), die Last nach unten (Minus).</div></div>
+    <div class="r"><div class="e">\[ 2\cdot\cU{F_S} - \cF{F_G} = 0 \]</div><div class="o">\(+\,\cF{F_G}\), dann \(:2\)</div>
+      <div class="w">Erst \(\cF{F_G}\) auf die andere Seite, dann durch 2 teilen.</div></div>
+    <div class="r res"><div class="e">\[ \underline{\underline{F = \cU{F_S} = \frac{\cF{F_G}}{2}}} \]</div><div class="o"></div></div>
+  </div>
+  <p>Man braucht nur noch die <b>halbe</b> Kraft. Aber: Um die Last 1 m anzuheben, müssen <b>beide</b> Stränge 1 m kürzer werden — man muss also 2 m Seil ziehen.</p>
+
+  <h3 id="s-flaschenzug">Der Flaschenzug: n tragende Seilstränge</h3>
+  <p>Ein <b>Flaschenzug</b> kombiniert feste und lose Rollen. Die losen Rollen sitzen zusammen in einem unteren Block („Flasche“), an dem die Last hängt.
+    Entscheidend ist nur die Zahl \(n\) der <b>tragenden Seilstränge</b>: Das sind die Stränge, die den unteren Block halten. Zum Zählen schneidet man in Gedanken waagerecht
+    zwischen oberem und unterem Block durch und zählt die Seile, die zum unteren Block gehen (in Bild 22 sind es die Stränge 1 bis 4; der Strang zur Hand zählt nicht,
+    weil er von der oberen, festen Rolle kommt).</p>
+  <div class="formel"><div class="lbl">Flaschenzug (ideal, ohne Reibung)</div>
+    \[ \sumV F_V = n\cdot\cU{F_S} - \cF{F_G} \soll 0 \qquad\Rightarrow\qquad F = \cU{F_S} = \frac{\cF{F_G}}{n} \qquad\qquad s_{\text{Seil}} = n\cdot s_{\text{Last}} \]
+    <p>\(n\) = Anzahl der tragenden Seilstränge, \(s\) = Weg.</p>
+  </div>
+  <div class="box warum"><div class="lbl">❓ Goldene Regel der Mechanik</div>
+    <p>„Was man an Kraft spart, muss man an Weg zulegen.“ Mit \(n = 4\) braucht man nur ein Viertel der Kraft, muss aber viermal so viel Seil ziehen.
+      Kraft mal Weg — die <b>Arbeit</b> — bleibt gleich. Geschenkt bekommt man nichts. Mehr dazu im <a href="#/thema/wirkungsgrad">Thema 5 · Wirkungsgrad</a>.</p>
+  </div>
+  <div class="bsp" id="s-bsp8">
+    <div class="bsp-h">Beispiel 8 · Motor mit dem Flaschenzug heben</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Motorblock \(m = 200\,\text{kg}\), Flaschenzug mit \(n = 4\) tragenden Strängen (wie Bild 22); er soll \(1{,}5\,\text{m}\) gehoben werden</div>
+        <div><b>Gesucht:</b> Zugkraft \(F\) und Seilweg \(s_{\text{Seil}}\) (ideal, ohne Reibung)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cF{F_G} = m\cdot g = 200\,\text{kg}\cdot 9{,}81\,\tfrac{\text{N}}{\text{kg}} = 1962\,\text{N} \]</div><div class="o">Gewichtskraft</div>
+          <div class="w">Zuerst aus der Masse die Kraft machen — mit kg kann man in der Kräfterechnung nichts anfangen.</div></div>
+        <div class="r"><div class="e">\[ F = \frac{\cF{F_G}}{n} = \frac{1962\,\text{N}}{4} \]</div><div class="o">einsetzen</div>
+          <div class="w">Den unteren Block freigemacht: 4 Stränge mit je \(\cU{F_S}\) nach oben, \(\cF{F_G}\) nach unten → \(4\cdot\cU{F_S} = \cF{F_G}\) → durch 4 teilen.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{F = 490{,}5\,\text{N}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ s_{\text{Seil}} = n\cdot s_{\text{Last}} = 4\cdot 1{,}5\,\text{m} = 6\,\text{m} \]</div><div class="o">Seilweg</div>
+          <div class="w">Jeder der 4 Stränge wird 1,5 m kürzer. Das ganze Seil muss also durch die Hand laufen: \(4\cdot 1{,}5\,\text{m}\).</div></div>
+      </div>
+      <p>Mit knapp 500 N (etwa so viel, wie 50 kg wiegen) kann ein Mensch das schaffen. Ein echter Flaschenzug hat Reibung — dann braucht man etwas mehr.
+        Wie viel mehr, rechnet man mit dem <a href="#/thema/wirkungsgrad">Wirkungsgrad</a> aus.</p>
+    </div>
+  </div>
+
+  <h3 id="s-rolleknoten">Knoten mit Rolle: Die Seilkraft ist das Gewicht am anderen Ende</h3>
+  <p>In <a href="#/aufgaben/a-50">B 50</a> laufen Seile vom Knoten über Rollen zu hängenden Körpern. Der Trick dabei: Hinter einer idealen Rolle ist die Seilkraft
+    <b>gleich der Gewichtskraft des Körpers</b>, der am Seilende hängt — auch wenn das Seil am Knoten schräg ankommt.</p>
+  <div class="bsp" id="s-bsp9">
+    <div class="bsp-h">Beispiel 9 · Knoten mit Rolle und zwei Gewichten</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Am Knoten K hängt \(\cF{G_1} = 60\,\text{N}\). Seil 1 geht unter \(70^\circ\) (gegen die Waagerechte) nach links oben zu einem Deckenhaken.
+          Seil 2 geht unter \(30^\circ\) nach rechts oben über eine ideale Rolle, an seinem Ende hängt der Körper 2.</div>
+        <div><b>Gesucht:</b> die Gewichtskraft \(\cU{G_2}\), bei der alles in Ruhe bleibt, und die Seilkraft \(\cU{F_S}\) in Seil 1</div></div>
+      <div class="figs">
+        <figure class="fig">
+<svg viewBox="0 0 460 255" width="460" role="img" aria-label="Knoten K: Last G1 hängt daran, ein Seil läuft unter 30 Grad über eine Rolle zur Last G2, ein Seil unter 70 Grad zur Decke">
+<rect x="109" y="20" width="80" height="10" class="gnd"/>
+<line x1="109" y1="30" x2="189" y2="30" class="ln"/>
+<rect x="348.2" y="20" width="70" height="10" class="gnd"/>
+<line x1="348.2" y1="30" x2="418.2" y2="30" class="ln"/>
+<line x1="383.2" y1="30" x2="383.2" y2="87.3" class="ln"/>
+<circle cx="383.2" cy="87.3" r="20" class="body"/>
+<circle cx="383.2" cy="87.3" r="7.6" class="thin"/>
+<circle cx="383.2" cy="87.3" r="3" class="pin"/>
+<line x1="200" y1="170" x2="149" y2="30" class="ln"/>
+<line x1="200" y1="170" x2="373.2" y2="70" class="ln"/>
+<path d="M373.2,70 A20,20 0 0 1 403.2,87.3" class="ln"/>
+<line x1="403.2" y1="87.3" x2="403.2" y2="200" class="ln"/>
+<rect x="383.2" y="200" width="40" height="40" class="body"/>
+<text x="403.2" y="225" class="tv" text-anchor="middle">G<tspan dy="4" font-size="74%">2</tspan></text>
+<line x1="200" y1="170" x2="200" y2="205" class="ln"/>
+<rect x="180" y="205" width="40" height="40" class="body"/>
+<text x="200" y="230" class="tv" text-anchor="middle">G<tspan dy="4" font-size="74%">1</tspan></text>
+<line x1="120" y1="170" x2="290" y2="170" class="help"/>
+<circle cx="200" cy="170" r="4" class="dot"/>
+<path d="M252,170 A52,52 0 0 0 245,144" class="arc"/>
+<text x="264.7" y="157.7" class="tv" text-anchor="middle">30°</text>
+<path d="M186.3,132.4 A40,40 0 0 0 160,170" class="arc"/>
+<text x="154.9" y="143.5" class="tv" text-anchor="middle">70°</text>
+<text x="212" y="188" class="tx" text-anchor="start">K</text>
+<text x="409.2" y="75.3" class="ts" text-anchor="start">Rolle</text>
+<text x="137" y="75" class="ts" text-anchor="end">Seil 1</text>
+</svg>
+          <figcaption>Bild 23: Lageplan</figcaption>
+        </figure>
+        <figure class="fig">
+<svg viewBox="0 0 420 375" width="420" role="img" aria-label="Freikörperbild des Knotens K mit Zerlegung beider schrägen Seilkräfte">
+<line x1="190" y1="175" x2="330" y2="175" class="help"/>
+<line x1="190" y1="175" x2="138.9" y2="175" class="aH dash"/>
+<line x1="135.9" y1="175" x2="135.9" y2="29.3" class="aV dash"/>
+<line x1="190" y1="175" x2="241.1" y2="175" class="aH dash"/>
+<line x1="244.1" y1="175" x2="244.1" y2="146.7" class="aV dash"/>
+<line x1="190" y1="175" x2="136.9" y2="29.1" class="aU"/>
+<line x1="190" y1="175" x2="241.5" y2="145.2" class="aU"/>
+<line x1="190" y1="175" x2="190" y2="352" class="aF"/>
+<circle cx="190" cy="175" r="4" class="dot"/>
+<path d="M218,175 A28,28 0 0 0 214.2,161" class="arc"/>
+<text x="230.6" y="169.1" class="tv" text-anchor="middle">30°</text>
+<path d="M180.4,148.7 A28,28 0 0 0 162,175" class="arc"/>
+<text x="155.6" y="155.9" class="tv" text-anchor="middle">70°</text>
+<text x="131.1" y="18.1" class="tx tU" text-anchor="middle">F<tspan dy="4" font-size="74%">S</tspan></text>
+<text x="256.1" y="139.7" class="tx tU" text-anchor="start">G<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> (Seilkraft)</tspan></text>
+<text x="127.9" y="105" class="tx tV" text-anchor="end">F<tspan dy="4" font-size="74%">SV</tspan></text>
+<text x="163" y="196" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">SH</tspan></text>
+<text x="252.1" y="166" class="tx tV" text-anchor="start">G<tspan dy="4" font-size="74%">2V</tspan></text>
+<text x="217" y="196" class="tx tH" text-anchor="middle">G<tspan dy="4" font-size="74%">2H</tspan></text>
+<text x="200" y="300" class="tx tF" text-anchor="start">G<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> = 60 N</tspan></text>
+</svg>
+          <figcaption>Bild 24: Freikörperbild von K (maßstäblich mit den Ergebnissen)</figcaption>
+        </figure>
+      </div>
+      <p><b>Freimachen:</b> Seil 2 läuft über eine ideale Rolle. Die Seilkraft darin ist überall gleich, und am Ende hängt Körper 2 in Ruhe — also zieht Seil 2 den Knoten mit
+        genau \(\cU{G_2}\), schräg unter \(30^\circ\). Die gesuchte Gewichtskraft ist also zugleich eine der beiden unbekannten Seilkräfte.</p>
+      <p><b>Zerlegen:</b> \(\cU{F_S}\) unter \(70^\circ\): waagerecht (Ankathete) \(\cU{F_S}\cos 70^\circ\) nach links, senkrecht (Gegenkathete) \(\cU{F_S}\sin 70^\circ\) nach oben.
+        \(\cU{G_2}\) unter \(30^\circ\): waagerecht \(\cU{G_2}\cos 30^\circ\) nach rechts, senkrecht \(\cU{G_2}\sin 30^\circ\) nach oben.</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \text{(I)}\quad \sumH F_H = -\cU{F_S}\cdot\cos 70^\circ + \cU{G_2}\cdot\cos 30^\circ \soll 0 \]</div><div class="o">ansetzen</div>
+          <div class="w">Seil 1 zieht nach links → Minus, Seil 2 nach rechts → Plus.</div></div>
+        <div class="r"><div class="e">\[ \text{(II)}\quad \sumV F_V = \cU{F_S}\cdot\sin 70^\circ + \cU{G_2}\cdot\sin 30^\circ - 60\,\text{N} \soll 0 \]</div><div class="o">ansetzen</div>
+          <div class="w">Beide Seile ziehen nach oben → Plus; \(\cF{G_1}\) nach unten → Minus.</div></div>
+        <div class="r"><div class="e">\[ \cU{F_S}\cdot\cos 70^\circ = \cU{G_2}\cdot\cos 30^\circ \]</div><div class="o">\(:\cos 70^\circ\)</div>
+          <div class="w">Aus (I): \(+\cU{F_S}\cos 70^\circ\) auf beiden Seiten, Seiten getauscht. Jetzt durch \(\cos 70^\circ\) teilen.</div></div>
+        <div class="r"><div class="e">\[ \cU{F_S} = \cU{G_2}\cdot\frac{\cos 30^\circ}{\cos 70^\circ} = \cU{G_2}\cdot\frac{0{,}8660}{0{,}3420} = 2{,}5321\cdot\cU{G_2} \]</div><div class="o">in (II)</div></div>
+        <div class="r"><div class="e">\[ 2{,}5321\cdot\cU{G_2}\cdot 0{,}9397 + \cU{G_2}\cdot 0{,}5 - 60\,\text{N} = 0 \]</div><div class="o">zusammenfassen</div>
+          <div class="w">\(\sin 70^\circ \approx 0{,}9397\), \(\sin 30^\circ = 0{,}5\). Es gilt \(2{,}5321\cdot 0{,}9397 \approx 2{,}3794\); dazu \(0{,}5\) → \(2{,}8794\).</div></div>
+        <div class="r"><div class="e">\[ 2{,}8794\cdot\cU{G_2} = 60\,\text{N} \]</div><div class="o">\(:2{,}8794\)</div>
+          <div class="w">Vorher \(+60\,\text{N}\) auf beiden Seiten gerechnet.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{G_2} \approx 20{,}84\,\text{N}}} \qquad \underline{\underline{\cU{F_S} = 2{,}5321\cdot 20{,}84\,\text{N} \approx 52{,}76\,\text{N}}} \]</div><div class="o"></div></div>
+      </div>
+      <p><b>Probe:</b> (I) \(-52{,}76\cdot 0{,}3420 + 20{,}84\cdot 0{,}8660 = -18{,}05 + 18{,}05 = 0\) ✓;
+        (II) \(52{,}76\cdot 0{,}9397 + 20{,}84\cdot 0{,}5 - 60 = 49{,}58 + 10{,}42 - 60 = 0\) ✓.</p>
+      <p><b>Deutung:</b> Körper 2 ist viel leichter als Körper 1. Das steile Seil 1 trägt den größten Teil von \(\cF{G_1}\); Seil 2 muss vor allem den waagerechten Zug
+        von Seil 1 ausgleichen. Wäre \(\cU{G_2}\) schwerer, würde er den Knoten nach rechts oben ziehen — dann wäre kein Gleichgewicht mehr.</p>
+    </div>
+  </div>
+</section>
+<!-- ============================================================ 6 -->
+<section class="sec" id="s-staebe">
+  <h2>6 · Zug- und Druckstäbe: der Wandkran</h2>
+  <p>Ein <b>Wandkran</b> (oder Wandausleger) besteht aus zwei Stäben, die an der Wand in Gelenken befestigt sind und sich vorne in einem Knoten treffen.
+    Dort hängt die Last. Der <b>Drehkran</b> aus <a href="#/aufgaben/a-55">B 55</a> funktioniert genauso. Die Frage ist immer:
+    Welcher Stab wird gezogen, welcher gedrückt — und wie stark?</p>
+
+  <h3 id="s-erkennen">Zug oder Druck? Zwei Gedankenexperimente</h3>
+  <ol>
+    <li><b>Stab durch ein Seil ersetzen:</b> Stell dir vor, statt des Stabs wäre dort ein Seil. Bliebe das Seil <b>straff</b>, wird der Stab gezogen → <b>Zugstab</b>.
+      Würde das Seil <b>durchhängen</b> oder zusammenfallen, wird der Stab gedrückt → <b>Druckstab</b>.</li>
+    <li><b>Stab wegnehmen:</b> Wohin würde sich der Knoten bewegen, wenn der Stab plötzlich fehlt? Bewegt er sich <b>vom</b> Wandgelenk des Stabs <b>weg</b>, hat der Stab
+      ihn festgehalten (gezogen) → Zug. Bewegt er sich <b>zum</b> Wandgelenk <b>hin</b>, hat der Stab ihn weggedrückt → Druck.</li>
+  </ol>
+  <figure class="fig">
+<svg viewBox="0 0 350 245" width="350" role="img" aria-label="Gedankenexperiment: Stäbe durch Seile ersetzen. Oben bleibt das Seil straff, unten würde es durchhängen">
+<rect x="50" y="25" width="10" height="200" class="gnd"/>
+<line x1="60" y1="25" x2="60" y2="225" class="ln"/>
+<line x1="60" y1="50" x2="260" y2="50" class="ln"/>
+<path d="M60,200 Q195,232 260,50" class="ln"/>
+<circle cx="60" cy="50" r="5" class="pin"/>
+<circle cx="60" cy="200" r="5" class="pin"/>
+<circle cx="260" cy="50" r="5" class="pin"/>
+<line x1="260" y1="55" x2="260" y2="107" class="aF"/>
+<text x="270" y="104" class="tx tF" text-anchor="start">F</text>
+<text x="75" y="40" class="ts" text-anchor="start">Seil statt Stab 1: bleibt straff → Zug</text>
+<text x="206" y="232" class="ts" text-anchor="middle">Seil statt Stab 2: hängt durch → Druck</text>
+</svg>
+    <figcaption>Bild 25: Gedankenexperiment am Wandkran aus Beispiel 10. Oben bleibt ein Seil straff — dort sitzt ein Zugstab. Unten würde ein Seil durchhängen,
+      der Knoten würde nach unten sacken — dort sitzt ein Druckstab.</figcaption>
+  </figure>
+
+  <h3 id="s-methode">Die sichere Methode: alle Stäbe auf Zug ansetzen</h3>
+  <p>Die Gedankenexperimente sind gut zur Kontrolle. Rechnen sollte man aber mit einer Methode, die <b>immer</b> klappt — auch wenn man sich bei der Richtung irrt:</p>
+  <div class="formel"><div class="lbl">Methode „alles auf Zug“</div>
+    <ol>
+      <li>Jede Stabkraft im Freikörperbild als <b>Zug</b> einzeichnen: Pfeil <b>vom Knoten weg</b>, in den Stab hinein.</li>
+      <li>Ganz normal \(\sumH\) und \(\sumV\) aufstellen und lösen.</li>
+      <li>Ergebnis <b>positiv</b> → Zugstab. Ergebnis <b>negativ</b> → Druckstab. Die Größe der Kraft ist der Betrag (ohne Minus).</li>
+      <li>Antwortsatz schreiben, z. B. „Stab 2 ist ein Druckstab, er drückt mit 20 kN.“</li>
+    </ol>
+  </div>
+  <div class="box warum"><div class="lbl">❓ Warum darf man die Richtung einfach raten?</div>
+    <p>Die Gleichungen „wissen“ nicht, wie du den Pfeil gemalt hast. Hast du ihn falsch herum angenommen, bekommt die Kraft beim Ausrechnen einfach ein Minus —
+      und das Minus sagt dir: „andersherum“. Wichtig ist nur, dass du bei <b>allen</b> Stäben gleich vorgehst (alle auf Zug) und die Vorzeichen in den Gleichungen
+      genau zum gezeichneten Pfeil passen.</p>
+  </div>
+
+  <div class="bsp" id="s-bsp10">
+    <div class="bsp-h">Beispiel 10 · Wandkran mit Zugstab und Druckstab</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Stab 1 waagerecht, 2 m lang; Stab 2 schräg von einem Wandgelenk 1,5 m weiter unten zum Knoten A; Last \(\cF{F} = 12\,\text{kN}\) an A</div>
+        <div><b>Gesucht:</b> Stabkräfte \(\cU{S_1}\), \(\cU{S_2}\); Zug oder Druck?</div></div>
+      <figure class="fig">
+<svg viewBox="0 0 350 240" width="350" role="img" aria-label="Wandkran: Stab 1 waagerecht 2 m lang, Stab 2 schräg von 1,5 m weiter unten, Last 12 kN">
+<rect x="50" y="25" width="10" height="200" class="gnd"/>
+<line x1="60" y1="25" x2="60" y2="225" class="ln"/>
+<line x1="60" y1="50" x2="260" y2="50" class="ln3"/>
+<line x1="60" y1="200" x2="260" y2="50" class="ln3"/>
+<circle cx="60" cy="50" r="5" class="pin"/>
+<circle cx="60" cy="200" r="5" class="pin"/>
+<circle cx="260" cy="50" r="5" class="pin"/>
+<line x1="260" y1="55" x2="260" y2="99" class="aF"/>
+<text x="262" y="122" class="tx tF" text-anchor="middle">F = 12 kN</text>
+<line x1="260" y1="45" x2="260" y2="20" class="thin"/>
+<line x1="60" y1="45" x2="60" y2="20" class="thin"/>
+<line x1="60" y1="26" x2="260" y2="26" class="dim"/>
+<text x="160" y="20" class="ts" text-anchor="middle">2 m</text>
+<line x1="265" y1="50" x2="312" y2="50" class="thin"/>
+<line x1="65" y1="200" x2="312" y2="200" class="thin"/>
+<line x1="305" y1="50" x2="305" y2="200" class="dim"/>
+<text x="305" y="119" class="ts" text-anchor="middle"></text>
+<text x="310" y="140" class="ts" text-anchor="start">1,5 m</text>
+<text x="130" y="68" class="ts" text-anchor="middle">Stab 1</text>
+<text x="175" y="142" class="ts" text-anchor="start">Stab 2</text>
+<path d="M212,50 A48,48 0 0 0 221.6,78.8" class="arc"/>
+<text x="203.1" y="74" class="tv" text-anchor="middle">α</text>
+<text x="272" y="44" class="tx" text-anchor="start">A</text>
+</svg>
+        <figcaption>Bild 26: Lageplan des Wandkrans</figcaption>
+      </figure>
+      <p><b>Winkel:</b> Wand, Stab 1 und Stab 2 bilden ein rechtwinkliges Dreieck (rechter Winkel oben an der Wand). Vom Winkel \(\alpha\) am Knoten A aus gesehen
+        liegt das Wandstück (1,5 m) <b>gegenüber</b> und Stab 1 (2 m) <b>am Winkel an</b>:</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \tan\alpha = \frac{\text{Gegenkathete}}{\text{Ankathete}} = \frac{1{,}5\,\text{m}}{2\,\text{m}} = 0{,}75 \quad\Rightarrow\quad \alpha = \tan^{-1}(0{,}75) \approx 36{,}87^\circ \]</div><div class="o">\(\tan^{-1}\)</div>
+          <div class="w">Daraus: \(\sin\alpha = 0{,}6\) und \(\cos\alpha = 0{,}8\) (Stab 2 ist mit Pythagoras \(\sqrt{2^2 + 1{,}5^2} = 2{,}5\,\text{m}\) lang; \(\frac{1{,}5}{2{,}5} = 0{,}6\), \(\frac{2}{2{,}5} = 0{,}8\)).</div></div>
+      </div>
+      <div class="figs">
+        <figure class="fig">
+<svg viewBox="0 0 300 215" width="300" role="img" aria-label="Freikörperbild des Knotens A: beide Stabkräfte als Zug angesetzt">
+<line x1="200" y1="70" x2="70" y2="70" class="help"/>
+<line x1="200" y1="70" x2="80" y2="160" class="help"/>
+<line x1="195" y1="70" x2="118" y2="70" class="aU"/>
+<line x1="196" y1="73" x2="134.4" y2="119.2" class="aU"/>
+<line x1="200" y1="75" x2="200" y2="137" class="aF"/>
+<circle cx="200" cy="70" r="5" class="pin"/>
+<path d="M158,70 A42,42 0 0 0 166.4,95.2" class="arc"/>
+<text x="148.8" y="92.1" class="tv" text-anchor="middle">α</text>
+<text x="115" y="58" class="tx tU" text-anchor="middle">S<tspan dy="4" font-size="74%">1</tspan></text>
+<text x="120.8" y="134.4" class="tx tU" text-anchor="end">S<tspan dy="4" font-size="74%">2</tspan></text>
+<text x="210" y="135" class="tx tF" text-anchor="start">F = 12 kN</text>
+<text x="212" y="64" class="tx" text-anchor="start">A</text>
+<text x="150" y="202" class="ts" text-anchor="middle">Ansatz: beide Stäbe auf Zug</text>
+</svg>
+          <figcaption>Bild 27: Freikörperbild von A — beide Stabkräfte als Zug angesetzt (vom Knoten weg)</figcaption>
+        </figure>
+        <figure class="fig">
+<svg viewBox="0 0 300 215" width="300" role="img" aria-label="Ergebnis: Stab 1 zieht mit 16 kN am Knoten, Stab 2 drückt mit 20 kN gegen den Knoten">
+<line x1="205" y1="70" x2="141" y2="70" class="aU"/>
+<line x1="138" y1="124" x2="203.6" y2="74.8" class="aU"/>
+<line x1="210" y1="75" x2="210" y2="121" class="aF"/>
+<circle cx="210" cy="70" r="5" class="pin"/>
+<text x="198" y="56" class="tx tU" text-anchor="end">S<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> = 16 kN (Zug)</tspan></text>
+<text x="144" y="146" class="tx tU" text-anchor="middle">S<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = 20 kN (Druck)</tspan></text>
+<text x="220" y="120" class="tx tF" text-anchor="start">F = 12 kN</text>
+<text x="222" y="64" class="tx" text-anchor="start">A</text>
+<text x="150" y="202" class="ts" text-anchor="middle">Ergebnis: Pfeile in echter Richtung</text>
+</svg>
+          <figcaption>Bild 28: Ergebnis mit den echten Richtungen (maßstäblich)</figcaption>
+        </figure>
+      </div>
+      <p><b>Zerlegen:</b> \(\cU{S_1}\) liegt waagerecht (nach links, zur Wand). \(\cU{S_2}\) zeigt als Zug-Ansatz schräg nach links unten zum unteren Wandgelenk:
+        waagerecht (Ankathete) \(\cU{S_2}\cos\alpha\) nach links, senkrecht (Gegenkathete) \(\cU{S_2}\sin\alpha\) nach unten.</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \text{(I)}\quad \sumH F_H = -\cU{S_1} - \cU{S_2}\cdot\cos\alpha \soll 0 \]</div><div class="o">ansetzen</div>
+          <div class="w">Beide Zug-Pfeile zeigen nach links → beide Minus.</div></div>
+        <div class="r"><div class="e">\[ \text{(II)}\quad \sumV F_V = -\cU{S_2}\cdot\sin\alpha - \cF{F} \soll 0 \]</div><div class="o">ansetzen</div>
+          <div class="w">Der Zug-Pfeil von \(\cU{S_2}\) zeigt nach unten → Minus; die Last auch → Minus. \(\cU{S_1}\) ist waagerecht und fehlt hier.</div></div>
+        <div class="r"><div class="e">\[ -0{,}6\cdot\cU{S_2} - 12\,\text{kN} = 0 \]</div><div class="o">\(+\,12\,\text{kN}\)</div>
+          <div class="w">In (II) gibt es nur eine Unbekannte. \(\sin\alpha = 0{,}6\) eingesetzt.</div></div>
+        <div class="r"><div class="e">\[ -0{,}6\cdot\cU{S_2} = 12\,\text{kN} \]</div><div class="o">\(:(-0{,}6)\)</div>
+          <div class="w">\(\cU{S_2}\) ist mit \(-0{,}6\) malgenommen (das Minus gehört dazu!). Also durch \(-0{,}6\) teilen. Plus durch Minus gibt Minus.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{S_2} = -20\,\text{kN}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ -\cU{S_1} - (-20\,\text{kN})\cdot 0{,}8 = 0 \]</div><div class="o">in (I)</div>
+          <div class="w">Den Wert <b>mit</b> seinem Minus in Klammern einsetzen! Minus mal Minus gibt Plus: \(-(-20)\cdot 0{,}8 = +16\).</div></div>
+        <div class="r"><div class="e">\[ -\cU{S_1} + 16\,\text{kN} = 0 \]</div><div class="o">\(+\,\cU{S_1}\)</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{S_1} = 16\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+      <p><b>Deutung:</b> \(\cU{S_1} = +16\,\text{kN}\) → positiv → <b>Zugstab</b> (hier könnte auch ein Seil hängen).
+        \(\cU{S_2} = -20\,\text{kN}\) → negativ → <b>Druckstab</b>: Die Strebe drückt mit 20 kN schräg nach rechts oben gegen den Knoten. Das passt zum Gedankenexperiment in Bild 25.</p>
+      <p><b>Probe mit den echten Richtungen (Bild 28):</b> waagerecht: \(16\,\text{kN}\) nach links und \(20\cdot 0{,}8 = 16\,\text{kN}\) nach rechts ✓;
+        senkrecht: \(20\cdot 0{,}6 = 12\,\text{kN}\) nach oben und \(12\,\text{kN}\) Last nach unten ✓.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="s-bsp11">
+    <div class="bsp-h">Beispiel 11 · Wandkran andersherum: Seil oben, Strebe unten</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> waagerechte Strebe (Stab 2), 2 m lang; Seil (Stab 1) von der Wand 1 m über dem Strebengelenk zur Spitze A; Last \(\cF{F} = 5\,\text{kN}\)</div>
+        <div><b>Gesucht:</b> Seilkraft \(\cU{S_1}\) und Strebenkraft \(\cU{S_2}\)</div></div>
+      <div class="figs">
+        <figure class="fig">
+<svg viewBox="0 0 350 230" width="350" role="img" aria-label="Zweiter Wandkran: Seil von der Wand schräg zur Spitze, waagerechte Strebe 2 m, Last 5 kN">
+<rect x="50" y="25" width="10" height="175" class="gnd"/>
+<line x1="60" y1="25" x2="60" y2="200" class="ln"/>
+<line x1="60" y1="50" x2="260" y2="150" class="ln"/>
+<line x1="60" y1="150" x2="260" y2="150" class="ln3"/>
+<circle cx="63" cy="50" r="3" class="dot"/>
+<circle cx="60" cy="150" r="5" class="pin"/>
+<circle cx="260" cy="150" r="5" class="pin"/>
+<line x1="260" y1="155" x2="260" y2="209" class="aF"/>
+<text x="270" y="205" class="tx tF" text-anchor="start">F = 5 kN</text>
+<line x1="260" y1="144" x2="260" y2="20" class="thin"/>
+<line x1="60" y1="26" x2="260" y2="26" class="dim"/>
+<text x="160" y="20" class="ts" text-anchor="middle">2 m</text>
+<line x1="62" y1="50" x2="312" y2="50" class="thin"/>
+<line x1="265" y1="150" x2="312" y2="150" class="thin"/>
+<line x1="305" y1="50" x2="305" y2="150" class="dim"/>
+<text x="305" y="94" class="ts" text-anchor="middle"></text>
+<text x="310" y="105" class="ts" text-anchor="start">1 m</text>
+<path d="M217.1,128.5 A48,48 0 0 0 212,150" class="arc"/>
+<text x="201.6" y="141.2" class="tv" text-anchor="middle">α</text>
+<text x="150" y="84" class="ts" text-anchor="middle">Seil</text>
+<text x="130" y="170" class="ts" text-anchor="middle">Strebe (Stab)</text>
+<text x="268" y="140" class="tx" text-anchor="start">A</text>
+</svg>
+          <figcaption>Bild 29: Lageplan</figcaption>
+        </figure>
+        <figure class="fig">
+<svg viewBox="0 0 300 215" width="300" role="img" aria-label="Freikörperbild des zweiten Wandkrans: Seilkraft schräg, Stabkraft als Zug angesetzt">
+<line x1="200" y1="100" x2="65.8" y2="32.9" class="help"/>
+<line x1="200" y1="100" x2="60" y2="100" class="help"/>
+<line x1="195.5" y1="97.8" x2="122.2" y2="61.1" class="aU"/>
+<line x1="195" y1="100" x2="128" y2="100" class="aU"/>
+<line x1="200" y1="105" x2="200" y2="159" class="aF"/>
+<circle cx="200" cy="100" r="5" class="pin"/>
+<path d="M160.6,80.3 A44,44 0 0 0 156,100" class="arc"/>
+<text x="145.5" y="92.1" class="tv" text-anchor="middle">α</text>
+<text x="107" y="58.5" class="tx tU" text-anchor="end">S<tspan dy="4" font-size="74%">1</tspan></text>
+<text x="119" y="105" class="tx tU" text-anchor="end">S<tspan dy="4" font-size="74%">2</tspan></text>
+<text x="210" y="160" class="tx tF" text-anchor="start">F = 5 kN</text>
+<text x="212" y="94" class="tx" text-anchor="start">A</text>
+<text x="150" y="205" class="ts" text-anchor="middle">Ansatz: Seil und Strebe auf Zug</text>
+</svg>
+          <figcaption>Bild 30: Freikörperbild von A, beides als Zug angesetzt</figcaption>
+        </figure>
+      </div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \tan\alpha = \frac{1\,\text{m}}{2\,\text{m}} = 0{,}5 \quad\Rightarrow\quad \alpha \approx 26{,}57^\circ,\quad \sin\alpha \approx 0{,}4472,\quad \cos\alpha \approx 0{,}8944 \]</div><div class="o">\(\tan^{-1}\)</div>
+          <div class="w">Dreieck aus Wand (1 m, gegenüber von \(\alpha\) → Gegenkathete), Strebe (2 m, am Winkel → Ankathete) und Seil (Hypotenuse).</div></div>
+        <div class="r"><div class="e">\[ \text{(I)}\quad \sumH F_H = -\cU{S_1}\cdot\cos\alpha - \cU{S_2} \soll 0 \]</div><div class="o">ansetzen</div>
+          <div class="w">Das Seil zieht schräg nach links oben → waagerechter Anteil nach links (Minus). Die Strebe als Zug angesetzt → nach links (Minus).</div></div>
+        <div class="r"><div class="e">\[ \text{(II)}\quad \sumV F_V = \cU{S_1}\cdot\sin\alpha - \cF{F} \soll 0 \]</div><div class="o">\(+\,\cF{F}\), \(:\sin\alpha\)</div>
+          <div class="w">Nur das Seil hat einen senkrechten Anteil (nach oben, Plus). Erst \(\cF{F}\) rüberbringen, dann durch \(\sin\alpha\) teilen.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{S_1} = \frac{5\,\text{kN}}{0{,}4472} \approx 11{,}18\,\text{kN}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \cU{S_2} = -\cU{S_1}\cdot\cos\alpha = -11{,}18\,\text{kN}\cdot 0{,}8944 \]</div><div class="o">aus (I)</div>
+          <div class="w">In (I) auf beiden Seiten \(+\cU{S_2}\), Seiten getauscht.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{S_2} = -10\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+      <p><b>Deutung:</b> \(\cU{S_1} > 0\) → Zug: Ein Seil ist hier erlaubt ✓. \(\cU{S_2} < 0\) → die waagerechte Strebe ist ein <b>Druckstab</b> und drückt den Knoten mit 10 kN von der Wand weg.</p>
+      <div class="box merke"><div class="lbl">🧠 Merke</div>
+        <p>Ein <b>Seil</b> darf man nur dort einbauen, wo <b>Zug</b> herrscht. Kommt für ein Seil eine negative Kraft heraus, kann der Aufbau so nicht halten.
+          Bei Kränen gilt fast immer: Das obere schräge oder waagerechte Teil wird gezogen, die untere Strebe wird gedrückt.</p>
+      </div>
+    </div>
+  </div>
+  <p>Die Kräfte, die die Stäbe auf die <b>Wand</b> ausüben (Lagerkräfte), sind genau gleich groß, nur entgegengesetzt. Wie man Lagerkräfte mit Drehmomenten ausrechnet,
+    zeigt <a href="#/thema/auflager">Thema 4</a> (dort auch der Drehkran aus dem <a href="#/aufgaben/a-m1201">Aufschrieb vom 01.12.</a>).
+    Den Drehkran B 55 kannst du im <a href="#/tool/knoten/a55">Werkzeug</a> nachrechnen.</p>
+</section>
+
+<!-- ============================================================ 7 -->
+<section class="sec" id="s-krafteck">
+  <h2>7 · Zeichnerische Lösung: das geschlossene Krafteck</h2>
+  <p>Man kann Kräfte auch <b>zeichnerisch</b> addieren: Man hängt die Pfeile maßstäblich <b>aneinander</b> — der nächste beginnt immer an der Spitze des vorigen.
+    Der Pfeil vom Anfang des ersten bis zur Spitze des letzten ist die <b>Resultierende</b> (siehe <a href="#/thema/resultierende">Thema 2</a>).</p>
+  <p>Im Gleichgewicht ist die Resultierende null. Das heißt: Die Spitze des letzten Pfeils landet <b>genau wieder am Anfang</b> des ersten. Die Pfeile bilden eine
+    geschlossene Figur, das <b>geschlossene Krafteck</b>. Bei drei Kräften ist das ein Dreieck.</p>
+  <div class="formel"><div class="lbl">So zeichnest du das Krafteck</div>
+    <ol>
+      <li><b>Maßstab</b> wählen, z. B. \(1\,\text{cm} \mathrel{\widehat{=}} 20\,\text{N}\) (sprich: „1 cm entspricht 20 N“).</li>
+      <li>Die <b>bekannte</b> Kraft maßstäblich und in ihrer Richtung zeichnen.</li>
+      <li>Durch ihre <b>Spitze</b> eine Linie in Richtung der ersten unbekannten Kraft ziehen, durch ihren <b>Anfang</b> eine Linie in Richtung der zweiten.</li>
+      <li>Wo sich die beiden Linien schneiden, ist die dritte Ecke des Dreiecks.</li>
+      <li>Die Pfeilspitzen so eintragen, dass alle Pfeile <b>hintereinander herlaufen</b> (einmal im Kreis herum, keiner zeigt dem anderen entgegen).</li>
+      <li>Längen messen und mit dem Maßstab in Kräfte umrechnen.</li>
+    </ol>
+  </div>
+  <div class="bsp" id="s-bsp12">
+    <div class="bsp-h">Beispiel 12 · Krafteck zu Beispiel 5 (Lampe 30° und 45°)</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cF{F_G} = 100\,\text{N}\) senkrecht nach unten; \(\cU{F_1}\) unter \(30^\circ\) nach links oben; \(\cU{F_2}\) unter \(45^\circ\) nach rechts oben</div>
+        <div><b>Gesucht:</b> \(\cU{F_1}\), \(\cU{F_2}\) zeichnerisch (Maßstab \(1\,\text{cm} \mathrel{\widehat{=}} 20\,\text{N}\))</div></div>
+      <figure class="fig">
+<svg viewBox="0 0 360 240" width="360" role="img" aria-label="Geschlossenes Krafteck zu Beispiel 5: die drei Kraftpfeile hintereinander ergeben ein geschlossenes Dreieck">
+<line x1="150" y1="190" x2="291.4" y2="48.6" class="help"/>
+<line x1="150" y1="40" x2="323.2" y2="140" class="help"/>
+<path d="M150,40 L150,190 L245.1,94.9 z" class="fillR"/>
+<line x1="150" y1="40" x2="150" y2="187" class="aF"/>
+<line x1="150" y1="190" x2="243" y2="97" class="aU"/>
+<line x1="245.1" y1="94.9" x2="152.6" y2="41.5" class="aU"/>
+<circle cx="150" cy="40" r="3" class="dot"/>
+<text x="140" y="125" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">G</tspan><tspan dy="-4"> = 100 N</tspan></text>
+<text x="208" y="158" class="tx tU" text-anchor="start">F<tspan dy="4" font-size="74%">2</tspan></text>
+<text x="200" y="58" class="tx tU" text-anchor="middle">F<tspan dy="4" font-size="74%">1</tspan></text>
+<text x="140" y="36" class="ts" text-anchor="end">Start = Ende</text>
+<line x1="30" y1="222" x2="60" y2="222" class="ln"/>
+<line x1="30" y1="217" x2="30" y2="227" class="ln"/>
+<line x1="60" y1="217" x2="60" y2="227" class="ln"/>
+<text x="66" y="226" class="ts" text-anchor="start">1 cm ≙ 20 N</text>
+</svg>
+        <figcaption>Bild 31: Erst \(F_G\) (5 cm) nach unten. Durch seine Spitze eine Linie unter 45° (Richtung \(F_2\)), durch seinen Anfang eine Linie unter 30° (Richtung \(F_1\)).
+          Der Schnittpunkt ergibt das Dreieck. Die Pfeile laufen einmal herum und kommen am Start wieder an.</figcaption>
+      </figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cF{F_G} = 100\,\text{N} \;\mathrel{\widehat{=}}\; \frac{100\,\text{N}}{20\,\text{N/cm}} = 5\,\text{cm} \]</div><div class="o">Maßstab</div>
+          <div class="w">Kraft durch „N pro cm“ teilen gibt die Länge in cm.</div></div>
+        <div class="r"><div class="e">\[ \cU{F_1} \approx 3{,}7\,\text{cm}\cdot 20\,\tfrac{\text{N}}{\text{cm}} = 74\,\text{N} \qquad \cU{F_2} \approx 4{,}5\,\text{cm}\cdot 20\,\tfrac{\text{N}}{\text{cm}} = 90\,\text{N} \]</div><div class="o">messen</div>
+          <div class="w">Gemessene Länge mal Maßstab gibt die Kraft. Gerechnet hatten wir 73,21 N und 89,66 N — das passt im Rahmen der Zeichengenauigkeit (1 mm entspricht hier 2 N).</div></div>
+      </div>
+      <div class="box idee"><div class="lbl">💡 Wofür ist das gut?</div>
+        <p>Das Krafteck ist eine schnelle <b>Kontrolle</b> für die Rechnung: Stimmen die Richtungen der Pfeile und ungefähr die Längen, hast du dich nicht im Vorzeichen vertan.
+          Außerdem sieht man sofort, ob ein Seil ziehen oder drücken müsste. In Klassenarbeiten wird manchmal ausdrücklich eine „zeichnerische Lösung“ verlangt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 8 -->
+<section class="sec" id="s-lami">
+  <h2>8 · Für Profis: Sinussatz und Satz von Lami</h2>
+  <p>Bei genau <b>drei</b> Kräften gibt es einen schnelleren Rechenweg — ohne Zerlegen und ohne Einsetzungsverfahren. Er beruht darauf, dass das geschlossene Krafteck
+    ein <b>Dreieck</b> ist. In jedem Dreieck (auch einem, das nicht rechtwinklig ist) gilt der <b>Sinussatz</b>:</p>
+  <div class="formel"><div class="lbl">Sinussatz</div>
+    \[ \frac{a}{\sin\alpha} = \frac{b}{\sin\beta} = \frac{c}{\sin\gamma} \]
+    <p>Jede Seite geteilt durch den Sinus des Winkels, der ihr <b>gegenüber</b> liegt, ergibt dieselbe Zahl.</p>
+  </div>
+  <p><b>Anwendung auf Bild 31:</b> Die Innenwinkel des Kraftdreiecks sind: oben am Start zwischen \(\cF{F_G}\) und \(\cU{F_1}\) (\(60^\circ\)), unten zwischen \(\cF{F_G}\) und \(\cU{F_2}\) (\(45^\circ\)),
+    rechts zwischen \(\cU{F_1}\) und \(\cU{F_2}\) (\(180^\circ - 60^\circ - 45^\circ = 75^\circ\)). Gegenüber von \(\cU{F_1}\) liegt der \(45^\circ\)-Winkel, gegenüber von \(\cU{F_2}\)
+    der \(60^\circ\)-Winkel, gegenüber von \(\cF{F_G}\) der \(75^\circ\)-Winkel:</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \frac{\cU{F_1}}{\sin 45^\circ} = \frac{\cF{F_G}}{\sin 75^\circ} \]</div><div class="o">\(\cdot\,\sin 45^\circ\)</div>
+      <div class="w">Sinussatz mit den Seiten \(\cU{F_1}\) und \(\cF{F_G}\). Mal \(\sin 45^\circ\), damit \(\cU{F_1}\) allein steht.</div></div>
+    <div class="r res"><div class="e">\[ \cU{F_1} = 100\,\text{N}\cdot\frac{\sin 45^\circ}{\sin 75^\circ} = 100\,\text{N}\cdot\frac{0{,}7071}{0{,}9659} \approx \underline{\underline{73{,}21\,\text{N}}} \]</div><div class="o"></div></div>
+    <div class="r res"><div class="e">\[ \cU{F_2} = 100\,\text{N}\cdot\frac{\sin 60^\circ}{\sin 75^\circ} = 100\,\text{N}\cdot\frac{0{,}8660}{0{,}9659} \approx \underline{\underline{89{,}66\,\text{N}}} \]</div><div class="o"></div></div>
+  </div>
+  <p>Genau die Ergebnisse aus Beispiel 5 — in zwei Zeilen.</p>
+
+  <h3 id="s-lamisatz">Der Satz von Lami: direkt am Knoten</h3>
+  <p>Man muss das Krafteck nicht einmal zeichnen. Der <b>Satz von Lami</b> benutzt die Winkel <b>zwischen den Kraftpfeilen am Knoten</b>
+    (alle drei Pfeile zeigen vom Knoten weg). Jede Kraft geteilt durch den Sinus des Winkels <b>zwischen den beiden anderen</b> Kräften ergibt dieselbe Zahl:</p>
+  <div class="formel"><div class="lbl">Satz von Lami (drei Kräfte im Gleichgewicht)</div>
+    \[ \frac{\cU{F_1}}{\sin\angle(F_2, F_G)} = \frac{\cU{F_2}}{\sin\angle(F_1, F_G)} = \frac{\cF{F_G}}{\sin\angle(F_1, F_2)} \]
+  </div>
+  <figure class="fig">
+<svg viewBox="0 0 380 275" width="380" role="img" aria-label="Satz von Lami: die drei Winkel zwischen den Kräften am Knoten">
+<line x1="190" y1="140" x2="129.2" y2="104.9" class="aU"/>
+<line x1="190" y1="140" x2="251.3" y2="78.7" class="aU"/>
+<line x1="190" y1="140" x2="190" y2="237" class="aF"/>
+<circle cx="190" cy="140" r="4" class="dot"/>
+<path d="M211.2,118.8 A30,30 0 0 0 164,125" class="arc"/>
+<text x="184" y="99.4" class="tv" text-anchor="middle">105°</text>
+<path d="M153.6,119 A42,42 0 0 0 190,182" class="arc"/>
+<text x="138" y="175" class="tv" text-anchor="middle">120°</text>
+<path d="M190,194 A54,54 0 0 0 228.2,101.8" class="arc"/>
+<text x="256.5" y="172.6" class="tv" text-anchor="middle">135°</text>
+<text x="114.5" y="101.4" class="tx tU" text-anchor="end">F<tspan dy="4" font-size="74%">1</tspan></text>
+<text x="263.3" y="71.7" class="tx tU" text-anchor="start">F<tspan dy="4" font-size="74%">2</tspan></text>
+<text x="190" y="259" class="tx tF" text-anchor="middle">F<tspan dy="4" font-size="74%">G</tspan></text>
+</svg>
+    <figcaption>Bild 32: Die drei Winkel zwischen den Kräften am Knoten. Zusammen ergeben sie einen vollen Kreis: \(105^\circ + 120^\circ + 135^\circ = 360^\circ\).</figcaption>
+  </figure>
+  <p>Am Knoten aus Beispiel 5 liegen zwischen \(\cU{F_2}\) und \(\cF{F_G}\) \(135^\circ\), zwischen \(\cU{F_1}\) und \(\cF{F_G}\) \(120^\circ\), zwischen \(\cU{F_1}\) und \(\cU{F_2}\) \(105^\circ\).
+    Weil \(\sin(180^\circ - x) = \sin x\) gilt, ist \(\sin 135^\circ = \sin 45^\circ\), \(\sin 120^\circ = \sin 60^\circ\) und \(\sin 105^\circ = \sin 75^\circ\) — es kommt also genau dasselbe heraus wie beim Sinussatz.</p>
+
+  <div class="bsp" id="s-bsp13">
+    <div class="bsp-h">Beispiel 13 · B 49 in drei Zeilen (zur Kontrolle)</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cF{F} = 17\,\text{kN}\) nach oben; \(\cU{F_1}\) unter \(30^\circ\) nach links unten; \(\cU{F_2}\) unter \(60^\circ\) nach rechts unten</div>
+        <div><b>Gesucht:</b> \(\cU{F_1}\), \(\cU{F_2}\)</div></div>
+      <p><b>Winkel zwischen den Pfeilen:</b> \(\cF{F}\) zeigt nach oben. \(\cU{F_1}\) liegt \(30^\circ\) unter der linken Waagerechten, also \(90^\circ + 30^\circ = 120^\circ\) von \(\cF{F}\) entfernt.
+        \(\cU{F_2}\) liegt \(60^\circ\) unter der rechten Waagerechten, also \(90^\circ + 60^\circ = 150^\circ\) von \(\cF{F}\) entfernt. Zwischen \(\cU{F_1}\) und \(\cU{F_2}\) bleibt
+        \(360^\circ - 120^\circ - 150^\circ = 90^\circ\).</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \frac{\cU{F_1}}{\sin 150^\circ} = \frac{\cF{F}}{\sin 90^\circ} \quad\Rightarrow\quad \cU{F_1} = 17\,\text{kN}\cdot\frac{\sin 150^\circ}{\sin 90^\circ} = 17\,\text{kN}\cdot\frac{0{,}5}{1} = \underline{\underline{8{,}5\,\text{kN}}} \]</div><div class="o">\(\cdot\,\sin 150^\circ\)</div>
+          <div class="w">Gegenüber von \(\cU{F_1}\) (also zwischen den beiden anderen Kräften \(\cU{F_2}\) und \(\cF{F}\)) liegen \(150^\circ\).</div></div>
+        <div class="r"><div class="e">\[ \cU{F_2} = 17\,\text{kN}\cdot\frac{\sin 120^\circ}{\sin 90^\circ} = 17\,\text{kN}\cdot 0{,}8660 \approx \underline{\underline{14{,}72\,\text{kN}}} \]</div><div class="o">genauso</div>
+          <div class="w">Zwischen \(\cU{F_1}\) und \(\cF{F}\) liegen \(120^\circ\).</div></div>
+      </div>
+      <p>Das sind die Ergebnisse von <a href="#/aufgaben/a-49">B 49</a>. Der normale Weg mit \(\sumH\) und \(\sumV\) steht auf der Aufgabenseite.</p>
+    </div>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Grenzen</div>
+    <p>Sinussatz und Lami funktionieren nur bei <b>genau drei</b> Kräften. In der Klassenarbeit wird meistens der Weg mit den Gleichgewichtsbedingungen verlangt —
+      nimm Lami dann als schnelle Probe.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 9 -->
+<section class="sec" id="s-aufgaben">
+  <h2>9 · Die Aufgaben B 49, B 50, B 55 und B 57 im Überblick</h2>
+  <p>Hier steht nur, was an jeder Aufgabe <b>besonders</b> ist, der <b>Ansatz</b> und das <b>Ergebnis</b>. Die ausführlichen Lösungen Schritt für Schritt
+    findest du auf den Aufgabenseiten (Links). Versuch es erst selbst!</p>
+
+  <h3 id="s-a49">B 49 · Zwei schräge Kräfte halten eine senkrechte Kraft</h3>
+  <div class="figs">
+    <figure class="fig">
+<svg viewBox="0 0 260 215" width="260" role="img" aria-label="B 49: Kraft F nach oben, F1 unter 30 Grad nach links unten, F2 unter 60 Grad nach rechts unten">
+<line x1="60" y1="112" x2="200" y2="112" class="help"/>
+<line x1="130" y1="112" x2="130" y2="30" class="aF"/>
+<line x1="130" y1="112" x2="95.8" y2="131.8" class="aU"/>
+<line x1="130" y1="112" x2="165.3" y2="173.1" class="aU"/>
+<circle cx="130" cy="112" r="4" class="dot"/>
+<path d="M104,112 A26,26 0 0 0 107.5,125" class="arc"/>
+<text x="89.4" y="127.9" class="tv" text-anchor="middle">30°</text>
+<path d="M145,138 A30,30 0 0 0 160,112" class="arc"/>
+<text x="168.1" y="139" class="tv" text-anchor="middle">60°</text>
+<text x="140" y="40" class="tx tF" text-anchor="start">F = 17 kN</text>
+<text x="81.1" y="145.2" class="tx tU" text-anchor="end">F<tspan dy="4" font-size="74%">1</tspan></text>
+<text x="173.8" y="192.9" class="tx tU" text-anchor="start">F<tspan dy="4" font-size="74%">2</tspan></text>
+</svg>
+      <figcaption>Bild 33: B 49 freigemacht (maßstäblich)</figcaption>
+    </figure>
+    <div>
+      <p><b>Besonderheit:</b> Hier gibt es keine Seile, die Kräfte sind direkt gegeben. Beide gesuchten Kräfte zeigen nach <b>unten</b>, die bekannte nach oben.
+        Die Winkel \(\beta_1 = 30^\circ\) und \(\beta_2 = 60^\circ\) sind schon zur Waagerechten gemessen.</p>
+      <p><b>Ansatz:</b></p>
+      \[ \sumH F_H = -\cU{F_1}\cos 30^\circ + \cU{F_2}\cos 60^\circ \soll 0 \]
+      \[ \sumV F_V = 17\,\text{kN} - \cU{F_1}\sin 30^\circ - \cU{F_2}\sin 60^\circ \soll 0 \]
+      <p><b>Ergebnis:</b> \(\cU{F_1} = 8{,}5\,\text{kN}\), \(\cU{F_2} \approx 14{,}72\,\text{kN}\).</p>
+      <p><b>Achtung:</b> Im Aufschrieb ging beim Einsetzen einmal das Minus vor \(\cV{F_{2V}}\) verloren — das gibt ein falsches, negatives Ergebnis.</p>
+      <p><a href="#/aufgaben/a-49">→ Lösung B 49</a> · <a href="#/tool/knoten/a49">→ im Werkzeug</a></p>
+    </div>
+  </div>
+
+  <h3 id="s-a50">B 50 · Knotenpunkt mit drei Körpern und zwei Rollen</h3>
+  <div class="figs">
+    <figure class="fig">
+<svg viewBox="0 0 260 225" width="260" role="img" aria-label="B 50: Knoten K, Seil zu Körper 2 unter 155 Grad, Seil zu Körper 3 unter 80 Grad, Körper 1 hängt darunter">
+<line x1="110" y1="150" x2="235" y2="150" class="help"/>
+<line x1="110" y1="150" x2="110" y2="207" class="aF"/>
+<line x1="110" y1="150" x2="56.5" y2="125.1" class="aU"/>
+<line x1="110" y1="150" x2="125.5" y2="62.4" class="aU"/>
+<circle cx="110" cy="150" r="4" class="dot"/>
+<path d="M144,150 A34,34 0 0 0 115.9,116.5" class="arc"/>
+<text x="146" y="124.8" class="tv" text-anchor="middle">α₃</text>
+<path d="M166,150 A56,56 0 0 0 59.2,126.3" class="arc"/>
+<text x="72.9" y="95.6" class="tv" text-anchor="middle">α₂</text>
+<text x="120" y="205" class="tx tF" text-anchor="start">G<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> = 30 N</tspan></text>
+<text x="41.1" y="122.9" class="tx tU" text-anchor="end">G<tspan dy="4" font-size="74%">2</tspan></text>
+<text x="128.4" y="50.6" class="tx tU" text-anchor="middle">G<tspan dy="4" font-size="74%">3</tspan></text>
+<text x="98" y="168" class="tx" text-anchor="end">K</text>
+</svg>
+      <figcaption>Bild 34: B 50 freigemacht (Pfeillängen nicht maßstäblich)</figcaption>
+    </figure>
+    <div>
+      <p><b>Besonderheit:</b> Die Seilkräfte hinter den idealen Rollen sind gleich den Gewichtskräften \(\cU{G_2}\) und \(\cU{G_3}\) (wie in Beispiel 9).
+        Die Winkel sind <b>von der rechten Waagerechten gegen den Uhrzeigersinn</b> gemessen: \(\alpha_3 = 80^\circ\) ist schon der Winkel zur Waagerechten,
+        aber \(\alpha_2 = 155^\circ\) nicht! Das Seil zu Körper 2 hat zur linken Waagerechten \(180^\circ - 155^\circ = 25^\circ\).</p>
+      <p><b>Ansatz:</b></p>
+      \[ \sumH F_H = -\cU{G_2}\cos 25^\circ + \cU{G_3}\cos 80^\circ \soll 0 \]
+      \[ \sumV F_V = \cU{G_2}\sin 25^\circ + \cU{G_3}\sin 80^\circ - 30\,\text{N} \soll 0 \]
+      <p><b>Ergebnis:</b> \(\cU{G_2} \approx 5{,}39\,\text{N}\), \(\cU{G_3} \approx 28{,}15\,\text{N}\).</p>
+      <p><a href="#/aufgaben/a-50">→ Lösung B 50</a> · <a href="#/tool/knoten/a50">→ im Werkzeug</a></p>
+    </div>
+  </div>
+
+  <h3 id="s-a55">B 55 · Drehkran: Zugstab und Druckstab</h3>
+  <div class="figs">
+    <figure class="fig">
+<svg viewBox="0 0 270 245" width="270" role="img" aria-label="B 55: Stelle A des Drehkrans freigemacht, Zugstab Z und Druckstab D als Zug angesetzt, Last F nach unten">
+<line x1="58" y1="89" x2="58" y2="211" class="help"/>
+<line x1="210" y1="40" x2="58" y2="97" class="help"/>
+<line x1="210" y1="40" x2="58" y2="211" class="help"/>
+<line x1="210" y1="40" x2="70" y2="40" class="help"/>
+<line x1="205.3" y1="41.8" x2="109.8" y2="77.6" class="aU"/>
+<line x1="206.7" y1="43.7" x2="138.9" y2="120" class="aU"/>
+<line x1="210" y1="45" x2="210" y2="92" class="aF"/>
+<circle cx="210" cy="40" r="5" class="pin"/>
+<path d="M115,40 A95,95 0 0 0 121,73.4" class="arc"/>
+<text x="103.6" y="60.8" class="tv" text-anchor="middle"><tspan dy="0">α</tspan><tspan dy="4" font-size="74%">Z</tspan></text>
+<path d="M165,40 A45,45 0 0 0 180.1,73.6" class="arc"/>
+<text x="159.7" y="77.7" class="tv" text-anchor="middle"><tspan dy="0">α</tspan><tspan dy="4" font-size="74%">D</tspan></text>
+<text x="93.9" y="88.5" class="tx tU" text-anchor="end">Z</text>
+<text x="127.6" y="137.7" class="tx tU" text-anchor="end">D</text>
+<text x="210" y="116" class="tx tF" text-anchor="middle">F = 20 kN</text>
+<text x="222" y="34" class="tx" text-anchor="start">A</text>
+<text x="54" y="102" class="ts" text-anchor="end">Lager</text>
+<text x="64" y="215" class="ts" text-anchor="start">Fuß</text>
+</svg>
+      <figcaption>Bild 35: B 55, Stelle A freigemacht; Z und D als Zug angesetzt (Pfeillängen nicht maßstäblich)</figcaption>
+    </figure>
+    <div>
+      <p><b>Besonderheit:</b> Die Winkel muss man aus den Maßen bestimmen (wie in Beispiel 10). Der Zugstab geht von A zum oberen Lager (1,5 m tiefer, 4 m weiter links),
+        der Druckstab zum Fußpunkt (4,5 m tiefer, 4 m weiter links):
+        \(\tan\alpha_Z = \frac{1{,}5}{4}\) → \(\alpha_Z \approx 20{,}56^\circ\); \(\tan\alpha_D = \frac{4{,}5}{4}\) → \(\alpha_D \approx 48{,}37^\circ\).</p>
+      <p><b>Ansatz</b> (beide Stäbe auf Zug, also beide Pfeile nach links unten):</p>
+      \[ \sumH F_H = -\cU{Z}\cos\alpha_Z - \cU{D}\cos\alpha_D \soll 0 \]
+      \[ \sumV F_V = -\cU{Z}\sin\alpha_Z - \cU{D}\sin\alpha_D - 20\,\text{kN} \soll 0 \]
+      <p><b>Ergebnis:</b> \(\cU{Z} \approx +28{,}48\,\text{kN}\) (Zug), \(\cU{D} \approx -40{,}14\,\text{kN}\) → Druckstab mit 40,14 kN.</p>
+      <p><a href="#/aufgaben/a-55">→ Lösung B 55</a> · <a href="#/tool/knoten/a55">→ im Werkzeug</a></p>
+    </div>
+  </div>
+
+  <h3 id="s-a57">B 57 · Maschinenteil am Kranhaken</h3>
+  <div class="figs">
+    <figure class="fig">
+<svg viewBox="0 0 330 180" width="330" role="img" aria-label="B 57: Kranhaken freigemacht, Hakenkraft nach oben, Seilspreizen schräg nach unten">
+<line x1="130" y1="60" x2="46" y2="126.5" class="help"/>
+<line x1="130" y1="60" x2="270" y2="126.5" class="help"/>
+<line x1="40" y1="60" x2="300" y2="60" class="help"/>
+<line x1="130" y1="55" x2="130" y2="13" class="aF"/>
+<line x1="126.1" y1="63.1" x2="83.7" y2="96.6" class="aU"/>
+<line x1="134.5" y1="62.1" x2="183.3" y2="85.3" class="aU"/>
+<circle cx="130" cy="60" r="5" class="pin"/>
+<circle cx="46" cy="126.5" r="3" class="pin"/>
+<circle cx="270" cy="126.5" r="3" class="pin"/>
+<path d="M98,60 A32,32 0 0 0 104.9,79.9" class="arc"/>
+<text x="88.4" y="79.5" class="tv" text-anchor="middle">α₁</text>
+<path d="M169.7,78.9 A44,44 0 0 0 174,60" class="arc"/>
+<text x="184.6" y="77.3" class="tv" text-anchor="middle">α₂</text>
+<text x="140" y="22" class="tx tF" text-anchor="start"><tspan dy="0">F = F</tspan><tspan dy="4" font-size="74%">G</tspan><tspan dy="-4"> = 50 kN</tspan></text>
+<text x="70.4" y="112.2" class="tx tU" text-anchor="end">F<tspan dy="4" font-size="74%">S1</tspan></text>
+<text x="198.6" y="97.6" class="tx tU" text-anchor="start">F<tspan dy="4" font-size="74%">S2</tspan></text>
+<line x1="46" y1="130.5" x2="46" y2="160" class="thin"/>
+<line x1="270" y1="130.5" x2="270" y2="160" class="thin"/>
+<line x1="130" y1="66" x2="130" y2="160" class="thin"/>
+<line x1="46" y1="154" x2="130" y2="154" class="dim"/>
+<text x="88" y="148" class="ts" text-anchor="middle">1,2 m</text>
+<line x1="130" y1="154" x2="270" y2="154" class="dim"/>
+<text x="200" y="148" class="ts" text-anchor="middle">2 m</text>
+<line x1="274" y1="126.5" x2="318" y2="126.5" class="thin"/>
+<line x1="312" y1="60" x2="312" y2="126.5" class="dim"/>
+<text x="312" y="87.2" class="ts" text-anchor="middle"></text>
+<text x="306" y="100" class="ts" text-anchor="end">0,95 m</text>
+</svg>
+      <figcaption>Bild 36: B 57, der Kranhaken freigemacht (Pfeillängen nicht maßstäblich)</figcaption>
+    </figure>
+    <div>
+      <p><b>Besonderheit:</b> Genau wie Beispiel 7. Knoten ist der <b>Haken</b>, die Hakenkraft ist \(\cF{F_G} = 50\,\text{kN}\) nach oben. Die Winkel kommen aus den Maßen:
+        \(\tan\alpha_1 = \frac{0{,}95}{1{,}2}\) → \(\alpha_1 \approx 38{,}37^\circ\); \(\tan\alpha_2 = \frac{0{,}95}{2}\) → \(\alpha_2 \approx 25{,}41^\circ\).</p>
+      <p><b>Ansatz:</b></p>
+      \[ \sumH F_H = -\cU{F_{S1}}\cos\alpha_1 + \cU{F_{S2}}\cos\alpha_2 \soll 0 \]
+      \[ \sumV F_V = 50\,\text{kN} - \cU{F_{S1}}\sin\alpha_1 - \cU{F_{S2}}\sin\alpha_2 \soll 0 \]
+      <p><b>Ergebnis:</b> \(\cU{F_{S1}} \approx 50{,}35\,\text{kN}\), \(\cU{F_{S2}} \approx 43{,}70\,\text{kN}\). Die Seile sind so flach, dass Seil 1 sogar mehr zieht als das ganze Teil wiegt.</p>
+      <p><a href="#/aufgaben/a-57">→ Lösung B 57</a> · <a href="#/tool/knoten/a57">→ im Werkzeug</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 10 -->
+<section class="sec" id="s-fallen">
+  <h2>10 · Typische Fehler und Zusammenfassung</h2>
+  <div class="box falle"><div class="lbl">⚠️ Die häufigsten Fehler</div>
+    <ul>
+      <li><b>sin und cos vertauscht.</b> Prüfe immer: Ist der Winkel zur <b>Waagerechten</b> gemessen? Dann waagerecht = cos, senkrecht = sin. Bei einem Winkel zur Senkrechten ist es umgekehrt.</li>
+      <li><b>Vorzeichen vergessen.</b> Jede Kraft, die nach links oder unten zeigt, braucht ein Minus — auch beim Einsetzen in die zweite Gleichung (siehe B 49 im Aufschrieb).</li>
+      <li><b>Seilkraft falsch herum.</b> Ein Seil zieht immer <b>vom Knoten weg</b>. Ein Pfeil, der auf den Knoten drückt, ist bei einem Seil immer falsch.</li>
+      <li><b>Taschenrechner auf RAD.</b> Test: \(\sin 30\) muss \(0{,}5\) ergeben.</li>
+      <li><b>Zu früh gerundet.</b> Rechne mit den ungerundeten Werten aus dem Speicher des Rechners weiter und runde erst das Ergebnis.</li>
+      <li><b>Gegenkathete und Ankathete beim tan verwechselt.</b> Bei \(\tan\alpha = \frac{\text{Gegenkathete}}{\text{Ankathete}}\) steht die Strecke <b>gegenüber</b> von \(\alpha\) oben.</li>
+      <li><b>Negatives Ergebnis einfach weggelassen.</b> Das Minus ist eine Information (Druck statt Zug) — schreib sie in den Antwortsatz.</li>
+      <li><b>Masse statt Kraft eingesetzt.</b> Erst \(\cF{F_G} = m\cdot g\) rechnen. kg ist keine Krafteinheit.</li>
+    </ul>
+  </div>
+  <div class="box kern"><div class="lbl">🎯 Das Wichtigste in fünf Sätzen</div>
+    <ol>
+      <li>Ruht ein Knoten, heben sich alle Kräfte auf: \(\sumH F_H \soll 0\) und \(\sumV F_V \soll 0\).</li>
+      <li>Zwei Gleichungen → höchstens zwei Unbekannte pro Knoten.</li>
+      <li>Freimachen: Seil zieht vom Knoten weg, Stab erst als Zug ansetzen, ideale Rolle gibt die Seilkraft unverändert weiter, Gewichtskraft senkrecht nach unten.</li>
+      <li>Jede schräge Kraft zerlegen (Winkel zur Waagerechten: waagerecht cos, senkrecht sin), dann die Gleichungen lösen.</li>
+      <li>Negatives Ergebnis = Kraft zeigt andersherum (Stab: Druck). Flache Seile → riesige Kräfte: \(\cU{F_S} = \frac{\cF{F_G}}{2\sin\alpha}\).</li>
+    </ol>
+  </div>
+
+  <h3 id="s-ueben">Probier selbst</h3>
+  <details class="probe"><summary>Probier selbst: Lampe \(\cF{F_G} = 50\,\text{N}\), symmetrisch, beide Seile \(20^\circ\) gegen die Waagerechte</summary>
+    <div class="pb"><p>\(\cU{F_S} = \frac{50\,\text{N}}{2\cdot\sin 20^\circ} = \frac{50\,\text{N}}{2\cdot 0{,}3420} = \frac{50\,\text{N}}{0{,}6840} \approx 73{,}10\,\text{N}\)</p></div>
+  </details>
+  <details class="probe"><summary>Probier selbst: wie Beispiel 3, aber \(\cF{F_G} = 400\,\text{N}\) und \(\alpha = 60^\circ\)</summary>
+    <div class="pb"><p>Aus \(\sumV\): \(\cU{F_2}\cdot\sin 60^\circ = 400\,\text{N}\) → \(\cU{F_2} = \frac{400\,\text{N}}{0{,}8660} \approx 461{,}88\,\text{N}\).<br>
+      Aus \(\sumH\): \(\cU{F_1} = \cU{F_2}\cdot\cos 60^\circ = 461{,}88\,\text{N}\cdot 0{,}5 \approx 230{,}94\,\text{N}\).
+      Das Seil ist steiler als in Beispiel 3 — darum ist \(\cU{F_2}\) nur wenig größer als die Last.</p></div>
+  </details>
+  <details class="probe"><summary>Probier selbst: Lampe \(\cF{F_G} = 100\,\text{N}\), Seil 1 unter \(60^\circ\) nach links oben, Seil 2 unter \(30^\circ\) nach rechts oben</summary>
+    <div class="pb">
+      <p>(I) \(-\cU{F_1}\cos 60^\circ + \cU{F_2}\cos 30^\circ \soll 0\) → \(\cU{F_1} = \cU{F_2}\cdot\frac{0{,}8660}{0{,}5} = 1{,}7321\cdot\cU{F_2}\)</p>
+      <p>(II) \(\cU{F_1}\sin 60^\circ + \cU{F_2}\sin 30^\circ - 100\,\text{N} \soll 0\) → \(1{,}7321\cdot 0{,}8660\cdot\cU{F_2} + 0{,}5\cdot\cU{F_2} = 100\,\text{N}\) → \(2\cdot\cU{F_2} = 100\,\text{N}\)</p>
+      <p>\(\cU{F_2} = 50\,\text{N}\), \(\cU{F_1} \approx 86{,}60\,\text{N}\). (Die Seile stehen senkrecht aufeinander, darum gilt auch hier Pythagoras: \(50^2 + 86{,}60^2 \approx 100^2\).)</p>
+    </div>
+  </details>
+  <details class="probe"><summary>Probier selbst: Wandkran wie Beispiel 10, aber Stab 1 ist 1,2 m lang, das untere Gelenk liegt 0,9 m tiefer, \(\cF{F} = 6\,\text{kN}\)</summary>
+    <div class="pb"><p>\(\tan\alpha = \frac{0{,}9}{1{,}2} = 0{,}75\) → \(\alpha \approx 36{,}87^\circ\), \(\sin\alpha = 0{,}6\), \(\cos\alpha = 0{,}8\).<br>
+      (II) \(-\cU{S_2}\cdot 0{,}6 - 6\,\text{kN} = 0\) → \(\cU{S_2} = -10\,\text{kN}\) (Druck).
+      (I) \(-\cU{S_1} - (-10\,\text{kN})\cdot 0{,}8 = 0\) → \(\cU{S_1} = 8\,\text{kN}\) (Zug).</p></div>
+  </details>
+  <details class="probe"><summary>Probier selbst: Flaschenzug mit 6 tragenden Strängen, Last \(m = 150\,\text{kg}\)</summary>
+    <div class="pb"><p>\(\cF{F_G} = 150\,\text{kg}\cdot 9{,}81\,\tfrac{\text{N}}{\text{kg}} = 1471{,}5\,\text{N}\); \(F = \frac{1471{,}5\,\text{N}}{6} \approx 245{,}25\,\text{N}\).
+      Für 1 m Hub muss man 6 m Seil ziehen.</p></div>
+  </details>
+  <p>Weiter geht es mit <a href="#/thema/auflager">Thema 4 · Momente und Auflagerkräfte</a>. Und: Rechne die <a href="#/aufgaben">Aufgaben</a> selbst und prüf deine Zahlen
+    im <a href="#/tool/knoten/a49">Werkzeug „Knotenpunkt“</a>.</p>
+</section>

@@ -1,0 +1,793 @@
+<p class="kurz">Alle Formeln auf einer Seite — zum schnellen Nachschlagen. Bei jeder Formel steht, was die Zeichen bedeuten (mit Einheit),
+  <b>wann</b> du sie brauchst und <b>wo</b> sie ausführlich erklärt ist.</p>
+
+<div class="box idee"><div class="lbl">💡 So benutzt du die Formelsammlung</div>
+  <p>📚 führt zum <b>Thema</b> mit der ausführlichen Erklärung. 🛠 führt zum <b>Werkzeug</b>: Dort probierst du die Formel mit eigenen Zahlen aus,
+    und die Rechnung läuft daneben mit. 📋 führt zu einer <b>Aufgabe</b>, in der die Formel vorkommt.
+    Die Farben in den Formeln sind dieselben wie in allen Grafiken — sie sind <a href="#/formeln/f-farben">ganz unten erklärt</a>.</p>
+</div>
+
+<!-- =================================================================== 0 MATHE -->
+<section class="sec" id="f-mathe">
+  <h2>0 · Mathe-Grundlagen</h2>
+  <p>Das Handwerkszeug aus der Mathematik, das in der Mechanik ständig vorkommt.
+    Ausführlich: <a href="#/thema/grundlagen">📚 Thema 0 · Mathe-Werkzeugkasten</a> · Ausprobieren: <a href="#/tool/dreieck">🛠 Werkzeug zum rechtwinkligen Dreieck</a></p>
+
+  <h3 id="f-umformen">Gleichungen umformen</h3>
+  <div class="formel"><div class="lbl">Goldene Regel</div>
+    <p>Eine Gleichung ist wie eine Waage im Gleichgewicht: Was du auf der <b>einen</b> Seite machst, musst du auch auf der <b>anderen</b> Seite machen.
+      Den Rechenschritt schreibst du rechts hinter einen senkrechten Strich, z. B. \(\big|\; :4{,}5\) („beide Seiten durch 4,5“).</p>
+    \[ \text{Gegenrechnungen:}\qquad +\;\longleftrightarrow\;- \qquad\quad \cdot\;\longleftrightarrow\;: \qquad\quad x^2\;\longleftrightarrow\;\sqrt{x} \qquad\quad \sin\;\longleftrightarrow\;\sin^{-1} \]
+    <p><b>Wann?</b> Bei <b>jeder</b> Rechnung — z. B. eine Gleichgewichts-Bedingung nach der gesuchten Kraft umstellen.</p>
+  </div>
+  <table>
+    <tr><th>Bei der Unbekannten steht …</th><th>Rechenschritt</th><th>Beispiel</th></tr>
+    <tr><td>\(+\,a\) (plus)</td><td>\(\big|\; -a\)</td><td>\(x + 3 = 10 \;\;\big|\; -3 \;\;\Rightarrow\;\; x = 7\)</td></tr>
+    <tr><td>\(-\,a\) (minus)</td><td>\(\big|\; +a\)</td><td>\(x - 4 = 2 \;\;\big|\; +4 \;\;\Rightarrow\;\; x = 6\)</td></tr>
+    <tr><td>\(\cdot\, a\) (mal)</td><td>\(\big|\; :a\)</td><td>\(4\cdot x = 20 \;\;\big|\; :4 \;\;\Rightarrow\;\; x = 5\)</td></tr>
+    <tr><td>\(:a\) (geteilt, Bruch)</td><td>\(\big|\; \cdot a\)</td><td>\(\dfrac{x}{5} = 3 \;\;\big|\; \cdot 5 \;\;\Rightarrow\;\; x = 15\)</td></tr>
+    <tr><td>Unbekannte im <b>Nenner</b> (unten im Bruch)</td><td>erst \(\big|\; \cdot x\), dann teilen</td>
+      <td>\(12 = \dfrac{36}{x} \;\;\big|\; \cdot x \;\;\Rightarrow\;\; 12\cdot x = 36 \;\;\big|\; :12 \;\;\Rightarrow\;\; x = 3\)</td></tr>
+    <tr><td>Minus <b>vor</b> der Unbekannten</td><td>\(\big|\; \cdot(-1)\)</td><td>\(-x = -8 \;\;\big|\; \cdot(-1) \;\;\Rightarrow\;\; x = 8\)</td></tr>
+    <tr><td>\(x^2\) (hoch 2)</td><td>\(\big|\; \sqrt{\phantom{x}}\)</td><td>\(x^2 = 49 \;\;\big|\; \sqrt{\phantom{x}} \;\;\Rightarrow\;\; x = 7\) (bei Längen und Beträgen nur die positive Lösung)</td></tr>
+    <tr><td>\(\sin\alpha\), \(\cos\alpha\), \(\tan\alpha\)</td><td>\(\big|\; \sin^{-1}\) usw.</td><td>\(\sin\alpha = 0{,}5 \;\;\big|\; \sin^{-1} \;\;\Rightarrow\;\; \alpha = 30^\circ\)</td></tr>
+  </table>
+  <div class="box merke"><div class="lbl">🧠 Merke: Reihenfolge</div>
+    <p>Zuerst das wegschaffen, was am <b>weitesten</b> von der Unbekannten weg ist — meistens erst Plus/Minus, dann Mal/Geteilt:</p>
+    \[ 2\cdot x + 6 = 20 \;\;\big|\; -6 \qquad\Rightarrow\qquad 2\cdot x = 14 \;\;\big|\; :2 \qquad\Rightarrow\qquad x = 7 \]</div>
+
+  <h3 id="f-lgs">Zwei Gleichungen, zwei Unbekannte (Einsetzen)</h3>
+  <div class="formel"><div class="lbl">Einsetzungsverfahren</div>
+    <p>Gegeben: \(\;\text{I:}\;\; x + y = 10\qquad \text{II:}\;\; x - y = 2\)</p>
+    \[ \begin{aligned} x &= 10 - y &&\big|\;\text{I nach } x \text{ umgestellt; in II einsetzen} \\ (10 - y) - y &= 2 &&\big|\; -10 \\ -2\cdot y &= -8 &&\big|\; :(-2) \\ y &= 4 &&\big|\;\text{in I einsetzen} \\ x &= 10 - 4 = 6 \end{aligned} \]
+    <p><b>Wann?</b> Wenn am Knoten <b>zwei</b> Kräfte unbekannt sind: \(\sumH\) und \(\sumV\) liefern zwei Gleichungen — eine umstellen, in die andere einsetzen
+      (z. B. <a href="#/aufgaben/a-49">📋 B 49</a>).</p>
+  </div>
+
+  <h3 id="f-pyth">Rechtwinkliges Dreieck und Pythagoras</h3>
+  <div class="figs">
+    <figure class="fig"><svg viewBox="0 0 440 230" width="420" role="img" aria-label="Rechtwinkliges Dreieck mit Hypotenuse, Ankathete und Gegenkathete">
+  <path d="M50,200 L320,200 L320,45 Z" class="body"/>
+  <path d="M305,200 L305,185 L320,185" class="thin"/>
+  <circle cx="312.5" cy="192.5" r="1.8" class="dot"/>
+  <path d="M102,200 A52,52 0 0 0 95.1,174.1" class="arc"/>
+  <text x="115.7" y="187.5" class="tx">α</text>
+  <text x="179" y="112.1" class="tv tF" text-anchor="middle" transform="rotate(-29.86 179 112.1)">Hypotenuse  c</text>
+  <text x="185" y="222" class="tv tH" text-anchor="middle">Ankathete von α  (b)</text>
+  <text x="330" y="118.5" class="tv tV" text-anchor="start">Gegenkathete</text>
+  <text x="330" y="136.5" class="tv tV" text-anchor="start">von α  (a)</text>
+  <text x="300" y="178" class="ts" text-anchor="end">90°</text>
+  <text x="150" y="40" class="tv" text-anchor="middle">c² = a² + b²</text>
+</svg><figcaption>Die Namen der Seiten — Ankathete und Gegenkathete immer vom Winkel α aus gesehen.</figcaption></figure>
+    <div class="formel"><div class="lbl">Satz des Pythagoras</div>
+      \[ c^2 = a^2 + b^2 \qquad\Longrightarrow\qquad c = \sqrt{a^2 + b^2} \qquad\quad a = \sqrt{c^2 - b^2} \]
+      <div class="gg"><div>\(c\) <b>Hypotenuse</b>: die längste Seite, liegt <b>gegenüber</b> vom rechten Winkel</div>
+        <div>\(a,\ b\) <b>Katheten</b>: die beiden Seiten, die den rechten Winkel bilden</div>
+        <div>Einheit: alle drei Seiten in <b>derselben</b> Einheit (m, mm, kN …)</div></div>
+      <p><b>Wann?</b> Zwei Seiten sind bekannt, die dritte ist gesucht — z. B. der Betrag einer Kraft aus ihren Anteilen:
+        \(\cF{F} = \sqrt{\cH{F_H}^2 + \cV{F_V}^2}\). Gilt <b>nur</b> im rechtwinkligen Dreieck.</p>
+      <p><b>Beispiel:</b> \(a = 3\), \(b = 4\;\Rightarrow\; c = \sqrt{9 + 16} = \sqrt{25} = 5\)</p>
+    </div>
+  </div>
+
+  <h3 id="f-trig">sin, cos und tan</h3>
+  <div class="formel"><div class="lbl">Winkelfunktionen im rechtwinkligen Dreieck</div>
+    \[ \sin\alpha = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} \qquad\quad \cos\alpha = \frac{\text{Ankathete}}{\text{Hypotenuse}} \qquad\quad \tan\alpha = \frac{\text{Gegenkathete}}{\text{Ankathete}} \]
+    <div class="gg"><div>\(\alpha\) der Winkel, von dem aus du schaust (in Grad, °)</div>
+      <div><b>Gegenkathete</b> (GK): Seite <b>gegenüber</b> von \(\alpha\)</div>
+      <div><b>Ankathete</b> (AK): Kathete, die <b>an</b> \(\alpha\) anliegt</div>
+      <div><b>Hypotenuse</b> (H): längste Seite, gegenüber vom rechten Winkel</div></div>
+    <p><b>Wann?</b> Ein Winkel und eine Seite sind bekannt, eine andere Seite ist gesucht — beim Zerlegen <b>jeder</b> schrägen Kraft.</p>
+  </div>
+  <div class="box merke"><div class="lbl">🧠 In 3 Schritten zur richtigen Funktion</div>
+    <ol><li>Rechten Winkel suchen → die Seite gegenüber ist die <b>Hypotenuse</b>.</li>
+      <li>Vom Winkel aus schauen: die anliegende Kathete ist die <b>Ankathete</b>, die gegenüberliegende die <b>Gegenkathete</b>.</li>
+      <li>Die Funktion nehmen, in der <b>genau</b> die bekannte und die gesuchte Seite vorkommen.</li></ol></div>
+  <table>
+    <tr><th>bekannt</th><th>gesucht</th><th>Formel</th><th>woher (umgestellt)</th></tr>
+    <tr><td>H und \(\alpha\)</td><td>Gegenkathete</td><td>\(\text{GK} = \text{H}\cdot\sin\alpha\)</td><td>\(\sin\alpha = \frac{\text{GK}}{\text{H}}\;\;\big|\cdot\text{H}\)</td></tr>
+    <tr><td>H und \(\alpha\)</td><td>Ankathete</td><td>\(\text{AK} = \text{H}\cdot\cos\alpha\)</td><td>\(\cos\alpha = \frac{\text{AK}}{\text{H}}\;\;\big|\cdot\text{H}\)</td></tr>
+    <tr><td>GK und \(\alpha\)</td><td>Hypotenuse</td><td>\(\text{H} = \dfrac{\text{GK}}{\sin\alpha}\)</td><td>\(\sin\alpha = \frac{\text{GK}}{\text{H}}\;\;\big|\cdot\text{H}\;\;\big|:\sin\alpha\)</td></tr>
+    <tr><td>AK und \(\alpha\)</td><td>Hypotenuse</td><td>\(\text{H} = \dfrac{\text{AK}}{\cos\alpha}\)</td><td>\(\cos\alpha = \frac{\text{AK}}{\text{H}}\;\;\big|\cdot\text{H}\;\;\big|:\cos\alpha\)</td></tr>
+    <tr><td>AK und \(\alpha\)</td><td>Gegenkathete</td><td>\(\text{GK} = \text{AK}\cdot\tan\alpha\)</td><td>\(\tan\alpha = \frac{\text{GK}}{\text{AK}}\;\;\big|\cdot\text{AK}\)</td></tr>
+    <tr><td>GK und \(\alpha\)</td><td>Ankathete</td><td>\(\text{AK} = \dfrac{\text{GK}}{\tan\alpha}\)</td><td>\(\tan\alpha = \frac{\text{GK}}{\text{AK}}\;\;\big|\cdot\text{AK}\;\;\big|:\tan\alpha\)</td></tr>
+  </table>
+
+  <h3 id="f-umkehr">Winkel ausrechnen: sin⁻¹, cos⁻¹, tan⁻¹</h3>
+  <div class="formel"><div class="lbl">Umkehrfunktionen</div>
+    \[ \alpha = \sin^{-1}\!\left(\frac{\text{GK}}{\text{H}}\right) \qquad\quad \alpha = \cos^{-1}\!\left(\frac{\text{AK}}{\text{H}}\right) \qquad\quad \alpha = \tan^{-1}\!\left(\frac{\text{GK}}{\text{AK}}\right) \]
+    <div class="gg"><div>\(\sin^{-1}\) (auch \(\arcsin\)) beantwortet: <b>Welcher Winkel</b> hat diesen Sinus-Wert?</div>
+      <div>Ergebnis: ein Winkel in Grad (°)</div></div>
+    <p><b>Wann?</b> Zwei Seiten (oder zwei Kraft-Anteile) sind bekannt, der <b>Winkel</b> ist gesucht. Bei Kräften meistens mit \(\tan^{-1}\):
+      \(\alpha = \tan^{-1}\dfrac{|\cV{F_V}|}{|\cH{F_H}|}\).</p>
+    <p><b>Beispiel:</b> \(\tan\alpha = \frac{3}{4} = 0{,}75 \;\Rightarrow\; \alpha = \tan^{-1}(0{,}75) \approx 36{,}87^\circ\)</p>
+  </div>
+  <div class="box tr"><div class="lbl">🧮 Taschenrechner</div>
+    <p>Immer im Modus <b>DEG</b> (Grad) rechnen — oben im Display steht dann ein kleines D. \(\sin^{-1}\) bekommst du mit <b>SHIFT</b> und dann <b>sin</b>.</p></div>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle</div>
+    <p>\(\sin^{-1}x\) ist <b>nicht</b> \(\dfrac{1}{\sin x}\)! Die „−1“ heißt hier „rückwärts“: vom Wert zurück zum Winkel.</p></div>
+
+  <h3 id="f-werte">Wichtige Werte</h3>
+  <table>
+    <tr><th>\(\alpha\)</th><th>\(0^\circ\)</th><th>\(30^\circ\)</th><th>\(45^\circ\)</th><th>\(60^\circ\)</th><th>\(90^\circ\)</th></tr>
+    <tr><th>\(\sin\alpha\)</th><td>\(0\)</td><td>\(\frac{1}{2} = 0{,}5\)</td><td>\(\frac{\sqrt2}{2}\approx 0{,}7071\)</td><td>\(\frac{\sqrt3}{2}\approx 0{,}8660\)</td><td>\(1\)</td></tr>
+    <tr><th>\(\cos\alpha\)</th><td>\(1\)</td><td>\(\frac{\sqrt3}{2}\approx 0{,}8660\)</td><td>\(\frac{\sqrt2}{2}\approx 0{,}7071\)</td><td>\(\frac{1}{2} = 0{,}5\)</td><td>\(0\)</td></tr>
+    <tr><th>\(\tan\alpha\)</th><td>\(0\)</td><td>\(\frac{\sqrt3}{3}\approx 0{,}5774\)</td><td>\(1\)</td><td>\(\sqrt3\approx 1{,}7321\)</td><td>nicht definiert</td></tr>
+  </table>
+  <div class="formel"><div class="lbl">Nützliche Zusammenhänge</div>
+    \[ \sin\alpha = \cos(90^\circ - \alpha) \qquad\quad \tan\alpha = \frac{\sin\alpha}{\cos\alpha} \qquad\quad \sin^2\alpha + \cos^2\alpha = 1 \]
+    <p><b>Wann?</b> Der erste Zusammenhang erklärt, warum sin und cos die Plätze tauschen, wenn der Winkel zur <b>Senkrechten</b> statt zur Waagerechten gegeben ist
+      (z. B. \(\sin 30^\circ = \cos 60^\circ = 0{,}5\)). Der dritte ist Pythagoras mit Hypotenuse 1.</p>
+  </div>
+
+  <h3 id="f-viertel">Richtungswinkel φ und die vier Viertel</h3>
+  <figure class="fig"><svg viewBox="0 0 440 290" width="440" role="img" aria-label="Koordinatenkreuz mit den vier Vierteln, Richtungswinkel phi und Winkel alpha">
+  <line x1="30" y1="150" x2="408" y2="150" class="axis"/>
+  <line x1="220" y1="272" x2="220" y2="22" class="axis"/>
+  <path d="M416,150 L404,145 L404,155 Z" class="dot"/>
+  <path d="M220,14 L215,26 L225,26 Z" class="dot"/>
+  <text x="412" y="168" class="ts" text-anchor="end">0°</text>
+  <text x="228" y="26" class="ts" text-anchor="start">90°</text>
+  <text x="30" y="168" class="ts" text-anchor="start">180°</text>
+  <text x="228" y="278" class="ts" text-anchor="start">270°</text>
+  <text x="425" y="34" class="tv" text-anchor="end">1. Viertel · rechts oben</text>
+  <text x="425" y="52" class="tv" text-anchor="end"><tspan class="tH">F<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4"> +</tspan></tspan><tspan dx="10" class="tV">F<tspan dy="4" font-size="74%">V</tspan><tspan dy="-4"> +</tspan></tspan></text>
+  <text x="425" y="70" class="tv" text-anchor="end">α = φ</text>
+  <text x="15" y="34" class="tv" text-anchor="start">2. Viertel · links oben</text>
+  <text x="15" y="52" class="tv" text-anchor="start"><tspan class="tH">F<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4"> −</tspan></tspan><tspan dx="10" class="tV">F<tspan dy="4" font-size="74%">V</tspan><tspan dy="-4"> +</tspan></tspan></text>
+  <text x="15" y="70" class="tv" text-anchor="start">α = 180° − φ</text>
+  <text x="15" y="236" class="tv" text-anchor="start">3. Viertel · links unten</text>
+  <text x="15" y="254" class="tv" text-anchor="start"><tspan class="tH">F<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4"> −</tspan></tspan><tspan dx="10" class="tV">F<tspan dy="4" font-size="74%">V</tspan><tspan dy="-4"> −</tspan></tspan></text>
+  <text x="15" y="272" class="tv" text-anchor="start">α = φ − 180°</text>
+  <text x="425" y="236" class="tv" text-anchor="end">4. Viertel · rechts unten</text>
+  <text x="425" y="254" class="tv" text-anchor="end"><tspan class="tH">F<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4"> +</tspan></tspan><tspan dx="10" class="tV">F<tspan dy="4" font-size="74%">V</tspan><tspan dy="-4"> −</tspan></tspan></text>
+  <text x="425" y="272" class="tv" text-anchor="end">α = 360° − φ</text>
+  <path d="M250,150 A30,30 0 0 0 194,135" class="arc"/>
+  <path d="M166.3,119 A62,62 0 0 0 158,150" class="arc"/>
+  <line x1="220" y1="150" x2="129.1" y2="97.5" class="aF"/>
+  <circle cx="220" cy="150" r="3" class="dot"/>
+  <text x="233.6" y="108.2" class="tv" text-anchor="start">φ = 150°</text>
+  <text x="144.3" y="136.1" class="tv" text-anchor="end">α = 30°</text>
+  <text x="159.8" y="98.6" class="tx tF" text-anchor="start">F</text>
+</svg><figcaption>φ wird immer ab „nach rechts“ gegen den Uhrzeigersinn gemessen. α ist der spitze Winkel zur nächsten Waagerechten (hier: φ = 150°, α = 30°).</figcaption></figure>
+  <table>
+    <tr><th>φ liegt zwischen</th><th>Viertel</th><th>Kraft zeigt nach</th><th>α aus φ</th><th>φ aus α</th><th>\(\cH{F_H}\)</th><th>\(\cV{F_V}\)</th></tr>
+    <tr><td>\(0^\circ\) und \(90^\circ\)</td><td>1.</td><td>rechts oben</td><td>\(\alpha = \varphi\)</td><td>\(\varphi = \alpha\)</td><td>\(+\)</td><td>\(+\)</td></tr>
+    <tr><td>\(90^\circ\) und \(180^\circ\)</td><td>2.</td><td>links oben</td><td>\(\alpha = 180^\circ - \varphi\)</td><td>\(\varphi = 180^\circ - \alpha\)</td><td>\(-\)</td><td>\(+\)</td></tr>
+    <tr><td>\(180^\circ\) und \(270^\circ\)</td><td>3.</td><td>links unten</td><td>\(\alpha = \varphi - 180^\circ\)</td><td>\(\varphi = 180^\circ + \alpha\)</td><td>\(-\)</td><td>\(-\)</td></tr>
+    <tr><td>\(270^\circ\) und \(360^\circ\)</td><td>4.</td><td>rechts unten</td><td>\(\alpha = 360^\circ - \varphi\)</td><td>\(\varphi = 360^\circ - \alpha\)</td><td>\(+\)</td><td>\(-\)</td></tr>
+  </table>
+  <p><b>Wann?</b> Wenn eine Kraft <b>nicht</b> nach rechts oben zeigt: erst den spitzen Winkel α zur Waagerechten (0° bis 90°) bestimmen, dann zerlegen —
+    das Vorzeichen kommt aus den beiden rechten Spalten. Wer mit φ rechnet, bekommt das Vorzeichen direkt vom Taschenrechner:
+    \(\cH{F_H} = \cF{F}\cdot\cos\varphi\), \(\cV{F_V} = \cF{F}\cdot\sin\varphi\). <a href="#/tool/zerlegung/links">🛠 Ausprobieren: Kraft nach links oben</a></p>
+
+  <h3 id="f-einheiten">Einheiten und Umrechnungen</h3>
+  <table>
+    <tr><th>Größe</th><th>Zeichen</th><th>Einheit</th><th>Umrechnung / Hinweis</th></tr>
+    <tr><td>Kraft</td><td>\(F\)</td><td>N (Newton)</td><td>\(1\,\text{kN} = 1000\,\text{N}\)</td></tr>
+    <tr><td>Masse</td><td>\(m\)</td><td>kg</td><td>\(1\,\text{t} = 1000\,\text{kg}\)</td></tr>
+    <tr><td>Gewichtskraft</td><td>\(\cF{F_G} = m\cdot g\)</td><td>N</td><td>\(g = 9{,}81\,\tfrac{\text{m}}{\text{s}^2}\) (Fallbeschleunigung): 1 kg wiegt \(9{,}81\,\text{N}\)</td></tr>
+    <tr><td>Länge, Weg, Höhe</td><td>\(l,\ s,\ h\)</td><td>m</td><td>\(1\,\text{m} = 100\,\text{cm} = 1000\,\text{mm}\)</td></tr>
+    <tr><td>Winkel</td><td>\(\alpha,\ \beta,\ \gamma,\ \varphi\)</td><td>° (Grad)</td><td>ganzer Kreis \(= 360^\circ\), rechter Winkel \(= 90^\circ\)</td></tr>
+    <tr><td>Drehmoment</td><td>\(\cM{M}\)</td><td>N·m</td><td>\(1\,\text{kN}\cdot\text{m} = 1000\,\text{N}\cdot\text{m}\), \(\;1\,\text{N}\cdot\text{m} = 1000\,\text{N}\cdot\text{mm}\)</td></tr>
+    <tr><td>Arbeit, Energie</td><td>\(W\)</td><td>J (Joule)</td><td>\(1\,\text{J} = 1\,\text{N}\cdot\text{m} = 1\,\text{W}\cdot\text{s}\), \(\;1\,\text{kWh} = 3\,600\,000\,\text{J} = 3{,}6\,\text{MJ}\)</td></tr>
+    <tr><td>Leistung</td><td>\(P\)</td><td>W (Watt)</td><td>\(1\,\text{W} = 1\,\tfrac{\text{J}}{\text{s}} = 1\,\tfrac{\text{N}\cdot\text{m}}{\text{s}}\), \(\;1\,\text{kW} = 1000\,\text{W}\)</td></tr>
+    <tr><td>Geschwindigkeit</td><td>\(v\)</td><td>m/s</td><td>\(\text{km/h} : 3{,}6 = \text{m/s}\) (z. B. \(36\,\text{km/h} = 10\,\text{m/s}\))</td></tr>
+    <tr><td>Drehzahl</td><td>\(n\)</td><td>1/s</td><td>\(\tfrac{1}{\text{min}} : 60 = \tfrac{1}{\text{s}}\) (z. B. \(1500\,\text{min}^{-1} = 25\,\text{s}^{-1}\))</td></tr>
+    <tr><td>Zeit</td><td>\(t\)</td><td>s</td><td>\(1\,\text{min} = 60\,\text{s}\), \(\;1\,\text{h} = 3600\,\text{s}\)</td></tr>
+    <tr><td>Wirkungsgrad</td><td>\(\eta\)</td><td>ohne Einheit</td><td>\(0{,}85 = 85\,\%\)</td></tr>
+  </table>
+  <p>Vorsilben: <b>k</b> (kilo) \(= 1000\) · <b>M</b> (Mega) \(= 1\,000\,000\) · <b>m</b> (milli) \(= \tfrac{1}{1000}\).</p>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle</div>
+    <p>Vor dem Rechnen alle Werte in <b>passende</b> Einheiten bringen (z. B. alles in kN und m) und die Einheiten in jeder Zeile mitschreiben —
+      so siehst du sofort, ob das Ergebnis die richtige Einheit hat.</p></div>
+</section>
+
+<!-- =================================================================== 1 ZERLEGEN -->
+<section class="sec" id="f-zerlegung">
+  <h2>1 · Kräfte zerlegen</h2>
+  <p>Eine schräge Kraft \(\cF{F}\) wird in einen <b>waagerechten</b> Anteil \(\cH{F_H}\) und einen <b>senkrechten</b> Anteil \(\cV{F_V}\) aufgeteilt.
+    Ausführlich: <a href="#/thema/zerlegung">📚 Thema 1 · Kräfte zerlegen</a> · Ausprobieren: <a href="#/tool/zerlegung/std">🛠 Werkzeug „Kraft zerlegen“</a></p>
+
+  <h3 id="f-z-waag">Winkel zur Waagerechten gegeben</h3>
+  <div class="figs">
+    <figure class="fig"><svg viewBox="0 0 370 220" width="370" role="img" aria-label="Kraft F unter alpha zur Waagerechten mit waagerechtem und senkrechtem Anteil">
+  <line x1="20" y1="185" x2="300" y2="185" class="axis"/>
+  <path d="M40,185 L230.5,185 L230.5,75 Z" class="fillF"/>
+  <path d="M218.5,185 L218.5,173 L230.5,173" class="thin"/>
+  <line x1="40" y1="185" x2="230.5" y2="185" class="aH dash"/>
+  <line x1="230.5" y1="185" x2="230.5" y2="75" class="aV dash"/>
+  <line x1="40" y1="185" x2="230.5" y2="75" class="aF"/>
+  <path d="M92,185 A52,52 0 0 0 85,159" class="arc"/>
+  <text x="103.8" y="172.9" class="tx">α</text>
+  <text x="121.3" y="116" class="tx tF" text-anchor="middle">F</text>
+  <text x="135.3" y="209" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4"> = F · cos α</tspan></text>
+  <text x="240.5" y="135" class="tx tV" text-anchor="start">F<tspan dy="4" font-size="74%">V</tspan><tspan dy="-4"> = F · sin α</tspan></text>
+</svg><figcaption>α liegt an der Waagerechten: \(\cH{F_H}\) ist Ankathete, \(\cV{F_V}\) ist Gegenkathete, \(\cF{F}\) ist Hypotenuse.</figcaption></figure>
+    <div class="formel"><div class="lbl">Zerlegen mit dem Winkel zur Waagerechten</div>
+      \[ \cH{F_H} = \cF{F}\cdot\cos\alpha \qquad\qquad \cV{F_V} = \cF{F}\cdot\sin\alpha \]
+      <div class="gg"><div>\(\cF{F}\) Kraft (Betrag) in N oder kN</div><div>\(\alpha\) Winkel zwischen \(\cF{F}\) und der <b>Waagerechten</b> in °</div>
+        <div>\(\cH{F_H}\) waagerechter Anteil, gleiche Einheit wie \(\cF{F}\)</div><div>\(\cV{F_V}\) senkrechter Anteil, gleiche Einheit wie \(\cF{F}\)</div></div>
+      <p><b>Warum so?</b> \(\cH{F_H}\) liegt <b>an</b> α (Ankathete → cos), \(\cV{F_V}\) liegt <b>gegenüber</b> (Gegenkathete → sin).</p>
+      <p><b>Wann?</b> Sobald eine schräge Kraft in \(\sumH\) oder \(\sumV\) vorkommt — also fast immer.</p>
+      <p><b>Beispiel:</b> \(\cF{F} = 20\,\text{kN},\ \alpha = 30^\circ\): \(\;\cH{F_H} = 20\,\text{kN}\cdot\cos 30^\circ \approx 17{,}32\,\text{kN}\),
+        \(\;\cV{F_V} = 20\,\text{kN}\cdot\sin 30^\circ = 10\,\text{kN}\)</p>
+    </div>
+  </div>
+
+  <h3 id="f-z-senk">Winkel zur Senkrechten gegeben</h3>
+  <div class="figs">
+    <figure class="fig"><svg viewBox="0 0 330 225" width="330" role="img" aria-label="Kraft F unter gamma zur Senkrechten mit waagerechtem und senkrechtem Anteil">
+  <line x1="70" y1="205" x2="310" y2="205" class="axis"/>
+  <path d="M130,205 L130,44.8 L222.5,44.8 Z" class="fillF"/>
+  <path d="M130,56.8 L142,56.8 L142,44.8" class="thin"/>
+  <line x1="130" y1="205" x2="130" y2="44.8" class="aV dash"/>
+  <line x1="130" y1="44.8" x2="222.5" y2="44.8" class="aH dash"/>
+  <line x1="130" y1="205" x2="222.5" y2="44.8" class="aF"/>
+  <path d="M130,147 A58,58 0 0 1 159,154.8" class="arc"/>
+  <text x="149.2" y="138.5" class="tx" text-anchor="middle">γ</text>
+  <text x="190.2" y="136.9" class="tx tF" text-anchor="start">F</text>
+  <text x="120" y="129.9" class="tx tV" text-anchor="end">F<tspan dy="4" font-size="74%">V</tspan><tspan dy="-4"> = F · cos γ</tspan></text>
+  <text x="176.2" y="32.8" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">H</tspan><tspan dy="-4"> = F · sin γ</tspan></text>
+</svg><figcaption>γ liegt an der Senkrechten: jetzt ist \(\cV{F_V}\) die Ankathete und \(\cH{F_H}\) die Gegenkathete.</figcaption></figure>
+    <div class="formel"><div class="lbl">Zerlegen mit dem Winkel zur Senkrechten</div>
+      \[ \cH{F_H} = \cF{F}\cdot\sin\gamma \qquad\quad \cV{F_V} = \cF{F}\cdot\cos\gamma \qquad\quad \gamma = 90^\circ - \alpha \]
+      <div class="gg"><div>\(\gamma\) Winkel zwischen \(\cF{F}\) und der <b>Senkrechten</b> in °</div><div>\(\cF{F},\ \cH{F_H},\ \cV{F_V}\) wie oben</div></div>
+      <p><b>Wann?</b> Wenn im Bild der Winkel an einer <b>senkrechten</b> Linie eingezeichnet ist (z. B. Seil gegen eine Wand, Stab gegen einen Mast).</p>
+      <p><b>Beispiel:</b> \(\cF{F} = 12\,\text{kN},\ \gamma = 30^\circ\): \(\;\cH{F_H} = 12\,\text{kN}\cdot\sin 30^\circ = 6\,\text{kN}\),
+        \(\;\cV{F_V} = 12\,\text{kN}\cdot\cos 30^\circ \approx 10{,}39\,\text{kN}\) · <a href="#/tool/zerlegung/senkrecht">🛠 im Werkzeug</a></p>
+    </div>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle</div>
+    <p>Nicht auswendig „waagerecht = cos“ lernen! Der cos gehört immer zu der Seite, die <b>am gegebenen Winkel anliegt</b>. Liegt der Winkel an der Senkrechten,
+      tauschen sin und cos die Plätze.</p></div>
+
+  <h3 id="f-z-vorz">Vorzeichen und Rückweg</h3>
+  <div class="formel"><div class="lbl">Vorzeichen aus der Zeichnung</div>
+    \[ \text{nach rechts: } \cH{F_H} > 0 \qquad \text{nach links: } \cH{F_H} < 0 \qquad\qquad \text{nach oben: } \cV{F_V} > 0 \qquad \text{nach unten: } \cV{F_V} < 0 \]
+    <p><b>Wann?</b> \(\cF{F}\cdot\cos\alpha\) und \(\cF{F}\cdot\sin\alpha\) liefern mit dem spitzen Winkel α nur die <b>Größe</b>. Das Vorzeichen setzt du danach
+      von Hand — siehe <a href="#/formeln/f-viertel">Viertel-Tabelle</a>.</p>
+  </div>
+  <div class="formel"><div class="lbl">Rückweg: aus den Anteilen die Kraft</div>
+    \[ \cF{F} = \sqrt{\cH{F_H}^2 + \cV{F_V}^2} \qquad\qquad \alpha = \tan^{-1}\frac{|\cV{F_V}|}{|\cH{F_H}|} \]
+    <div class="gg"><div>\(|\cH{F_H}|,\ |\cV{F_V}|\) Beträge der Anteile (ohne Vorzeichen)</div><div>\(\alpha\) Winkel zur Waagerechten (0° bis 90°)</div></div>
+    <p><b>Wann?</b> Als <b>Probe</b> nach dem Zerlegen (es muss wieder \(\cF{F}\) herauskommen) und immer dann, wenn eine Kraft aus Anteilen zusammengesetzt wird
+      (Resultierende, Lagerkraft).</p>
+    <p><b>Beispiel:</b> \(\cH{F_H} = 6\,\text{kN},\ \cV{F_V} = 8\,\text{kN}\;\Rightarrow\; \cF{F} = \sqrt{36 + 64}\,\text{kN} = 10\,\text{kN},\;\;
+      \alpha = \tan^{-1}\frac{8}{6} \approx 53{,}13^\circ\)</p>
+  </div>
+
+  <h3 id="f-z-ebene">Schiefe Ebene</h3>
+  <div class="figs">
+    <figure class="fig"><svg viewBox="0 0 400 245" width="400" role="img" aria-label="Schiefe Ebene: Gewichtskraft zerlegt in Hangabtriebskraft und Normalkraft">
+  <rect x="15" y="225" width="375" height="9" class="gnd"/>
+  <line x1="15" y1="225" x2="390" y2="225" class="ln"/>
+  <path d="M30,225 L370,225 L370,28.7 Z" class="body"/>
+  <path d="M158.8,150.7 L207.2,122.7 L190.2,93.2 L141.8,121.2 Z" class="body"/>
+  <path d="M84,225 A54,54 0 0 0 76.8,198" class="arc"/>
+  <text x="95.7" y="212.4" class="tx">α</text>
+  <path d="M174.5,121.9 L133.4,145.7 L174.5,216.9 L215.6,193.2 Z" class="fillF"/>
+  <line x1="133.4" y1="145.7" x2="174.5" y2="216.9" class="help"/>
+  <line x1="215.6" y1="193.2" x2="174.5" y2="216.9" class="help"/>
+  <line x1="174.5" y1="121.9" x2="133.4" y2="145.7" class="aH dash"/>
+  <line x1="174.5" y1="121.9" x2="215.6" y2="193.2" class="aV dash"/>
+  <line x1="174.5" y1="121.9" x2="174.5" y2="216.9" class="aF"/>
+  <circle cx="174.5" cy="121.9" r="3.2" class="dot"/>
+  <path d="M174.5,161.9 A40,40 0 0 0 194.5,156.6" class="arc"/>
+  <text x="188" y="177.2" class="tx" text-anchor="middle">α</text>
+  <text x="166.5" y="220.9" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">G</tspan></text>
+  <text x="125.4" y="147.7" class="tx tH" text-anchor="end">F<tspan dy="4" font-size="74%">HA</tspan></text>
+  <text x="224.6" y="195.2" class="tx tV" text-anchor="start">F<tspan dy="4" font-size="74%">N</tspan></text>
+</svg><figcaption>Am Körper taucht der Neigungswinkel α noch einmal auf — zwischen \(\cF{F_G}\) und \(\cV{F_N}\).</figcaption></figure>
+    <div class="formel"><div class="lbl">Hangabtriebskraft und Normalkraft</div>
+      \[ \cH{F_{HA}} = \cF{F_G}\cdot\sin\alpha \qquad\qquad \cV{F_N} = \cF{F_G}\cdot\cos\alpha \]
+      <div class="gg"><div>\(\cF{F_G}\) Gewichtskraft des Körpers in N oder kN</div><div>\(\alpha\) Neigungswinkel der Ebene in °</div>
+        <div>\(\cH{F_{HA}}\) <b>Hangabtriebskraft</b>: zieht den Körper die Ebene hinunter</div>
+        <div>\(\cV{F_N}\) <b>Normalkraft</b>: drückt den Körper senkrecht auf die Ebene</div></div>
+      <p><b>Warum hier sin für \(\cH{F_{HA}}\)?</b> Am Körper liegt α zwischen \(\cF{F_G}\) und \(\cV{F_N}\): \(\cV{F_N}\) ist Ankathete (cos),
+        \(\cH{F_{HA}}\) ist Gegenkathete (sin).</p>
+      <p><b>Wann?</b> Ein Körper liegt auf einer Rampe; gesucht ist die Kraft, die ihn hält oder hochzieht.</p>
+      <p><b>Beispiel:</b> \(\cF{F_G} = 10\,\text{kN},\ \alpha = 30^\circ\): \(\;\cH{F_{HA}} = 5\,\text{kN}\), \(\;\cV{F_N} \approx 8{,}66\,\text{kN}\)
+        · <a href="#/tool/zerlegung/ebene">🛠 im Werkzeug</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================== 2 RESULTIERENDE -->
+<section class="sec" id="f-resultierende">
+  <h2>2 · Resultierende</h2>
+  <p>Die <b>Resultierende</b> \(\cR{F_R}\) ist <b>eine</b> Ersatzkraft, die genau so wirkt wie alle Kräfte zusammen.
+    Ausführlich: <a href="#/thema/resultierende">📚 Thema 2 · Resultierende</a> · Ausprobieren: <a href="#/tool/resultierende">🛠 Werkzeug zur Resultierenden</a></p>
+
+  <h3 id="f-r-sonder">Sonderfälle ohne Zerlegen</h3>
+  <table>
+    <tr><th>Lage der zwei Kräfte</th><th>Betrag der Resultierenden</th><th>Richtung</th></tr>
+    <tr><td>gleiche Richtung (auf einer Linie)</td><td>\(\cR{F_R} = \cF{F_1} + \cF{F_2}\)</td><td>wie die beiden Kräfte</td></tr>
+    <tr><td>entgegengesetzt (auf einer Linie)</td><td>\(\cR{F_R} = \cF{F_1} - \cF{F_2}\) (größere minus kleinere)</td><td>wie die größere Kraft</td></tr>
+    <tr><td>im rechten Winkel zueinander</td><td>\(\cR{F_R} = \sqrt{\cF{F_1}^2 + \cF{F_2}^2}\) (Pythagoras)</td><td>\(\tan^{-1}\frac{F_2}{F_1}\) gegen \(\cF{F_1}\) gedreht</td></tr>
+  </table>
+  <p><b>Wann?</b> Nur bei diesen einfachen Lagen. Sonst: Komponentenmethode (nächster Kasten).</p>
+
+  <h3 id="f-r-komp">Komponentenmethode (beliebig viele Kräfte)</h3>
+  <div class="figs">
+    <figure class="fig"><svg viewBox="0 0 330 250" width="330" role="img" aria-label="Krafteck: F1 und F2 aneinandergehaengt ergeben die Resultierende">
+  <line x1="30" y1="228" x2="300" y2="228" class="axis"/>
+  <line x1="138.6" y1="148" x2="238.6" y2="148" class="help"/>
+  <path d="M150,228 A80,80 0 0 0 139.3,188" class="arc"/>
+  <path d="M118,228 A48,48 0 0 0 87.5,183.3" class="arc"/>
+  <path d="M191.6,118.6 A34,34 0 0 0 174.6,148" class="arc"/>
+  <line x1="70" y1="228" x2="208.6" y2="148" class="aF"/>
+  <line x1="208.6" y1="148" x2="144.6" y2="37.1" class="aF"/>
+  <line x1="70" y1="228" x2="144.6" y2="37.1" class="aR"/>
+  <circle cx="70" cy="228" r="3" class="dot"/>
+  <text x="161.2" y="210.3" class="tv" text-anchor="start">30°</text>
+  <text x="102.9" y="180.4" class="tx tR" text-anchor="middle">α<tspan dy="4" font-size="74%">R</tspan></text>
+  <text x="167" y="129" class="tv" text-anchor="middle">60°</text>
+  <text x="195.8" y="176" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> = 5 kN</tspan></text>
+  <text x="190.6" y="88.6" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = 4 kN</tspan></text>
+  <text x="93.3" y="126.6" class="tx tR" text-anchor="end">F<tspan dy="4" font-size="74%">R</tspan><tspan dy="-4"> ≈ 6,40 kN</tspan></text>
+</svg><figcaption>Krafteck: Pfeile aneinanderhängen (Spitze an Anfang). \(\cR{F_R}\) geht vom Anfang des ersten bis zur Spitze des letzten Pfeils. \(\alpha_R \approx 68{,}7^\circ\) ist ihr Winkel zur Waagerechten.</figcaption></figure>
+    <div class="formel"><div class="lbl">Resultierende rechnerisch</div>
+      \[ \begin{aligned} \cR{F_{RH}} &= \sumH \cH{F_{iH}} = \cH{F_{1H}} + \cH{F_{2H}} + \ldots \\ \cR{F_{RV}} &= \sumV \cV{F_{iV}} = \cV{F_{1V}} + \cV{F_{2V}} + \ldots \end{aligned} \]
+      \[ \cR{F_R} = \sqrt{\cR{F_{RH}}^2 + \cR{F_{RV}}^2} \qquad\quad \alpha_R = \tan^{-1}\frac{|\cR{F_{RV}}|}{|\cR{F_{RH}}|} \]
+      <div class="gg"><div>\(\cH{F_{iH}},\ \cV{F_{iV}}\) Anteile der einzelnen Kräfte (\(i = 1, 2, \ldots\)) <b>mit Vorzeichen</b> (→ +, ↑ +), in N oder kN</div>
+        <div>\(\cR{F_{RH}},\ \cR{F_{RV}}\) Anteile der Resultierenden</div>
+        <div>\(\cR{F_R}\) Betrag der Resultierenden</div><div>\(\alpha_R\) Winkel der Resultierenden zur Waagerechten (0° bis 90°)</div></div>
+      <p><b>Wann?</b> Mehrere Kräfte greifen an <b>einem</b> Punkt an und sollen durch eine einzige Kraft ersetzt werden.</p>
+    </div>
+  </div>
+  <table>
+    <tr><th>\(\cR{F_{RH}}\)</th><th>\(\cR{F_{RV}}\)</th><th>\(\cR{F_R}\) zeigt nach</th><th>Richtungswinkel \(\varphi_R\)</th></tr>
+    <tr><td>\(+\)</td><td>\(+\)</td><td>rechts oben</td><td>\(\varphi_R = \alpha_R\)</td></tr>
+    <tr><td>\(-\)</td><td>\(+\)</td><td>links oben</td><td>\(\varphi_R = 180^\circ - \alpha_R\)</td></tr>
+    <tr><td>\(-\)</td><td>\(-\)</td><td>links unten</td><td>\(\varphi_R = 180^\circ + \alpha_R\)</td></tr>
+    <tr><td>\(+\)</td><td>\(-\)</td><td>rechts unten</td><td>\(\varphi_R = 360^\circ - \alpha_R\)</td></tr>
+  </table>
+
+  <h3 id="f-r-schema">Rechenschema als Tabelle</h3>
+  <p>Am übersichtlichsten rechnest du die Resultierende in einer Tabelle — hier das Beispiel aus dem Krafteck:</p>
+  <table>
+    <tr><th>Kraft</th><th>Betrag</th><th>α zur Waagerechten</th><th>zeigt nach</th><th>\(\cH{F_{iH}} = \pm F\cdot\cos\alpha\)</th><th>\(\cV{F_{iV}} = \pm F\cdot\sin\alpha\)</th></tr>
+    <tr><td>\(\cF{F_1}\)</td><td>\(5\,\text{kN}\)</td><td>\(30^\circ\)</td><td>rechts oben</td><td>\(+5\cdot\cos 30^\circ = +4{,}330\,\text{kN}\)</td><td>\(+5\cdot\sin 30^\circ = +2{,}500\,\text{kN}\)</td></tr>
+    <tr><td>\(\cF{F_2}\)</td><td>\(4\,\text{kN}\)</td><td>\(60^\circ\)</td><td>links oben</td><td>\(-4\cdot\cos 60^\circ = -2{,}000\,\text{kN}\)</td><td>\(+4\cdot\sin 60^\circ = +3{,}464\,\text{kN}\)</td></tr>
+    <tr><th colspan="4">Summe</th><th>\(\cR{F_{RH}} = 2{,}330\,\text{kN}\)</th><th>\(\cR{F_{RV}} = 5{,}964\,\text{kN}\)</th></tr>
+  </table>
+  <p>\(\cR{F_R} = \sqrt{2{,}330^2 + 5{,}964^2}\,\text{kN} \approx 6{,}40\,\text{kN}\), \(\;\alpha_R = \tan^{-1}\frac{5{,}964}{2{,}330} \approx 68{,}7^\circ\);
+    beide Anteile positiv → \(\cR{F_R}\) zeigt nach <b>rechts oben</b>.</p>
+</section>
+
+<!-- =================================================================== 3 GLEICHGEWICHT -->
+<section class="sec" id="f-gleichgewicht">
+  <h2>3 · Gleichgewicht &amp; Seilkräfte</h2>
+  <p>Ausführlich: <a href="#/thema/seilkraefte">📚 Thema 3 · Seilkräfte &amp; Gleichgewicht</a> · Ausprobieren: <a href="#/tool/knoten/a49">🛠 Werkzeug „Knoten“</a>
+    · Aufgaben: <a href="#/aufgaben/a-49">📋 B 49</a>, <a href="#/aufgaben/a-50">📋 B 50</a>, <a href="#/aufgaben/a-57">📋 B 57</a>, <a href="#/aufgaben/a-55">📋 B 55</a></p>
+
+  <h3 id="f-gg">Gleichgewichts-Bedingungen am Knoten</h3>
+  <div class="formel"><div class="lbl">Zentrales Kräftesystem im Gleichgewicht</div>
+    \[ \sumH F_H \soll 0 \qquad\qquad\qquad \sumV F_V \soll 0 \]
+    <div class="gg"><div>\(\sumH\) Summe aller <b>waagerechten</b> Anteile: nach rechts \(+\), nach links \(-\)</div>
+      <div>\(\sumV\) Summe aller <b>senkrechten</b> Anteile: nach oben \(+\), nach unten \(-\)</div>
+      <div>\(\soll\) „soll gleich sein“ — das ist die <b>Bedingung</b> für Stillstand</div></div>
+    <p><b>Wann?</b> Ein Punkt (Knoten, Ring, Haken, Bolzen) bleibt in Ruhe, und alle Kräfte gehen durch diesen Punkt.
+      Zwei Gleichungen → du kannst höchstens <b>zwei</b> Unbekannte ausrechnen. Gleichbedeutend: die Resultierende ist null.</p>
+  </div>
+
+  <h3 id="f-rezept-k">Rezept: unbekannte Kräfte am Knoten</h3>
+  <ol>
+    <li><b>Freimachen:</b> Knoten herauszeichnen, alle Kräfte als Pfeile daran (Freikörperbild).</li>
+    <li><b>Unbekannte als Zug annehmen:</b> Pfeil zeigt <b>vom Knoten weg</b>.</li>
+    <li><b>Winkel zur Waagerechten</b> jeder Kraft bestimmen (waagerechte Hilfslinie durch den Knoten).</li>
+    <li><b>Zerlegen:</b> \(F_H = F\cdot\cos\alpha\), \(F_V = F\cdot\sin\alpha\), Vorzeichen aus der Zeichnung.</li>
+    <li><b>Gleichungen aufstellen:</b> \(\sumH F_H \soll 0\) und \(\sumV F_V \soll 0\).</li>
+    <li><b>Lösen:</b> eine Gleichung umstellen, in die andere einsetzen (<a href="#/formeln/f-lgs">Einsetzungsverfahren</a>).</li>
+    <li><b>Deuten:</b> positives Ergebnis → Annahme stimmt; negatives → die Kraft zeigt anders herum (<a href="#/formeln/f-zugdruck">Zug oder Druck</a>).</li>
+    <li><b>Probe:</b> die Ergebnisse in die <b>andere</b> Gleichung einsetzen — es muss 0 herauskommen.</li>
+  </ol>
+
+  <h3 id="f-symm">Last an zwei gleich schrägen Seilen</h3>
+  <div class="figs">
+    <figure class="fig"><svg viewBox="0 0 380 255" width="380" role="img" aria-label="Last haengt symmetrisch an zwei Seilen unter dem Winkel alpha">
+  <rect x="20" y="20" width="340" height="12" class="gnd"/>
+  <line x1="20" y1="32" x2="360" y2="32" class="ln"/>
+  <line x1="40" y1="32" x2="190" y2="137" class="ln"/>
+  <line x1="340" y1="32" x2="190" y2="137" class="ln"/>
+  <line x1="190" y1="137" x2="190" y2="212" class="ln"/>
+  <rect x="164" y="212" width="52" height="32" class="body"/>
+  <line x1="105" y1="137" x2="275" y2="137" class="help"/>
+  <path d="M146,137 A44,44 0 0 1 154,111.8" class="arc"/>
+  <path d="M234,137 A44,44 0 0 0 226,111.8" class="arc"/>
+  <line x1="190" y1="137" x2="122.8" y2="90" class="aU"/>
+  <text x="167" y="104.2" class="tx tU" text-anchor="middle">F<tspan dy="4" font-size="74%">S</tspan></text>
+  <text x="134.7" y="124.6" class="tx" text-anchor="middle">α</text>
+  <line x1="190" y1="137" x2="257.2" y2="90" class="aU"/>
+  <text x="213" y="104.2" class="tx tU" text-anchor="middle">F<tspan dy="4" font-size="74%">S</tspan></text>
+  <text x="245.3" y="124.6" class="tx" text-anchor="middle">α</text>
+  <line x1="190" y1="137" x2="190" y2="203" class="aF"/>
+  <circle cx="190" cy="137" r="4" class="pin"/>
+  <text x="200" y="189" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">G</tspan></text>
+  <text x="180" y="157" class="tx" text-anchor="end">K</text>
+  <text x="190" y="233" class="ts" text-anchor="middle">Last</text>
+</svg><figcaption>Symmetrische Aufhängung: beide Seile haben den Winkel α zur Waagerechten. Die Seilkräfte \(\cU{F_S}\) zeigen vom Knoten weg (Zug).</figcaption></figure>
+    <div class="formel"><div class="lbl">Seilkraft bei symmetrischer Aufhängung</div>
+      \[ \cU{F_S} = \frac{\cF{F_G}}{2\cdot\sin\alpha} \]
+      <div class="gg"><div>\(\cU{F_S}\) Kraft in <b>jedem</b> der beiden Seile, in N oder kN</div><div>\(\cF{F_G}\) Gewichtskraft der Last</div>
+        <div>\(\alpha\) Winkel zwischen Seil und <b>Waagerechten</b> in °</div>
+        <div>mit Winkel \(\beta\) zur <b>Senkrechten</b>: \(\cU{F_S} = \dfrac{\cF{F_G}}{2\cdot\cos\beta}\)</div></div>
+      <p><b>Woher?</b> Waagerecht heben sich die beiden Seilkräfte auf. Senkrecht tragen beide Seile je \(\cU{F_S}\cdot\sin\alpha\):</p>
+      \[ \begin{aligned} \sumV F_V = 2\cdot\cU{F_S}\cdot\sin\alpha - \cF{F_G} &\soll 0 &&\big|\; +\cF{F_G} \\ 2\cdot\cU{F_S}\cdot\sin\alpha &= \cF{F_G} &&\big|\; :(2\cdot\sin\alpha) \\ \cU{F_S} &= \frac{\cF{F_G}}{2\cdot\sin\alpha} \end{aligned} \]
+      <p><b>Wann?</b> Last hängt in der Mitte, beide Seile gleich schräg. Sind die Winkel verschieden, gilt das Rezept oben.</p>
+      <p><b>Beispiel:</b> \(\cF{F_G} = 10\,\text{kN},\ \alpha = 35^\circ\): \(\;\cU{F_S} = \dfrac{10\,\text{kN}}{2\cdot\sin 35^\circ} \approx 8{,}72\,\text{kN}\)</p>
+    </div>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle</div>
+    <p>Je <b>flacher</b> die Seile hängen (α klein), desto <b>größer</b> wird die Seilkraft: Bei \(\alpha = 5^\circ\) ist \(\cU{F_S} \approx 5{,}74\cdot\cF{F_G}\) —
+      fast sechsmal so viel wie die Last selbst!</p></div>
+
+  <h3 id="f-rolle">Rolle und Flaschenzug</h3>
+  <figure class="fig"><svg viewBox="0 0 400 260" width="400" role="img" aria-label="Feste Rolle und lose Rolle mit Zugkraft F und Last">
+  <rect x="20" y="13" width="360" height="12" class="gnd"/>
+  <line x1="20" y1="25" x2="380" y2="25" class="ln"/>
+  <line x1="100" y1="25" x2="100" y2="92" class="ln"/>
+  <circle cx="100" cy="92" r="28" class="body"/>
+  <path d="M72,190 L72,92 A28,28 0 0 1 128,92 L128,168" class="ln"/>
+  <circle cx="100" cy="92" r="4" class="pin"/>
+  <rect x="52" y="190" width="40" height="32" class="body"/>
+  <line x1="128" y1="168" x2="128" y2="214" class="aU"/>
+  <text x="72" y="211" class="tx tF" text-anchor="middle">F<tspan dy="4" font-size="74%">G</tspan></text>
+  <text x="137" y="206" class="tx tU" text-anchor="start">F = F<tspan dy="4" font-size="74%">G</tspan></text>
+  <text x="100" y="250" class="tv" text-anchor="middle">feste Rolle</text>
+  <circle cx="240" cy="25" r="3" class="dot"/>
+  <circle cx="268" cy="140" r="28" class="body"/>
+  <path d="M240,25 L240,140 A28,28 0 0 0 296,140 L296,98" class="ln"/>
+  <line x1="268" y1="140" x2="268" y2="192" class="ln"/>
+  <circle cx="268" cy="140" r="4" class="pin"/>
+  <rect x="248" y="192" width="40" height="32" class="body"/>
+  <line x1="296" y1="98" x2="296" y2="48" class="aU"/>
+  <text x="268" y="213" class="tx tF" text-anchor="middle">F<tspan dy="4" font-size="74%">G</tspan></text>
+  <text x="305" y="72" class="tx tU" text-anchor="start">F = F<tspan dy="4" font-size="74%">G</tspan><tspan dy="-4"> / 2</tspan></text>
+  <text x="268" y="250" class="tv" text-anchor="middle">lose Rolle</text>
+  <text x="234" y="120" class="ts" text-anchor="end">1</text>
+  <text x="302" y="120" class="ts" text-anchor="start">2</text>
+</svg><figcaption>Feste Rolle: nur die Richtung ändert sich. Lose Rolle: die Last hängt an zwei Seilsträngen (1 und 2), jeder trägt die Hälfte.</figcaption></figure>
+  <table>
+    <tr><th>Anordnung</th><th>Zugkraft am Seilende</th><th>Seilweg</th><th>Bemerkung</th></tr>
+    <tr><td>feste Rolle</td><td>\(\cU{F} = \cF{F_G}\)</td><td>\(s = h\)</td><td>ändert nur die <b>Richtung</b> der Kraft</td></tr>
+    <tr><td>lose Rolle</td><td>\(\cU{F} = \dfrac{\cF{F_G}}{2}\)</td><td>\(s = 2\cdot h\)</td><td>Last hängt an 2 Seilsträngen</td></tr>
+    <tr><td>Flaschenzug mit \(n\) tragenden Strängen</td><td>\(\cU{F} = \dfrac{\cF{F_G}}{n}\)</td><td>\(s = n\cdot h\)</td><td>Kraft wird kleiner, der Weg länger</td></tr>
+    <tr><td>Flaschenzug mit Reibung</td><td>\(\cU{F} = \dfrac{\cF{F_G}}{n\cdot\eta}\)</td><td>\(s = n\cdot h\)</td><td>Zugkraft wird etwas größer (<a href="#/formeln/f-eta">Wirkungsgrad</a>)</td></tr>
+  </table>
+  <div class="gg"><div>\(\cU{F}\) Zugkraft am Seilende in N</div><div>\(\cF{F_G}\) Gewichtskraft der Last in N</div>
+    <div>\(n\) Anzahl der Seilstränge, die die Last (lose Rolle) <b>tragen</b></div><div>\(h\) Hubhöhe der Last, \(s\) Weg des Seilendes, beide in m</div></div>
+  <p><b>Wann?</b> Seil läuft über Rollen (Kran, Seilwinde, Flaschenzug). In einem durchgehenden Seil ist die Seilkraft (ohne Reibung) <b>überall gleich groß</b>.
+    Was man an Kraft spart, muss man an Weg zulegen: \(\cU{F}\cdot s = \cF{F_G}\cdot h\).</p>
+  <p><b>Beispiel:</b> \(\cF{F_G} = 1200\,\text{N},\ n = 4\): \(\;\cU{F} = \dfrac{1200\,\text{N}}{4} = 300\,\text{N}\); mit \(\eta = 0{,}8\): \(\;\cU{F} = \dfrac{1200\,\text{N}}{4\cdot 0{,}8} = 375\,\text{N}\)</p>
+
+  <h3 id="f-zugdruck">Zug oder Druck? Ergebnis deuten</h3>
+  <table>
+    <tr><th>Annahme im Bild</th><th>Ergebnis</th><th>Bedeutung</th></tr>
+    <tr><td rowspan="2">Pfeil <b>vom Knoten weg</b> (Zug angenommen)</td><td>\(+\)</td><td><b>Zug</b> — Seil oder Stab wird gezogen (Zugstab)</td></tr>
+    <tr><td>\(-\)</td><td><b>Druck</b> — der Pfeil zeigt in Wirklichkeit zum Knoten hin (Druckstab)</td></tr>
+    <tr><td rowspan="2">Pfeil <b>zum Knoten hin</b> (Druck angenommen)</td><td>\(+\)</td><td><b>Druck</b></td></tr>
+    <tr><td>\(-\)</td><td><b>Zug</b></td></tr>
+  </table>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p>Seile, Ketten und Riemen können nur <b>ziehen</b>. Kommt für ein Seil ein Druck heraus, steckt ein Fehler in der Rechnung oder im Bild.
+      Stäbe können ziehen <b>und</b> drücken. Tipp: Alle Unbekannten als Zug einzeichnen — dann heißt \(+\) immer Zug und \(-\) immer Druck
+      (wie beim Drehkran in <a href="#/aufgaben/a-55">📋 B 55</a>).</p></div>
+</section>
+
+<!-- =================================================================== 4 MOMENTE & LAGER -->
+<section class="sec" id="f-momente">
+  <h2>4 · Momente &amp; Lager</h2>
+  <p>Ausführlich: <a href="#/thema/auflager">📚 Thema 4 · Momente &amp; Auflagerkräfte</a> · Ausprobieren: <a href="#/tool/auflager/kran45">🛠 Werkzeug „Auflager“</a>
+    · Aufgaben: <a href="#/aufgaben/a-m1201">📋 Aufschrieb 01.12.</a>, <a href="#/aufgaben/a-55">📋 B 55</a></p>
+
+  <h3 id="f-moment">Drehmoment</h3>
+  <div class="figs">
+    <figure class="fig"><svg viewBox="0 0 380 260" width="380" role="img" aria-label="Hebelarm l als senkrechter Abstand vom Drehpunkt zur Wirkungslinie">
+  <path d="M70,160 L57,186 L83,186 Z" class="body"/>
+  <rect x="48" y="186" width="44" height="9" class="gnd"/>
+  <line x1="48" y1="186" x2="92" y2="186" class="ln"/>
+  <rect x="52" y="155" width="300" height="10" class="body"/>
+  <line x1="207.5" y1="51.7" x2="325" y2="255.3" class="help"/>
+  <path d="M210.5,78.9 L216,88.4 L225.5,82.9" class="thin"/>
+  <line x1="70" y1="160" x2="220" y2="73.4" class="dim"/>
+  <line x1="270" y1="168" x2="270" y2="214" class="thin"/>
+  <line x1="70" y1="198" x2="70" y2="214" class="thin"/>
+  <line x1="70" y1="208" x2="270" y2="208" class="dim"/>
+  <line x1="270" y1="160" x2="316" y2="239.7" class="aF"/>
+  <path d="M306,160 A36,36 0 0 1 288,191.2" class="arc"/>
+  <circle cx="70" cy="160" r="5" class="pin"/>
+  <circle cx="270" cy="160" r="3" class="dot"/>
+  <path d="M44.9,153.3 A26,26 0 0 1 76.7,134.9" class="arcM"/>
+  <text x="313.3" y="190" class="tx" text-anchor="middle">α</text>
+  <text x="136" y="107.7" class="tx" text-anchor="middle">l</text>
+  <text x="170" y="228" class="tx" text-anchor="middle">a</text>
+  <text x="324" y="241.7" class="tx tF" text-anchor="start">F</text>
+  <text x="217.5" y="53.7" class="ts" text-anchor="start">Wirkungslinie</text>
+  <text x="48" y="178" class="tx" text-anchor="end">D</text>
+  <text x="54" y="134" class="tx tM" text-anchor="end">M</text>
+</svg><figcaption>Der Hebelarm \(l\) ist der <b>senkrechte</b> Abstand vom Drehpunkt D zur Wirkungslinie der Kraft — nicht der Abstand \(a\) zum Angriffspunkt.</figcaption></figure>
+    <div class="formel"><div class="lbl">Moment einer Kraft</div>
+      \[ \cM{M} = \cF{F}\cdot l \]
+      <div class="gg"><div>\(\cM{M}\) Drehmoment in N·m (oder kN·m)</div><div>\(\cF{F}\) Kraft in N (oder kN)</div>
+        <div>\(l\) <b>Hebelarm</b> in m: senkrechter Abstand vom Drehpunkt zur Wirkungslinie</div></div>
+      <p><b>Schräge Kraft:</b></p>
+      \[ l = a\cdot\sin\alpha \qquad\Longrightarrow\qquad \cM{M} = \cF{F}\cdot a\cdot\sin\alpha \]
+      <div class="gg"><div>\(a\) Abstand Drehpunkt – Angriffspunkt in m</div><div>\(\alpha\) Winkel zwischen Hebel und Kraft in °</div></div>
+      <p><b>Warum sin?</b> Im Dreieck Drehpunkt – Angriffspunkt – Lotfußpunkt ist \(a\) die Hypotenuse und \(l\) liegt α gegenüber (Gegenkathete).</p>
+      <p><b>Wann?</b> Sobald sich etwas drehen könnte: Hebel, Träger, Kran, Schraubenschlüssel. Geht die Wirkungslinie durch den Drehpunkt, ist \(l = 0\) und damit \(\cM{M} = 0\).</p>
+      <p><b>Beispiel:</b> \(\cF{F} = 2\,\text{kN},\ a = 1{,}5\,\text{m},\ \alpha = 60^\circ\): \(\;l = 1{,}5\,\text{m}\cdot\sin 60^\circ \approx 1{,}299\,\text{m}\),
+        \(\;\cM{M} \approx 2\,\text{kN}\cdot 1{,}299\,\text{m} \approx 2{,}60\,\text{kN}\cdot\text{m}\)</p>
+    </div>
+  </div>
+
+  <h3 id="f-hebel">Momenten-Gleichgewicht und Hebelgesetz</h3>
+  <div class="formel"><div class="lbl">Keine Drehung</div>
+    \[ \sumM \cM{M} \soll 0 \quad\text{(um einen beliebigen Punkt)} \qquad\qquad\qquad \cF{F_1}\cdot l_1 = \cF{F_2}\cdot l_2 \]
+    <div class="gg"><div>\(\sumM\) Summe aller Momente um den gewählten Punkt: im Uhrzeigersinn \(+\), dagegen \(-\)</div>
+      <div>\(l_1,\ l_2\) Hebelarme von \(\cF{F_1}\) und \(\cF{F_2}\) in m (Hebelgesetz)</div></div>
+    <p><b>Wann?</b> Ein Körper dreht sich nicht. Den Bezugspunkt dort wählen, wo möglichst viele <b>unbekannte</b> Kräfte angreifen — ihr Hebelarm ist 0,
+      sie fallen aus der Gleichung heraus. Das Hebelgesetz ist der Sonderfall mit zwei Kräften an einem Hebel.</p>
+    <p><b>Beispiel (Hebelgesetz):</b> \(\cF{F_1} = 300\,\text{N},\ l_1 = 0{,}2\,\text{m},\ l_2 = 1{,}2\,\text{m}\):</p>
+    \[ \begin{aligned} \cF{F_1}\cdot l_1 &= \cF{F_2}\cdot l_2 &&\big|\; :l_2 \\ \cF{F_2} &= \frac{\cF{F_1}\cdot l_1}{l_2} = \frac{300\,\text{N}\cdot 0{,}2\,\text{m}}{1{,}2\,\text{m}} = 50\,\text{N} \end{aligned} \]
+  </div>
+
+  <h3 id="f-lager">Lagerarten</h3>
+  <div class="figs">
+    <figure class="fig"><svg viewBox="0 0 240 150" width="240" role="img" aria-label="Loslager und seine Lagerkraefte">
+  <text x="120" y="18" class="tv" text-anchor="middle">Loslager</text>
+  <line x1="25" y1="60" x2="95" y2="60" class="ln3"/>
+  <path d="M60,60 L42,92 L78,92 Z" class="body"/>
+  <circle cx="50" cy="96" r="4" class="pin"/>
+  <circle cx="70" cy="96" r="4" class="pin"/>
+  <rect x="32" y="100" width="56" height="9" class="gnd"/>
+  <line x1="32" y1="100" x2="88" y2="100" class="ln"/>
+  <text x="60" y="128" class="ts" text-anchor="middle">↔ rollt</text>
+  <circle cx="60" cy="60" r="5" class="pin"/>
+  <text x="118" y="80" class="tv" text-anchor="middle" style="font-size:22px">⇒</text>
+  <line x1="190" y1="70" x2="230" y2="70" class="ln3"/>
+  <line x1="190" y1="140" x2="190" y2="79" class="aU"/>
+  <circle cx="190" cy="70" r="5" class="pin"/>
+  <text x="199" y="122" class="tx tU" text-anchor="start">B</text>
+</svg><figcaption>Loslager: 1 Unbekannte</figcaption></figure>
+    <figure class="fig"><svg viewBox="0 0 240 150" width="240" role="img" aria-label="Festlager und seine Lagerkraefte">
+  <text x="120" y="18" class="tv" text-anchor="middle">Festlager</text>
+  <line x1="25" y1="60" x2="95" y2="60" class="ln3"/>
+  <path d="M60,60 L42,92 L78,92 Z" class="body"/>
+  <rect x="32" y="92" width="56" height="9" class="gnd"/>
+  <line x1="32" y1="92" x2="88" y2="92" class="ln"/>
+  <circle cx="60" cy="60" r="5" class="pin"/>
+  <text x="118" y="80" class="tv" text-anchor="middle" style="font-size:22px">⇒</text>
+  <line x1="190" y1="70" x2="230" y2="70" class="ln3"/>
+  <line x1="190" y1="140" x2="190" y2="79" class="aU"/>
+  <circle cx="190" cy="70" r="5" class="pin"/>
+  <line x1="138" y1="70" x2="181" y2="70" class="aU"/>
+  <text x="152" y="92" class="tx tU" text-anchor="middle">A<tspan dy="4" font-size="74%">H</tspan></text>
+  <text x="199" y="122" class="tx tU" text-anchor="start">A<tspan dy="4" font-size="74%">V</tspan></text>
+</svg><figcaption>Festlager: 2 Unbekannte</figcaption></figure>
+    <figure class="fig"><svg viewBox="0 0 240 150" width="240" role="img" aria-label="Einspannung und seine Lagerkraefte">
+  <text x="120" y="18" class="tv" text-anchor="middle">feste Einspannung</text>
+  <rect x="28" y="28" width="12" height="86" class="gnd"/>
+  <line x1="40" y1="28" x2="40" y2="114" class="ln"/>
+  <line x1="40" y1="70" x2="98" y2="70" class="ln3"/>
+  <text x="118" y="80" class="tv" text-anchor="middle" style="font-size:22px">⇒</text>
+  <line x1="180" y1="70" x2="230" y2="70" class="ln3"/>
+  <line x1="140" y1="70" x2="172" y2="70" class="aU"/>
+  <line x1="180" y1="140" x2="180" y2="79" class="aU"/>
+  <path d="M164.4,54.4 A22,22 0 0 1 200.7,62.5" class="arcM"/>
+  <circle cx="180" cy="70" r="3" class="dot"/>
+  <text x="152" y="92" class="tx tU" text-anchor="middle">A<tspan dy="4" font-size="74%">H</tspan></text>
+  <text x="189" y="122" class="tx tU" text-anchor="start">A<tspan dy="4" font-size="74%">V</tspan></text>
+  <text x="180" y="40" class="tx tM" text-anchor="middle">M<tspan dy="4" font-size="74%">A</tspan></text>
+</svg><figcaption>Einspannung: 3 Unbekannte</figcaption></figure>
+  </div>
+  <table>
+    <tr><th>Lager</th><th>erlaubt</th><th>verhindert</th><th>Lagerkräfte (Unbekannte)</th><th>Anzahl</th></tr>
+    <tr><td><b>Loslager</b> (verschiebbar)</td><td>Drehen, Verschieben entlang der Fahrbahn</td><td>Bewegung senkrecht zur Fahrbahn</td><td>\(\cU{B}\) senkrecht zur Fahrbahn</td><td>1</td></tr>
+    <tr><td><b>Festlager</b> (Gelenk)</td><td>Drehen</td><td>Verschieben in jede Richtung</td><td>\(\cU{A_H},\ \cU{A_V}\)</td><td>2</td></tr>
+    <tr><td><b>feste Einspannung</b></td><td>nichts</td><td>Verschieben und Drehen</td><td>\(\cU{A_H},\ \cU{A_V},\ \cM{M_A}\)</td><td>3</td></tr>
+    <tr><td><b>Seil / Pendelstab</b></td><td>Drehen, Bewegung quer zum Seil</td><td>Bewegung in Seil- bzw. Stabrichtung</td><td>eine Kraft in Seil- bzw. Stabrichtung</td><td>1</td></tr>
+  </table>
+  <div class="box merke"><div class="lbl">🧠 Merke: höchstens 3 Unbekannte</div>
+    <p>In der Ebene hast du <b>drei</b> Gleichungen: \(\sumH\), \(\sumV\) und \(\sumM\). Damit kannst du höchstens drei Unbekannte ausrechnen.
+      Typisch: Festlager (2) + Loslager (1) = 3. Man nennt das <b>statisch bestimmt</b>.</p></div>
+
+  <h3 id="f-traeger">Träger auf zwei Stützen</h3>
+  <figure class="fig"><svg viewBox="0 0 420 190" width="420" role="img" aria-label="Traeger auf zwei Stuetzen mit Einzellast F">
+  <rect x="45" y="76" width="330" height="10" class="body"/>
+  <path d="M60,86 L46,112 L74,112 Z" class="body"/>
+  <rect x="38" y="112" width="44" height="9" class="gnd"/>
+  <line x1="38" y1="112" x2="82" y2="112" class="ln"/>
+  <path d="M360,86 L346,108 L374,108 Z" class="body"/>
+  <circle cx="353" cy="111.5" r="3.5" class="pin"/>
+  <circle cx="367" cy="111.5" r="3.5" class="pin"/>
+  <rect x="338" y="115" width="44" height="9" class="gnd"/>
+  <line x1="338" y1="115" x2="382" y2="115" class="ln"/>
+  <circle cx="60" cy="86" r="4.5" class="pin"/>
+  <circle cx="360" cy="86" r="4.5" class="pin"/>
+  <line x1="135" y1="18" x2="135" y2="73" class="aF"/>
+  <text x="144" y="38" class="tx tF" text-anchor="start">F</text>
+  <line x1="60" y1="124" x2="60" y2="178" class="thin"/>
+  <line x1="135" y1="90" x2="135" y2="150" class="thin"/>
+  <line x1="360" y1="128" x2="360" y2="178" class="thin"/>
+  <line x1="60" y1="145" x2="135" y2="145" class="dim"/>
+  <line x1="135" y1="145" x2="360" y2="145" class="dim"/>
+  <line x1="60" y1="172" x2="360" y2="172" class="dim"/>
+  <text x="97.5" y="139" class="tx" text-anchor="middle">a</text>
+  <text x="247.5" y="139" class="tx" text-anchor="middle">b</text>
+  <text x="210" y="166" class="tx" text-anchor="middle">l</text>
+  <text x="34" y="104" class="tx" text-anchor="end">A</text>
+  <text x="386" y="104" class="tx" text-anchor="start">B</text>
+</svg><figcaption>Festlager A links, Loslager B rechts, senkrechte Einzellast \(\cF{F}\) im Abstand \(a\) von A.</figcaption></figure>
+  <div class="formel"><div class="lbl">Lagerkräfte bei einer senkrechten Einzellast</div>
+    \[ \cU{B} = \frac{\cF{F}\cdot a}{l} \qquad\qquad \cU{A_V} = \frac{\cF{F}\cdot b}{l} \qquad\qquad \cU{A_H} = 0 \]
+    <div class="gg"><div>\(\cF{F}\) senkrechte Last in N oder kN</div><div>\(a\) Abstand der Last vom Lager A, \(b\) vom Lager B, in m</div>
+      <div>\(l = a + b\) Stützweite (Abstand der Lager) in m</div><div>\(\cU{A_V},\ \cU{B}\) senkrechte Lagerkräfte (nach oben angenommen)</div></div>
+    <p><b>Woher?</b> Momente um A (Uhrzeigersinn \(+\)): \(\cF{F}\) dreht rechts herum (\(+\)), \(\cU{B}\) drückt rechts von A nach oben und dreht links herum (\(-\)):</p>
+    \[ \begin{aligned} \cF{F}\cdot a - \cU{B}\cdot l &\soll 0 &&\big|\; +\cU{B}\cdot l \\ \cU{B}\cdot l &= \cF{F}\cdot a &&\big|\; :l \\ \cU{B} &= \frac{\cF{F}\cdot a}{l} \end{aligned} \]
+    <p><b>Wann?</b> Ein Träger liegt auf einem Fest- und einem Loslager, die Last drückt senkrecht. Probe: \(\cU{A_V} + \cU{B} = \cF{F}\).</p>
+    <p><b>Beispiel:</b> \(\cF{F} = 10\,\text{kN},\ a = 1\,\text{m},\ l = 4\,\text{m}\) (also \(b = 3\,\text{m}\)):
+      \(\;\cU{B} = \dfrac{10\,\text{kN}\cdot 1\,\text{m}}{4\,\text{m}} = 2{,}5\,\text{kN}\), \(\;\cU{A_V} = \dfrac{10\,\text{kN}\cdot 3\,\text{m}}{4\,\text{m}} = 7{,}5\,\text{kN}\);
+      Probe: \(7{,}5 + 2{,}5 = 10\;\checkmark\)</p>
+  </div>
+
+  <h3 id="f-rezept-l">Rezept: Auflagerkräfte (Kurzform)</h3>
+  <ol>
+    <li><b>Freimachen:</b> Lager weglassen und durch ihre Kräfte ersetzen (\(\cU{A_H}\), \(\cU{A_V}\), \(\cU{B}\)) — Richtung annehmen, z. B. nach rechts bzw. oben.</li>
+    <li><b>Zerlegen:</b> schräge Kräfte in waagerechte und senkrechte Anteile aufteilen.</li>
+    <li><b>Momente um das Festlager A:</b> \(\sumM \cM{M} \soll 0\) → liefert \(\cU{B}\) (\(\cU{A_H}\) und \(\cU{A_V}\) haben um A keinen Hebelarm).</li>
+    <li><b>Senkrecht:</b> \(\sumV F_V \soll 0\) → liefert \(\cU{A_V}\).</li>
+    <li><b>Waagerecht:</b> \(\sumH F_H \soll 0\) → liefert \(\cU{A_H}\).</li>
+    <li><b>Probe:</b> Momente um B müssen ebenfalls 0 ergeben.</li>
+    <li><b>Deuten:</b> negatives Ergebnis → die Kraft zeigt entgegen der angenommenen Richtung.</li>
+  </ol>
+  <div class="formel"><div class="lbl">Gesamte Lagerkraft im Festlager</div>
+    \[ \cU{A} = \sqrt{\cU{A_H}^2 + \cU{A_V}^2} \]
+    <p><b>Wann?</b> Wenn nach der <b>ganzen</b> Kraft im Festlager gefragt ist (z. B. für die Bolzenberechnung) — Pythagoras wie beim <a href="#/formeln/f-z-vorz">Rückweg</a>.</p>
+  </div>
+</section>
+
+<!-- =================================================================== 5 WIRKUNGSGRAD -->
+<section class="sec" id="f-wirkungsgrad">
+  <h2>5 · Arbeit, Leistung, Wirkungsgrad</h2>
+  <p>Ausführlich: <a href="#/thema/wirkungsgrad">📚 Thema 5 · Wirkungsgrad</a> · Ausprobieren: <a href="#/tool/wirkungsgrad">🛠 Werkzeug „Wirkungsgrad“</a></p>
+
+  <h3 id="f-arbeit">Arbeit</h3>
+  <div class="formel"><div class="lbl">Mechanische Arbeit und Hubarbeit</div>
+    \[ W = F\cdot s \qquad\qquad\qquad W_{\text{Hub}} = \cF{F_G}\cdot h = m\cdot g\cdot h \]
+    <div class="gg"><div>\(W\) Arbeit in J (Joule), \(1\,\text{J} = 1\,\text{N}\cdot\text{m}\)</div><div>\(F\) Kraft <b>in Wegrichtung</b> in N</div>
+      <div>\(s\) Weg in m, \(h\) Hubhöhe in m</div><div>\(m\) Masse in kg, \(g = 9{,}81\,\tfrac{\text{m}}{\text{s}^2}\)</div></div>
+    <p><b>Wann?</b> Eine Kraft verschiebt etwas um einen Weg (heben, ziehen, schieben).</p>
+    <p><b>Beispiel:</b> \(m = 200\,\text{kg}\) um \(h = 3\,\text{m}\) heben: \(\;W = 200\,\text{kg}\cdot 9{,}81\,\tfrac{\text{m}}{\text{s}^2}\cdot 3\,\text{m} = 5886\,\text{J} \approx 5{,}89\,\text{kJ}\)</p>
+  </div>
+
+  <h3 id="f-leistung">Leistung</h3>
+  <div class="formel"><div class="lbl">Leistung = Arbeit pro Zeit</div>
+    \[ P = \frac{W}{t} \qquad\qquad\qquad P = F\cdot v \qquad\qquad\qquad P = 2\pi\cdot n\cdot\cM{M} \]
+    <div class="gg"><div>\(P\) Leistung in W (Watt), \(1\,\text{W} = 1\,\tfrac{\text{J}}{\text{s}} = 1\,\tfrac{\text{N}\cdot\text{m}}{\text{s}}\)</div><div>\(t\) Zeit in s</div>
+      <div>\(v\) Geschwindigkeit in m/s</div><div>\(n\) Drehzahl in <b>1/s</b> (nicht 1/min!), \(\cM{M}\) Drehmoment in N·m</div></div>
+    <p><b>Woher \(P = F\cdot v\)?</b> \(\;P = \dfrac{W}{t} = \dfrac{F\cdot s}{t} = F\cdot\dfrac{s}{t} = F\cdot v\), weil \(v = \dfrac{s}{t}\).
+      Bei Drehung gilt entsprechend \(P = \cM{M}\cdot\omega\) mit der Winkelgeschwindigkeit \(\omega = 2\pi\cdot n\).</p>
+    <p><b>Wann?</b> \(P = \frac{W}{t}\) allgemein · \(P = F\cdot v\) bei gleichmäßiger, gerader Bewegung (Seilwinde, Förderband) ·
+      \(P = 2\pi\cdot n\cdot\cM{M}\) bei drehenden Wellen (Motor, Getriebe).</p>
+    <p><b>Beispiele:</b> \(F = 2000\,\text{N},\ v = 0{,}5\,\tfrac{\text{m}}{\text{s}}\): \(\;P = 1000\,\text{W} = 1\,\text{kW}\)<br>
+      \(\cM{M} = 50\,\text{N}\cdot\text{m},\ n = 1500\,\text{min}^{-1} = 25\,\text{s}^{-1}\): \(\;P = 2\pi\cdot 25\,\tfrac{1}{\text{s}}\cdot 50\,\text{N}\cdot\text{m} \approx 7854\,\text{W} \approx 7{,}85\,\text{kW}\)</p>
+  </div>
+  <div class="box tr"><div class="lbl">🧮 Taschenrechner-Abkürzung</div>
+    <p>Mit der Drehzahl in 1/min: \(P = \dfrac{\cM{M}\cdot n}{9550}\) mit \(P\) in kW, \(\cM{M}\) in N·m, \(n\) in 1/min.
+      Probe mit dem Beispiel: \(\frac{50\cdot 1500}{9550} \approx 7{,}85\) kW ✓. Die 9550 kommt aus \(\frac{60\cdot 1000}{2\pi} \approx 9549\) (Minuten → Sekunden, W → kW).</p></div>
+
+  <h3 id="f-eta">Wirkungsgrad</h3>
+  <figure class="fig"><svg viewBox="0 0 560 252" width="560" role="img" aria-label="Energieflussbild: zugefuehrte Leistung, Verluste in Motor und Getriebe, abgegebene Leistung">
+  <rect x="20" y="40" width="120" height="120" class="fillR"/>
+  <rect x="216" y="40" width="114" height="108" class="fillR"/>
+  <path d="M406,40 L500,40 L500,30 L542,83.2 L500,136.4 L500,126.4 L406,126.4 Z" class="fillV"/>
+  <path d="M216,148 A22,22 0 0 1 238,170 L238,196 L244,196 L232,214 L220,196 L226,196 L226,170 A10,10 0 0 0 216,160 Z" class="fillF"/>
+  <path d="M406,126.4 A31.6,31.6 0 0 1 437.6,158 L437.6,196 L443.6,196 L426.8,214 L410,196 L416,196 L416,158 A10,10 0 0 0 406,148 Z" class="fillF"/>
+  <rect x="20" y="40" width="120" height="120" class="thin"/>
+  <rect x="216" y="40" width="114" height="108" class="thin"/>
+  <path d="M406,40 L500,40 L500,30 L542,83.2 L500,136.4 L500,126.4 L406,126.4 Z" class="thin"/>
+  <path d="M216,148 A22,22 0 0 1 238,170 L238,196 L244,196 L232,214 L220,196 L226,196 L226,170 A10,10 0 0 0 216,160 Z" class="thin"/>
+  <path d="M406,126.4 A31.6,31.6 0 0 1 437.6,158 L437.6,196 L443.6,196 L426.8,214 L410,196 L416,196 L416,158 A10,10 0 0 0 406,148 Z" class="thin"/>
+  <rect x="140" y="28" width="76" height="144" class="body"/>
+  <rect x="330" y="28" width="76" height="144" class="body"/>
+  <text x="80" y="96" class="tx" text-anchor="middle">P<tspan dy="4" font-size="74%">zu</tspan></text>
+  <text x="80" y="116" class="tv" text-anchor="middle">100 %</text>
+  <text x="178" y="92" class="tv" text-anchor="middle">Motor</text>
+  <text x="178" y="114" class="tx" text-anchor="middle">η<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> = 0,9</tspan></text>
+  <text x="368" y="92" class="tv" text-anchor="middle">Getriebe</text>
+  <text x="368" y="114" class="tx" text-anchor="middle">η<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = 0,8</tspan></text>
+  <text x="273" y="99" class="tv" text-anchor="middle">90 %</text>
+  <text x="453" y="79.2" class="tx" text-anchor="middle">P<tspan dy="4" font-size="74%">ab</tspan></text>
+  <text x="453" y="99.2" class="tv" text-anchor="middle">72 %</text>
+  <text x="248" y="205" class="tx tF" text-anchor="start">P<tspan dy="4" font-size="74%">V1</tspan><tspan dy="-4"> = 10 %</tspan></text>
+  <text x="442.8" y="205" class="tx tF" text-anchor="start">P<tspan dy="4" font-size="74%">V2</tspan><tspan dy="-4"> = 18 %</tspan></text>
+  <text x="280" y="240" class="tx" text-anchor="middle">η<tspan dy="4" font-size="74%">ges</tspan><tspan dy="-4"> = η</tspan><tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> · η</tspan><tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = 0,9 · 0,8 = 0,72</tspan></text>
+</svg><figcaption>Energieflussbild: Die Breite der Bänder zeigt die Leistung. In jeder Maschine geht ein Teil als Verlust (Wärme, Reibung) verloren.</figcaption></figure>
+  <div class="formel"><div class="lbl">Wirkungsgrad</div>
+    \[ \eta = \frac{P_{\text{ab}}}{P_{\text{zu}}} = \frac{W_{\text{ab}}}{W_{\text{zu}}} \qquad\qquad P_{\text{ab}} = \eta\cdot P_{\text{zu}} \qquad\qquad P_{\text{zu}} = \frac{P_{\text{ab}}}{\eta} \]
+    <div class="gg"><div>\(\eta\) (eta) Wirkungsgrad, <b>ohne</b> Einheit, immer kleiner als 1 (also unter \(100\,\%\))</div>
+      <div>\(P_{\text{zu}}\) zugeführte Leistung in W — was hineingesteckt wird</div><div>\(P_{\text{ab}}\) abgegebene (nutzbare) Leistung in W — was herauskommt</div></div>
+    <p><b>Wann?</b> Eine Maschine verliert Energie (Reibung, Wärme); η sagt, welcher <b>Anteil</b> hinten ankommt. Die Umstellungen:
+      \(\eta = \frac{P_{\text{ab}}}{P_{\text{zu}}}\;\big|\cdot P_{\text{zu}}\) liefert \(P_{\text{ab}}\); danach \(\big|:\eta\) liefert \(P_{\text{zu}}\).</p>
+  </div>
+  <div class="figs">
+    <div class="formel"><div class="lbl">Verlustleistung</div>
+      \[ P_V = P_{\text{zu}} - P_{\text{ab}} = (1 - \eta)\cdot P_{\text{zu}} \]
+      <p><b>Wann?</b> Gefragt ist, wie viel verloren geht (z. B. als Wärme abgeführt werden muss). \(P_V\) in W.</p>
+    </div>
+    <div class="formel"><div class="lbl">Gesamtwirkungsgrad</div>
+      \[ \eta_{\text{ges}} = \eta_1\cdot\eta_2\cdot\eta_3\cdot\ldots \]
+      <p><b>Wann?</b> Mehrere Maschinen arbeiten <b>hintereinander</b> (Motor → Getriebe → Seiltrommel). \(\eta_1, \eta_2, \ldots\) gehören zu den einzelnen Maschinen.</p>
+    </div>
+  </div>
+  <p><b>Beispiel (wie im Energieflussbild):</b> \(\eta_1 = 0{,}9\), \(\eta_2 = 0{,}8\;\Rightarrow\; \eta_{\text{ges}} = 0{,}9\cdot 0{,}8 = 0{,}72 = 72\,\%\).
+    Mit \(P_{\text{zu}} = 10\,\text{kW}\): \(\;P_{\text{ab}} = 0{,}72\cdot 10\,\text{kW} = 7{,}2\,\text{kW}\), \(\;P_V = 10\,\text{kW} - 7{,}2\,\text{kW} = 2{,}8\,\text{kW}\).</p>
+  <div class="box falle"><div class="lbl">⚠️ Typische Fallen</div>
+    <ul><li>Prozent vor dem Rechnen umwandeln: \(85\,\% = 0{,}85\).</li>
+      <li>Kommt \(\eta > 1\) heraus, sind Zähler und Nenner vertauscht — \(P_{\text{zu}}\) ist <b>immer</b> größer als \(P_{\text{ab}}\).</li>
+      <li>Gesamtwirkungsgrad: <b>malnehmen</b>, nicht addieren.</li></ul></div>
+</section>
+
+<!-- =================================================================== 6 SCHREIBWEISEN -->
+<section class="sec" id="f-zeichen">
+  <h2>6 · Vorzeichen, Schreibweisen, Farben</h2>
+
+  <h3 id="f-vorzeichen">Vorzeichen-Regeln</h3>
+  <figure class="fig"><svg viewBox="0 0 480 128" width="480" role="img" aria-label="Vorzeichen: nach rechts plus, nach oben plus, im Uhrzeigersinn plus">
+  <line x1="35" y1="52" x2="125" y2="52" class="aH"/>
+  <text x="80" y="98" class="tv" text-anchor="middle">nach rechts  +</text>
+  <text x="80" y="118" class="ts" text-anchor="middle">waagerecht (H)</text>
+  <line x1="240" y1="80" x2="240" y2="16" class="aV"/>
+  <text x="240" y="98" class="tv" text-anchor="middle">nach oben  +</text>
+  <text x="240" y="118" class="ts" text-anchor="middle">senkrecht (V)</text>
+  <path d="M374,46 A26,26 0 1 1 400,72" class="arcM"/>
+  <circle cx="400" cy="46" r="3" class="dot"/>
+  <text x="400" y="98" class="tv" text-anchor="middle">im Uhrzeigersinn  +</text>
+  <text x="400" y="118" class="ts" text-anchor="middle">Moment (M)</text>
+</svg><figcaption>So wird auf dieser Seite und im Unterricht gezählt.</figcaption></figure>
+  <p>Kräfte nach links oder unten und Momente gegen den Uhrzeigersinn bekommen ein \(-\). Die Beträge aus \(\sin\) und \(\cos\) sind immer positiv —
+    das Vorzeichen kommt aus der Zeichnung.</p>
+
+  <h3 id="f-schreib">Schreibweisen</h3>
+  <table>
+    <tr><th>Schreibweise</th><th>gelesen</th><th>Bedeutung</th></tr>
+    <tr><td>\(\sumH F_H \soll 0\)</td><td>Summe aller waagerechten Kräfte soll null sein</td><td>Pfeil über dem Σ: nach rechts zählt \(+\)</td></tr>
+    <tr><td>\(\sumV F_V \soll 0\)</td><td>Summe aller senkrechten Kräfte soll null sein</td><td>nach oben zählt \(+\)</td></tr>
+    <tr><td>\(\sumM \cM{M} \soll 0\)</td><td>Summe aller Momente soll null sein</td><td>im Uhrzeigersinn zählt \(+\)</td></tr>
+    <tr><td>\(\soll\)</td><td>„soll gleich sein“</td><td>Bedingung, die wir fordern (Gleichgewicht) — kein Ergebnis</td></tr>
+    <tr><td>\(\big|\; :4{,}5\)</td><td>„beide Seiten durch 4,5“</td><td>Rechenschritt zur nächsten Zeile</td></tr>
+    <tr><td>\(\approx\)</td><td>ungefähr gleich</td><td>gerundetes Ergebnis</td></tr>
+    <tr><td>\(\underline{\underline{F = 8{,}5\,\text{kN}}}\)</td><td>doppelt unterstrichen</td><td>Endergebnis</td></tr>
+    <tr><td>\(|\cH{F_H}|\)</td><td>Betrag von \(F_H\)</td><td>Zahl ohne Vorzeichen</td></tr>
+    <tr><td>\(\cH{F_{1H}},\ \cV{F_{1V}}\)</td><td>„F eins H“, „F eins V“</td><td>waagerechter bzw. senkrechter Anteil der Kraft \(F_1\)</td></tr>
+    <tr><td>\(\cU{A_H},\ \cU{A_V},\ \cU{B}\)</td><td>Lagerkräfte</td><td>Kräfte im Festlager A (waagerecht, senkrecht) und im Loslager B</td></tr>
+    <tr><td>\(\Rightarrow\)</td><td>daraus folgt</td><td>nächster Schluss</td></tr>
+    <tr><td>\(\perp\)</td><td>steht senkrecht auf</td><td>bildet einen rechten Winkel (90°)</td></tr>
+  </table>
+
+  <h3 id="f-farben">Farben in Formeln und Grafiken</h3>
+  <table>
+    <tr><th>Farbe</th><th>Bedeutung</th><th>Beispiele</th></tr>
+    <tr><td>\(\cF{\text{rot}}\)</td><td>gegebene Kraft, Last</td><td>\(\cF{F},\ \cF{F_G},\ \cF{F_1}\)</td></tr>
+    <tr><td>\(\cH{\text{magenta}}\)</td><td>waagerechter Anteil (wie im Aufschrieb)</td><td>\(\cH{F_H},\ \cH{F_{1H}},\ \cH{F_{HA}}\)</td></tr>
+    <tr><td>\(\cV{\text{grün}}\)</td><td>senkrechter Anteil (wie im Aufschrieb)</td><td>\(\cV{F_V},\ \cV{F_{1V}},\ \cV{F_N}\)</td></tr>
+    <tr><td>\(\cR{\text{blau}}\)</td><td>Resultierende</td><td>\(\cR{F_R},\ \cR{F_{RH}},\ \cR{F_{RV}}\)</td></tr>
+    <tr><td>\(\cU{\text{orange}}\)</td><td>gesuchte (unbekannte) Kraft</td><td>\(\cU{F_S},\ \cU{A_V},\ \cU{B}\)</td></tr>
+    <tr><td>\(\cM{\text{violett}}\)</td><td>Moment</td><td>\(\cM{M},\ \cM{M_A}\)</td></tr>
+  </table>
+
+  <h3 id="f-griechisch">Griechische Buchstaben</h3>
+  <table>
+    <tr><th>Zeichen</th><th>Name</th><th>wofür auf dieser Seite</th></tr>
+    <tr><td>\(\alpha\)</td><td>alpha</td><td>Winkel zur Waagerechten, Neigungswinkel</td></tr>
+    <tr><td>\(\beta\)</td><td>beta</td><td>zweiter Winkel (oft zur Senkrechten)</td></tr>
+    <tr><td>\(\gamma\)</td><td>gamma</td><td>Winkel zur Senkrechten</td></tr>
+    <tr><td>\(\varphi\)</td><td>phi</td><td>Richtungswinkel ab „nach rechts“</td></tr>
+    <tr><td>\(\eta\)</td><td>eta</td><td>Wirkungsgrad</td></tr>
+    <tr><td>\(\omega\)</td><td>omega</td><td>Winkelgeschwindigkeit \(\omega = 2\pi\cdot n\)</td></tr>
+    <tr><td>\(\pi\)</td><td>pi</td><td>Kreiszahl \(\approx 3{,}14159\)</td></tr>
+    <tr><td>\(\Sigma\)</td><td>Sigma (groß)</td><td>Summe</td></tr>
+  </table>
+</section>

@@ -1,0 +1,4 @@
+# Wegwerf-Vorschauen der Lernseite und lokale Claude-Einstellungen
+website_data/preview/
+website_data/__pycache__/
+.claude/

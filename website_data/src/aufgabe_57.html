@@ -1,0 +1,754 @@
+<div class="auftext"><div class="lbl">📋 AUFGABE B 57 (Wortlaut des Blattes)</div>
+<p>Ein Maschinenteil mit der Gewichtskraft \(F_G = 50\,\text{kN}\) hängt mit einem Seil am Kranhaken. Die Maße betragen
+\(l_1 = 1{,}2\,\text{m}\), \(l_2 = 2\,\text{m}\), \(l_3 = 0{,}95\,\text{m}\). Wie groß sind die Kräfte in den beiden Seilspreizen?
+(Die Zugkraft im Kranhaken ist gleich der Gewichtskraft des Werkstücks.)</p></div>
+
+<div class="gg"><div><b>Gegeben:</b> \(\cF{F_G} = 50\,\text{kN}\) (Gewichtskraft des Werkstücks);
+\(l_1 = 1{,}2\,\text{m}\) und \(l_2 = 2\,\text{m}\) (waagerechte Abstände vom Haken zu den Anschlagpunkten);
+\(l_3 = 0{,}95\,\text{m}\) (wie hoch der Haken über den Anschlagpunkten sitzt)</div>
+<div><b>Gesucht:</b> die Seilkräfte \(\cU{F_{S1}}\) (linkes Seil) und \(\cU{F_{S2}}\) (rechtes Seil)</div></div>
+
+
+<div class="figs">
+<figure class="fig">
+  <svg viewBox="0 0 540 345" width="540" role="img" aria-label="Skizze: Maschinenteil hängt an zwei Seilen am Kranhaken, Maße l1, l2, l3">
+    <rect x="80" y="197" width="380" height="80" class="body"/>
+    <rect x="150" y="277" width="200" height="18" class="body"/>
+    <rect x="103" y="187" width="14" height="10" class="body"/>
+    <circle cx="110" cy="187" r="5" class="pin"/>
+    <rect x="423" y="187" width="14" height="10" class="body"/>
+    <circle cx="430" cy="187" r="5" class="pin"/>
+    <line x1="110" y1="187" x2="230" y2="92" class="ln"/>
+    <line x1="430" y1="187" x2="230" y2="92" class="ln"/>
+    <ellipse cx="230" cy="80" rx="6" ry="12" class="pin"/>
+    <text x="242" y="74" class="ts" text-anchor="start">Kranhaken</text>
+    <line x1="230" y1="92" x2="230" y2="245" class="help"/>
+    <circle cx="230" cy="250" r="4.5" class="pin"/>
+    <text x="240" y="246" class="tx">S</text>
+    <line x1="230" y1="255" x2="230" y2="335" class="aF"/>
+    <text x="240" y="328" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">G</tspan><tspan dy="-4"> = 50 kN</tspan></text>
+    <line x1="110" y1="181" x2="110" y2="30" class="thin"/>
+    <line x1="430" y1="181" x2="430" y2="30" class="thin"/>
+    <line x1="230" y1="66" x2="230" y2="30" class="thin"/>
+    <line x1="110" y1="38" x2="230" y2="38" class="dim"/>
+    <line x1="230" y1="38" x2="430" y2="38" class="dim"/>
+    <text x="170" y="31" class="tx" text-anchor="middle">l<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> = 1,2 m</tspan></text>
+    <text x="330" y="31" class="tx" text-anchor="middle">l<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = 2 m</tspan></text>
+    <line x1="240" y1="92" x2="506" y2="92" class="thin"/>
+    <line x1="438" y1="187" x2="506" y2="187" class="thin"/>
+    <line x1="500" y1="92" x2="500" y2="187" class="dim"/>
+    <text x="494" y="145" class="tx" text-anchor="end">l<tspan dy="4" font-size="74%">3</tspan><tspan dy="-4"> = 0,95 m</tspan></text>
+    <line x1="110" y1="187" x2="185" y2="187" class="help"/>
+    <path d="M152,187 A42,42 0 0 0 142.9,160.9" class="arc"/>
+    <text x="163.8" y="173.3" class="tx" text-anchor="middle">α<tspan dy="4" font-size="74%">1</tspan></text>
+    <line x1="430" y1="187" x2="350" y2="187" class="help"/>
+    <path d="M378,187 A52,52 0 0 1 383,164.7" class="arc"/>
+    <text x="364.6" y="177.3" class="tx" text-anchor="middle">α<tspan dy="4" font-size="74%">2</tspan></text>
+    <text x="156" y="124" class="ts" text-anchor="end">Seil 1</text>
+    <text x="338" y="122" class="ts" text-anchor="start">Seil 2</text>
+  </svg>
+  <figcaption>Bild 1: Lageplan. Der Schwerpunkt S liegt genau unter dem Haken. Die Winkel α<sub>1</sub> und α<sub>2</sub> stehen nicht auf dem Blatt — wir rechnen sie aus den Maßen aus.</figcaption>
+</figure>
+<figure class="fig">
+  <svg viewBox="0 0 420 300" width="420" role="img" aria-label="Freikörperbild des Knotens K mit Hakenkraft und zwei Seilkräften">
+    <line x1="95" y1="140" x2="325" y2="140" class="help"/>
+    <circle cx="210" cy="140" r="26" class="help"/>
+    <path d="M166,140 A44,44 0 0 0 175.5,167.3" class="arc"/>
+    <text x="154.3" y="164.4" class="tx" text-anchor="middle">α<tspan dy="4" font-size="74%">1</tspan></text>
+    <path d="M257,162.3 A52,52 0 0 0 262,140" class="arc"/>
+    <text x="275.4" y="159.7" class="tx" text-anchor="middle">α<tspan dy="4" font-size="74%">2</tspan></text>
+    <line x1="210" y1="140" x2="210" y2="48" class="aF"/>
+    <text x="220" y="62" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">K</tspan><tspan dy="-4"> = 50 kN</tspan></text>
+    <line x1="210" y1="140" x2="135.5" y2="199" class="aU"/>
+    <text x="129.5" y="216" class="tx tU" text-anchor="end">F<tspan dy="4" font-size="74%">S1</tspan><tspan dy="-4"> = ?</tspan></text>
+    <line x1="210" y1="140" x2="295.8" y2="180.8" class="aU"/>
+    <text x="301.8" y="197.8" class="tx tU" text-anchor="start">F<tspan dy="4" font-size="74%">S2</tspan><tspan dy="-4"> = ?</tspan></text>
+    <circle cx="210" cy="140" r="4" class="dot"/>
+    <text x="202" y="131" class="tx" text-anchor="end">K</text>
+    <line x1="30" y1="272" x2="80" y2="272" class="aK"/>
+    <line x1="30" y1="272" x2="30" y2="222" class="aK"/>
+    <text x="86" y="277" class="ts" text-anchor="start">+</text>
+    <text x="36" y="224" class="ts" text-anchor="start">+</text>
+    <text x="30" y="293" class="ts" text-anchor="start">Vorzeichen</text>
+  </svg>
+  <figcaption>Bild 2: Freikörperbild des Knotens K. Der gestrichelte Kreis ist der „Schnitt“. Beide Seile <b>ziehen</b> den Knoten zu sich hin, also vom Knoten weg zu den Anschlagpunkten. Längen noch nicht maßstäblich.</figcaption>
+</figure>
+</div>
+
+<div class="box idee"><div class="lbl">💡 Worum geht es? (in Alltagssprache)</div><p>Ein schweres Maschinenteil — 50 kN, das sind ungefähr 5 Tonnen — hängt am Kran. Damit es nicht kippt, hängt es nicht an
+einem einzigen Punkt, sondern an <b>zwei Seilen</b>. Beide Seile laufen oben am Kranhaken zusammen und gehen schräg
+auseinander zu zwei <b>Anschlagpunkten</b> (das sind die Ösen am Werkstück, an denen die Seile befestigt sind).
+Diese beiden schrägen Seilstränge heißen <b>Seilspreizen</b> — sie sind „gespreizt“, also auseinandergezogen wie zwei Finger.</p>
+<p>Die Frage ist: <b>Wie stark wird jedes der beiden Seile gezogen?</b> Das muss man wissen, um ein Seil auszuwählen,
+das nicht reißt. Die Antwort wird dich überraschen: Jedes Seil muss fast so viel aushalten wie das ganze Werkstück wiegt.</p>
+<p>Zwei Fachwörter vorab: Die <b>Gewichtskraft</b> \(\cF{F_G}\) ist die Kraft, mit der die Erde das Werkstück nach unten zieht.
+Der <b>Schwerpunkt</b> S ist der Punkt, an dem man sich diese Kraft angreifend denkt. Ein hängendes Teil dreht sich immer so lange,
+bis sein Schwerpunkt genau <b>senkrecht unter dem Haken</b> liegt — darum steht der Haken in Bild 1 genau über S.</p></div>
+
+<div class="box merke"><div class="lbl">🧠 Fahrplan für diese Aufgabe</div><ol><li>Verstehen, warum der Haken mit 50 kN zieht.</li>
+<li>Den <b>Knoten K</b> am Haken freimachen (Freikörperbild, Bild 2).</li>
+<li>Die Winkel der Seile aus den Maßen ausrechnen (mit \(\tan\)).</li>
+<li>Die Seilkräfte in waagerechte und senkrechte Anteile zerlegen.</li>
+<li>Gleichgewicht: \(\sum F_H = 0\) und \(\sum F_V = 0\) aufschreiben → zwei Gleichungen.</li>
+<li>Das Gleichungssystem lösen und die Probe machen.</li></ol>
+<p>Danach rechnen wir dasselbe noch auf zwei anderen Wegen (ohne Winkel und mit dem Hebelgesetz), kontrollieren es zeichnerisch
+und schauen, <b>was die Zahlen bedeuten</b>. Vorwissen: <a href="#/thema/grundlagen">Thema 0 · sin, cos, tan, Pythagoras</a>,
+<a href="#/thema/zerlegung">Thema 1 · Kräfte zerlegen</a>, <a href="#/thema/seilkraefte">Thema 3 · Seilkräfte</a>.
+Eine sehr ähnliche Aufgabe ist <a href="#/aufgaben/a-49">B 49</a>.</p></div>
+
+<div class="loes" id="a57-l1"><div class="lh"><span class="lbl">LÖSUNG</span> · Weg 1: mit Winkeln (der Standardweg)</div><div class="lb">
+<div class="box idee"><div class="lbl">💡 Idee</div><p>Am Haken treffen sich drei Kräfte. Der Knoten hängt still → die Kräfte heben sich auf, waagerecht <b>und</b> senkrecht.
+Die Richtungen der Seile kennen wir aus den Maßen. Daraus werden zwei Gleichungen für die zwei unbekannten Seilkräfte.</p></div>
+<ol class="steps">
+<li class="st"><div class="sh"><span>Warum zieht der Haken mit 50 kN?</span></div><div class="sb rv">
+<p>Der Satz in Klammern im Aufgabentext ist ein Geschenk. Warum stimmt er? Schau auf das <b>ganze</b> Gebilde aus Werkstück und Seilen (Bild 1):</p>
+<ul><li>Nach <b>unten</b> zieht nur die Gewichtskraft \(\cF{F_G} = 50\,\text{kN}\). Das Gewicht der Seile ist im Vergleich winzig — wir lassen es weg.</li>
+<li>Nach <b>oben</b> hält nur der Haken, mit der Kraft \(\cF{F_K}\) (K wie Kranhaken).</li>
+<li>Das Werkstück hängt <b>still</b>. Das heißt <b>Gleichgewicht</b>: Alle Kräfte zusammen ergeben null.</li></ul>
+<div class="calc">
+<div class="r"><div class="e">\[ \sumV F_V = \cF{F_K} - \cF{F_G} \soll 0 \]</div><div class="o">\(+\,\cF{F_G}\)</div><div class="w">Summe aller senkrechten Kräfte am ganzen Gebilde. Nach <b>oben</b> zählt <b>plus</b> (\(\cF{F_K}\)), nach unten minus (\(\cF{F_G}\)). Das Ausrufezeichen über dem Gleichheitszeichen heißt: Das <b>soll</b> null sein, weil Gleichgewicht herrscht. Um \(\cF{F_K}\) allein zu haben, rechnen wir auf beiden Seiten \(+\,\cF{F_G}\).</div></div>
+<div class="r res"><div class="e">\[ \underline{\underline{\cF{F_K} = \cF{F_G} = 50\,\text{kN}}} \]</div><div class="o"></div></div>
+</div>
+<p>Der Haken ist der Punkt, an dem alles zusammenläuft: das Kranseil von oben, Seil 1 von links, Seil 2 von rechts.
+Diesen Punkt nennen wir <b>Knoten K</b>.</p>
+</div></li>
+<li class="st"><div class="sh"><span>Knoten K freimachen (Freikörperbild)</span></div><div class="sb rv">
+<p><b>Freimachen</b> heißt: Wir schneiden einen Teil gedanklich heraus und zeichnen <b>alle</b> Kräfte ein, die von außen an ihm ziehen oder drücken.
+Wir nehmen den <b>Knoten K</b>, weil dort alle Kräfte an <b>einem</b> Punkt angreifen (ein <b>zentrales Kräftesystem</b>, wie in
+<a href="#/thema/seilkraefte">Thema 3</a>). Am Knoten wirken drei Kräfte (Bild 2):</p>
+<ol><li>\(\cF{F_K} = 50\,\text{kN}\) nach <b>oben</b> — der Kran hält den Knoten.</li>
+<li>\(\cU{F_{S1}}\) entlang Seil 1, <b>vom Knoten weg</b> nach links unten.</li>
+<li>\(\cU{F_{S2}}\) entlang Seil 2, <b>vom Knoten weg</b> nach rechts unten.</li></ol>
+<div class="box warum"><div class="lbl">❓ Warum zeigen die Seilkräfte vom Knoten weg?</div><p>Ein Seil kann nur <b>ziehen</b>, nie drücken (versuch mal, mit einem Seil etwas wegzuschieben — es knickt einfach ein).
+Ein gespanntes Seil zieht an <b>beiden</b> Enden in Richtung Seilmitte. Für den Knoten heißt das: Seil 1 zieht ihn zum Anschlagpunkt \(A_1\) hin,
+also nach links unten. Seil 2 zieht ihn nach rechts unten. Zeichnest du die Pfeile so, kommen am Ende <b>positive</b> Zahlen heraus,
+und positiv heißt dann: Das Seil wird auf <b>Zug</b> belastet.</p></div>
+<p>Die Seilkräfte kennen wir nicht — darum sind sie orange (gesucht). Was wir aber kennen, sind ihre <b>Richtungen</b>: Sie liegen genau auf den Seilen.
+Diese Richtungen beschreiben wir mit den Winkeln \(\alpha_1\) und \(\alpha_2\) zur <b>Waagerechten</b>. Die stehen nicht auf dem Blatt — wir rechnen sie aus.</p>
+</div></li>
+<li class="st"><div class="sh"><span>Winkel α<sub>1</sub> aus den Maßen (tan)</span></div><div class="sb rv">
+<figure class="fig">
+  <svg viewBox="0 0 300 200" width="300" role="img" aria-label="Rechtwinkliges Dreieck für Seil 1">
+    <path d="M40,165 L172,165 L172,60.5 z" class="fillR"/>
+    <line x1="40" y1="165" x2="172" y2="165" class="ln"/>
+    <line x1="172" y1="165" x2="172" y2="60.5" class="ln"/>
+    <line x1="40" y1="165" x2="172" y2="60.5" class="ln3"/>
+    <path d="M161,165 L161,154 L172,154" class="thin"/>
+    <path d="M74,165 A34,34 0 0 0 66.7,143.9" class="arc"/>
+    <text x="85.3" y="154.2" class="tx" text-anchor="middle">α<tspan dy="4" font-size="74%">1</tspan></text>
+    <text x="106" y="187" class="tx tH" text-anchor="middle">Ankathete  l<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> = 1,2 m</tspan></text>
+    <text x="180" y="106" class="tx tV" text-anchor="start">Gegenkathete</text>
+    <text x="180" y="126" class="tx tV" text-anchor="start">l<tspan dy="4" font-size="74%">3</tspan><tspan dy="-4"> = 0,95 m</tspan></text>
+    <text x="96" y="92" class="tx" text-anchor="end">Hypotenuse</text>
+    <text x="96" y="110" class="tx" text-anchor="end">= Seil L<tspan dy="4" font-size="74%">1</tspan></text>
+    <text x="36" y="169" class="ts" text-anchor="end">A<tspan dy="4" font-size="74%">1</tspan></text>
+    <text x="178" y="56.5" class="ts" text-anchor="start">K</text>
+  </svg>
+  <figcaption>Bild 3: Dreieck für Seil 1. Vom Winkel α<sub>1</sub> aus: 1,2 m liegt <b>an</b> (Ankathete), 0,95 m liegt <b>gegenüber</b> (Gegenkathete). Das Seil ist die Hypotenuse — seine Länge kennen wir noch nicht.</figcaption>
+</figure>
+<p>Seil 1, die Waagerechte durch \(A_1\) und die Senkrechte durch den Haken bilden ein <b>rechtwinkliges Dreieck</b> (Bild 3).
+Der rechte Winkel (90°) liegt genau unter dem Haken, weil eine waagerechte und eine senkrechte Linie immer im rechten Winkel aufeinanderstehen.
+Wir schauen vom Winkel \(\alpha_1\) (unten links) aus:</p>
+<ul><li>Die waagerechte Seite \(l_1 = 1{,}2\,\text{m}\) <b>liegt am Winkel an</b> → <b>Ankathete</b>.</li>
+<li>Die senkrechte Seite \(l_3 = 0{,}95\,\text{m}\) <b>liegt dem Winkel gegenüber</b> → <b>Gegenkathete</b>.</li>
+<li>Das Seil liegt gegenüber dem rechten Winkel und ist die längste Seite → <b>Hypotenuse</b>. Seine Länge steht <b>nicht</b> auf dem Blatt.</li></ul>
+<div class="formel"><div class="lbl">Erinnerung</div>
+\[ \sin\alpha = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} \qquad \cos\alpha = \frac{\text{Ankathete}}{\text{Hypotenuse}} \qquad \tan\alpha = \frac{\text{Gegenkathete}}{\text{Ankathete}} \]</div>
+<p>Wir kennen Gegenkathete und Ankathete, aber nicht die Hypotenuse. Die einzige Funktion, die <b>ohne</b> Hypotenuse auskommt, ist der <b>Tangens</b>.</p>
+<div class="calc">
+<div class="r"><div class="e">\[ \tan\alpha_1 = \frac{\text{Gegenkathete}}{\text{Ankathete}} = \frac{l_3}{l_1} \]</div><div class="o"></div><div class="w">Tangens-Definition, angewendet auf Bild 3.</div></div>
+<div class="r"><div class="e">\[ \tan\alpha_1 = \frac{0{,}95\,\text{m}}{1{,}2\,\text{m}} = 0{,}791\overline{6} \]</div><div class="o">einsetzen</div><div class="w">Die Einheit m steht oben und unten — sie kürzt sich weg. Ein Tangens ist immer eine reine Zahl ohne Einheit. Der Strich über der 6 heißt: Die 6 wiederholt sich unendlich oft (0,79166…).</div></div>
+<div class="r"><div class="e">\[ \alpha_1 = \tan^{-1}\!\left(0{,}791\overline{6}\right) \]</div><div class="o">\(\tan^{-1}\)</div><div class="w">Wir kennen den Tangens-<b>Wert</b>, wollen aber den <b>Winkel</b>. Die <b>Umkehrfunktion</b> \(\tan^{-1}\) (sprich „Tangens hoch minus eins“, auch „arctan“) macht den Tangens rückgängig: Sie liefert den Winkel, dessen Tangens 0,7917 ist.</div></div>
+<div class="r res"><div class="e">\[ \underline{\underline{\alpha_1 \approx 38{,}37^\circ}} \]</div><div class="o"></div></div>
+</div>
+<div class="box tr"><div class="lbl">🧮 Taschenrechner</div><p>Erst prüfen: Steht oben im Display <b>D</b> bzw. <b>DEG</b> (Grad)? Dann tippen: <b>SHIFT</b> <b>tan</b> ( 0,95 ÷ 1,2 ) <b>=</b>. Ergebnis: 38,367…
+Steht dort R oder RAD, kommt 0,6696 heraus — das ist derselbe Winkel im Bogenmaß und hier falsch.</p></div>
+</div></li>
+<li class="st"><div class="sh"><span>Winkel α<sub>2</sub> genauso</span></div><div class="sb rv">
+<figure class="fig">
+  <svg viewBox="0 0 380 200" width="380" role="img" aria-label="Rechtwinkliges Dreieck für Seil 2">
+    <path d="M340,165 L120,165 L120,60.5 z" class="fillR"/>
+    <line x1="340" y1="165" x2="120" y2="165" class="ln"/>
+    <line x1="120" y1="165" x2="120" y2="60.5" class="ln"/>
+    <line x1="340" y1="165" x2="120" y2="60.5" class="ln3"/>
+    <path d="M131,165 L131,154 L120,154" class="thin"/>
+    <path d="M296,165 A44,44 0 0 1 300.3,146.1" class="arc"/>
+    <text x="283.4" y="157.2" class="tx" text-anchor="middle">α<tspan dy="4" font-size="74%">2</tspan></text>
+    <text x="230" y="187" class="tx tH" text-anchor="middle">Ankathete  l<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = 2 m</tspan></text>
+    <text x="112" y="106" class="tx tV" text-anchor="end">Gegenkathete</text>
+    <text x="112" y="126" class="tx tV" text-anchor="end">l<tspan dy="4" font-size="74%">3</tspan><tspan dy="-4"> = 0,95 m</tspan></text>
+    <text x="236" y="88" class="tx" text-anchor="start">Hypotenuse</text>
+    <text x="236" y="106" class="tx" text-anchor="start">= Seil L<tspan dy="4" font-size="74%">2</tspan></text>
+    <text x="344" y="169" class="ts" text-anchor="start">A<tspan dy="4" font-size="74%">2</tspan></text>
+    <text x="126" y="56.5" class="ts" text-anchor="start">K</text>
+  </svg>
+  <figcaption>Bild 4: Dreieck für Seil 2 (gleicher Maßstab). Es ist viel flacher: gleiche Höhe 0,95 m, aber 2 m Ankathete statt 1,2 m.</figcaption>
+</figure>
+<p>Dieselbe Überlegung für Seil 2 (Bild 4). Vom Winkel \(\alpha_2\) (unten rechts bei \(A_2\)) aus gesehen:
+\(l_2 = 2\,\text{m}\) liegt am Winkel an → <b>Ankathete</b>; \(l_3 = 0{,}95\,\text{m}\) liegt gegenüber → <b>Gegenkathete</b>;
+Seil 2 ist die <b>Hypotenuse</b>. Wieder fehlt die Hypotenuse → wieder Tangens.</p>
+<div class="calc">
+<div class="r"><div class="e">\[ \tan\alpha_2 = \frac{l_3}{l_2} = \frac{0{,}95\,\text{m}}{2\,\text{m}} = 0{,}475 \]</div><div class="o"></div><div class="w">Gegenkathete durch Ankathete; die Einheit m kürzt sich.</div></div>
+<div class="r"><div class="e">\[ \alpha_2 = \tan^{-1}(0{,}475) \]</div><div class="o">\(\tan^{-1}\)</div><div class="w">Umkehrfunktion: vom Tangens-Wert zum Winkel.</div></div>
+<div class="r res"><div class="e">\[ \underline{\underline{\alpha_2 \approx 25{,}41^\circ}} \]</div><div class="o"></div></div>
+</div>
+<p>Seil 2 ist also deutlich <b>flacher</b> als Seil 1 (25,41° gegen 38,37°). Merk dir das — es wird bei der Deutung wichtig.</p>
+</div></li>
+<li class="st"><div class="sh"><span>Warum ist der Winkel am Haken derselbe?</span></div><div class="sb rv">
+<figure class="fig">
+  <svg viewBox="0 0 310 190" width="310" role="img" aria-label="Wechselwinkel: derselbe Winkel alpha 1 am Anschlagpunkt und am Haken">
+    <line x1="30" y1="160" x2="290" y2="160" class="help"/>
+    <line x1="40" y1="36.5" x2="300" y2="36.5" class="help"/>
+    <line x1="206" y1="36.5" x2="206" y2="160" class="help"/>
+    <line x1="50" y1="160" x2="206" y2="36.5" class="ln3"/>
+    <path d="M90,160 A40,40 0 0 0 81.4,135.2" class="arc"/>
+    <text x="101" y="147.3" class="tx" text-anchor="middle">α<tspan dy="4" font-size="74%">1</tspan></text>
+    <path d="M166,36.5 A40,40 0 0 0 174.6,61.3" class="arc"/>
+    <text x="155" y="59.2" class="tx" text-anchor="middle">α<tspan dy="4" font-size="74%">1</tspan></text>
+    <path d="M184,53.9 A28,28 0 0 0 206,64.5" class="arc"/>
+    <text x="186.8" y="81.1" class="tx tU" text-anchor="middle">β<tspan dy="4" font-size="74%">1</tspan></text>
+    <text x="42" y="29" class="ts" text-anchor="start">Waagerechte durch K</text>
+    <text x="290" y="178" class="ts" text-anchor="end">Waagerechte durch A<tspan dy="4" font-size="74%">1</tspan></text>
+    <text x="44" y="175" class="ts" text-anchor="end">A<tspan dy="4" font-size="74%">1</tspan></text>
+    <text x="213" y="30.5" class="ts" text-anchor="start">K</text>
+    <text x="118" y="88" class="ts" text-anchor="end">Seil 1</text>
+  </svg>
+  <figcaption>Bild 5: Die beiden Waagerechten sind parallel, das Seil schneidet beide. Darum ist der Winkel unten (bei A<sub>1</sub>) genauso groß wie oben (bei K): <b>Wechselwinkel</b> („Z-Winkel“). β<sub>1</sub> ist der Winkel zur <b>Senkrechten</b> — den brauchen wir hier nicht.</figcaption>
+</figure>
+<p>Ausgerechnet haben wir die Winkel <b>unten</b> an den Anschlagpunkten. Im Freikörperbild (Bild 2) brauchen wir sie aber <b>oben</b> am Knoten K.
+Das ist kein Problem: Die Waagerechte durch K und die Waagerechte durch \(A_1\) sind <b>parallel</b>. Seil 1 ist eine gerade Linie, die beide schneidet.
+Wenn eine Gerade zwei Parallelen schneidet, sind die <b>Wechselwinkel</b> gleich groß (sie bilden zusammen ein „Z“, Bild 5).
+Darum hat Seil 1 auch am Haken den Winkel \(\alpha_1 \approx 38{,}37^\circ\) zur Waagerechten — nur liegt er dort <b>unter</b> der Waagerechten.
+Für Seil 2 gilt dasselbe mit \(\alpha_2\).</p>
+<div class="box falle"><div class="lbl">⚠️ Achtung: Waagerechte oder Senkrechte?</div><p>Am Haken gibt es noch einen zweiten Winkel: \(\beta_1\) zwischen Seil 1 und der <b>Senkrechten</b> (Bild 5).
+Waagerechte und Senkrechte stehen im 90°-Winkel aufeinander, darum ergänzen sich \(\alpha_1\) und \(\beta_1\) zu 90°:</p>
+\[ \beta_1 = 90^\circ - \alpha_1 = 90^\circ - 38{,}37^\circ = 51{,}63^\circ \]
+<p>Wir rechnen hier <b>immer mit dem Winkel zur Waagerechten</b>. Dann gilt: waagerechter Anteil mit \(\cos\), senkrechter Anteil mit \(\sin\).
+Mit \(\beta\) wäre es genau umgekehrt!</p></div>
+</div></li>
+<li class="st"><div class="sh"><span>Seilkräfte in Anteile zerlegen</span></div><div class="sb rv">
+<figure class="fig">
+  <svg viewBox="0 0 460 240" width="460" role="img" aria-label="Zerlegung der beiden Seilkräfte in waagerechte und senkrechte Anteile">
+    <path d="M230,140 L131.3,140 L131.3,218.1 z" class="fillR"/>
+    <path d="M230,140 L328.7,140 L328.7,186.9 z" class="fillR"/>
+    <path d="M196,140 A34,34 0 0 0 203.3,161.1" class="arc"/>
+    <text x="182.8" y="161.4" class="tx" text-anchor="middle">α<tspan dy="4" font-size="74%">1</tspan></text>
+    <path d="M267.9,158 A42,42 0 0 0 272,140" class="arc"/>
+    <text x="288.5" y="158.2" class="tx" text-anchor="middle">α<tspan dy="4" font-size="74%">2</tspan></text>
+    <line x1="230" y1="140" x2="131.3" y2="140" class="aH dash"/>
+    <line x1="131.3" y1="140" x2="131.3" y2="218.1" class="aV dash"/>
+    <line x1="230" y1="140" x2="131.3" y2="218.1" class="aU"/>
+    <line x1="230" y1="140" x2="328.7" y2="140" class="aH dash"/>
+    <line x1="328.7" y1="140" x2="328.7" y2="186.9" class="aV dash"/>
+    <line x1="230" y1="140" x2="328.7" y2="186.9" class="aU"/>
+    <line x1="230" y1="140" x2="230" y2="15" class="aF"/>
+    <text x="238" y="29" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">K</tspan><tspan dy="-4"> = 50 kN</tspan></text>
+    <text x="180.7" y="131" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">1H</tspan></text>
+    <text x="279.3" y="131" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">2H</tspan></text>
+    <text x="123.3" y="184.1" class="tx tV" text-anchor="end">F<tspan dy="4" font-size="74%">1V</tspan></text>
+    <text x="336.7" y="168.4" class="tx tV" text-anchor="start">F<tspan dy="4" font-size="74%">2V</tspan></text>
+    <text x="180.7" y="205.4" class="tx tU" text-anchor="start">F<tspan dy="4" font-size="74%">S1</tspan></text>
+    <text x="282.3" y="187.6" class="tx tU" text-anchor="end">F<tspan dy="4" font-size="74%">S2</tspan></text>
+    <circle cx="230" cy="140" r="3.5" class="dot"/>
+  </svg>
+  <figcaption>Bild 6: Jede Seilkraft ist die Hypotenuse ihres eigenen Kräfte-Dreiecks (maßstäblich, mit den Ergebnissen gezeichnet). Die beiden magenta Pfeile sind <b>gleich lang</b> — sonst würde der Knoten zur Seite rutschen.</figcaption>
+</figure>
+<p>Jede schräge Seilkraft zieht gleichzeitig ein Stück waagerecht und ein Stück senkrecht. Wir zerlegen sie wie in
+<a href="#/thema/zerlegung">Thema 1</a>. Bei \(\cU{F_{S1}}\) entsteht ein rechtwinkliges <b>Kräfte-Dreieck</b> (Bild 6, links):</p>
+<ul><li>\(\cU{F_{S1}}\) liegt gegenüber dem rechten Winkel → <b>Hypotenuse</b>.</li>
+<li>\(\cH{F_{1H}}\) (waagerecht) liegt am Winkel \(\alpha_1\) <b>an</b> → Ankathete → darum <b>cos</b>.</li>
+<li>\(\cV{F_{1V}}\) (senkrecht) liegt dem Winkel \(\alpha_1\) <b>gegenüber</b> → Gegenkathete → darum <b>sin</b>.</li></ul>
+<div class="calc">
+<div class="r"><div class="e">\[ \cos\alpha_1 = \frac{\text{Ankathete}}{\text{Hypotenuse}} = \frac{\cH{F_{1H}}}{\cU{F_{S1}}} \]</div><div class="o">\(\cdot\,\cU{F_{S1}}\)</div><div class="w">Wir wollen \(\cH{F_{1H}}\) allein haben. Es steht im Bruch <b>geteilt durch</b> \(\cU{F_{S1}}\). Das Gegenteil von „geteilt durch“ ist „mal“ — also beide Seiten mal \(\cU{F_{S1}}\). Rechts kürzt sich \(\cU{F_{S1}}\) dann weg.</div></div>
+<div class="r"><div class="e">\[ \cH{F_{1H}} = \cU{F_{S1}}\cdot\cos\alpha_1 \]</div><div class="o"></div><div class="w">Seiten getauscht, damit das Gesuchte links steht.</div></div>
+<div class="r"><div class="e">\[ \sin\alpha_1 = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} = \frac{\cV{F_{1V}}}{\cU{F_{S1}}} \]</div><div class="o">\(\cdot\,\cU{F_{S1}}\)</div><div class="w">Genauso für den senkrechten Anteil — nur mit Sinus, weil \(\cV{F_{1V}}\) die Gegenkathete ist.</div></div>
+<div class="r"><div class="e">\[ \cV{F_{1V}} = \cU{F_{S1}}\cdot\sin\alpha_1 \]</div><div class="o"></div></div>
+</div>
+<p>Für Seil 2 genauso (Bild 6, rechts):</p>
+\[ \cH{F_{2H}} = \cU{F_{S2}}\cdot\cos\alpha_2 \qquad\qquad \cV{F_{2V}} = \cU{F_{S2}}\cdot\sin\alpha_2 \]
+<p><b>Richtungen</b> (aus dem Bild ablesen!): \(\cH{F_{1H}}\) zeigt nach <b>links</b>, \(\cH{F_{2H}}\) nach <b>rechts</b>,
+\(\cV{F_{1V}}\) und \(\cV{F_{2V}}\) zeigen beide nach <b>unten</b>. Die Formeln liefern nur die <b>Beträge</b> (die Längen der Pfeile).
+Das Vorzeichen setzen wir im nächsten Schritt von Hand.</p>
+</div></li>
+<li class="st"><div class="sh"><span>Gleichgewicht waagerecht: Σ F<sub>H</sub> = 0</span></div><div class="sb rv">
+<p>Der Knoten bewegt sich weder nach links noch nach rechts. Also müssen sich alle waagerechten Kräfte aufheben.
+Wir zählen <b>nach rechts positiv</b> (+) und nach links negativ (−).</p>
+<div class="calc">
+<div class="r"><div class="e">\[ \sumH F_H = -\cH{F_{1H}} + \cH{F_{2H}} \soll 0 \]</div><div class="o"></div><div class="w">\(\cH{F_{1H}}\) zeigt nach links → Minus. \(\cH{F_{2H}}\) zeigt nach rechts → Plus. \(\cF{F_K}\) zeigt genau senkrecht nach oben und hat <b>keinen</b> waagerechten Anteil — es taucht hier nicht auf.</div></div>
+<div class="r"><div class="e">\[ -\cU{F_{S1}}\cdot\cos\alpha_1 + \cU{F_{S2}}\cdot\cos\alpha_2 = 0 \qquad (\text{I}) \]</div><div class="o">einsetzen</div><div class="w">Für die Anteile setzen wir die cos-Formeln aus Schritt 6 ein. Das ist Gleichung (I).</div></div>
+</div>
+</div></li>
+<li class="st"><div class="sh"><span>Gleichgewicht senkrecht: Σ F<sub>V</sub> = 0</span></div><div class="sb rv">
+<p>Der Knoten bewegt sich auch nicht nach oben oder unten. Wir zählen <b>nach oben positiv</b>.</p>
+<div class="calc">
+<div class="r"><div class="e">\[ \sumV F_V = \cF{F_K} - \cV{F_{1V}} - \cV{F_{2V}} \soll 0 \]</div><div class="o"></div><div class="w">\(\cF{F_K}\) zeigt nach oben → Plus. Beide senkrechten Seil-Anteile zeigen nach unten → Minus.</div></div>
+<div class="r"><div class="e">\[ 50\,\text{kN} - \cU{F_{S1}}\cdot\sin\alpha_1 - \cU{F_{S2}}\cdot\sin\alpha_2 = 0 \qquad (\text{II}) \]</div><div class="o">einsetzen</div><div class="w">\(\cF{F_K} = 50\,\text{kN}\) und die sin-Formeln aus Schritt 6 einsetzen. Das ist Gleichung (II).</div></div>
+</div>
+<div class="box idee"><div class="lbl">💡 Zwei Gleichungen, zwei Unbekannte</div><p>In (I) und (II) stecken die zwei Unbekannten \(\cU{F_{S1}}\) und \(\cU{F_{S2}}\). Zwei Gleichungen für zwei Unbekannte — das passt!
+So ein <b>lineares Gleichungssystem</b> löst man am bequemsten mit dem <b>Einsetzungsverfahren</b>: eine Gleichung nach einer Unbekannten umstellen
+und das Ergebnis in die andere Gleichung einsetzen. Dann bleibt nur noch <b>eine</b> Unbekannte übrig.</p></div>
+</div></li>
+<li class="st"><div class="sh"><span>(I) nach F<sub>S2</sub> umstellen</span></div><div class="sb rv">
+<div class="calc">
+<div class="r"><div class="e">\[ -\cU{F_{S1}}\cdot\cos\alpha_1 + \cU{F_{S2}}\cdot\cos\alpha_2 = 0 \]</div><div class="o">\(+\,\cU{F_{S1}}\cdot\cos\alpha_1\)</div><div class="w">Ziel: \(\cU{F_{S2}}\) allein auf einer Seite. Der Teil mit \(\cU{F_{S1}}\) steht mit Minus da. Rechnen wir auf beiden Seiten „plus“ diesen Teil, verschwindet er links und steht rechts positiv.</div></div>
+<div class="r"><div class="e">\[ \cU{F_{S2}}\cdot\cos\alpha_2 = \cU{F_{S1}}\cdot\cos\alpha_1 \]</div><div class="o">\(:\cos\alpha_2\)</div><div class="w">Jetzt ist \(\cU{F_{S2}}\) noch mit \(\cos\alpha_2\) <b>malgenommen</b>. Das Gegenteil von „mal“ ist „geteilt durch“ → beide Seiten durch \(\cos\alpha_2\).</div></div>
+<div class="r"><div class="e">\[ \cU{F_{S2}} = \cU{F_{S1}}\cdot\frac{\cos\alpha_1}{\cos\alpha_2} = \cU{F_{S1}}\cdot\frac{\cos 38{,}37^\circ}{\cos 25{,}41^\circ} = \cU{F_{S1}}\cdot\frac{0{,}7840}{0{,}9033} \]</div><div class="o">einsetzen</div><div class="w">Winkel einsetzen und mit dem Taschenrechner die Kosinus-Werte ausrechnen.</div></div>
+<div class="r"><div class="e">\[ \cU{F_{S2}} \approx 0{,}8680\cdot\cU{F_{S1}} \qquad (\text{I}^*) \]</div><div class="o">teilen</div><div class="w">Mit den ungerundeten Werten aus dem Taschenrechner kommt 0,8680 heraus (mit den gerundeten 0,8679 — der Unterschied ist winzig). Bedeutung: Die Kraft im rechten Seil ist etwa 86,8 % der Kraft im linken Seil. Beide kennen wir noch nicht — aber schon ihr <b>Verhältnis</b>.</div></div>
+</div>
+</div></li>
+<li class="st"><div class="sh"><span>(I*) in (II) einsetzen → F<sub>S1</sub></span></div><div class="sb rv">
+<div class="calc">
+<div class="r"><div class="e">\[ 50\,\text{kN} - \cU{F_{S1}}\cdot\sin\alpha_1 - \cU{F_{S2}}\cdot\sin\alpha_2 = 0 \]</div><div class="o">(I*) einsetzen</div><div class="w">Das ist Gleichung (II). Überall, wo \(\cU{F_{S2}}\) steht, schreiben wir jetzt \(0{,}8680\cdot\cU{F_{S1}}\). Dann gibt es nur noch <b>eine</b> Unbekannte.</div></div>
+<div class="r"><div class="e">\[ 50\,\text{kN} - \cU{F_{S1}}\cdot 0{,}6207 - 0{,}8680\cdot\cU{F_{S1}}\cdot 0{,}4291 = 0 \]</div><div class="o">ausrechnen</div><div class="w">\(\sin 38{,}37^\circ \approx 0{,}6207\) und \(\sin 25{,}41^\circ \approx 0{,}4291\) eingesetzt. Beim Malnehmen ist die Reihenfolge egal, also dürfen wir im letzten Teil die Zahlen zuerst malnehmen: \(0{,}8680\cdot 0{,}4291 \approx 0{,}3724\).</div></div>
+<div class="r"><div class="e">\[ 50\,\text{kN} - 0{,}6207\cdot\cU{F_{S1}} - 0{,}3724\cdot\cU{F_{S1}} = 0 \]</div><div class="o">zusammenfassen</div><div class="w">Beide Teile enthalten \(\cU{F_{S1}}\) und werden abgezogen. Wie bei \(-6x - 4x = -10x\) fassen wir zusammen: \(0{,}6207 + 0{,}3724 = 0{,}9931\). (Das ist <b>Ausklammern</b>: \(a\cdot x + b\cdot x = (a+b)\cdot x\).)</div></div>
+<div class="r"><div class="e">\[ 50\,\text{kN} - 0{,}9931\cdot\cU{F_{S1}} = 0 \]</div><div class="o">\(+\,0{,}9931\cdot\cU{F_{S1}}\)</div><div class="w">Der Teil mit \(\cU{F_{S1}}\) hat ein Minus. „Plus“ auf beiden Seiten bringt ihn positiv auf die rechte Seite.</div></div>
+<div class="r"><div class="e">\[ 50\,\text{kN} = 0{,}9931\cdot\cU{F_{S1}} \]</div><div class="o">\(:0{,}9931\)</div><div class="w">\(\cU{F_{S1}}\) ist mit 0,9931 malgenommen → beide Seiten durch 0,9931.</div></div>
+<div class="r"><div class="e">\[ \cU{F_{S1}} = \frac{50\,\text{kN}}{0{,}9931} \]</div><div class="o">ausrechnen</div><div class="w">Mit den ungerundeten Zwischenwerten kommt 50,346 kN heraus, mit den gerundeten 50,347 kN — gerundet beides 50,35 kN.</div></div>
+<div class="r res"><div class="e">\[ \underline{\underline{\cU{F_{S1}} \approx 50{,}35\,\text{kN}}} \]</div><div class="o"></div></div>
+</div>
+</div></li>
+<li class="st"><div class="sh"><span>F<sub>S2</sub> aus (I*)</span></div><div class="sb rv">
+<div class="calc">
+<div class="r"><div class="e">\[ \cU{F_{S2}} = 0{,}8680\cdot\cU{F_{S1}} = 0{,}8680\cdot 50{,}35\,\text{kN} \]</div><div class="o">einsetzen</div><div class="w">Das Ergebnis für \(\cU{F_{S1}}\) in die umgestellte Gleichung (I*) einsetzen — das geht schneller als über (II).</div></div>
+<div class="r res"><div class="e">\[ \underline{\underline{\cU{F_{S2}} \approx 43{,}70\,\text{kN}}} \]</div><div class="o"></div></div>
+</div>
+<p>Beide Ergebnisse sind <b>positiv</b>. Das heißt: Die Pfeilrichtungen aus Bild 2 waren richtig, beide Seile werden auf <b>Zug</b> belastet. ✓</p>
+</div></li>
+<li class="st"><div class="sh"><span>Probe</span></div><div class="sb rv">
+<p>Wir setzen beide Ergebnisse in die <b>ursprünglichen</b> Gleichungen (I) und (II) ein (alle Zahlen in kN).
+Kommt null heraus (bis auf Rundung), stimmt die Rechnung.</p>
+\[ (\text{I}):\quad -50{,}35\cdot 0{,}7840 + 43{,}70\cdot 0{,}9033 \approx -39{,}47 + 39{,}47 = 0 \;\checkmark \]
+\[ (\text{II}):\quad 50 - 50{,}35\cdot 0{,}6207 - 43{,}70\cdot 0{,}4291 \approx 50 - 31{,}25 - 18{,}75 = 0 \;\checkmark \]
+<p>Nebenbei sehen wir schon etwas Spannendes: Beide <b>waagerechten</b> Anteile sind gleich groß (39,47 kN). Die <b>senkrechten</b> Anteile
+sind 31,25 kN und 18,75 kN — zusammen genau die 50 kN der Last. Das nutzen wir in Weg 3.</p>
+</div></li>
+</ol>
+<div class="box fazit rv"><div class="lbl">✅ Fazit</div><p>Seil 1 (links, steiler, kürzer): \(\cU{F_{S1}} \approx 50{,}35\,\text{kN}\). Seil 2 (rechts, flacher, länger): \(\cU{F_{S2}} \approx 43{,}70\,\text{kN}\). Zusammen sind das rund 94 kN — fast das <b>Doppelte</b> der Last. Warum das so ist, klären wir in der Deutung weiter unten.</p></div>
+<div class="box merke"><div class="lbl">🧠 Merke</div><p><b>Seil-Aufgaben immer so:</b> Knoten freimachen (Seile ziehen <b>vom Knoten weg</b>) → Winkel zur Waagerechten aus den Maßen
+(tan = Gegenkathete : Ankathete) → jede Seilkraft zerlegen (waagerecht cos, senkrecht sin) → \(\sumH F_H \soll 0\) und \(\sumV F_V \soll 0\)
+→ Gleichungssystem lösen → Probe.</p></div>
+</div></div>
+
+<div class="loes" id="a57-l2"><div class="lh"><span class="lbl">LÖSUNG</span> · Weg 2: ohne Winkel, über die Seillängen</div><div class="lb">
+<div class="box idee"><div class="lbl">💡 Idee</div><p>sin und cos sind nichts anderes als <b>Seitenverhältnisse</b> im rechtwinkligen Dreieck. Kennen wir alle drei Seiten des Seil-Dreiecks,
+brauchen wir die Winkel gar nicht. Die fehlende Seite (die Seillänge) liefert der Satz des Pythagoras. Vorteil: weniger Zwischenrunden,
+und am Ende steht eine Formel, die für alle Zahlen gilt.</p></div>
+<ol class="steps">
+<li class="st"><div class="sh"><span>Seillängen mit Pythagoras</span></div><div class="sb rv">
+<p>In Bild 3 ist Seil 1 die Hypotenuse, \(l_1\) und \(l_3\) sind die Katheten. Der <b>Satz des Pythagoras</b> sagt:
+Hypotenuse² = Kathete² + Kathete² (siehe <a href="#/thema/grundlagen">Thema 0</a>).</p>
+<div class="calc">
+<div class="r"><div class="e">\[ L_1^2 = l_1^2 + l_3^2 \]</div><div class="o">Wurzel ziehen</div><div class="w">Pythagoras für Dreieck 1. Wir wollen \(L_1\), nicht \(L_1^2\). Das Gegenteil von „hoch 2“ ist die Wurzel → auf beiden Seiten die Wurzel ziehen.</div></div>
+<div class="r"><div class="e">\[ L_1 = \sqrt{l_1^2 + l_3^2} = \sqrt{(1{,}2\,\text{m})^2 + (0{,}95\,\text{m})^2} \]</div><div class="o">einsetzen</div><div class="w">Klammern um Zahl und Einheit, damit auch die Einheit quadriert wird: \((1{,}2\,\text{m})^2 = 1{,}44\,\text{m}^2\).</div></div>
+<div class="r"><div class="e">\[ L_1 = \sqrt{1{,}44\,\text{m}^2 + 0{,}9025\,\text{m}^2} = \sqrt{2{,}3425\,\text{m}^2} \]</div><div class="o">addieren</div><div class="w">Erst unter der Wurzel addieren, <b>dann</b> die Wurzel ziehen. Achtung: \(\sqrt{a^2+b^2}\) ist <b>nicht</b> \(a+b\)!</div></div>
+<div class="r res"><div class="e">\[ L_1 \approx 1{,}5305\,\text{m} \]</div><div class="o"></div></div>
+<div class="r"><div class="e">\[ L_2 = \sqrt{l_2^2 + l_3^2} = \sqrt{(2\,\text{m})^2 + (0{,}95\,\text{m})^2} = \sqrt{4\,\text{m}^2 + 0{,}9025\,\text{m}^2} = \sqrt{4{,}9025\,\text{m}^2} \]</div><div class="o"></div><div class="w">Genauso für Seil 2 (Bild 4).</div></div>
+<div class="r res"><div class="e">\[ L_2 \approx 2{,}2142\,\text{m} \]</div><div class="o"></div></div>
+</div>
+</div></li>
+<li class="st"><div class="sh"><span>sin und cos als Seitenverhältnisse</span></div><div class="sb rv">
+<p>Jetzt kennen wir <b>alle drei</b> Seiten der beiden Dreiecke. Also können wir sin und cos direkt als Bruch hinschreiben — ganz ohne Winkel:</p>
+\[ \cos\alpha_1 = \frac{\text{Ankathete}}{\text{Hypotenuse}} = \frac{l_1}{L_1} \qquad\qquad \sin\alpha_1 = \frac{\text{Gegenkathete}}{\text{Hypotenuse}} = \frac{l_3}{L_1} \]
+\[ \cos\alpha_2 = \frac{l_2}{L_2} \qquad\qquad \sin\alpha_2 = \frac{l_3}{L_2} \]
+<p>Kontrolle: \(\frac{l_1}{L_1} = \frac{1{,}2}{1{,}5305} \approx 0{,}7840\) — genau \(\cos 38{,}37^\circ\) aus Weg 1. ✓</p>
+<figure class="fig">
+  <svg viewBox="0 0 560 200" width="560" role="img" aria-label="Seil-Dreieck und Kräfte-Dreieck haben die gleiche Form">
+    <path d="M40,165 L148,165 L148,79.5 z" class="fillR"/>
+    <line x1="40" y1="165" x2="148" y2="165" class="ln"/>
+    <line x1="148" y1="165" x2="148" y2="79.5" class="ln"/>
+    <line x1="40" y1="165" x2="148" y2="79.5" class="ln3"/>
+    <path d="M137,165 L137,154 L148,154" class="thin"/>
+    <path d="M70,165 A30,30 0 0 0 63.5,146.4" class="arc"/>
+    <text x="81.6" y="155.5" class="tx" text-anchor="middle">α<tspan dy="4" font-size="74%">1</tspan></text>
+    <text x="94" y="186" class="tx tH" text-anchor="middle">l<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> = 1,2 m</tspan></text>
+    <text x="156" y="128" class="tx tV" text-anchor="start">l<tspan dy="4" font-size="74%">3</tspan><tspan dy="-4"> = 0,95 m</tspan></text>
+    <text x="84.1" y="109.7" class="tx tU" text-anchor="end">L<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> ≈ 1,53 m</tspan></text>
+    <text x="100" y="30" class="ts" text-anchor="middle">Seil-Dreieck (in m)</text>
+    <text x="400" y="30" class="ts" text-anchor="middle">Kräfte-Dreieck (in kN)</text>
+    <text x="245" y="150" class="ts" text-anchor="middle">gleiche Form</text>
+    <text x="245" y="168" class="ts" text-anchor="middle">→ gleiche Verhältnisse</text>
+    <path d="M430,90 L430,165 L335.3,165 z" class="fillR"/>
+    <line x1="430" y1="90" x2="430" y2="165" class="aV dash"/>
+    <line x1="430" y1="165" x2="335.3" y2="165" class="aH dash"/>
+    <line x1="430" y1="90" x2="335.3" y2="165" class="aU"/>
+    <path d="M419,165 L419,154 L430,154" class="thin"/>
+    <path d="M365.3,165 A30,30 0 0 0 358.8,146.4" class="arc"/>
+    <text x="376.8" y="155.5" class="tx" text-anchor="middle">α<tspan dy="4" font-size="74%">1</tspan></text>
+    <text x="382.6" y="186" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">1H</tspan><tspan dy="-4"> ≈ 39,47 kN</tspan></text>
+    <text x="438" y="132.5" class="tx tV" text-anchor="start">F<tspan dy="4" font-size="74%">1V</tspan><tspan dy="-4"> = 31,25 kN</tspan></text>
+    <text x="372.7" y="115" class="tx tU" text-anchor="end">F<tspan dy="4" font-size="74%">S1</tspan><tspan dy="-4"> ≈ 50,35 kN</tspan></text>
+  </svg>
+  <figcaption>Bild 7: Das Kräfte-Dreieck von Seil 1 hat genau dieselbe Form wie das Seil-Dreieck aus den Maßen (gleicher Winkel α<sub>1</sub>). Darum gilt F<sub>1H</sub> : F<sub>S1</sub> = l<sub>1</sub> : L<sub>1</sub> und F<sub>1V</sub> : F<sub>S1</sub> = l<sub>3</sub> : L<sub>1</sub>.</figcaption>
+</figure>
+<p>Bild 7 zeigt, warum das klappt: Das Kräfte-Dreieck von Seil 1 hat <b>dieselbe Form</b> wie das Seil-Dreieck aus den Maßen,
+weil die Seilkraft genau in Seilrichtung zeigt. Dreiecke mit gleicher Form heißen <b>ähnlich</b>; ihre Seiten stehen im gleichen Verhältnis.</p>
+</div></li>
+<li class="st"><div class="sh"><span>Gleichungen aufstellen</span></div><div class="sb rv">
+<p>Es sind genau die Gleichungen aus Weg 1 — nur stehen statt \(\cos\alpha_1\) usw. jetzt die Brüche.
+Für \(\cF{F_K}\) schreiben wir gleich \(\cF{F_G}\) (die beiden sind gleich groß, Schritt 1 von Weg 1).</p>
+\[ (\text{I}):\quad \sumH F_H = -\cU{F_{S1}}\cdot\frac{l_1}{L_1} + \cU{F_{S2}}\cdot\frac{l_2}{L_2} \soll 0 \]
+\[ (\text{II}):\quad \sumV F_V = \cF{F_G} - \cU{F_{S1}}\cdot\frac{l_3}{L_1} - \cU{F_{S2}}\cdot\frac{l_3}{L_2} \soll 0 \]
+</div></li>
+<li class="st"><div class="sh"><span>(I) nach F<sub>S2</sub> umstellen</span></div><div class="sb rv">
+<div class="calc">
+<div class="r"><div class="e">\[ -\cU{F_{S1}}\cdot\frac{l_1}{L_1} + \cU{F_{S2}}\cdot\frac{l_2}{L_2} = 0 \]</div><div class="o">\(+\,\cU{F_{S1}}\cdot\frac{l_1}{L_1}\)</div><div class="w">Den Teil mit \(\cU{F_{S1}}\) auf die andere Seite bringen (er steht mit Minus da → plus rechnen).</div></div>
+<div class="r"><div class="e">\[ \cU{F_{S2}}\cdot\frac{l_2}{L_2} = \cU{F_{S1}}\cdot\frac{l_1}{L_1} \]</div><div class="o">\(\cdot\,\frac{L_2}{l_2}\)</div><div class="w">\(\cU{F_{S2}}\) ist mit dem Bruch \(\frac{l_2}{L_2}\) malgenommen. Durch einen Bruch teilt man, indem man mit seinem <b>Kehrwert</b> (den Bruch auf den Kopf gestellt) malnimmt. Links wird dann \(\frac{l_2}{L_2}\cdot\frac{L_2}{l_2} = 1\).</div></div>
+<div class="r"><div class="e">\[ \cU{F_{S2}} = \cU{F_{S1}}\cdot\frac{l_1\cdot L_2}{L_1\cdot l_2} \qquad (\text{I}^*) \]</div><div class="o"></div><div class="w">Rechts zwei Brüche malgenommen: Zähler mal Zähler, Nenner mal Nenner.</div></div>
+</div>
+</div></li>
+<li class="st"><div class="sh"><span>In (II) einsetzen und F<sub>S1</sub> freistellen</span></div><div class="sb rv">
+<div class="calc">
+<div class="r"><div class="e">\[ \cF{F_G} - \cU{F_{S1}}\cdot\frac{l_3}{L_1} - \cU{F_{S1}}\cdot\frac{l_1\cdot L_2}{L_1\cdot l_2}\cdot\frac{l_3}{L_2} = 0 \]</div><div class="o">kürzen</div><div class="w">(I*) für \(\cU{F_{S2}}\) in (II) eingesetzt. Im letzten Teil steht \(L_2\) einmal oben und einmal unten → es kürzt sich weg.</div></div>
+<div class="r"><div class="e">\[ \cF{F_G} - \cU{F_{S1}}\cdot\frac{l_3}{L_1} - \cU{F_{S1}}\cdot\frac{l_3}{L_1}\cdot\frac{l_1}{l_2} = 0 \]</div><div class="o">ausklammern</div><div class="w">Den letzten Teil umsortiert (beim Malnehmen ist die Reihenfolge egal). Jetzt sieht man: Beide Teile enthalten \(\cU{F_{S1}}\cdot\frac{l_3}{L_1}\). Das ziehen wir vor eine Klammer.</div></div>
+<div class="r"><div class="e">\[ \cF{F_G} - \cU{F_{S1}}\cdot\frac{l_3}{L_1}\cdot\left(1 + \frac{l_1}{l_2}\right) = 0 \]</div><div class="o">Klammer</div><div class="w">In der Klammer schreiben wir die 1 als \(\frac{l_2}{l_2}\), damit beide Brüche denselben Nenner haben (<b>gleichnamig machen</b>): \(1 + \frac{l_1}{l_2} = \frac{l_2}{l_2} + \frac{l_1}{l_2} = \frac{l_1+l_2}{l_2}\).</div></div>
+<div class="r"><div class="e">\[ \cF{F_G} - \cU{F_{S1}}\cdot\frac{l_3\cdot(l_1+l_2)}{L_1\cdot l_2} = 0 \]</div><div class="o">\(+\ldots\)</div><div class="w">Die Brüche zu einem Bruch zusammengefasst. Jetzt den Teil mit \(\cU{F_{S1}}\) (er steht mit Minus da) auf die andere Seite bringen.</div></div>
+<div class="r"><div class="e">\[ \cF{F_G} = \cU{F_{S1}}\cdot\frac{l_3\cdot(l_1+l_2)}{L_1\cdot l_2} \]</div><div class="o">\(\cdot\,\frac{L_1\cdot l_2}{l_3\cdot(l_1+l_2)}\)</div><div class="w">Wieder mit dem Kehrwert malnehmen, damit rechts nur \(\cU{F_{S1}}\) übrig bleibt.</div></div>
+<div class="r res"><div class="e">\[ \cU{F_{S1}} = \frac{\cF{F_G}\cdot l_2\cdot L_1}{l_3\cdot(l_1+l_2)} \]</div><div class="o"></div><div class="w">Seiten getauscht.</div></div>
+<div class="r"><div class="e">\[ \cU{F_{S2}} = \cU{F_{S1}}\cdot\frac{l_1\cdot L_2}{L_1\cdot l_2} = \frac{\cF{F_G}\cdot l_2\cdot L_1}{l_3\cdot(l_1+l_2)}\cdot\frac{l_1\cdot L_2}{L_1\cdot l_2} \]</div><div class="o">kürzen</div><div class="w">\(\cU{F_{S1}}\) in (I*) eingesetzt. \(l_2\) und \(L_1\) stehen jeweils einmal oben und einmal unten → kürzen.</div></div>
+<div class="r res"><div class="e">\[ \cU{F_{S2}} = \frac{\cF{F_G}\cdot l_1\cdot L_2}{l_3\cdot(l_1+l_2)} \]</div><div class="o"></div></div>
+</div>
+<div class="formel"><div class="lbl">Formeln für zwei Seile am Haken (Haken über dem Schwerpunkt)</div>
+\[ \cU{F_{S1}} = \frac{\cF{F_G}\cdot l_2\cdot L_1}{l_3\cdot(l_1+l_2)} \qquad\qquad \cU{F_{S2}} = \frac{\cF{F_G}\cdot l_1\cdot L_2}{l_3\cdot(l_1+l_2)} \]
+<p>Auffällig: In der Formel für Seil 1 steht der Abstand \(l_2\) der <b>anderen</b> Seite — „über Kreuz“, genau wie beim Hebelgesetz (Weg 3).</p></div>
+</div></li>
+<li class="st"><div class="sh"><span>Zahlen einsetzen</span></div><div class="sb rv">
+<div class="calc">
+<div class="r"><div class="e">\[ \cU{F_{S1}} = \frac{50\,\text{kN}\cdot 2\,\text{m}\cdot 1{,}5305\,\text{m}}{0{,}95\,\text{m}\cdot(1{,}2\,\text{m}+2\,\text{m})} = \frac{153{,}05\,\text{kN}\cdot\text{m}^2}{3{,}04\,\text{m}^2} \]</div><div class="o">ausrechnen</div><div class="w">Oben: \(50\cdot 2\cdot 1{,}5305 \approx 153{,}05\). Unten: erst die Klammer \(1{,}2 + 2 = 3{,}2\), dann \(0{,}95\cdot 3{,}2 = 3{,}04\). Die Einheit \(\text{m}^2\) steht oben und unten und kürzt sich — es bleibt kN.</div></div>
+<div class="r res"><div class="e">\[ \underline{\underline{\cU{F_{S1}} \approx 50{,}35\,\text{kN}}} \]</div><div class="o"></div></div>
+<div class="r"><div class="e">\[ \cU{F_{S2}} = \frac{50\,\text{kN}\cdot 1{,}2\,\text{m}\cdot 2{,}2142\,\text{m}}{0{,}95\,\text{m}\cdot 3{,}2\,\text{m}} = \frac{132{,}85\,\text{kN}\cdot\text{m}^2}{3{,}04\,\text{m}^2} \]</div><div class="o">ausrechnen</div><div class="w">Oben: \(50\cdot 1{,}2\cdot 2{,}2142 \approx 132{,}85\). Der Nenner ist derselbe wie eben.</div></div>
+<div class="r res"><div class="e">\[ \underline{\underline{\cU{F_{S2}} \approx 43{,}70\,\text{kN}}} \]</div><div class="o"></div></div>
+</div>
+<p>Dieselben Ergebnisse wie in Weg 1. ✓ Zwei verschiedene Wege, gleiches Ergebnis — das ist die beste Kontrolle.</p>
+</div></li>
+</ol>
+<div class="box merke"><div class="lbl">🧠 Merke</div><p>Wenn die Maße eines Seils bekannt sind, kann man sin und cos direkt aus den Maßen bilden, ohne den Winkel auszurechnen:</p>
+\[ \cos\alpha = \frac{\text{waagerechte Strecke}}{\text{Seillänge}} \qquad\qquad \sin\alpha = \frac{\text{senkrechte Strecke}}{\text{Seillänge}} \]</div>
+</div></div>
+
+<div class="loes" id="a57-l3"><div class="lh"><span class="lbl">LÖSUNG</span> · Weg 3: mit dem Hebelgesetz (für Profis)</div><div class="lb">
+<div class="box idee"><div class="lbl">💡 Idee</div><p>Das Werkstück ist wie ein Balken auf zwei Auflagern — nur dass die „Auflager“ oben hängen. Die senkrechten Seil-Anteile teilen
+sich das Gewicht nach dem <b>Hebelgesetz</b> auf. Die waagerechten Anteile folgen dann aus dem Tangens, die Seilkräfte aus Pythagoras.</p></div>
+<ol class="steps">
+<li class="st"><div class="sh"><span>Momente um den Schwerpunkt S</span></div><div class="sb rv">
+<figure class="fig">
+  <svg viewBox="0 0 470 238" width="470" role="img" aria-label="Werkstück als Hebel: senkrechte Seilanteile und Gewichtskraft">
+    <rect x="40" y="110" width="380" height="30" class="body"/>
+    <circle cx="80" cy="110" r="4.5" class="pin"/>
+    <circle cx="400" cy="110" r="4.5" class="pin"/>
+    <line x1="80" y1="110" x2="80" y2="47.5" class="aV"/>
+    <text x="90" y="58" class="tx tV" text-anchor="start">F<tspan dy="4" font-size="74%">1V</tspan><tspan dy="-4"> = 31,25 kN</tspan></text>
+    <line x1="400" y1="110" x2="400" y2="72.5" class="aV"/>
+    <text x="390" y="80" class="tx tV" text-anchor="end">F<tspan dy="4" font-size="74%">2V</tspan><tspan dy="-4"> = 18,75 kN</tspan></text>
+    <line x1="80" y1="110" x2="158.9" y2="110" class="aH dash"/>
+    <text x="119.5" y="102" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">1H</tspan></text>
+    <line x1="400" y1="110" x2="321.1" y2="110" class="aH dash"/>
+    <text x="360.5" y="102" class="tx tH" text-anchor="middle">F<tspan dy="4" font-size="74%">2H</tspan></text>
+    <circle cx="200" cy="125" r="4.5" class="pin"/>
+    <text x="190" y="130" class="tx" text-anchor="end">S</text>
+    <line x1="200" y1="130" x2="200" y2="225" class="aF"/>
+    <text x="210" y="222" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">G</tspan><tspan dy="-4"> = 50 kN</tspan></text>
+    <line x1="80" y1="142" x2="80" y2="168" class="thin"/>
+    <line x1="400" y1="142" x2="400" y2="168" class="thin"/>
+    <line x1="80" y1="162" x2="200" y2="162" class="dim"/>
+    <line x1="200" y1="162" x2="400" y2="162" class="dim"/>
+    <text x="140" y="181" class="tx" text-anchor="middle">l<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4"> = 1,2 m</tspan></text>
+    <text x="300" y="181" class="tx" text-anchor="middle">l<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = 2 m</tspan></text>
+    <text x="72" y="102" class="ts" text-anchor="end">A<tspan dy="4" font-size="74%">1</tspan></text>
+    <text x="408" y="102" class="ts" text-anchor="start">A<tspan dy="4" font-size="74%">2</tspan></text>
+  </svg>
+  <figcaption>Bild 8: Das Werkstück von vorne, mit den Kräften, die die Seile <b>auf das Werkstück</b> ausüben. Die magenta Anteile liegen auf einer Linie und heben sich auf. Die grünen Anteile wirken wie zwei Auflager: Der Anschlagpunkt näher am Schwerpunkt trägt mehr.</figcaption>
+</figure>
+<p>Jetzt schauen wir nicht auf den Knoten, sondern auf das <b>Werkstück</b> (Bild 8). An den Anschlagpunkten ziehen die Seile das Werkstück
+schräg nach oben zum Haken hin. Auch diese Kräfte zerlegen wir: Die senkrechten Anteile \(\cV{F_{1V}}\), \(\cV{F_{2V}}\) tragen das Gewicht.
+Die waagerechten Anteile \(\cH{F_{1H}}\), \(\cH{F_{2H}}\) sind gleich groß, zeigen gegeneinander und liegen auf <b>einer</b> Linie — sie heben sich ganz auf.</p>
+<p>Das Werkstück <b>dreht sich nicht</b>. Also ist die Summe aller Momente null (<a href="#/thema/auflager">Thema 4</a>). Als Drehpunkt wählen wir
+den Schwerpunkt S — dann geht \(\cF{F_G}\) genau durch den Drehpunkt, hat keinen Hebelarm und fällt heraus.</p>
+<div class="calc">
+<div class="r"><div class="e">\[ \sumM M_{(S)} = +\cV{F_{1V}}\cdot l_1 - \cV{F_{2V}}\cdot l_2 \soll 0 \]</div><div class="o"></div><div class="w">\(\cV{F_{1V}}\) zieht die <b>linke</b> Seite hoch → das Teil würde sich im Uhrzeigersinn drehen → Plus. \(\cV{F_{2V}}\) zieht die <b>rechte</b> Seite hoch → gegen den Uhrzeigersinn → Minus. Die Hebelarme sind die waagerechten Abstände zur senkrechten Linie durch S, also \(l_1\) und \(l_2\). Die magenta Anteile drehen gleich stark in entgegengesetzte Richtungen — ihre Momente heben sich auf.</div></div>
+<div class="r"><div class="e">\[ \cV{F_{1V}}\cdot l_1 - \cV{F_{2V}}\cdot l_2 = 0 \]</div><div class="o">\(+\,\cV{F_{2V}}\cdot l_2\)</div><div class="w">Den Minus-Teil auf die andere Seite bringen.</div></div>
+<div class="r"><div class="e">\[ \cV{F_{1V}}\cdot 1{,}2\,\text{m} = \cV{F_{2V}}\cdot 2\,\text{m} \]</div><div class="o">\(:2\,\text{m}\)</div><div class="w">Zahlen eingesetzt. Das ist das <b>Hebelgesetz</b>: Kraft mal Hebelarm links = Kraft mal Hebelarm rechts. Durch 2 m teilen, damit \(\cV{F_{2V}}\) allein steht.</div></div>
+<div class="r"><div class="e">\[ \cV{F_{2V}} = 0{,}6\cdot\cV{F_{1V}} \]</div><div class="o"></div><div class="w">\(1{,}2 : 2 = 0{,}6\); die Einheit m kürzt sich.</div></div>
+</div>
+</div></li>
+<li class="st"><div class="sh"><span>Senkrechte Anteile ausrechnen</span></div><div class="sb rv">
+<div class="calc">
+<div class="r"><div class="e">\[ \sumV F_V = \cV{F_{1V}} + \cV{F_{2V}} - \cF{F_G} \soll 0 \]</div><div class="o">\(+\,\cF{F_G}\)</div><div class="w">Senkrechtes Gleichgewicht am Werkstück: Die beiden senkrechten Seil-Anteile ziehen nach oben (+), das Gewicht nach unten (−).</div></div>
+<div class="r"><div class="e">\[ \cV{F_{1V}} + \cV{F_{2V}} = 50\,\text{kN} \]</div><div class="o">einsetzen</div><div class="w">Für \(\cV{F_{2V}}\) setzen wir \(0{,}6\cdot\cV{F_{1V}}\) aus Schritt 1 ein.</div></div>
+<div class="r"><div class="e">\[ \cV{F_{1V}} + 0{,}6\cdot\cV{F_{1V}} = 1{,}6\cdot\cV{F_{1V}} = 50\,\text{kN} \]</div><div class="o">\(:1{,}6\)</div><div class="w">Einmal plus 0,6-mal dasselbe ergibt 1,6-mal (zusammenfassen, wie \(x + 0{,}6x = 1{,}6x\)). Dann durch 1,6 teilen.</div></div>
+<div class="r res"><div class="e">\[ \cV{F_{1V}} = 31{,}25\,\text{kN} \qquad\quad \cV{F_{2V}} = 0{,}6\cdot 31{,}25\,\text{kN} = 18{,}75\,\text{kN} \]</div><div class="o"></div><div class="w">Das linke Seil trägt also 31,25 kN der Last, das rechte nur 18,75 kN. Probe: \(31{,}25 + 18{,}75 = 50\) ✓</div></div>
+</div>
+</div></li>
+<li class="st"><div class="sh"><span>Waagerechte Anteile mit tan</span></div><div class="sb rv">
+<p>Im Kräfte-Dreieck von Seil 1 (Bild 6 oder Bild 7) ist \(\cV{F_{1V}}\) die <b>Gegenkathete</b> und \(\cH{F_{1H}}\) die <b>Ankathete</b>
+von \(\alpha_1\). Gegenkathete durch Ankathete ist der Tangens — und \(\tan\alpha_1 = \frac{l_3}{l_1}\) kennen wir schon aus Weg 1.</p>
+<div class="calc">
+<div class="r"><div class="e">\[ \tan\alpha_1 = \frac{\cV{F_{1V}}}{\cH{F_{1H}}} \]</div><div class="o">\(\cdot\,\cH{F_{1H}}\)</div><div class="w">\(\cH{F_{1H}}\) steht unten im Bruch. Erst beide Seiten mal \(\cH{F_{1H}}\), damit es aus dem Nenner herauskommt.</div></div>
+<div class="r"><div class="e">\[ \cH{F_{1H}}\cdot\tan\alpha_1 = \cV{F_{1V}} \]</div><div class="o">\(:\tan\alpha_1\)</div><div class="w">Jetzt beide Seiten durch \(\tan\alpha_1\) teilen.</div></div>
+<div class="r"><div class="e">\[ \cH{F_{1H}} = \frac{\cV{F_{1V}}}{\tan\alpha_1} = \frac{31{,}25\,\text{kN}}{0{,}791\overline{6}} = 31{,}25\,\text{kN}\cdot\frac{1{,}2}{0{,}95} \approx 39{,}47\,\text{kN} \]</div><div class="o">einsetzen</div><div class="w">\(\tan\alpha_1 = \frac{0{,}95}{1{,}2}\). Durch einen Bruch teilen = mit dem Kehrwert \(\frac{1{,}2}{0{,}95}\) malnehmen.</div></div>
+<div class="r"><div class="e">\[ \cH{F_{2H}} = \frac{\cV{F_{2V}}}{\tan\alpha_2} = 18{,}75\,\text{kN}\cdot\frac{2}{0{,}95} \approx 39{,}47\,\text{kN} \;\checkmark \]</div><div class="o"></div><div class="w">Kontrolle mit Seil 2: Beide waagerechten Anteile sind gleich groß — genau das verlangt das waagerechte Gleichgewicht.</div></div>
+</div>
+</div></li>
+<li class="st"><div class="sh"><span>Seilkräfte mit Pythagoras</span></div><div class="sb rv">
+<p>Die Seilkraft ist die Hypotenuse, die beiden Anteile sind die Katheten. Also Pythagoras:</p>
+<div class="calc">
+<div class="r"><div class="e">\[ \cU{F_{S1}} = \sqrt{\cH{F_{1H}}^2 + \cV{F_{1V}}^2} = \sqrt{(39{,}47\,\text{kN})^2 + (31{,}25\,\text{kN})^2} \]</div><div class="o">einsetzen</div><div class="w">Pythagoras im Kräfte-Dreieck von Seil 1. Gerechnet wird mit dem ungerundeten Wert 39,4737 kN.</div></div>
+<div class="r res"><div class="e">\[ \cU{F_{S1}} = \sqrt{1558{,}17\,\text{kN}^2 + 976{,}56\,\text{kN}^2} = \sqrt{2534{,}73\,\text{kN}^2} \approx 50{,}35\,\text{kN} \]</div><div class="o"></div></div>
+<div class="r res"><div class="e">\[ \cU{F_{S2}} = \sqrt{(39{,}47\,\text{kN})^2 + (18{,}75\,\text{kN})^2} = \sqrt{1558{,}17\,\text{kN}^2 + 351{,}56\,\text{kN}^2} = \sqrt{1909{,}73\,\text{kN}^2} \approx 43{,}70\,\text{kN} \]</div><div class="o"></div><div class="w">Genauso für Seil 2.</div></div>
+</div>
+<p>Wieder dieselben Ergebnisse. ✓ Dieser Weg zeigt am besten, <b>warum</b> die Kräfte so groß sind — dazu gleich mehr.</p>
+</div></li>
+</ol>
+</div></div>
+
+<div class="loes" id="a57-l4"><div class="lh"><span class="lbl">LÖSUNG</span> · Kontrolle: zeichnerisch mit dem Krafteck</div><div class="lb">
+<div class="box idee"><div class="lbl">💡 Idee</div><p>Gleichgewicht heißt zeichnerisch: Hängt man alle Kraftpfeile hintereinander (Spitze an Anfang), kommt man genau am Anfang
+wieder an — das <b>Krafteck ist geschlossen</b>. Wir kennen eine Kraft ganz (\(\cF{F_K}\)) und von den anderen beiden die Richtung.
+Das reicht zum Zeichnen.</p></div>
+<ol class="steps">
+<li class="st"><div class="sh"><span>Maßstab wählen</span></div><div class="sb rv">
+<p>Zum Beispiel <b>1 cm ≙ 10 kN</b> (lies: 1 cm entspricht 10 kN). Dann ist \(\cF{F_K} = 50\,\text{kN}\) ein Pfeil von 5 cm.</p>
+</div></li>
+<li class="st"><div class="sh"><span>Bekannte Kraft zeichnen</span></div><div class="sb rv">
+<p>Vom Startpunkt O aus \(\cF{F_K}\) 5 cm senkrecht nach <b>oben</b> zeichnen. Die Spitze nennen wir T.</p>
+</div></li>
+<li class="st"><div class="sh"><span>Richtungen der Seile anlegen</span></div><div class="sb rv">
+<p>Durch die Spitze T eine Linie <b>parallel zu Seil 1</b> zeichnen (unter \(\alpha_1 = 38{,}37^\circ\) zur Waagerechten, nach links unten).
+Durch den Startpunkt O eine Linie <b>parallel zu Seil 2</b> (unter \(\alpha_2 = 25{,}41^\circ\) zur Waagerechten, nach links oben).
+Die beiden Linien schneiden sich im Punkt P.</p>
+</div></li>
+<li class="st"><div class="sh"><span>Pfeile einzeichnen und messen</span></div><div class="sb rv">
+<figure class="fig">
+  <svg viewBox="0 0 400 240" width="400" role="img" aria-label="Geschlossenes Krafteck aus Hakenkraft und zwei Seilkräften">
+    <path d="M250,215 L250,45 L115.8,151.2 z" class="fillR"/>
+    <line x1="115.8" y1="151.2" x2="250" y2="151.2" class="help"/>
+    <path d="M239,151.2 L239,140.2 L250,140.2" class="thin"/>
+    <path d="M145.8,151.2 A30,30 0 0 0 139.3,132.6" class="arc"/>
+    <text x="157.3" y="141.8" class="tx" text-anchor="middle">α<tspan dy="4" font-size="74%">1</tspan></text>
+    <path d="M155.8,151.2 A40,40 0 0 1 151.9,168.4" class="arc"/>
+    <text x="168.5" y="168.1" class="tx" text-anchor="middle">α<tspan dy="4" font-size="74%">2</tspan></text>
+    <line x1="250" y1="215" x2="250" y2="45" class="aF"/>
+    <line x1="250" y1="45" x2="115.8" y2="151.2" class="aU"/>
+    <line x1="115.8" y1="151.2" x2="250" y2="215" class="aU"/>
+    <text x="258" y="59" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">K</tspan><tspan dy="-4"> = 50 kN</tspan></text>
+    <text x="258" y="108.1" class="ts tV" text-anchor="start">F<tspan dy="4" font-size="74%">1V</tspan><tspan dy="-4"> = 31,25 kN</tspan></text>
+    <text x="258" y="188.1" class="ts tV" text-anchor="start">F<tspan dy="4" font-size="74%">2V</tspan><tspan dy="-4"> = 18,75 kN</tspan></text>
+    <text x="218" y="166.2" class="ts tH" text-anchor="middle">39,47 kN</text>
+    <text x="173" y="85.6" class="tx tU" text-anchor="end">F<tspan dy="4" font-size="74%">S1</tspan><tspan dy="-4"> ≈ 50,35 kN</tspan></text>
+    <text x="175.2" y="203.4" class="tx tU" text-anchor="end">F<tspan dy="4" font-size="74%">S2</tspan><tspan dy="-4"> ≈ 43,70 kN</tspan></text>
+    <circle cx="250" cy="215" r="3" class="dot"/>
+    <text x="256" y="229" class="ts" text-anchor="start">Start = Ende</text>
+  </svg>
+  <figcaption>Bild 9: Krafteck (auf Papier im Maßstab 1 cm ≙ 10 kN). Die Pfeile laufen einmal im Kreis — Ende = Anfang heißt: Gleichgewicht. Die gestrichelte Linie teilt es in zwei rechtwinklige Dreiecke mit derselben waagerechten Seite 39,47 kN.</figcaption>
+</figure>
+<p>Pfeil von T nach P ist \(\cU{F_{S1}}\), Pfeil von P nach O ist \(\cU{F_{S2}}\) — so laufen alle Pfeile einmal im Kreis.
+Gemessen: \(\overline{TP} \approx 5{,}03\,\text{cm}\) → \(\cU{F_{S1}} \approx 50{,}3\,\text{kN}\) und \(\overline{PO} \approx 4{,}37\,\text{cm}\) → \(\cU{F_{S2}} \approx 43{,}7\,\text{kN}\).
+Passt zur Rechnung! (Zeichnen ist nie ganz genau — etwa ± 1 kN ist normal.)</p>
+</div></li>
+</ol>
+<div class="box warum"><div class="lbl">❓ Warum muss das Krafteck geschlossen sein?</div><p>Hängt man Kraftpfeile hintereinander, ist der Pfeil vom Anfang des ersten bis zur Spitze des letzten die <b>Resultierende</b>
+(die eine Ersatzkraft, siehe <a href="#/thema/resultierende">Thema 2</a>). Gleichgewicht heißt: Die Resultierende ist null.
+Also muss der letzte Pfeil genau am Anfang des ersten enden.</p>
+<p>Schön zu sehen in Bild 9: Die gestrichelte Linie teilt das Krafteck in zwei rechtwinklige Dreiecke mit <b>derselben</b> waagerechten Seite (39,47 kN)
+— das ist \(\sum F_H = 0\). Und die senkrechte Seite \(\cF{F_K} = 50\,\text{kN}\) wird in 31,25 kN und 18,75 kN geteilt — das ist \(\sum F_V = 0\).</p></div>
+</div></div>
+
+<div class="loes" id="a57-l5"><div class="lh"><span class="lbl">LÖSUNG</span> · Deutung: Was sagen uns die Zahlen?</div><div class="lb">
+<p><b>Frage 1: Warum ist die Kraft im steileren (kürzeren) Seil größer?</b></p>
+<p>Man könnte denken: Das flachere Seil 2 muss mehr aushalten, weil flache Seile große Kräfte haben. Hier ist es aber umgekehrt:
+Seil 1 (steiler, kürzer) hat 50,35 kN, Seil 2 (flacher, länger) nur 43,70 kN. Dafür gibt es zwei Gründe:</p>
+<ol><li><b>Der Schwerpunkt liegt näher am linken Anschlagpunkt</b> (1,2 m statt 2 m). Nach dem Hebelgesetz (Weg 3, Bild 8) trägt der nähere Punkt mehr:
+31,25 kN links, nur 18,75 kN rechts.</li>
+<li><b>Beide Seile haben denselben waagerechten Anteil</b> (39,47 kN), sonst würde der Haken zur Seite gezogen. Die Seilkraft ist die Hypotenuse aus
+waagerechtem und senkrechtem Anteil. Bei gleichem waagerechtem Anteil ist die Hypotenuse dort länger, wo der senkrechte Anteil größer ist:</li></ol>
+\[ \cU{F_{S1}} = \sqrt{39{,}47^2 + \mathbf{31{,}25}^2}\,\text{kN} \approx 50{,}35\,\text{kN} \qquad\qquad \cU{F_{S2}} = \sqrt{39{,}47^2 + \mathbf{18{,}75}^2}\,\text{kN} \approx 43{,}70\,\text{kN} \]
+<div class="box alltag"><div class="lbl">🌍 Aus dem Alltag</div><p>Zwei Leute tragen eine schwere Kiste an einer Stange. Wenn die Kiste nicht in der Mitte hängt, schleppt der, der <b>näher</b> an der Kiste
+anfasst, mehr. Genau so ist es hier: Der linke Anschlagpunkt ist näher am Schwerpunkt — also muss Seil 1 mehr tragen.</p></div>
+<p><b>Frage 2: Warum ist jede Seilkraft fast so groß wie die ganze Last?</b></p>
+<p>Viele denken: zwei Seile, 50 kN → jedes Seil trägt 25 kN. Das ist falsch! Zusammen haben die Seile 50,35 + 43,70 ≈ 94 kN — fast doppelt so viel wie die Last.
+Der Grund: Gegen das Gewicht hilft nur der <b>senkrechte</b> Anteil einer Seilkraft. Der waagerechte Anteil (hier je 39,47 kN!) bringt fürs Tragen nichts:
+Die beiden Seile ziehen waagerecht gegeneinander, ziehen die Anschlagpunkte zueinander und drücken damit das Werkstück zusammen.
+Weil der senkrechte Anteil \(\cV{F_V} = \cU{F_S}\cdot\sin\alpha\) ist, gilt umgekehrt:</p>
+<div class="formel"><div class="lbl">Seilkraft aus senkrechtem Anteil</div>
+\[ \cU{F_S} = \frac{\cV{F_V}}{\sin\alpha} \qquad\Longrightarrow\qquad \cU{F_{S1}} = \frac{31{,}25\,\text{kN}}{0{,}6207} \approx 50{,}35\,\text{kN} \qquad \cU{F_{S2}} = \frac{18{,}75\,\text{kN}}{0{,}4291} \approx 43{,}70\,\text{kN} \]
+<p>\(\sin\alpha\) ist bei schrägen Seilen kleiner als 1. Teilt man durch eine Zahl kleiner als 1, wird das Ergebnis <b>größer</b>. Je flacher das Seil,
+desto kleiner \(\sin\alpha\), desto größer die Seilkraft.</p></div>
+<figure class="fig">
+  <svg viewBox="0 0 470 272" width="470" role="img" aria-label="Diagramm: Seilkraft bei zwei gleichen Seilen und 50 kN Last in Abhängigkeit vom Winkel">
+    <line x1="60" y1="198.3" x2="440" y2="198.3" class="grid"/>
+    <text x="54" y="202.3" class="ts" text-anchor="end">25</text>
+    <line x1="60" y1="166.7" x2="440" y2="166.7" class="grid"/>
+    <text x="54" y="170.7" class="ts" text-anchor="end">50</text>
+    <line x1="60" y1="135" x2="440" y2="135" class="grid"/>
+    <text x="54" y="139" class="ts" text-anchor="end">75</text>
+    <line x1="60" y1="103.3" x2="440" y2="103.3" class="grid"/>
+    <text x="54" y="107.3" class="ts" text-anchor="end">100</text>
+    <line x1="60" y1="71.7" x2="440" y2="71.7" class="grid"/>
+    <text x="54" y="75.7" class="ts" text-anchor="end">125</text>
+    <line x1="60" y1="40" x2="440" y2="40" class="grid"/>
+    <text x="54" y="44" class="ts" text-anchor="end">150</text>
+    <line x1="60" y1="230" x2="60" y2="235" class="axis"/>
+    <text x="60" y="249" class="ts" text-anchor="middle">0°</text>
+    <line x1="123.3" y1="230" x2="123.3" y2="235" class="axis"/>
+    <text x="123.3" y="249" class="ts" text-anchor="middle">15°</text>
+    <line x1="186.7" y1="230" x2="186.7" y2="235" class="axis"/>
+    <text x="186.7" y="249" class="ts" text-anchor="middle">30°</text>
+    <line x1="250" y1="230" x2="250" y2="235" class="axis"/>
+    <text x="250" y="249" class="ts" text-anchor="middle">45°</text>
+    <line x1="313.3" y1="230" x2="313.3" y2="235" class="axis"/>
+    <text x="313.3" y="249" class="ts" text-anchor="middle">60°</text>
+    <line x1="376.7" y1="230" x2="376.7" y2="235" class="axis"/>
+    <text x="376.7" y="249" class="ts" text-anchor="middle">75°</text>
+    <line x1="440" y1="230" x2="440" y2="235" class="axis"/>
+    <text x="440" y="249" class="ts" text-anchor="middle">90°</text>
+    <line x1="60" y1="230" x2="450" y2="230" class="axis"/>
+    <line x1="60" y1="230" x2="60" y2="30" class="axis"/>
+    <path d="M100.5,40 L102.6,49.3 L104.7,57.8 L106.8,65.4 L109,72.4 L111.1,78.9 L113.2,84.8 L115.3,90.2 L117.4,95.3 L119.5,100 L121.6,104.3 L123.7,108.4 L125.8,112.2 L128,115.8 L130.1,119.1 L132.2,122.3 L134.3,125.2 L136.4,128 L138.5,130.7 L140.6,133.2 L142.7,135.6 L144.8,137.8 L147,140 L149.1,142 L151.2,144 L153.3,145.8 L155.4,147.6 L157.5,149.3 L159.6,150.9 L161.7,152.4 L163.8,153.9 L166,155.3 L168.1,156.7 L170.2,158 L172.3,159.3 L174.4,160.5 L176.5,161.6 L178.6,162.8 L180.7,163.8 L182.8,164.9 L185,165.9 L187.1,166.8 L189.2,167.8 L191.3,168.7 L193.4,169.6 L195.5,170.4 L197.6,171.2 L199.7,172 L201.8,172.8 L204,173.5 L206.1,174.2 L208.2,174.9 L210.3,175.6 L212.4,176.2 L214.5,176.9 L216.6,177.5 L218.7,178.1 L220.8,178.7 L223,179.2 L225.1,179.8 L227.2,180.3 L229.3,180.8 L231.4,181.3 L233.5,181.8 L235.6,182.3 L237.7,182.8 L239.8,183.2 L242,183.6 L244.1,184.1 L246.2,184.5 L248.3,184.9 L250.4,185.3 L252.5,185.7 L254.6,186 L256.7,186.4 L258.8,186.8 L261,187.1 L263.1,187.5 L265.2,187.8 L267.3,188.1 L269.4,188.4 L271.5,188.7 L273.6,189 L275.7,189.3 L277.8,189.6 L280,189.9 L282.1,190.1 L284.2,190.4 L286.3,190.7 L288.4,190.9 L290.5,191.1 L292.6,191.4 L294.7,191.6 L296.8,191.8 L299,192.1 L301.1,192.3 L303.2,192.5 L305.3,192.7 L307.4,192.9 L309.5,193.1 L311.6,193.3 L313.7,193.5 L315.8,193.7 L318,193.8 L320.1,194 L322.2,194.2 L324.3,194.3 L326.4,194.5 L328.5,194.6 L330.6,194.8 L332.7,194.9 L334.8,195.1 L337,195.2 L339.1,195.4 L341.2,195.5 L343.3,195.6 L345.4,195.7 L347.5,195.9 L349.6,196 L351.7,196.1 L353.8,196.2 L356,196.3 L358.1,196.4 L360.2,196.5 L362.3,196.6 L364.4,196.7 L366.5,196.8 L368.6,196.9 L370.7,197 L372.8,197.1 L375,197.2 L377.1,197.2 L379.2,197.3 L381.3,197.4 L383.4,197.4 L385.5,197.5 L387.6,197.6 L389.7,197.6 L391.8,197.7 L394,197.8 L396.1,197.8 L398.2,197.9 L400.3,197.9 L402.4,197.9 L404.5,198 L406.6,198 L408.7,198.1 L410.8,198.1 L413,198.1 L415.1,198.2 L417.2,198.2 L419.3,198.2 L421.4,198.2 L423.5,198.3 L425.6,198.3 L427.7,198.3 L429.8,198.3 L432,198.3 L434.1,198.3 L436.2,198.3 L438.3,198.3 L440,198.3" class="ln3"/>
+    <line x1="60" y1="166.7" x2="440" y2="166.7" class="help"/>
+    <circle cx="186.7" cy="166.7" r="5" class="pin"/>
+    <text x="196.7" y="156.7" class="tx tF" text-anchor="start">30°: je 50 kN = ganze Last!</text>
+    <circle cx="440" cy="198.3" r="5" class="pin"/>
+    <text x="436" y="182.3" class="tx" text-anchor="end">senkrecht: je 25 kN</text>
+    <circle cx="102.2" cy="47.6" r="5" class="pin"/>
+    <text x="114.2" y="52.6" class="tx tF" text-anchor="start">α = 10°: je 144 kN</text>
+    <text x="64" y="24" class="ts" text-anchor="start">Seilkraft je Seil in kN</text>
+    <text x="250" y="266" class="ts" text-anchor="middle">Winkel α der Seile zur Waagerechten</text>
+  </svg>
+  <figcaption>Bild 10: Zwei gleich schräge Seile tragen zusammen 50 kN. Jedes Seil hat die Kraft F<sub>S</sub> = 25 kN : sin α. Je flacher die Seile, desto steiler wächst die Kraft — bei α → 0° geht sie gegen unendlich.</figcaption>
+</figure>
+<p>Die Tabelle zeigt dasselbe für B 57, wenn man nur die Höhe \(l_3\) des Hakens verändert (Formeln aus Weg 2):</p>
+<div class="doc"><table><tr><th>Höhe \(l_3\)</th><th>\(\alpha_1\)</th><th>\(\alpha_2\)</th><th>senkrechte Anteile \(\cV{F_{1V}}\) / \(\cV{F_{2V}}\)</th><th>waagerechter Anteil \(\cH{F_H}\)</th><th>\(\cU{F_{S1}}\)</th><th>\(\cU{F_{S2}}\)</th></tr><tr><td>0,30 m</td><td>14,0°</td><td>8,5°</td><td>31,25 kN / 18,75 kN</td><td>125,00 kN</td><td>128,85 kN</td><td>126,40 kN</td></tr><tr><td>0,50 m</td><td>22,6°</td><td>14,0°</td><td>31,25 kN / 18,75 kN</td><td>75,00 kN</td><td>81,25 kN</td><td>77,31 kN</td></tr><tr><td><b>0,95 m (B 57)</b></td><td>38,4°</td><td>25,4°</td><td>31,25 kN / 18,75 kN</td><td>39,47 kN</td><td><b>50,35 kN</b></td><td><b>43,70 kN</b></td></tr><tr><td>1,90 m</td><td>57,7°</td><td>43,5°</td><td>31,25 kN / 18,75 kN</td><td>19,74 kN</td><td>36,96 kN</td><td>27,22 kN</td></tr><tr><td>4,00 m</td><td>73,3°</td><td>63,4°</td><td>31,25 kN / 18,75 kN</td><td>9,38 kN</td><td>32,63 kN</td><td>20,96 kN</td></tr></table></div>
+<p>Die senkrechten Anteile bleiben immer gleich — sie hängen nur davon ab, wo der Schwerpunkt liegt. Aber je tiefer der Haken
+(also je flacher die Seile), desto größer der waagerechte Anteil und damit die Seilkräfte. Bei \(l_3 = 0{,}3\,\text{m}\) wäre jedes Seil
+mit über 125 kN belastet — mehr als das Doppelte der Last!</p>
+<div class="box merke"><div class="lbl">🧠 Bezug zu Thema 3: die Lampe über der Straße</div><p>Erinnerst du dich an die Lampe, die an einem Seil über der Straße hängt (<a href="#/thema/seilkraefte">Thema 3</a>)?
+Hängt das Seil nur ganz wenig durch, wird die Seilkraft riesig — viel größer als das Gewicht der Lampe. Ein Seil mit Last kann nie ganz
+waagerecht gespannt sein: Dafür bräuchte es unendlich viel Kraft (\(\sin 0^\circ = 0\), und durch 0 kann man nicht teilen).
+Bei B 57 ist es dasselbe Prinzip. In der Praxis nimmt man deshalb lieber längere Seile: Sie hängen steiler und werden weniger belastet.</p></div>
+<div class="bsp" id="a57-bsp1"><div class="bsp-h">Beispiel 1 · Was wäre, wenn der Haken genau über der Mitte säße?</div><div class="bsp-b">
+<div class="gg"><div><b>Gegeben:</b> \(\cF{F_G} = 50\,\text{kN}\), \(l_1 = l_2 = 1{,}6\,\text{m}\), \(l_3 = 0{,}95\,\text{m}\) (gleiche Gesamtbreite 3,2 m)</div>
+<div><b>Gesucht:</b> die Seilkraft \(\cU{F_S}\) (beide Seile gleich)</div></div>
+<figure class="fig">
+  <svg viewBox="0 0 400 235" width="400" role="img" aria-label="Haken genau über der Mitte, beide Seile gleich schräg">
+    <rect x="50" y="136" width="300" height="40" class="body"/>
+    <rect x="66" y="126" width="12" height="10" class="body"/>
+    <circle cx="72" cy="126" r="4.5" class="pin"/>
+    <rect x="322" y="126" width="12" height="10" class="body"/>
+    <circle cx="328" cy="126" r="4.5" class="pin"/>
+    <line x1="72" y1="126" x2="200" y2="50" class="ln"/>
+    <line x1="328" y1="126" x2="200" y2="50" class="ln"/>
+    <ellipse cx="200" cy="40" rx="5" ry="10" class="pin"/>
+    <line x1="200" y1="50" x2="200" y2="152" class="help"/>
+    <circle cx="200" cy="156" r="4" class="pin"/>
+    <line x1="200" y1="160" x2="200" y2="225" class="aF"/>
+    <text x="210" y="220" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">G</tspan><tspan dy="-4"> = 50 kN</tspan></text>
+    <line x1="72" y1="126" x2="130" y2="126" class="help"/>
+    <path d="M108,126 A36,36 0 0 0 103,107.6" class="arc"/>
+    <text x="120.2" y="117.8" class="tx" text-anchor="middle">α</text>
+    <line x1="328" y1="126" x2="270" y2="126" class="help"/>
+    <path d="M292,126 A36,36 0 0 1 297,107.6" class="arc"/>
+    <text x="279.8" y="117.8" class="tx" text-anchor="middle">α</text>
+    <line x1="72" y1="120" x2="72" y2="16" class="thin"/>
+    <line x1="328" y1="120" x2="328" y2="16" class="thin"/>
+    <line x1="200" y1="30" x2="200" y2="16" class="thin"/>
+    <line x1="72" y1="22" x2="200" y2="22" class="dim"/>
+    <line x1="200" y1="22" x2="328" y2="22" class="dim"/>
+    <text x="136" y="15" class="tv" text-anchor="middle">1,6 m</text>
+    <text x="264" y="15" class="tv" text-anchor="middle">1,6 m</text>
+    <line x1="210" y1="50" x2="378" y2="50" class="thin"/>
+    <line x1="336" y1="126" x2="378" y2="126" class="thin"/>
+    <line x1="372" y1="50" x2="372" y2="126" class="dim"/>
+    <text x="366" y="92" class="tv" text-anchor="end">0,95 m</text>
+  </svg>
+  <figcaption>Bild 11: Haken genau über der Mitte — beide Seile sind gleich schräg (α ≈ 30,70°).</figcaption>
+</figure>
+<div class="calc">
+<div class="r"><div class="e">\[ \tan\alpha = \frac{l_3}{l_1} = \frac{0{,}95\,\text{m}}{1{,}6\,\text{m}} = 0{,}59375 \]</div><div class="o">\(\tan^{-1}\)</div><div class="w">Gegenkathete 0,95 m, Ankathete 1,6 m, Seil = Hypotenuse — wie in Bild 3.</div></div>
+<div class="r"><div class="e">\[ \alpha \approx 30{,}70^\circ \]</div><div class="o"></div><div class="w">Beide Seile haben denselben Winkel, denn das Bild ist spiegelgleich (<b>symmetrisch</b>).</div></div>
+<div class="r"><div class="e">\[ \sumV F_V = \cF{F_K} - \cU{F_S}\cdot\sin\alpha - \cU{F_S}\cdot\sin\alpha = 50\,\text{kN} - 2\cdot\cU{F_S}\cdot\sin\alpha \soll 0 \]</div><div class="o">\(+\,2\cdot\cU{F_S}\cdot\sin\alpha\)</div><div class="w">Wegen der Symmetrie sind beide Seilkräfte gleich groß, wir nennen sie \(\cU{F_S}\). Das waagerechte Gleichgewicht stimmt dann von selbst: \(-\cU{F_S}\cdot\cos\alpha + \cU{F_S}\cdot\cos\alpha = 0\). Zweimal dasselbe abziehen = 2-mal abziehen. Am Knoten ist wieder \(\cF{F_K} = 50\,\text{kN}\).</div></div>
+<div class="r"><div class="e">\[ 50\,\text{kN} = 2\cdot\cU{F_S}\cdot\sin\alpha \]</div><div class="o">\(:(2\cdot\sin\alpha)\)</div><div class="w">\(\cU{F_S}\) ist mit 2 und mit \(\sin\alpha\) malgenommen → durch beides teilen.</div></div>
+<div class="r"><div class="e">\[ \cU{F_S} = \frac{50\,\text{kN}}{2\cdot\sin 30{,}70^\circ} = \frac{25\,\text{kN}}{0{,}5105} \]</div><div class="o">ausrechnen</div><div class="w">\(50 : 2 = 25\), und \(\sin 30{,}70^\circ \approx 0{,}5105\).</div></div>
+<div class="r res"><div class="e">\[ \underline{\underline{\cU{F_S} \approx 48{,}97\,\text{kN}}} \]</div><div class="o"></div></div>
+</div>
+<p>Selbst wenn alles symmetrisch ist, hat jedes Seil fast 49 kN — und <b>nicht</b> 25 kN! Jedes Seil trägt senkrecht zwar genau 25 kN,
+aber weil es schräg hängt, muss die ganze Seilkraft fast doppelt so groß sein.</p>
+</div></div>
+<div class="bsp" id="a57-bsp2"><div class="bsp-h">Beispiel 2 · Längere Seile: der Haken sitzt doppelt so hoch</div><div class="bsp-b">
+<div class="gg"><div><b>Gegeben:</b> \(\cF{F_G} = 50\,\text{kN}\), \(l_1 = 1{,}2\,\text{m}\), \(l_2 = 2\,\text{m}\), aber jetzt \(l_3 = 1{,}9\,\text{m}\)</div>
+<div><b>Gesucht:</b> \(\cU{F_{S1}}\), \(\cU{F_{S2}}\) — mit den Formeln aus Weg 2</div></div>
+<figure class="fig">
+  <svg viewBox="0 0 360 250" width="360" role="img" aria-label="Vergleich: kurze und lange Seile">
+    <rect x="40" y="200" width="264" height="40" class="body"/>
+    <rect x="54" y="190" width="12" height="10" class="body"/>
+    <circle cx="60" cy="190" r="4.5" class="pin"/>
+    <rect x="278" y="190" width="12" height="10" class="body"/>
+    <circle cx="284" cy="190" r="4.5" class="pin"/>
+    <line x1="60" y1="190" x2="144" y2="123.5" class="help"/>
+    <line x1="284" y1="190" x2="144" y2="123.5" class="help"/>
+    <circle cx="144" cy="123.5" r="3" class="dot"/>
+    <line x1="60" y1="190" x2="144" y2="57" class="ln"/>
+    <line x1="284" y1="190" x2="144" y2="57" class="ln"/>
+    <ellipse cx="144.0" cy="47.0" rx="5" ry="10" class="pin"/>
+    <line x1="154" y1="57" x2="336" y2="57" class="thin"/>
+    <line x1="292" y1="190" x2="336" y2="190" class="thin"/>
+    <line x1="330" y1="57" x2="330" y2="190" class="dim"/>
+    <text x="324" y="128" class="tx" text-anchor="end">l<tspan dy="4" font-size="74%">3</tspan><tspan dy="-4"> = 1,9 m</tspan></text>
+    <text x="52" y="182" class="ts" text-anchor="end">A<tspan dy="4" font-size="74%">1</tspan></text>
+    <text x="292" y="182" class="ts" text-anchor="start">A<tspan dy="4" font-size="74%">2</tspan></text>
+  </svg>
+  <figcaption>Bild 12: Gestrichelt die Seile aus B 57 (l<sub>3</sub> = 0,95 m), durchgezogen die längeren Seile (l<sub>3</sub> = 1,9 m). Die neuen Seile sind viel steiler.</figcaption>
+</figure>
+<div class="calc">
+<div class="r"><div class="e">\[ L_1 = \sqrt{(1{,}2\,\text{m})^2 + (1{,}9\,\text{m})^2} = \sqrt{1{,}44\,\text{m}^2 + 3{,}61\,\text{m}^2} = \sqrt{5{,}05\,\text{m}^2} \approx 2{,}2472\,\text{m} \]</div><div class="o"></div><div class="w">Seillänge 1 mit Pythagoras (Seil = Hypotenuse).</div></div>
+<div class="r"><div class="e">\[ L_2 = \sqrt{(2\,\text{m})^2 + (1{,}9\,\text{m})^2} = \sqrt{4\,\text{m}^2 + 3{,}61\,\text{m}^2} = \sqrt{7{,}61\,\text{m}^2} \approx 2{,}7586\,\text{m} \]</div><div class="o"></div><div class="w">Seillänge 2 genauso.</div></div>
+<div class="r"><div class="e">\[ \cU{F_{S1}} = \frac{\cF{F_G}\cdot l_2\cdot L_1}{l_3\cdot(l_1+l_2)} = \frac{50\,\text{kN}\cdot 2\,\text{m}\cdot 2{,}2472\,\text{m}}{1{,}9\,\text{m}\cdot 3{,}2\,\text{m}} = \frac{224{,}72\,\text{kN}\cdot\text{m}^2}{6{,}08\,\text{m}^2} \]</div><div class="o">einsetzen</div><div class="w">Formel aus Weg 2. Nenner: \(1{,}9\cdot 3{,}2 = 6{,}08\).</div></div>
+<div class="r res"><div class="e">\[ \underline{\underline{\cU{F_{S1}} \approx 36{,}96\,\text{kN}}} \]</div><div class="o"></div></div>
+<div class="r"><div class="e">\[ \cU{F_{S2}} = \frac{\cF{F_G}\cdot l_1\cdot L_2}{l_3\cdot(l_1+l_2)} = \frac{50\,\text{kN}\cdot 1{,}2\,\text{m}\cdot 2{,}7586\,\text{m}}{6{,}08\,\text{m}^2} = \frac{165{,}52\,\text{kN}\cdot\text{m}^2}{6{,}08\,\text{m}^2} \]</div><div class="o">einsetzen</div></div>
+<div class="r res"><div class="e">\[ \underline{\underline{\cU{F_{S2}} \approx 27{,}22\,\text{kN}}} \]</div><div class="o"></div></div>
+</div>
+<p>Mit steileren Seilen sinken die Seilkräfte deutlich (36,96 statt 50,35 kN und 27,22 statt 43,70 kN).
+Die <b>senkrechten</b> Anteile bleiben übrigens gleich (31,25 kN und 18,75 kN) — die hängen nach dem Hebelgesetz nur von \(l_1\) und \(l_2\) ab.
+Kleiner geworden ist nur der <b>waagerechte</b> Anteil: 19,74 kN statt 39,47 kN — genau halb so viel, weil \(l_3\) doppelt so groß ist.</p>
+</div></div>
+<p>Selbst ausprobieren: Im <a href="#/tool/knoten/a57">Werkzeug „Knoten“ mit B 57</a> kannst du die Seilrichtungen verändern
+und siehst sofort, wie die Seilkräfte wachsen, wenn die Seile flacher werden — die Rechnung läuft daneben mit.</p>
+</div></div>
+
+<div class="box kern"><div class="lbl">🎯 Kernidee</div><p>Den <b>Knoten am Haken</b> freimachen: oben \(\cF{F_K} = \cF{F_G} = 50\,\text{kN}\), dazu zwei Seilkräfte, die <b>vom Knoten weg</b> entlang der Seile zeigen.
+Die Winkel stecken in den Maßen: \(\tan\alpha = \text{Höhe} : \text{waagerechter Abstand}\). Dann \(\sumH F_H \soll 0\) und \(\sumV F_V \soll 0\) →
+zwei Gleichungen für zwei Unbekannte. Flache Seile bedeuten große Seilkräfte, und der Anschlagpunkt näher am Schwerpunkt trägt mehr.</p></div>
+
+<div class="erg"><div class="lbl">📌 ERGEBNIS AUF EINEN BLICK</div>
+<p>Winkel zur Waagerechten: \(\alpha_1 = \tan^{-1}(0{,}95 : 1{,}2) \approx 38{,}37^\circ\), \(\alpha_2 = \tan^{-1}(0{,}95 : 2) \approx 25{,}41^\circ\);
+Seillängen \(L_1 \approx 1{,}5305\,\text{m}\), \(L_2 \approx 2{,}2142\,\text{m}\)</p>
+<p>\(\underline{\underline{\cU{F_{S1}} \approx 50{,}35\,\text{kN}}}\) (linkes, steileres Seil) &nbsp;·&nbsp; \(\underline{\underline{\cU{F_{S2}} \approx 43{,}70\,\text{kN}}}\) (rechtes, flacheres Seil) — beide auf Zug</p>
+<p>Anteile: \(\cH{F_{1H}} = \cH{F_{2H}} \approx 39{,}47\,\text{kN}\), \(\cV{F_{1V}} = 31{,}25\,\text{kN}\), \(\cV{F_{2V}} = 18{,}75\,\text{kN}\) (zusammen 50 kN)</p></div>
+
+<div class="box falle"><div class="lbl">⚠️ Typische Fallen</div><ul>
+<li><b>\(l_3\) als Hypotenuse genommen</b>, z. B. \(\sin\alpha_1 = \dfrac{0{,}95}{1{,}2}\) gerechnet. Falsch: 0,95 m und 1,2 m sind die beiden <b>Katheten</b> — sie treffen sich im rechten Winkel
+unter dem Haken. Die Hypotenuse ist immer das <b>Seil</b> (die längste Seite). Kontrolle: Die Hypotenuse muss die längste Seite sein — 0,95 m ist sogar kürzer als 1,2 m.
+Wer \(\cos\alpha_1 = \dfrac{1{,}2}{0{,}95}\) tippt, bekommt vom Taschenrechner einen Fehler (ein Kosinus kann nie größer als 1 sein).</li>
+<li><b>Winkel zur Senkrechten statt zur Waagerechten.</b> Wer Gegen- und Ankathete vertauscht (\(\tan^{-1}(1{,}2 : 0{,}95) \approx 51{,}63^\circ\)), bekommt \(\beta_1\),
+den Winkel zur <b>Senkrechten</b>. Rechnet man damit weiter, als wäre es der Winkel zur Waagerechten, kommt \(F_{S1} \approx 23{,}91\,\text{kN}\) und \(F_{S2} \approx 34{,}60\,\text{kN}\) heraus — völlig falsch.
+Abhilfe: das Dreieck zeichnen und den Winkel einzeichnen, bevor du sin, cos oder tan hinschreibst.</li>
+<li><b>„Jedes Seil trägt 25 kN.“</b> Doppelt falsch: Erstens teilt sich die Last nicht gleichmäßig auf (31,25 kN und 18,75 kN, weil der Schwerpunkt nicht in der Mitte liegt).
+Zweitens hängen die Seile schräg — die Seilkraft ist viel größer als ihr senkrechter Anteil (geteilt durch \(\sin\alpha\)).</li>
+<li><b>Vorzeichen vergessen.</b> \(\cH{F_{1H}}\) zeigt nach links und bekommt ein Minus. Wer \(+\cH{F_{1H}} + \cH{F_{2H}} = 0\) schreibt, erhält eine <b>negative</b> Seilkraft —
+das hieße „Seil drückt“, und das geht nicht.</li>
+<li><b>Seilkräfte zum Knoten hin gezeichnet.</b> Seile ziehen, also zeigen ihre Pfeile am Knoten vom Knoten <b>weg</b>. Sonst kommen negative Ergebnisse heraus.</li>
+<li><b>Zu früh gerundet oder RAD-Modus.</b> Mit 38° und 25° statt 38,37° und 25,41° kommt z. B. \(F_{S1} \approx 50{,}86\,\text{kN}\) heraus — 1 % daneben.
+Winkel mit mindestens zwei Nachkommastellen weiterverwenden, Taschenrechner auf DEG.</li>
+</ul></div>
+
+<details class="probe"><summary>Probier selbst: \(F_G = 20\,\text{kN}\), \(l_1 = 1\,\text{m}\), \(l_2 = 1{,}5\,\text{m}\), \(l_3 = 1\,\text{m}\) — wie groß sind die Seilkräfte?</summary><div class="pb"><p><b>Winkel:</b> \(\tan\alpha_1 = \frac{1}{1} = 1 \Rightarrow \alpha_1 = 45^\circ\); \(\tan\alpha_2 = \frac{1}{1{,}5} \approx 0{,}6667 \Rightarrow \alpha_2 \approx 33{,}69^\circ\)</p>
+<p><b>Mit Weg 3:</b> Hebelgesetz \(\cV{F_{1V}}\cdot 1\,\text{m} = \cV{F_{2V}}\cdot 1{,}5\,\text{m}\) und \(\cV{F_{1V}} + \cV{F_{2V}} = 20\,\text{kN}\)
+→ \(\cV{F_{1V}} = 12\,\text{kN}\), \(\cV{F_{2V}} = 8\,\text{kN}\). Waagerecht: \(\cH{F_H} = \frac{12\,\text{kN}}{\tan 45^\circ} = 12\,\text{kN}\)
+(Kontrolle: \(\frac{8\,\text{kN}}{0{,}6667} = 12\,\text{kN}\) ✓).</p>
+\[ \cU{F_{S1}} = \sqrt{12^2 + 12^2}\,\text{kN} = \sqrt{288}\,\text{kN} \approx 16{,}97\,\text{kN} \qquad \cU{F_{S2}} = \sqrt{12^2 + 8^2}\,\text{kN} = \sqrt{208}\,\text{kN} \approx 14{,}42\,\text{kN} \]
+<p><b>Kontrolle mit Weg 2:</b> \(\cU{F_{S1}} = \frac{20\cdot 1{,}5\cdot 1{,}4142}{1\cdot 2{,}5}\,\text{kN} \approx 16{,}97\,\text{kN}\) ✓</p></div></details>
+
+<details class="probe"><summary>Probier selbst: Rechne \(\cV{F_{1V}}\) mit dem Winkel \(\beta_1\) zur Senkrechten aus.</summary><div class="pb"><p>\(\beta_1 = 90^\circ - 38{,}37^\circ = 51{,}63^\circ\). Vom Winkel \(\beta_1\) aus liegt der <b>senkrechte</b> Anteil am Winkel an (Ankathete) → jetzt <b>cos</b>:</p>
+\[ \cV{F_{1V}} = \cU{F_{S1}}\cdot\cos\beta_1 = 50{,}35\,\text{kN}\cdot\cos 51{,}63^\circ \approx 50{,}35\,\text{kN}\cdot 0{,}6207 \approx 31{,}25\,\text{kN} \]
+<p>Gleiches Ergebnis wie mit \(\sin\alpha_1\) — denn \(\cos(90^\circ - \alpha) = \sin\alpha\).</p></div></details>
+
+<details class="probe"><summary>Probier selbst: Mit welcher Kraft ziehen die Seile die beiden Anschlagpunkte zueinander?</summary><div class="pb"><p>Das ist der waagerechte Anteil der Seilkräfte: \(\cH{F_{1H}} = \cU{F_{S1}}\cdot\cos\alpha_1 \approx 50{,}35\,\text{kN}\cdot 0{,}7840 \approx 39{,}47\,\text{kN}\).
+Mit dieser Kraft wird das Werkstück zwischen den Ösen zusammengedrückt — fast 4 Tonnen, obwohl das niemand „gewollt“ hat. Mit längeren Seilen wird sie kleiner.</p></div></details>

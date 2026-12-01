@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maschinenbautechnik · Klasse 11 — Lernseite</title>
+<!--
+  Lernseite Maschinenbautechnik (Technische Mechanik / Statik + Wirkungsgrad), Klasse 11, Max-Eyth-Schule.
+  DIESE DATEI WIRD GEBAUT: Quelle ist website_data/src/ (Engine = _shell.html, Inhalte = thema_*.html,
+  aufgabe_*.html, seite_*.html, Werkzeuge = tool_*.js, Daten = daten.js). Bauen: py -I website_data/build.py
+  Nicht index.html direkt bearbeiten — Änderungen gehen beim nächsten Bauen verloren.
+  Doku: website_data/WORKFLOW.md
+-->
+<script>window.ERRS=[];window.addEventListener("error",function(e){window.ERRS.push(String(e.message)+" @"+(e.filename||"").split("/").pop()+":"+e.lineno)});</script>
+<style>
+/* ===================== Grundfarben (hell / dunkel) ===================== */
+:root{
+  --bg:#f5f6f8; --panel:#ffffff; --ink:#1a2130; --muted:#5d697c; --line:#dde2ea; --soft:#eef1f5;
+  --accent:#1d5fd1;
+  --serif:"Latin Modern Roman","CMU Serif","Computer Modern Serif",Cambria,Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --shadow:0 1px 2px rgba(15,23,42,.07);
+  /* Feldfarben (dezent: linke Kante + Hauch Tönung) */
+  --s1:#2a78d6; --s3:#1baf7a; --s4:#e09a00; --s5:#d6618f; --s6:#2f8f2f; --s7:#6250d6; --s8:#e34948; --te:#16a34a;
+  /* Kraftfarben — überall gleich: Grafiken, Formeln, Werkzeuge */
+  --cF:#c4262e;   /* gegebene Kraft / Last          */
+  --cH:#b5179a;   /* waagerechter Anteil (H)  magenta, wie im Aufschrieb */
+  --cV:#12803a;   /* senkrechter Anteil (V)  grün,    wie im Aufschrieb */
+  --cR:#1d5fd1;   /* Resultierende                    */
+  --cU:#cc6200;   /* gesuchte / unbekannte Kraft      */
+  --cM:#6d3fd6;   /* Moment                           */
+}
+[data-theme="dark"]{
+  --bg:#0f141b; --panel:#161d27; --ink:#e6edf6; --muted:#97a4b8; --line:#2a3443; --soft:#1d2632;
+  --accent:#8fb3ff; --shadow:0 1px 2px rgba(0,0,0,.4);
+  --s1:#3d8ae8; --s3:#22b884; --s4:#d99a10; --s5:#e0739e; --s6:#3fae3f; --s7:#9085e9; --s8:#e66767; --te:#22c55e;
+  --cF:#f27474; --cH:#ee7fd3; --cV:#4ccb7b; --cR:#7ea9ff; --cU:#f5a142; --cM:#b39dff;
+}
+*{box-sizing:border-box; border-radius:0}
+[hidden]{display:none !important}
+html,body{margin:0}
+/* body NICHT auf height:100% setzen — sonst endet der Sticky-Kopf nach einer Bildschirmhöhe */
+body{background:var(--bg); color:var(--ink); font:16.5px/1.65 var(--serif); display:flex; flex-direction:column; min-height:100vh}
+a{color:var(--accent)}
+button,input,select{font:inherit; font-family:var(--serif)}
+.pad{padding-left:clamp(14px,2.6vw,44px); padding-right:clamp(14px,2.6vw,44px)}
+.katex{font-size:1.08em}
+.katex-display{overflow-x:auto; overflow-y:hidden; padding:2px 6px 4px 0}
+.cF{color:var(--cF)} .cH{color:var(--cH)} .cV{color:var(--cV)} .cR{color:var(--cR)} .cU{color:var(--cU)} .cM{color:var(--cM)}
+
+/* ===================== Kopf ===================== */
+body>header{position:sticky; top:0; z-index:40; background:var(--panel); border-bottom:1px solid var(--line)}
+.hwrap{display:flex; align-items:center; gap:12px; padding-top:9px; padding-bottom:9px}
+.brand{display:flex; gap:11px; align-items:center; text-decoration:none; color:var(--ink); font-weight:700; line-height:1.25}
+.brand .logo{width:36px; height:36px; display:grid; place-items:center; background:#0e7490; color:#fff; font-size:19px; font-style:italic}
+.brand small{display:block; font-weight:400; color:var(--muted); font-size:12.5px}
+.spacer{flex:1}
+.btn{background:var(--panel); color:var(--ink); border:1px solid var(--line); padding:5px 11px; cursor:pointer; text-decoration:none;
+  display:inline-flex; align-items:center; gap:6px; box-shadow:var(--shadow); font-size:15px; line-height:1.4}
+.btn:hover{border-color:var(--ink)}
+.btn.on{background:var(--ink); color:var(--panel); border-color:var(--ink)}
+.btn.c{border-color:var(--c); color:var(--c)}
+.btn.c.on{background:var(--c); color:#fff}
+.search{position:relative}
+.search input{width:250px; padding:5px 10px; border:1px solid var(--line); background:var(--bg); color:var(--ink)}
+.results{position:absolute; right:0; top:calc(100% + 4px); width:min(460px,92vw); max-height:62vh; overflow:auto; background:var(--panel);
+  border:1px solid var(--line); box-shadow:0 10px 28px rgba(0,0,0,.18); display:none; z-index:60}
+.results.show{display:block}
+.results a{display:block; padding:7px 12px; color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line); border-left:3px solid var(--c,transparent)}
+.results a small{color:var(--muted); display:block; font-size:12.5px}
+.results a:hover,.results a.act{background:var(--soft)}
+.results .none{padding:10px 12px; color:var(--muted)}
+.disc{font-size:12.5px; color:var(--muted); padding-top:5px; padding-bottom:5px; border-bottom:1px solid var(--line)}
+main{flex:1; padding-top:22px; padding-bottom:64px; min-width:0}
+footer{color:var(--muted); font-size:13px; padding-top:14px; padding-bottom:18px; border-top:1px solid var(--line); background:var(--panel)}
+.totop{position:fixed; right:18px; bottom:18px; z-index:35; width:42px; height:42px; border:1px solid var(--line); background:var(--panel);
+  color:var(--ink); box-shadow:var(--shadow); font-size:18px; display:none; cursor:pointer}
+.totop.show{display:block}
+.vb{font-family:var(--sans); font-size:12px; font-weight:400; color:var(--muted); border:1px solid var(--line); padding:0 5px; margin-left:8px; vertical-align:middle; white-space:nowrap}
+.vb.v,.vb.g{color:var(--te); border-color:var(--te)}
+
+/* ===================== Startseite ===================== */
+.hero h1{font-size:31px; margin:0 0 4px; line-height:1.2}
+.hero p{margin:0; color:var(--muted)}
+.sech{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; margin:36px 0 14px; border-bottom:2px solid var(--ink); padding-bottom:4px}
+.sech h2{margin:0; font-size:22px}
+.sech span{color:var(--muted); font-size:14.5px}
+.tiles{display:grid; grid-template-columns:repeat(auto-fill,minmax(max(270px,calc((100% - 28px) / 3)),1fr)); gap:14px}   /* höchstens 3 Spalten: 6 Themen = 2 Reihen */
+.tile{display:flex; flex-direction:column; gap:5px; padding:15px 18px 14px; color:#fff; background:var(--c); text-decoration:none; min-height:158px}
+.tile:hover{filter:brightness(1.1)}
+.tile .tn{font-family:var(--sans); font-size:11.5px; letter-spacing:1.4px; opacity:.88}
+.tile .tt{font-size:21px; font-weight:700; line-height:1.22}
+.tile .tu{font-size:14.5px; opacity:.94; line-height:1.45}
+.tile .tf{margin-top:auto; padding-top:8px; font-size:12.5px; display:flex; gap:6px; flex-wrap:wrap; font-family:var(--sans)}
+.tile .tf span{border:1px solid rgba(255,255,255,.62); padding:0 7px}
+.ttile{display:flex; flex-direction:column; gap:5px; padding:13px 18px 14px; background:var(--panel); color:var(--ink); text-decoration:none;
+  border:1px solid var(--line); border-top:5px solid var(--c); min-height:140px}
+.ttile:hover{border-color:var(--c)}
+.ttile .tn{font-family:var(--sans); font-size:11.5px; letter-spacing:1.4px; color:var(--c); font-weight:700}
+.ttile .tt{font-size:19px; font-weight:700; line-height:1.25}
+.ttile .tu{font-size:14.5px; color:var(--muted); line-height:1.45}
+.ttile.off{opacity:.55; pointer-events:none}
+.alist{border-top:1px solid var(--line); background:var(--panel)}
+.arow{display:grid; grid-template-columns:118px minmax(0,1fr) auto; gap:4px 16px; align-items:center; padding:10px 14px;
+  border-bottom:1px solid var(--line); border-left:4px solid var(--c)}
+.arow .an{font-weight:700; color:var(--c)}
+.arow .at{font-weight:700}
+.arow .ak{font-size:14px; color:var(--muted)}
+.arow .aa{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end}
+.arow .aa .btn{font-size:13.5px; padding:2px 9px}
+.mtiles{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px}
+.mt{padding:12px 16px; background:var(--panel); border:1px solid var(--line); color:var(--ink); text-decoration:none}
+.mt:hover{border-color:var(--ink)}
+.mt b{display:block; font-size:17px}
+.mt span{font-size:14px; color:var(--muted)}
+
+/* ===================== Seitenkopf ===================== */
+.crumbs{font-size:13.5px; color:var(--muted); margin-bottom:10px}
+.crumbs a{color:var(--muted)}
+.titlebar{display:flex; gap:15px; align-items:center; margin:0 0 16px}
+.titlebar .ic{width:54px; height:54px; display:grid; place-items:center; background:var(--c); color:#fff; font-size:25px; font-weight:700; flex:none}
+.titlebar h1{margin:0; font-size:28px; line-height:1.2}
+.titlebar p{margin:3px 0 0; color:var(--muted)}
+.actions{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:0 0 18px}
+.actions .al{font-size:13.5px; color:var(--muted); margin-left:6px}
+.toc{border:1px solid var(--line); border-left:4px solid var(--c); background:var(--panel); padding:10px 18px; margin:0 0 24px; columns:3 250px; column-gap:28px; font-size:15px}
+.toc .lbl{column-span:all; font-family:var(--sans); font-size:11px; letter-spacing:1.3px; color:var(--muted); font-weight:700; margin-bottom:4px}
+.toc a{display:block; color:var(--ink); text-decoration:none; padding:1px 0; break-inside:avoid}
+.toc a:hover{color:var(--c)}
+.toc a.h3{padding-left:16px; color:var(--muted); font-size:14px}
+.pager{display:flex; justify-content:space-between; gap:12px; margin-top:26px; flex-wrap:wrap}
+.pager a{flex:1 1 260px; padding:11px 16px; background:var(--panel); border:1px solid var(--line); text-decoration:none; color:var(--ink)}
+.pager a small{display:block; color:var(--muted); font-size:12.5px; font-family:var(--sans); letter-spacing:1px}
+.pager a.nx{text-align:right}
+.ph{padding:30px; border:1px dashed var(--line); color:var(--muted); background:var(--panel)}
+
+/* ===================== Inhalts-Bausteine (Fragmente in .doc) ===================== */
+.doc section.sec{background:var(--panel); border:1px solid var(--line); padding:18px clamp(14px,2vw,30px) 22px; margin:0 0 24px}
+.doc h2{font-size:23px; margin:0 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); line-height:1.25}
+.doc h3{font-size:18.5px; margin:24px 0 8px}
+.doc h4{font-size:16.5px; margin:18px 0 6px}
+.doc p{margin:.6em 0}
+.doc ul,.doc ol{margin:.5em 0; padding-left:1.5em}
+.doc li{margin:.25em 0}
+.doc table{border-collapse:collapse; margin:12px 0; font-size:15.5px; display:block; overflow-x:auto; max-width:100%}
+.doc th,.doc td{border:1px solid var(--line); padding:5px 10px; text-align:left; vertical-align:top}
+.doc th{background:var(--soft)}
+.doc .kurz{font-size:17.5px; border-left:4px solid var(--c); padding:6px 16px; background:color-mix(in srgb,var(--c) 6%,var(--panel)); margin:0 0 14px}
+.box{border-left:3px solid var(--fc,var(--muted)); background:var(--fb,transparent); padding:10px 16px; margin:14px 0}
+.box>.lbl,.formel>.lbl{font-family:var(--sans); font-size:11px; letter-spacing:1.2px; text-transform:uppercase; font-weight:700;
+  color:color-mix(in srgb,var(--fc,var(--muted)) 72%,var(--ink)); margin-bottom:3px}
+.box>:last-child{margin-bottom:0}
+.box.idee{--fc:var(--s1); --fb:color-mix(in srgb,var(--s1) 7%,var(--panel))}
+.box.merke{--fc:var(--s7); --fb:color-mix(in srgb,var(--s7) 8%,var(--panel))}
+.box.falle{--fc:var(--s4); --fb:color-mix(in srgb,var(--s4) 11%,var(--panel))}
+.box.warum{--fc:var(--s3); --fb:color-mix(in srgb,var(--s3) 8%,var(--panel))}
+.box.alltag{--fc:var(--s6); --fb:color-mix(in srgb,var(--s6) 6%,var(--panel))}
+.box.tr{--fc:var(--muted); --fb:var(--soft)}
+.box.fazit{--fc:var(--te); --fb:color-mix(in srgb,var(--te) 7%,var(--panel))}
+.box.kern{--fc:var(--s3); --fb:color-mix(in srgb,var(--s3) 8%,var(--panel))}
+.formel{border:1.5px solid var(--ink); background:var(--panel); padding:10px 18px; margin:16px 0}
+.formel .katex-display{margin:.45em 0}
+.gg{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:4px 24px; margin:6px 0 10px; padding:8px 14px; background:var(--soft)}
+.bsp{border:1px solid var(--line); border-top:3px solid var(--c); background:var(--panel); margin:20px 0}
+.bsp>.bsp-h{padding:9px 16px; font-weight:700; background:color-mix(in srgb,var(--c) 7%,var(--panel)); border-bottom:1px solid var(--line)}
+.bsp>.bsp-b{padding:10px clamp(12px,1.6vw,20px) 14px}
+.calc{margin:12px 0; border-left:2px solid var(--line); padding-left:14px}
+.calc .r{display:grid; grid-template-columns:minmax(0,max-content) minmax(100px,max-content); column-gap:22px; align-items:center; padding:2px 0}
+.calc .e{min-width:0; overflow-x:auto; overflow-y:hidden; padding:0 6px 3px 0}
+.calc .e .katex-display{margin:.25em 0; text-align:left; overflow:visible}
+.calc .e .katex-display>.katex{text-align:left}
+.calc .o{border-left:2px solid var(--ink); padding-left:10px; white-space:nowrap}
+.calc .o:empty{border:0}
+.calc .w{grid-column:1/-1; font-size:.93em; color:var(--muted); margin:0 0 8px; line-height:1.55}
+.calc .r.res .e{font-weight:700}
+.fig{margin:16px 0; text-align:center}
+.fig svg{max-width:100%; height:auto; background:var(--panel); border:1px solid var(--line)}
+.fig figcaption{font-size:14px; color:var(--muted); margin-top:5px}
+.figs{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; align-items:start}
+.figs .fig{margin:6px 0}
+details.probe{border:1px solid var(--line); border-left:4px solid var(--s5); margin:16px 0; background:var(--panel)}
+details.probe>summary{cursor:pointer; padding:8px 14px; font-weight:700; list-style:none}
+details.probe>summary::-webkit-details-marker{display:none}
+details.probe>summary::before{content:"\270E\00a0 "; color:var(--s5)}
+details.probe[open]>summary{border-bottom:1px solid var(--line)}
+details.probe>.pb{padding:8px 16px 12px}
+.chip{display:inline-block; font-family:var(--sans); font-size:12.5px; border:1px solid var(--c,var(--line)); color:var(--c,var(--ink)); padding:0 7px; text-decoration:none; margin:0 4px 4px 0}
+
+/* ===================== SVG-Klassen (für alle Grafiken) ===================== */
+svg text{font-family:var(--serif)}
+svg .ln{stroke:var(--ink); stroke-width:2; fill:none}
+svg .ln3{stroke:var(--ink); stroke-width:3.2; fill:none}
+svg .thin{stroke:var(--muted); stroke-width:1.1; fill:none}
+svg .help{stroke:var(--muted); stroke-width:1.1; stroke-dasharray:5 4; fill:none}
+svg .axis{stroke:var(--muted); stroke-width:1.2; fill:none}
+svg .grid{stroke:var(--line); stroke-width:1; fill:none}
+svg .body{fill:var(--soft); stroke:var(--ink); stroke-width:1.6}
+svg .fillF{fill:color-mix(in srgb,var(--cF) 14%,transparent); stroke:none}
+svg .fillH{fill:color-mix(in srgb,var(--cH) 12%,transparent); stroke:none}
+svg .fillV{fill:color-mix(in srgb,var(--cV) 12%,transparent); stroke:none}
+svg .fillR{fill:color-mix(in srgb,var(--cR) 12%,transparent); stroke:none}
+svg .gnd{fill:url(#hatch); stroke:none}
+svg .pin{fill:var(--panel); stroke:var(--ink); stroke-width:2}
+svg .dot{fill:var(--ink); stroke:none}
+svg .arc{stroke:var(--ink); stroke-width:1.3; fill:none}
+svg .arcM{stroke:var(--cM); stroke-width:2.2; fill:none; marker-end:url(#mM)}
+svg .dim{stroke:var(--muted); stroke-width:1; fill:none; marker-start:url(#mD); marker-end:url(#mD)}
+svg .dash{stroke-dasharray:7 5}
+/* statische Pfeile (Linie + Marker): <line class="aF" …> */
+svg .aF,svg .aH,svg .aV,svg .aR,svg .aU,svg .aM,svg .aK{stroke-width:3; fill:none}
+svg .aF{stroke:var(--cF); marker-end:url(#mF)} svg .aH{stroke:var(--cH); marker-end:url(#mH)} svg .aV{stroke:var(--cV); marker-end:url(#mV)}
+svg .aR{stroke:var(--cR); marker-end:url(#mR)} svg .aU{stroke:var(--cU); marker-end:url(#mU)} svg .aM{stroke:var(--cM); marker-end:url(#mM)}
+svg .aK{stroke:var(--ink); marker-end:url(#mK)}
+/* Pfeile aus den Werkzeugen (Gruppe mit Linie + Spitze) */
+svg .ar .arl{stroke:currentColor; fill:none}
+svg .ar .arh{fill:currentColor; stroke:none}
+svg .ar.dash .arl{stroke-dasharray:7 5}
+svg .gF{color:var(--cF)} svg .gH{color:var(--cH)} svg .gV{color:var(--cV)} svg .gR{color:var(--cR)} svg .gU{color:var(--cU)}
+svg .gM{color:var(--cM)} svg .gK{color:var(--ink)} svg .gG{color:var(--muted)}
+/* Beschriftungen */
+svg .tx{fill:var(--ink); font-size:16px; font-style:italic; paint-order:stroke; stroke:var(--panel); stroke-width:4px; stroke-linejoin:round}
+svg .tv{fill:var(--ink); font-size:14px; paint-order:stroke; stroke:var(--panel); stroke-width:4px; stroke-linejoin:round}
+svg .ts{fill:var(--muted); font-size:13px; paint-order:stroke; stroke:var(--panel); stroke-width:3px}
+svg .tF{fill:var(--cF)} svg .tH{fill:var(--cH)} svg .tV{fill:var(--cV)} svg .tR{fill:var(--cR)} svg .tU{fill:var(--cU)} svg .tM{fill:var(--cM)}
+svg .tK{fill:var(--ink)} svg .tG{fill:var(--muted)}
+.mkF{fill:var(--cF)} .mkH{fill:var(--cH)} .mkV{fill:var(--cV)} .mkR{fill:var(--cR)} .mkU{fill:var(--cU)} .mkM{fill:var(--cM)} .mkK{fill:var(--ink)} .mkD{fill:var(--muted)}
+.hatchln{stroke:var(--muted); stroke-width:1.3}
+svg .handle{fill:var(--panel); stroke:currentColor; stroke-width:2.5; cursor:grab}
+svg .handle:hover{stroke-width:4}
+svg .hit{fill:transparent; stroke:none; cursor:grab}
+
+/* ===================== Werkzeug-Seite ===================== */
+.tintro{margin:0 0 12px}
+.presets{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px; align-items:center}
+.presets .al{font-family:var(--sans); font-size:11px; letter-spacing:1.2px; color:var(--muted); font-weight:700; margin-right:4px}
+.tgrid{display:grid; grid-template-columns:minmax(0,1.12fr) minmax(330px,1fr); gap:18px; align-items:start}
+.tleft{display:flex; flex-direction:column; gap:12px; position:sticky; top:66px}
+.tviz{background:var(--panel); border:1px solid var(--line); position:relative}
+.tviz svg{display:block; width:100%; height:auto; touch-action:none; user-select:none}
+.tviz .vhint{position:absolute; left:10px; bottom:6px; font-size:12.5px; color:var(--muted); pointer-events:none}
+.tctl{background:var(--panel); border:1px solid var(--line); padding:12px 16px; display:grid; gap:9px}
+.tctl .grp{font-family:var(--sans); font-size:11px; letter-spacing:1.2px; color:var(--muted); font-weight:700; margin-top:4px; border-bottom:1px solid var(--line); padding-bottom:2px}
+.sl{display:grid; grid-template-columns:minmax(120px,190px) minmax(0,1fr) 118px; gap:10px; align-items:center}
+.sl input[type=range]{width:100%; accent-color:var(--c)}
+.sln{display:flex; align-items:center; gap:5px}
+.sln input{width:68px; padding:2px 6px; border:1px solid var(--line); background:var(--bg); color:var(--ink); text-align:right}
+.slu{font-size:14px; color:var(--muted)}
+.segw{display:grid; grid-template-columns:minmax(120px,190px) minmax(0,1fr); gap:10px; align-items:center}
+.seg{display:flex; flex-wrap:wrap; gap:0}
+.seg button{border:1px solid var(--line); background:var(--panel); color:var(--ink); padding:3px 10px; margin:0 -1px -1px 0; cursor:pointer; font-size:14.5px}
+.seg button.on{background:var(--c); color:#fff; border-color:var(--c); position:relative; z-index:1}
+.chk{display:flex; gap:8px; align-items:center; font-size:15px; cursor:pointer}
+.chk input{accent-color:var(--c); width:16px; height:16px}
+.tnote{font-size:14px; color:var(--muted)}
+.tout{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px}
+.tout div{border:1px solid var(--line); border-left:3px solid var(--oc,var(--c)); padding:5px 10px; background:var(--panel)}
+.tout small{display:block; font-family:var(--sans); font-size:11px; letter-spacing:1px; color:var(--muted)}
+.tout b{font-size:18px}
+.tform{background:var(--panel); border:1px solid var(--line); border-top:4px solid var(--c); min-width:0}
+.tfh{padding:9px 16px; font-weight:700; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:10px; align-items:baseline}
+.tfh small{font-weight:400; color:var(--muted); font-size:13px}
+.fs{padding:9px 16px 10px; border-bottom:1px solid var(--line)}
+.fs:last-child{border-bottom:0}
+.fsh{font-family:var(--sans); font-size:11.5px; letter-spacing:1.1px; text-transform:uppercase; color:var(--muted); font-weight:700; display:flex; gap:8px; align-items:center}
+.fsn{display:inline-grid; place-items:center; width:20px; height:20px; border:1.5px solid var(--muted); font-size:11px; letter-spacing:0; flex:none}
+.fsb{overflow-x:auto; overflow-y:hidden; padding:.35em 4px .35em 0; line-height:2.3; scrollbar-width:thin}
+.fsb .katex-display{margin:.3em 0; text-align:left; overflow:visible}
+.fsb .katex-display>.katex{text-align:left}
+.fst{font-size:.94em; color:var(--muted); line-height:1.55; margin-top:2px}
+.fs.res{background:color-mix(in srgb,var(--te) 7%,var(--panel)); border-left:3px solid var(--te)}
+.fs.warn{background:color-mix(in srgb,var(--s4) 11%,var(--panel)); border-left:3px solid var(--s4)}
+.fs.info{background:var(--soft)}
+.thowto{margin-top:20px}
+.terr{border:1px solid var(--s8); color:var(--s8); padding:12px 16px; background:var(--panel)}
+
+/* ===================== Aufgaben ===================== */
+.blatthead{margin:34px 0 12px; display:flex; gap:12px; align-items:baseline; flex-wrap:wrap; border-bottom:2px solid var(--ink); padding-bottom:4px}
+.blatthead h2{margin:0; font-size:21px}
+.blatthead span{color:var(--muted); font-size:14.5px}
+details.task{background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--c); margin:0 0 12px}
+details.task[open]{margin-bottom:30px}
+details.task>summary{list-style:none; cursor:pointer; padding:11px 16px; display:flex; gap:6px 14px; align-items:baseline; flex-wrap:wrap}
+details.task>summary::-webkit-details-marker{display:none}
+details.task>summary::before{content:"\25B8"; color:var(--muted); width:12px; flex:none}
+details.task[open]>summary::before{content:"\25BE"}
+details.task[open]>summary{border-bottom:1px solid var(--line)}
+.tnum{font-weight:700; color:var(--c); white-space:nowrap}
+.ttl{font-weight:700; flex:1 1 300px}
+.tkurz{font-size:14px; color:var(--muted)}
+.taskb{padding:14px clamp(12px,2vw,26px) 18px}
+.tctl2{display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; margin:0 0 14px}
+.tctl2 .btn{font-size:14px; padding:3px 10px}
+.auftext{border-left:3px solid var(--muted); background:var(--bg); padding:10px 16px; margin:0 0 12px}
+.auftext>.lbl,.loes>.lh .lbl{font-family:var(--sans); font-size:11px; letter-spacing:1.2px; color:var(--muted); font-weight:700}
+.loes{margin-top:24px; border:1px solid var(--line)}
+.loes>.lh{padding:9px 16px; font-weight:700; border-bottom:1px solid var(--line); background:var(--soft)}
+.loes>.lb{padding:12px clamp(12px,1.6vw,20px) 16px}
+ol.steps{list-style:none; counter-reset:st; padding:0; margin:10px 0}
+ol.steps>li.st{counter-increment:st; display:grid; grid-template-columns:minmax(170px,250px) minmax(0,1fr); gap:6px 26px; padding:15px 0; border-top:1px solid var(--line); margin:0}
+ol.steps>li.st:first-child{border-top:0}
+.st>.sh{font-weight:700; display:flex; gap:10px; align-items:flex-start; line-height:1.4}
+.st>.sh::before{content:counter(st); flex:none; width:25px; height:25px; display:grid; place-items:center; border:1.5px solid var(--ink); font-size:13px; font-weight:700}
+.st>.sb{min-width:0; line-height:1.8}
+.st>.sb .katex-display{margin:.5em 0}
+.erg{border-left:3px solid var(--te); background:color-mix(in srgb,var(--te) 7%,var(--panel)); padding:10px 16px; margin:18px 0 0}
+.erg>.lbl{font-family:var(--sans); font-size:11px; letter-spacing:1.2px; color:color-mix(in srgb,var(--te) 70%,var(--ink)); font-weight:700}
+.recall .rv:not(.shown){filter:blur(7px); cursor:pointer; user-select:none}
+.recall .rv:not(.shown) *{pointer-events:none}
+
+/* ===================== Notizen / Material ===================== */
+.dnote{background:var(--panel); border:1px solid var(--line); border-left:4px solid var(--nc,var(--muted)); padding:9px 16px; margin:0 0 10px}
+.dnote b{font-size:16.5px}
+.dnote small{color:var(--muted); font-family:var(--sans); font-size:12px; margin-left:8px}
+.dnote p{margin:4px 0 0}
+.dn-offen{--nc:var(--s4)} .dn-umgesetzt{--nc:var(--te)} .dn-behalten{--nc:var(--s1)}
+.mlist .mrow{display:grid; grid-template-columns:150px minmax(0,1fr) auto; gap:4px 16px; align-items:center; padding:11px 14px; background:var(--panel);
+  border:1px solid var(--line); border-left:4px solid var(--mc,var(--muted)); margin:0 0 8px}
+.mrow small{display:block; color:var(--muted); font-size:13.5px}
+
+@media (max-width:980px){ .tgrid{grid-template-columns:1fr} .tleft{position:static} }
+@media (max-width:760px){ .search input{width:160px} .arow{grid-template-columns:1fr} .arow .aa{justify-content:flex-start}
+  .mlist .mrow{grid-template-columns:1fr} }
+/* Werkzeug-Grafik auf schmalen Bildschirmen: Schrift im SVG gegen die Verkleinerung ausgleichen (--k = Bildbreite / viewBox-Breite) */
+.tviz svg .tx{font-size:calc(16px / max(var(--k,1), .62))} .tviz svg .tv{font-size:calc(14px / max(var(--k,1), .62))} .tviz svg .ts{font-size:calc(13px / max(var(--k,1), .62))}
+.katex-display,.calc .e,.fsb{scrollbar-width:thin}
+@media (max-width:640px){ .hwrap{flex-wrap:wrap; row-gap:6px} .search{order:5; flex:1 1 100%} .search input{width:100%} }
+@media (max-width:640px){ ol.steps>li.st{grid-template-columns:1fr} .sl{grid-template-columns:1fr 112px} .sl .sll{grid-column:1/-1}
+  .segw{grid-template-columns:1fr} .brand small{display:none} .calc .r{grid-template-columns:minmax(0,1fr)} .calc .o{justify-self:start}
+  .spacer{display:none} .brand{flex:1 1 0; min-width:0} .hero h1{font-size:24px} .sech h2{font-size:19px}
+  .titlebar h1{font-size:23px} .titlebar .ic{width:44px; height:44px; font-size:20px} .hide-s{display:none} }
+@media print{ body>header,.disc,.totop,.actions,.tctl2,footer{display:none} details.task{break-inside:avoid} }
+</style>
+<link rel="stylesheet" href="@@ASSET@@katex/katex.min.css">
+<script src="@@ASSET@@katex/katex.min.js"></script>
+<script src="@@ASSET@@katex/auto-render.min.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="mF" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mkF"/></marker>
+    <marker id="mH" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mkH"/></marker>
+    <marker id="mV" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mkV"/></marker>
+    <marker id="mR" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mkR"/></marker>
+    <marker id="mU" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mkU"/></marker>
+    <marker id="mM" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mkM"/></marker>
+    <marker id="mK" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mkK"/></marker>
+    <marker id="mD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1.5 L10,5 L0,8.5 z" class="mkD"/></marker>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="hatchln"/></pattern>
+  </defs>
+</svg>
+<header>
+  <div class="hwrap pad">
+    <a class="brand" href="#/">
+      <div class="logo">F</div>
+      <div>Maschinenbautechnik · Klasse 11
+        <small>Kräfte · Momente · Lager · Seile · Wirkungsgrad — Schritt für Schritt</small>
+      </div>
+    </a>
+    <div class="spacer"></div>
+    <div class="search">
+      <input id="search" type="text" placeholder="🔍 Suchen: Thema, Beispiel, Aufgabe …" autocomplete="off" aria-label="Suchen">
+      <div class="results" id="results"></div>
+    </div>
+    <a class="btn" href="#/notizen" title="Design-Notizen: Layout-Wünsche">📝<span class="hide-s"> Notizen</span></a>
+    <button class="btn" id="theme" title="Hell/Dunkel umschalten">🌙</button>
+  </div>
+</header>
+<div class="disc pad">Hinweis: Diese Seite wurde mit Hilfe einer KI erstellt und dient nur der privaten Nachhilfe. Sie ist kein eigenes geistiges Eigentum
+  der Aufgaben-Autoren, und es besteht kein Anspruch auf Richtigkeit — im Zweifel gilt, was im Unterricht gesagt wurde.</div>
+<main id="app" class="pad"></main>
+<footer class="pad" id="foot"></footer>
+<button class="totop" id="totop" title="Nach oben">↑</button>
+<!--@@TEMPLATES@@-->
+<script>
+"use strict";
+/*@@VUNITS@@*/
+/*@@DATA@@*/
+</script>
+<script>
+"use strict";
+/* =====================================================================
+   ENGINE — Helfer U (auch für die Werkzeuge), Router, Seiten, Suche, Selbsttest
+   ===================================================================== */
+const ROOT = "@@ROOT@@";
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const app = $("#app");
+const TOOL = {};
+
+/* ---------- KaTeX ---------- */
+const KX_MACROS = {
+  "\\cF": "\\htmlClass{cF}{#1}", "\\cH": "\\htmlClass{cH}{#1}", "\\cV": "\\htmlClass{cV}{#1}",
+  "\\cR": "\\htmlClass{cR}{#1}", "\\cU": "\\htmlClass{cU}{#1}", "\\cM": "\\htmlClass{cM}{#1}",
+  "\\soll": "\\overset{!}{=}",                                   /* „soll gleich sein“ (Gleichgewicht) */
+  "\\sumH": "\\overset{\\rightarrow +}{\\sum}",                  /* Summe waagerecht, nach rechts positiv */
+  "\\sumV": "\\overset{\\uparrow +}{\\sum}",                     /* Summe senkrecht, nach oben positiv */
+  "\\sumM": "\\overset{\\curvearrowright +}{\\sum}"              /* Momentensumme, im Uhrzeigersinn positiv */
+};
+const KX_OPTS = { throwOnError: false, strict: "ignore", macros: KX_MACROS, trust: c => c.command === "\\htmlClass" };
+const KX_DELIMS = [{ left: "\\[", right: "\\]", display: true }, { left: "\\(", right: "\\)", display: false }];
+function typeset(el) {
+  if (!el || !window.renderMathInElement) return;
+  renderMathInElement(el, Object.assign({ delimiters: KX_DELIMS, ignoredClasses: ["nokx", "fs"] }, KX_OPTS));
+}
+
+/* ---------- Helfer U ---------- */
+const U = (() => {
+  const NS = "http://www.w3.org/2000/svg", R = Math.PI / 180;
+  const U = {};
+  U.rad = d => d * R; U.deg = r => r / R;
+  U.sin = d => Math.sin(d * R); U.cos = d => Math.cos(d * R); U.tan = d => Math.tan(d * R);
+  U.atan = x => Math.atan(x) / R;
+  U.atan2 = (y, x) => { let a = Math.atan2(y, x) / R; if (a < 0) a += 360; if (a >= 360) a -= 360; return a; };
+  U.round = (x, d = 2) => { const p = Math.pow(10, d); return Math.round(x * p) / p; };
+  U.sgn = (x, eps = 1e-9) => (x > eps ? 1 : x < -eps ? -1 : 0);
+  /* Zahlen deutsch: U.f(8.5,2) -> "8,50"; U.fs(8.5,2) -> "8,5" (ohne Endnullen) */
+  U.f = (x, d = 2) => {
+    if (!isFinite(x)) return "—";
+    let s = U.round(x, d).toFixed(d);
+    if (/^-0(\.0*)?$/.test(s)) s = s.slice(1);
+    return s.replace(".", ",");
+  };
+  U.fs = (x, d = 2) => { const s = U.f(x, d); return s.includes(",") ? s.replace(/0+$/, "").replace(/,$/, "") : s; };
+  /* TeX-Zahlen: Komma als {,} ; U.tp setzt negative Zahlen in Klammern (zum Einsetzen) */
+  U.t = (x, d = 2) => U.f(x, d).replace(",", "{,}");
+  U.ts = (x, d = 2) => U.fs(x, d).replace(",", "{,}");
+  U.tp = (x, d = 2) => (U.round(x, d) < 0 ? "\\left(" + U.t(x, d) + "\\right)" : U.t(x, d));
+  U.tps = (x, d = 2) => (U.round(x, d) < 0 ? "\\left(" + U.ts(x, d) + "\\right)" : U.ts(x, d));
+  U.tdeg = (x, d = 1) => U.ts(x, d) + "^\\circ";
+  /* DOM */
+  U.el = (tag, attrs, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k === "class") e.className = v; else if (k === "html") e.innerHTML = v; else if (k === "text") e.textContent = v;
+      else if (k.startsWith("on") && typeof v === "function") e.addEventListener(k.slice(2), v);
+      else if (k === "style" && typeof v === "object") Object.assign(e.style, v);
+      else e.setAttribute(k, v === true ? "" : v);
+    }
+    kids.flat().forEach(c => { if (c != null && c !== false) e.append(c); });
+    return e;
+  };
+  U.s = (tag, attrs, parent) => {
+    const e = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k === "text") e.textContent = v; else e.setAttribute(k, v);
+    }
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  U.clear = el => { while (el.firstChild) el.removeChild(el.firstChild); return el; };
+  /* Formeln: U.kx(tex) -> HTML; U.md(text) rendert \( … \) und \[ … \] in einem HTML-Text */
+  U.kx = (tex, display = true) => {
+    try { return katex.renderToString(String(tex), Object.assign({}, KX_OPTS, { displayMode: display })); }
+    catch (e) { return '<span class="katex-error" title="' + esc(e.message) + '">' + esc(tex) + "</span>"; }
+  };
+  U.md = html => String(html == null ? "" : html)
+    .replace(/\\\[([\s\S]+?)\\\]/g, (_, t) => U.kx(t, true))
+    .replace(/\\\(([\s\S]+?)\\\)/g, (_, t) => U.kx(t, false));
+  /* Rechnung, die mitläuft. list = [{h:"Stichwort", t0?:"Text davor", m?: "TeX" | ["TeX",…], t?:"Text danach", k?:"res"|"warn"|"info"}] */
+  U.steps = (el, list) => {
+    el.innerHTML = list.filter(Boolean).map((s, i) => {
+      const ms = s.m == null ? [] : Array.isArray(s.m) ? s.m : [s.m];
+      return '<div class="fs ' + (s.k || "") + '"><div class="fsh"><span class="fsn">' + (i + 1) + "</span><span>" + U.md(s.h || "") + "</span></div>" +
+        (s.t0 ? '<div class="fst">' + U.md(s.t0) + "</div>" : "") +
+        /* Inline-Modus mit \displaystyle: sieht aus wie abgesetzt, darf aber an =, +, − umbrechen (Handy!) */
+        ms.map(m => '<div class="fsb">' + U.kx("\\displaystyle " + m, false) + "</div>").join("") +
+        (s.t ? '<div class="fst">' + U.md(s.t) + "</div>" : "") + "</div>";
+    }).join("");
+  };
+  /* Ergebnis-Kacheln unter der Grafik: [{l:"F_H", v:"17,32 kN", c:"H"}] */
+  U.out = (el, list) => {
+    el.innerHTML = list.map(o => '<div style="--oc:var(--c' + (o.c || "K") + ')"><small>' + U.md(o.l) + "</small><b>" + U.md(o.v) + "</b></div>").join("");
+  };
+  /* ---------- Bedienelemente ---------- */
+  U.group = (parent, title) => parent.appendChild(U.el("div", { class: "grp", html: U.md(title) }));
+  U.slider = (parent, o) => {
+    const d = o.d == null ? 2 : o.d;
+    const wrap = U.el("div", { class: "sl" });
+    const lab = U.el("label", { class: "sll", html: U.md(o.label) });
+    const rng = U.el("input", { type: "range", min: o.min, max: o.max, step: o.step == null ? 1 : o.step, value: o.value, "aria-label": o.aria || "" });
+    const num = U.el("input", { type: "text", inputmode: "decimal", value: U.fs(o.value, d) });
+    const unit = U.el("span", { class: "slu", html: o.unit ? U.md(o.unit) : "" });
+    wrap.append(lab, rng, U.el("div", { class: "sln" }, num, unit));
+    parent.appendChild(wrap);
+    let val = o.value;
+    const set = (x, fire, from) => {
+      if (!isFinite(x)) return;
+      x = Math.min(o.max, Math.max(o.min, x));
+      val = x;
+      if (from !== "rng") rng.value = x;
+      if (from !== "num") num.value = U.fs(x, d);
+      if (fire && o.on) o.on(x);
+    };
+    rng.addEventListener("input", () => set(parseFloat(rng.value), true, "rng"));
+    num.addEventListener("change", () => {
+      const x = parseFloat(String(num.value).replace(",", "."));
+      if (isFinite(x)) set(x, true); else num.value = U.fs(val, d);
+    });
+    num.addEventListener("keydown", e => { if (e.key === "Enter") num.blur(); });
+    return { el: wrap, get: () => val, set: (x, fire) => set(x, !!fire) };
+  };
+  U.seg = (parent, o) => {
+    const wrap = U.el("div", { class: "segw" });
+    const box = U.el("div", { class: "seg" });
+    let val = o.value;
+    const btns = o.options.map(([v, l]) => {
+      const b = U.el("button", { type: "button", html: U.md(l), class: v === val ? "on" : "" });
+      b.addEventListener("click", () => { set(v, true); });
+      box.appendChild(b); return [v, b];
+    });
+    const set = (v, fire) => { val = v; btns.forEach(([bv, b]) => b.classList.toggle("on", bv === v)); if (fire && o.on) o.on(v); };
+    wrap.append(U.el("label", { class: "sll", html: U.md(o.label || "") }), box);
+    parent.appendChild(wrap);
+    return { el: wrap, get: () => val, set: (v, fire) => set(v, !!fire) };
+  };
+  U.check = (parent, o) => {
+    const inp = U.el("input", { type: "checkbox" }); inp.checked = !!o.value;
+    const lab = U.el("label", { class: "chk" }, inp, U.el("span", { html: U.md(o.label) }));
+    inp.addEventListener("change", () => o.on && o.on(inp.checked));
+    parent.appendChild(lab);
+    return { el: lab, get: () => inp.checked, set: (v, fire) => { inp.checked = !!v; if (fire && o.on) o.on(!!v); } };
+  };
+  U.note = (parent, html) => parent.appendChild(U.el("div", { class: "tnote", html: U.md(html) }));
+  /* ---------- SVG-Zeichenhilfen (Bildschirm-Koordinaten, y nach unten) ---------- */
+  /* Welt -> Bild mit gleichem Maßstab, y nach oben: v = U.view({x0,x1,y0,y1}, W, H, pad) ; v.X(x), v.Y(y), v.s, v.inv(sx,sy) */
+  U.view = (b, W, H, pad = 30) => {
+    const s = Math.min((W - 2 * pad) / Math.max(1e-9, b.x1 - b.x0), (H - 2 * pad) / Math.max(1e-9, b.y1 - b.y0));
+    const ox = (W - s * (b.x1 - b.x0)) / 2 - s * b.x0, oy = (H + s * (b.y1 - b.y0)) / 2 + s * b.y0;
+    return { s, X: x => ox + s * x, Y: y => oy - s * y, inv: (sx, sy) => [(sx - ox) / s, (oy - sy) / s] };
+  };
+  /* Pfeil mit gerechneter Spitze: c = "F"|"H"|"V"|"R"|"U"|"M"|"K"|"G" */
+  U.arrow = (g, x1, y1, x2, y2, o = {}) => {
+    const w = o.w == null ? 3 : o.w, hl = o.head == null ? 9 + 2.2 * w : o.head, hw = hl * 0.42;
+    const grp = U.s("g", { class: "ar g" + (o.c || "K") + (o.dash ? " dash" : "") + (o.cls ? " " + o.cls : "") }, g);
+    const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+    if (L < 0.5) return grp;
+    const ux = dx / L, uy = dy / L, h = Math.min(hl, L * 0.6), k = h / hl;
+    const bx = x2 - ux * h, by = y2 - uy * h;
+    U.s("line", { x1, y1, x2: bx + ux * 0.8, y2: by + uy * 0.8, "stroke-width": w, class: "arl" }, grp);
+    U.s("polygon", { points: x2 + "," + y2 + " " + (bx - uy * hw * k) + "," + (by + ux * hw * k) + " " + (bx + uy * hw * k) + "," + (by - ux * hw * k), class: "arh" }, grp);
+    return grp;
+  };
+  /* Beschriftung mit Index: "F_1H" oder "F_{1H}" oder "F_1H = 8,5 kN" */
+  U.label = (g, x, y, txt, o = {}) => {
+    const t = U.s("text", { x, y, class: (o.v ? "tv" : "tx") + " t" + (o.c || "K"), "text-anchor": o.anchor || "middle", "dominant-baseline": "middle" }, g);
+    const m = /^([^_]*)(?:_\{([^}]*)\}|_([^\s=]+))?(.*)$/.exec(String(txt));
+    t.appendChild(document.createTextNode(m[1]));
+    const sub = m[2] != null ? m[2] : m[3];
+    if (sub) {
+      U.s("tspan", { dy: "0.32em", "font-size": "74%" }, t).textContent = sub;
+      if (m[4]) U.s("tspan", { dy: "-0.32em" }, t).textContent = m[4];
+    } else if (m[4]) t.appendChild(document.createTextNode(m[4]));
+    return t;
+  };
+  /* Winkelbogen um (cx,cy), Winkel in Grad mathematisch (gegen den Uhrzeigersinn ab +x) */
+  U.arc = (g, cx, cy, r, a0, a1, o = {}) => {
+    const p = a => [cx + r * Math.cos(a * R), cy - r * Math.sin(a * R)];
+    const [x0, y0] = p(a0), [x1, y1] = p(a1), d = a1 - a0;
+    U.s("path", { d: "M" + x0 + "," + y0 + " A" + r + "," + r + " 0 " + (Math.abs(d) > 180 ? 1 : 0) + " " + (d > 0 ? 0 : 1) + " " + x1 + "," + y1, class: o.cls || "arc" }, g);
+    if (o.label) {
+      const am = (a0 + a1) / 2, lr = r + (o.lr == null ? 15 : o.lr);
+      U.label(g, cx + lr * Math.cos(am * R), cy - lr * Math.sin(am * R), o.label, { c: o.c || "K", v: o.v });
+    }
+  };
+  /* rechter Winkel: Ecke (x,y), Schenkel in Richtung a (Grad, math.) und a+90 */
+  U.rightAngle = (g, x, y, a, size = 13) => {
+    const u = [Math.cos(a * R), -Math.sin(a * R)], v = [Math.cos((a + 90) * R), -Math.sin((a + 90) * R)];
+    U.s("path", { d: "M" + (x + u[0] * size) + "," + (y + u[1] * size) + " L" + (x + (u[0] + v[0]) * size) + "," + (y + (u[1] + v[1]) * size) + " L" + (x + v[0] * size) + "," + (y + v[1] * size), class: "thin" }, g);
+    U.s("circle", { cx: x + (u[0] + v[0]) * size * 0.5, cy: y + (u[1] + v[1]) * size * 0.5, r: 1.6, class: "dot" }, g);
+  };
+  /* Maßlinie mit Pfeilen und Text, off = Abstand der Beschriftung (senkrecht) */
+  U.dim = (g, x1, y1, x2, y2, label, o = {}) => {
+    U.s("line", { x1, y1, x2, y2, class: "dim" }, g);
+    if (label != null) {
+      const L = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / L, ny = (x2 - x1) / L, off = o.off == null ? -12 : o.off;
+      U.label(g, (x1 + x2) / 2 + nx * off, (y1 + y2) / 2 + ny * off, label, { c: "G", v: true });
+    }
+  };
+  /* Boden/Wand mit Schraffur: Linie von (x1,y1) nach (x2,y2), Schraffur auf der Seite side = +1/-1 */
+  U.ground = (g, x1, y1, x2, y2, o = {}) => {
+    const L = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / L * (o.side || 1), ny = (x2 - x1) / L * (o.side || 1), d = o.depth || 10;
+    U.s("path", { d: "M" + x1 + "," + y1 + " L" + x2 + "," + y2 + " L" + (x2 + nx * d) + "," + (y2 + ny * d) + " L" + (x1 + nx * d) + "," + (y1 + ny * d) + "z", class: "gnd" }, g);
+    U.s("line", { x1, y1, x2, y2, class: "ln" }, g);
+  };
+  U.pin = (g, x, y, r = 5) => U.s("circle", { cx: x, cy: y, r, class: "pin" }, g);
+  /* Lager-Symbole: Festlager (Dreieck + Boden), Loslager (Dreieck + Rollenstrich) — Spitze bei (x,y), nach unten */
+  U.festlager = (g, x, y, sz = 16) => {
+    U.s("path", { d: "M" + x + "," + y + " L" + (x - sz) + "," + (y + sz * 1.2) + " L" + (x + sz) + "," + (y + sz * 1.2) + "z", class: "body" }, g);
+    U.ground(g, x - sz * 1.5, y + sz * 1.2, x + sz * 1.5, y + sz * 1.2, { side: -1, depth: 8 });
+    U.pin(g, x, y, 4.5);
+  };
+  U.loslager = (g, x, y, sz = 16) => {
+    U.s("path", { d: "M" + x + "," + y + " L" + (x - sz) + "," + (y + sz * 1.2) + " L" + (x + sz) + "," + (y + sz * 1.2) + "z", class: "body" }, g);
+    U.s("line", { x1: x - sz * 1.3, y1: y + sz * 1.2 + 5, x2: x + sz * 1.3, y2: y + sz * 1.2 + 5, class: "ln" }, g);
+    U.ground(g, x - sz * 1.5, y + sz * 1.2 + 9, x + sz * 1.5, y + sz * 1.2 + 9, { side: -1, depth: 8 });
+    U.pin(g, x, y, 4.5);
+  };
+  /* Punkt im SVG aus einem Maus-/Touch-Ereignis */
+  U.pt = (svg, ev) => { const p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; const q = p.matrixTransform(svg.getScreenCTM().inverse()); return [q.x, q.y]; };
+  /* Ziehen: U.drag(svg, element, (sx,sy)=>{…}, onEnd?) */
+  U.drag = (svg, el, onMove, onEnd) => {
+    let on = false;
+    el.addEventListener("pointerdown", e => { on = true; el.setPointerCapture(e.pointerId); e.preventDefault(); });
+    el.addEventListener("pointermove", e => { if (on) { const [x, y] = U.pt(svg, e); onMove(x, y, e); } });
+    const stop = e => { if (on) { on = false; if (onEnd) onEnd(e); } };
+    el.addEventListener("pointerup", stop); el.addEventListener("pointercancel", stop);
+  };
+  /* "schöne" Obergrenze für Maßstäbe: 1, 2, 2.5, 5 × 10^k */
+  U.nice = x => { if (!(x > 0)) return 1; const e = Math.pow(10, Math.floor(Math.log10(x))); for (const m of [1, 2, 2.5, 5, 10]) if (m * e >= x - 1e-12) return m * e; return 10 * e; };
+  return U;
+})();
+
+/* ---------- Prüfstand (VERIF) ---------- */
+function vstatus(id) {
+  const h = (typeof VUNITS !== "undefined") && VUNITS[id], r = (typeof VERIF !== "undefined") && VERIF[id];
+  if (!h || !r) return "u";
+  if (r.g === h) return "g";
+  if (r.v === h) return "v";
+  return "u";
+}
+function vbadge(id) {
+  const s = vstatus(id);
+  const t = { g: ["✓✓", "generalgeprüft"], v: ["✓", "geprüft"], u: ["?", "noch ungeprüft oder seit der Prüfung geändert"] }[s];
+  return '<span class="vb ' + s + '" title="Prüfstand: ' + t[1] + '">' + t[0] + "</span>";
+}
+function verifReport() { const c = { g: [], v: [], u: [] }; Object.keys(VUNITS).forEach(id => c[vstatus(id)].push(id)); return c; }
+
+/* ---------- Daten-Zugriff ---------- */
+const TH = Object.fromEntries(THEMEN.map(t => [t.key, t]));
+const AU = Object.fromEntries(AUFGABEN.map(a => [a.id, a]));
+const MA = Object.fromEntries(MATERIAL.map(m => [m.key, m]));
+const tplEl = id => document.getElementById("tpl-" + id);
+const tpl = id => { const t = tplEl(id); return t ? t.content.cloneNode(true) : null; };
+const pdfHref = p => ROOT + p.split("/").map(encodeURIComponent).join("/");
+const toolsOf = key => (TH[key] && TH[key].tools || []);
+const aufgabenOf = key => AUFGABEN.filter(a => a.thema === key || (a.auch || []).includes(key));
+function tplStats(id) {
+  const t = tplEl(id); if (!t) return null;
+  return { sec: t.content.querySelectorAll("section.sec").length, bsp: t.content.querySelectorAll(".bsp").length, fig: t.content.querySelectorAll("figure.fig, .fig").length };
+}
+const slug = s => String(s).toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48);
+
+/* ---------- Router ---------- */
+let CLEANUP = null;
+function parseHash(h) {
+  const raw = String(h || "").replace(/^#\/?/, "");
+  return raw.split("/").filter(Boolean).map(decodeURIComponent);
+}
+function render(hash) {
+  if (CLEANUP) { try { CLEANUP(); } catch (e) { } CLEANUP = null; }
+  const p = parseHash(hash);
+  let anchor = null;
+  switch (p[0]) {
+    case "thema": anchor = renderThema(p[1], p[2]); break;
+    case "tool": renderTool(p[1], p[2]); break;
+    case "aufgaben": anchor = renderAufgaben(p[1]); break;
+    case "formeln": anchor = renderSeite("formeln", p[1]); break;
+    case "material": renderMaterial(); break;
+    case "notizen": renderNotizen(); break;
+    default: renderHome();
+  }
+  return anchor;
+}
+function onRoute() {
+  const anchor = render(location.hash);
+  if (anchor) { const el = document.getElementById(anchor); if (el) { el.scrollIntoView({ block: "start" }); window.scrollBy(0, -70); return; } }
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Startseite ---------- */
+function renderHome() {
+  const themaTile = t => {
+    const st = tplStats("thema-" + t.key);
+    return '<a class="tile" href="#/thema/' + t.key + '" style="--c:' + t.c + '"><div class="tn">THEMA ' + t.nr + "</div>" +
+      '<div class="tt">' + t.t + '</div><div class="tu">' + t.u + "</div>" +
+      '<div class="tf">' + (st ? "<span>" + st.sec + " Abschnitte</span><span>" + st.bsp + " Beispiele</span><span>" + st.fig + " Grafiken</span>" : "<span>wird geschrieben</span>") +
+      (aufgabenOf(t.key).length ? "<span>" + aufgabenOf(t.key).length + (aufgabenOf(t.key).length === 1 ? " Aufgabe" : " Aufgaben") + "</span>" : "") + "</div></a>";
+  };
+  const toolTiles = THEMEN.flatMap(t => toolsOf(t.key).map(k => {
+    const T = TOOL[k];
+    if (!T) return '<div class="ttile off" style="--c:' + t.c + '"><div class="tn">ZU THEMA ' + t.nr + '</div><div class="tt">Werkzeug kommt noch</div></div>';
+    return '<a class="ttile" href="#/tool/' + k + '" style="--c:' + t.c + '"><div class="tn">🛠 ZU THEMA ' + t.nr + " · " + t.t.toUpperCase() + "</div>" +
+      '<div class="tt">' + T.title + '</div><div class="tu">' + (T.teaser || "") + "</div></a>";
+  })).join("");
+  const rows = AUFGABEN.map(a => {
+    const t = TH[a.thema] || THEMEN[0];
+    return '<div class="arow" style="--c:' + t.c + '"><div class="an">' + a.nr + '</div><div><div class="at">' + a.t + '</div><div class="ak">' + (a.kurz || "") + "</div></div>" +
+      '<div class="aa"><a class="btn" href="#/aufgaben/a-' + a.id + '">📖 Lösung</a>' + (a.tool ? '<a class="btn" href="#/tool/' + a.tool + '">🛠 Im Werkzeug</a>' : "") +
+      (MA[a.mat] ? '<a class="btn" href="' + pdfHref(MA[a.mat].pdf) + '" target="_blank" rel="noopener">📄 PDF</a>' : "") + "</div></div>";
+  }).join("");
+  app.innerHTML =
+    '<div class="hero"><h1>Maschinenbautechnik — Statik &amp; Wirkungsgrad</h1>' +
+    "<p>Klasse 11. Jede Umformung, jeder Winkel, jedes Vorzeichen wird Schritt für Schritt erklärt. Zu jedem Thema gibt es ein Werkzeug, " +
+    "bei dem die Rechnung rechts daneben live mitläuft.</p></div>" +
+    '<div class="sech"><h2>📚 Themen</h2><span>am besten der Reihe nach — Thema 0 ist der Mathe-Werkzeugkasten (sin, cos, tan, Umformen)</span></div>' +
+    '<div class="tiles">' + THEMEN.map(themaTile).join("") + "</div>" +
+    '<div class="sech"><h2>🛠 Interaktive Werkzeuge</h2><span>Werte ändern oder Pfeile ziehen — die Formeln rechnen sofort mit</span></div>' +
+    '<div class="tiles">' + toolTiles + "</div>" +
+    '<div class="sech"><h2>📋 Aufgaben aus dem Unterricht</h2><span>mit ausführlicher Lösung, zum Nachrechnen im Werkzeug</span></div>' +
+    '<div class="alist">' + rows + "</div>" +
+    '<div class="sech"><h2>📎 Zum Nachschlagen</h2></div>' +
+    '<div class="mtiles">' +
+    '<a class="mt" href="#/formeln"><b>∑ Formelsammlung</b><span>alle Formeln auf einer Seite</span></a>' +
+    '<a class="mt" href="#/aufgaben"><b>📋 Alle Aufgaben</b><span>nach Blatt sortiert, zum Aufklappen</span></a>' +
+    '<a class="mt" href="#/material"><b>📄 Material</b><span>Aufgabenblätter und Aufschriebe als PDF</span></a>' +
+    '<a class="mt" href="#/notizen"><b>📝 Design-Notizen</b><span>Wünsche zum Layout</span></a></div>';
+  typeset(app);
+}
+
+/* ---------- Themen-Seite ---------- */
+function pager(prev, next) {
+  return '<div class="pager">' + (prev ? '<a href="' + prev[0] + '"><small>◂ ZURÜCK</small>' + prev[1] + "</a>" : "<span></span>") +
+    (next ? '<a class="nx" href="' + next[0] + '"><small>WEITER ▸</small>' + next[1] + "</a>" : "<span></span>") + "</div>";
+}
+function buildToc(doc, base) {
+  const used = new Set();
+  const items = $$("h2, h3", doc).map(h => {
+    if (!h.id) { let id = slug(h.textContent) || "abschnitt"; while (used.has(id) || document.getElementById(id)) id += "-x"; h.id = id; }
+    used.add(h.id);
+    return '<a class="' + h.tagName.toLowerCase() + '" href="' + base + "/" + encodeURIComponent(h.id) + '">' + h.innerHTML.replace(/<a [^>]*>|<\/a>/g, "") + "</a>";
+  });
+  return items.length ? '<div class="lbl">AUF DIESER SEITE</div>' + items.join("") : "";
+}
+function renderThema(key, anchor) {
+  const t = TH[key]; if (!t) { renderHome(); return null; }
+  const i = THEMEN.indexOf(t), prev = THEMEN[i - 1], next = THEMEN[i + 1];
+  const tools = toolsOf(key).filter(k => TOOL[k]).map(k => '<a class="btn c" style="--c:' + t.c + '" href="#/tool/' + k + '">🛠 Werkzeug: ' + TOOL[k].title + "</a>").join("");
+  const auf = aufgabenOf(key).map(a => '<a class="chip" style="--c:' + t.c + '" href="#/aufgaben/a-' + a.id + '">📋 ' + a.nr + "</a>").join("");
+  app.innerHTML = '<div class="crumbs"><a href="#/">Start</a> › Thema ' + t.nr + "</div>" +
+    '<div class="titlebar" style="--c:' + t.c + '"><div class="ic">' + t.nr + "</div><div><h1>" + t.t + vbadge("thema_" + key) + "</h1><p>" + t.u + "</p></div></div>" +
+    '<div class="actions">' + tools + (auf ? '<span class="al">Passende Aufgaben:</span>' + auf : "") + "</div>" +
+    '<nav class="toc" id="toc" style="--c:' + t.c + '"></nav><div class="doc" id="doc" style="--c:' + t.c + '"></div>' +
+    pager(prev && ["#/thema/" + prev.key, "Thema " + prev.nr + ": " + prev.t], next && ["#/thema/" + next.key, "Thema " + next.nr + ": " + next.t]);
+  const doc = $("#doc"), frag = tpl("thema-" + key);
+  if (frag) doc.appendChild(frag); else doc.innerHTML = '<div class="ph">Dieses Thema wird gerade geschrieben.</div>';
+  const toc = buildToc(doc, "#/thema/" + key);
+  if (toc) $("#toc").innerHTML = toc; else $("#toc").hidden = true;
+  typeset(app);
+  return anchor || null;
+}
+function renderSeite(key, anchor) {
+  const titles = { formeln: ["∑", "Formelsammlung", "Alle wichtigen Formeln auf einer Seite — mit Verweis, wo sie erklärt werden", "#334155"] };
+  const [ic, ti, sub, c] = titles[key] || ["·", key, "", "#334155"];
+  app.innerHTML = '<div class="crumbs"><a href="#/">Start</a> › ' + ti + "</div>" +
+    '<div class="titlebar" style="--c:' + c + '"><div class="ic">' + ic + "</div><div><h1>" + ti + vbadge("seite_" + key) + "</h1><p>" + sub + "</p></div></div>" +
+    '<nav class="toc" id="toc" style="--c:' + c + '"></nav><div class="doc" id="doc" style="--c:' + c + '"></div>';
+  const doc = $("#doc"), frag = tpl("seite-" + key);
+  if (frag) doc.appendChild(frag); else doc.innerHTML = '<div class="ph">Diese Seite wird gerade geschrieben.</div>';
+  const toc = buildToc(doc, "#/" + key);
+  if (toc) $("#toc").innerHTML = toc; else $("#toc").hidden = true;
+  typeset(app);
+  return anchor || null;
+}
+
+/* ---------- Werkzeug-Seite ---------- */
+function renderTool(key, presetId) {
+  const T = TOOL[key];
+  if (!T) { app.innerHTML = '<div class="ph">Dieses Werkzeug gibt es (noch) nicht.</div>'; return; }
+  const t = TH[T.thema] || THEMEN[0];
+  const pre = (T.presets || []).find(p => p.id === presetId) || (T.presets || [])[0] || { id: "std", label: "Standard", v: {} };
+  app.innerHTML = '<div class="crumbs"><a href="#/">Start</a> › <a href="#/thema/' + t.key + '">Thema ' + t.nr + ": " + t.t + "</a> › Werkzeug</div>" +
+    '<div class="titlebar" style="--c:' + t.c + '"><div class="ic">🛠</div><div><h1>' + T.title + vbadge("tool_" + key) + "</h1><p>Werkzeug zu Thema " + t.nr + ": " + t.t + "</p></div></div>" +
+    '<div class="tintro">' + (T.intro || "") + "</div>" +
+    '<div class="presets" style="--c:' + t.c + '"><span class="al">BEISPIELE</span>' + (T.presets || []).map(p =>
+      '<a class="btn c' + (p.id === pre.id ? " on" : "") + '" style="--c:' + t.c + '" href="#/tool/' + key + "/" + p.id + '">' + p.label + "</a>").join("") + "</div>" +
+    '<div class="tgrid" style="--c:' + t.c + '"><div class="tleft"><div class="tviz"></div><div class="tout" hidden></div><div class="tctl"></div></div>' +
+    '<div class="tform"><div class="tfh"><span>∑ Rechnung läuft mit</span><small>ändert sich bei jeder Eingabe</small></div><div class="tfb"></div></div></div>' +
+    (T.howto ? '<div class="box idee thowto"><div class="lbl">So benutzt du das Werkzeug</div>' + T.howto + "</div>" : "") +
+    '<div class="actions" style="margin-top:18px"><a class="btn" href="#/thema/' + t.key + '">📚 Zum Thema ' + t.nr + "</a>" +
+    aufgabenOf(t.key).filter(a => a.tool && a.tool.split("/")[0] === key).map(a => '<a class="btn" href="#/aufgaben/a-' + a.id + '">📋 Lösung ' + a.nr + "</a>").join("") + "</div>";
+  ["tintro", "presets", "thowto"].forEach(c => typeset($("." + c, app)));
+  const ctx = { key, preset: pre, v: JSON.parse(JSON.stringify(pre.v || {})), viz: $(".tviz", app), ctl: $(".tctl", app), form: $(".tfb", app), out: $(".tout", app), color: t.c };
+  ctx.showOut = list => { ctx.out.hidden = false; U.out(ctx.out, list); };
+  let inner = null;
+  try { inner = T.mount(ctx) || null; }
+  catch (e) { window.ERRS.push("tool " + key + ": " + e.message); ctx.viz.innerHTML = '<div class="terr">Fehler im Werkzeug: ' + esc(e.message) + "</div>"; }
+  /* Schriftausgleich für schmale Bildschirme: --k = gezeigte Breite / viewBox-Breite */
+  const fit = () => { const s = $("svg", ctx.viz); if (s && s.viewBox && s.viewBox.baseVal && s.viewBox.baseVal.width) ctx.viz.style.setProperty("--k", (s.clientWidth / s.viewBox.baseVal.width).toFixed(3)); };
+  fit();
+  const ro = window.ResizeObserver ? new ResizeObserver(fit) : null; if (ro) ro.observe(ctx.viz);
+  CLEANUP = () => { if (ro) ro.disconnect(); if (typeof inner === "function") inner(); };
+}
+
+/* ---------- Aufgaben ---------- */
+function fillTask(det) {
+  if (det.dataset.filled) return;
+  det.dataset.filled = "1";
+  const a = AU[det.dataset.id], body = $(".taskb", det), frag = tpl("aufgabe-" + a.id);
+  const m = MA[a.mat];
+  const ctl = '<div class="tctl2">' +
+    '<button class="btn" data-act="recall" title="Lösungsschritte verdecken — erst selbst rechnen, dann Feld für Feld aufdecken">🙈 Lösung verdecken</button>' +
+    (a.tool ? '<a class="btn" href="#/tool/' + a.tool + '">🛠 Im Werkzeug nachrechnen</a>' : "") +
+    (m ? '<a class="btn" href="' + pdfHref(m.pdf) + '" target="_blank" rel="noopener">📄 Blatt (PDF)</a>' : "") +
+    '<button class="btn" data-act="top" title="nach oben">↑</button></div>';
+  body.innerHTML = ctl;
+  if (frag) body.appendChild(frag); else body.insertAdjacentHTML("beforeend", '<div class="ph">Lösung wird gerade geschrieben.</div>');
+  typeset(body);
+}
+function renderAufgaben(anchor) {
+  const groups = MATERIAL.filter(m => (m.aufgaben || []).length);
+  app.innerHTML = '<div class="crumbs"><a href="#/">Start</a> › Aufgaben</div>' +
+    '<div class="titlebar" style="--c:#334155"><div class="ic">📋</div><div><h1>Aufgaben aus dem Unterricht</h1><p>Jede Aufgabe zum Aufklappen. ' +
+    "Tipp: erst „🙈 Lösung verdecken“, selbst rechnen, dann Schritt für Schritt aufdecken.</p></div></div>" +
+    groups.map(m => '<div class="blatthead" id="m-' + m.key + '"><h2>' + m.nr + "</h2><span>" + m.t + ' · <a href="' + pdfHref(m.pdf) + '" target="_blank" rel="noopener">📄 PDF öffnen</a></span></div>' +
+      m.aufgaben.filter(id => AU[id]).map(id => {
+        const a = AU[id], t = TH[a.thema] || THEMEN[0];
+        return '<details class="task" id="a-' + a.id + '" data-id="' + a.id + '" style="--c:' + t.c + '"><summary><span class="tnum">' + a.nr + '</span><span class="ttl">' + a.t +
+          vbadge("aufgabe_" + a.id) + '</span><span class="chip" style="--c:' + t.c + '">' + t.t + "</span></summary><div class=\"taskb\"></div></details>";
+      }).join("")).join("");
+  $$("details.task", app).forEach(d => d.addEventListener("toggle", () => { if (d.open) fillTask(d); }));
+  if (anchor && anchor.startsWith("a-")) {
+    const d = document.getElementById(anchor);
+    if (d) { d.open = true; fillTask(d); }
+  }
+  typeset(app);
+  return anchor || null;
+}
+/* Klicks in Aufgaben: Abfrage-Modus, aufdecken, nach oben */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]");
+  if (b) {
+    const task = b.closest("details.task");
+    if (b.dataset.act === "recall" && task) {
+      const on = task.classList.toggle("recall");
+      $$(".rv.shown", task).forEach(x => x.classList.remove("shown"));
+      b.classList.toggle("on", on); b.textContent = on ? "👁 Alles aufdecken" : "🙈 Lösung verdecken";
+    }
+    if (b.dataset.act === "top") { if (task) task.scrollIntoView({ block: "start" }); window.scrollBy(0, -70); }
+    return;
+  }
+  const rv = e.target.closest(".recall .rv:not(.shown)");
+  if (rv) { rv.classList.add("shown"); e.preventDefault(); }
+}, true);
+
+/* ---------- Material & Notizen ---------- */
+function renderMaterial() {
+  app.innerHTML = '<div class="crumbs"><a href="#/">Start</a> › Material</div>' +
+    '<div class="titlebar" style="--c:#334155"><div class="ic">📄</div><div><h1>Material</h1><p>Aufgabenblätter und Aufschriebe aus der Nachhilfe (PDF, liegen im selben Ordner)</p></div></div>' +
+    '<div class="mlist">' + MATERIAL.map(m => '<div class="mrow" style="--mc:' + (m.typ === "Aufschrieb" ? "var(--s7)" : "var(--s1)") + '"><div><b>' + m.typ + "</b><small>" + (m.d || m.nr) + "</small></div>" +
+      "<div><b>" + m.t + "</b><small>" + (m.aufgaben || []).filter(id => AU[id]).map(id => '<a href="#/aufgaben/a-' + id + '">' + AU[id].nr + "</a>").join(" · ") + "</small></div>" +
+      '<a class="btn" href="' + pdfHref(m.pdf) + '" target="_blank" rel="noopener">📄 Öffnen</a></div>').join("") + "</div>" +
+    '<p class="tnote">Neue PDFs einfach in <code>Aufgaben/</code> oder <code>Aufschriebe/</code> legen und in <code>website_data/src/daten.js</code> bei <code>MATERIAL</code> eintragen.</p>';
+}
+function renderNotizen() {
+  const grp = { offen: "Offen (noch umzusetzen)", umgesetzt: "Umgesetzt", behalten: "Behalten (so lassen)" };
+  app.innerHTML = '<div class="crumbs"><a href="#/">Start</a> › Design-Notizen</div>' +
+    '<div class="titlebar" style="--c:#334155"><div class="ic">📝</div><div><h1>Design-Notizen</h1><p>Wünsche zum Layout. Übernommen von der Analysis-1-Seite und ergänzt für diese Seite.</p></div></div>' +
+    Object.keys(grp).map(s => {
+      const items = DESIGN_NOTES.filter(n => n.s === s);
+      if (!items.length) return "";
+      return '<div class="sech"><h2>' + grp[s] + "</h2><span>" + items.length + "</span></div>" +
+        items.map(n => '<div class="dnote dn-' + s + '"><b>' + n.t + "</b><small>" + n.d + (n.q ? " · aus " + n.q : "") + (n.e ? " · erledigt " + n.e : "") + "</small><p>" + n.x + "</p></div>").join("");
+    }).join("");
+}
+
+/* ---------- Suche ---------- */
+let SIDX = null;
+function buildIndex() {
+  const idx = [];
+  const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ß/g, "ss");
+  THEMEN.forEach(t => {
+    idx.push({ t: "Thema " + t.nr + ": " + t.t, s: t.u, h: "#/thema/" + t.key, c: t.c });
+    const tp = tplEl("thema-" + t.key); if (!tp) return;
+    const tmp = document.createElement("div"); tmp.appendChild(tp.content.cloneNode(true));
+    const used = new Set();
+    $$("h2, h3", tmp).forEach(h => {
+      let id = h.id || slug(h.textContent); while (!h.id && used.has(id)) id += "-x"; used.add(id);
+      idx.push({ t: h.textContent.trim(), s: "Thema " + t.nr + " · " + t.t, h: "#/thema/" + t.key + "/" + encodeURIComponent(id), c: t.c });
+    });
+    $$(".bsp[id] > .bsp-h", tmp).forEach(b => idx.push({ t: b.textContent.trim(), s: "Beispiel · Thema " + t.nr, h: "#/thema/" + t.key + "/" + encodeURIComponent(b.parentNode.id), c: t.c }));
+  });
+  Object.values(TOOL).forEach(T => { const t = TH[T.thema] || THEMEN[0]; idx.push({ t: "🛠 " + T.title, s: "Werkzeug · " + t.t, h: "#/tool/" + T.key, c: t.c }); });
+  AUFGABEN.forEach(a => { const t = TH[a.thema] || THEMEN[0]; idx.push({ t: "📋 " + a.nr + ": " + a.t, s: "Aufgabe · " + t.t, h: "#/aufgaben/a-" + a.id, c: t.c }); });
+  const fp = tplEl("seite-formeln");
+  if (fp) { const tmp = document.createElement("div"); tmp.appendChild(fp.content.cloneNode(true)); $$("h2[id], h3[id]", tmp).forEach(h => idx.push({ t: "∑ " + h.textContent.trim(), s: "Formelsammlung", h: "#/formeln/" + encodeURIComponent(h.id), c: "#334155" })); }
+  idx.forEach(e => { e.n = norm(e.t + " " + e.s); });
+  SIDX = { idx, norm };
+}
+(function initSearch() {
+  const inp = $("#search"), res = $("#results");
+  let act = -1;
+  const show = () => {
+    if (!SIDX) buildIndex();
+    const q = SIDX.norm(inp.value.trim());
+    if (!q) { res.classList.remove("show"); return; }
+    const words = q.split(/\s+/);
+    const hits = SIDX.idx.filter(e => words.every(w => e.n.includes(w))).slice(0, 30);
+    res.innerHTML = hits.length ? hits.map((e, i) => '<a href="' + e.h + '" style="--c:' + e.c + '" class="' + (i === act ? "act" : "") + '">' + esc(e.t) + "<small>" + esc(e.s) + "</small></a>").join("") : '<div class="none">Nichts gefunden.</div>';
+    res.classList.add("show");
+  };
+  inp.addEventListener("input", () => { act = -1; show(); });
+  inp.addEventListener("focus", show);
+  inp.addEventListener("keydown", e => {
+    const links = $$("a", res);
+    if (e.key === "ArrowDown") { act = Math.min(links.length - 1, act + 1); e.preventDefault(); }
+    else if (e.key === "ArrowUp") { act = Math.max(0, act - 1); e.preventDefault(); }
+    else if (e.key === "Enter") { const l = links[Math.max(0, act)]; if (l) { location.hash = l.getAttribute("href"); res.classList.remove("show"); inp.blur(); } return; }
+    else if (e.key === "Escape") { res.classList.remove("show"); inp.blur(); return; }
+    else return;
+    links.forEach((l, i) => l.classList.toggle("act", i === act));
+  });
+  document.addEventListener("click", e => { if (!e.target.closest(".search")) res.classList.remove("show"); });
+  res.addEventListener("click", e => { if (e.target.closest("a")) { res.classList.remove("show"); inp.value = ""; } });
+})();
+
+/* ---------- Hell/Dunkel, nach oben, Fußzeile ---------- */
+(function initChrome() {
+  const btn = $("#theme");
+  const apply = t => { document.documentElement.setAttribute("data-theme", t); btn.textContent = t === "dark" ? "☀️" : "🌙"; };
+  let saved = null; try { saved = localStorage.getItem("mbt-theme"); } catch (e) { }
+  const forced = /[?&]dark/.test(location.search) ? "dark" : /[?&]light/.test(location.search) ? "light" : null;
+  apply(forced || saved || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  btn.addEventListener("click", () => {
+    const t = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    apply(t); try { localStorage.setItem("mbt-theme", t); } catch (e) { }
+  });
+  const top = $("#totop");
+  window.addEventListener("scroll", () => top.classList.toggle("show", window.scrollY > 600), { passive: true });
+  top.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+})();
+function renderFoot() {
+  const r = (typeof VUNITS !== "undefined") ? verifReport() : { g: [], v: [], u: [] };
+  $("#foot").innerHTML = "Maschinenbautechnik · Klasse 11 · Aufgaben: Max-Eyth-Schule, Maschinenbautechnik / LF · Stand " + (typeof BUILD !== "undefined" ? BUILD : "") +
+    ' · Prüfstand: <span title="generalgeprüft">' + r.g.length + " ✓✓</span> · " + '<span title="geprüft">' + r.v.length + " ✓</span> · " +
+    '<span title="ungeprüft oder geändert">' + r.u.length + " ?</span> · Doku: website_data/WORKFLOW.md";
+}
+
+/* ---------- Selbsttest (für die Prüfung im Headless-Browser: ?selftest=all) ---------- */
+function selftestAll() {
+  const rep = { errors: [], templates: [], pages: [], tools: [], ok: true };
+  const KNOWN = /^(div|span|p|a|b|i|em|strong|small|sub|sup|br|hr|h2|h3|h4|ul|ol|li|table|thead|tbody|tr|th|td|figure|figcaption|section|details|summary|code|svg|g|line|path|polygon|polyline|rect|circle|ellipse|text|tspan|defs|marker|title|desc|u|s|mark|blockquote|caption|colgroup|col|nav|aside|header|label|button|input|img)$/;
+  $$("template").forEach(tp => {
+    const els = [...tp.content.querySelectorAll("*")];
+    const unknown = els.filter(e => e instanceof HTMLUnknownElement || !KNOWN.test(e.localName)).map(e => e.localName);
+    const ids = els.filter(e => e.id).map(e => e.id), seen = new Set(), dup = [];
+    ids.forEach(id => { if (seen.has(id)) dup.push(id); seen.add(id); });
+    const box = document.createElement("div"); box.className = "doc"; box.appendChild(tp.content.cloneNode(true));
+    let kerr = [], raw = 0;
+    try {
+      typeset(box);
+      kerr = $$(".katex-error", box).map(e => (e.getAttribute("title") || "") + " ⟶ " + e.textContent.slice(0, 80));
+      const tc = box.cloneNode(true); $$(".katex, svg", tc).forEach(x => x.remove());
+      raw = (tc.textContent.match(/\\\(|\\\)|\\\[|\\\]/g) || []).length;
+    } catch (e) { kerr.push("EXC " + e.message); }
+    rep.templates.push({ id: tp.id, unknown: [...new Set(unknown)], dupIds: dup, n: els.length, katex: $$(".katex", box).length, katexErr: kerr, rawDelims: raw });
+  });
+  const routes = ["#/", ...THEMEN.map(t => "#/thema/" + t.key), "#/formeln", "#/aufgaben", "#/material", "#/notizen"];
+  Object.values(TOOL).forEach(T => (T.presets || [{ id: "std" }]).forEach(p => routes.push("#/tool/" + T.key + "/" + p.id)));
+  routes.forEach(r => {
+    const before = window.ERRS.length;
+    try { render(r); if (r === "#/aufgaben") $$("details.task", app).forEach(d => { d.open = true; fillTask(d); }); }
+    catch (e) { window.ERRS.push(r + ": " + e.message); }
+    const errs = $$(".katex-error", app).map(e => (e.getAttribute("title") || "") + " ⟶ " + e.textContent.slice(0, 80));
+    const raw = (app.innerText.match(/\\\(|\\\)|\\\[|\\\]/g) || []).length;
+    rep.pages.push({ route: r, katex: $$(".katex", app).length, katexErr: errs, rawDelims: raw, jsErr: window.ERRS.slice(before) });
+  });
+  Object.values(TOOL).forEach(T => {
+    (T.tests || []).forEach(tc => {
+      const p = (T.presets || []).find(x => x.id === tc.preset);
+      const res = { tool: T.key, preset: tc.preset, pass: true, got: {}, bad: [] };
+      try {
+        const v = Object.assign({}, p ? JSON.parse(JSON.stringify(p.v)) : {}, tc.v || {});
+        const out = T.compute(v);
+        Object.entries(tc.expect).forEach(([k, x]) => {
+          const g = out[k]; res.got[k] = g;
+          if (typeof x === "number" ? !(Math.abs(g - x) <= (tc.tol == null ? 1e-3 : tc.tol) * Math.max(1, Math.abs(x))) : g !== x) { res.pass = false; res.bad.push(k); }
+        });
+      } catch (e) { res.pass = false; res.bad.push("EXC " + e.message); }
+      rep.tools.push(res);
+    });
+  });
+  rep.errors = window.ERRS.slice();
+  rep.ok = !rep.errors.length && rep.pages.every(p => !p.katexErr.length && !p.rawDelims && !p.jsErr.length) &&
+    rep.templates.every(t => !t.unknown.length && !t.dupIds.length && !t.katexErr.length && !t.rawDelims) && rep.tools.every(t => t.pass);
+  render(location.hash);
+  const pre = document.createElement("pre"); pre.id = "selftest-out"; pre.textContent = JSON.stringify(rep);
+  document.body.appendChild(pre);
+  return rep;
+}
+
+/* ---------- Start ---------- */
+function boot() {
+  renderFoot();
+  window.addEventListener("hashchange", onRoute);
+  onRoute();
+  if (/[?&]selftest/.test(location.search)) selftestAll();
+}
+</script>
+<!--@@TOOLS@@-->
+<script>boot();</script>
+</body>
+</html>
