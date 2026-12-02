@@ -1,0 +1,1654 @@
+<!-- Thema 8 · Spannung (Präfix sp-). Grafiken: Koordinaten mit Python berechnet. -->
+<p class="kurz">Ob ein Bauteil hält, hängt nicht nur davon ab, <b>wie groß die Kraft</b> ist, sondern auch davon, <b>auf wie viel Fläche</b>
+  sie sich verteilt. „Kraft pro Fläche“ heißt <b>Spannung</b>: \(\sigma = F : A\). Damit vergleichst du dicke und dünne Stäbe, Rohre und Schrauben fair.</p>
+
+<div class="box idee"><div class="lbl">💡 So arbeitest du mit dieser Seite</div>
+  <p>Lies die Abschnitte der Reihe nach — jeder baut auf dem vorigen auf. Rechne jedes Beispiel mit dem Taschenrechner <b>mit</b>, statt nur zu lesen.
+    Bei „Probier selbst“ erst selbst rechnen, dann die Lösung aufklappen.</p>
+  <p>Du brauchst: Gleichungen umstellen (<a href="#/thema/grundlagen/g-umformen">Thema 0 · Umformen</a>), Einheiten umrechnen
+    (<a href="#/thema/grundlagen/g-umrechnen">Thema 0 · Umrechnen</a>) und das Freimachen (<a href="#/thema/seilkraefte/s-freimachen">Thema 3 · Freimachen</a>).
+    Zum Ausprobieren gibt es das <a href="#/tool/spannung/rundstab">Werkzeug „Spannung“</a>: Dort verstellst du Kraft und Maße, und die Rechnung läuft daneben mit.</p>
+  <p>Farben in den Formeln: \(\cF{F}\) ist die gegebene Kraft (rot), die gesuchte Größe ist orange, zum Beispiel \(\cU{\sigma}\).</p>
+</div>
+
+<!-- ================================================================== 1 -->
+<section class="sec" id="sp-warum">
+  <h2>1 · Warum braucht man die Spannung?</h2>
+  <p>Stell dir zwei Stäbe aus genau demselben Stahl vor. Der eine ist dick (Durchmesser \(20\,\text{mm}\)), der andere dünn (Durchmesser \(10\,\text{mm}\)).
+    Beide werden mit derselben Kraft von \(10\,\text{kN}\) auseinandergezogen. Welcher Stab reißt zuerst?</p>
+  <p>Dein Gefühl sagt: der dünne. Das stimmt. Aber <b>warum</b> eigentlich? Die Kraft ist ja bei beiden gleich groß. Und wie viel mehr
+    hält der dicke Stab aus — doppelt so viel? Viermal so viel? Um das genau sagen zu können, braucht man eine neue Größe: die <b>Spannung</b>.</p>
+
+  <h3 id="sp-vergleich">Gleiche Kraft, dicker und dünner Stab</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 560 235" width="644" role="img" aria-label="Ein dicker und ein dünner Stab werden mit derselben Kraft von 10 kN gezogen; rechts die kreisförmigen Querschnitte">
+      <rect x="150" y="50" width="220" height="40" class="body"/>
+      <rect x="150" y="170" width="220" height="20" class="body"/>
+      <line x1="150" y1="70" x2="78" y2="70" class="aF"/>
+      <line x1="370" y1="70" x2="442" y2="70" class="aF"/>
+      <line x1="150" y1="180" x2="78" y2="180" class="aF"/>
+      <line x1="370" y1="180" x2="442" y2="180" class="aF"/>
+      <text x="106" y="58" class="tx tF" text-anchor="middle">F<tspan font-style="normal"> = 10 kN</tspan></text>
+      <text x="414" y="58" class="tx tF" text-anchor="middle">F<tspan font-style="normal"> = 10 kN</tspan></text>
+      <text x="112" y="168" class="tx tF" text-anchor="middle">F<tspan font-style="normal"> = 10 kN</tspan></text>
+      <text x="408" y="168" class="tx tF" text-anchor="middle">F<tspan font-style="normal"> = 10 kN</tspan></text>
+      <text x="260" y="75" class="ts" text-anchor="middle">dicker Stab</text>
+      <text x="260" y="163" class="ts" text-anchor="middle">dünner Stab</text>
+      <text x="260" y="120" class="tv tU" text-anchor="middle">σ ≈ 31,8 N/mm²</text>
+      <text x="260" y="215" class="tv tU" text-anchor="middle">σ ≈ 127,3 N/mm²</text>
+      <text x="505" y="32" class="ts" text-anchor="middle">Querschnitt</text>
+      <circle cx="505" cy="70" r="20" class="body"/>
+      <text x="505" y="108" class="ts" text-anchor="middle">d = 20 mm</text>
+      <text x="505" y="124" class="ts" text-anchor="middle">A ≈ 314 mm²</text>
+      <circle cx="505" cy="180" r="10" class="body"/>
+      <text x="505" y="206" class="ts" text-anchor="middle">d = 10 mm</text>
+      <text x="505" y="222" class="ts" text-anchor="middle">A ≈ 78,5 mm²</text>
+    </svg>
+    <figcaption>Bild 1: Beide Stäbe werden mit \(10\,\text{kN}\) gezogen. Rechts siehst du ihre Querschnitte — die Fläche, die man sieht,
+      wenn man den Stab quer durchschneidet.</figcaption>
+  </figure>
+  <p>Im Stab steckt Material. Jedes kleine Stückchen Material muss einen Teil der Kraft tragen. Im dicken Stab gibt es viel Material,
+    also teilen sich viele Stückchen die Kraft. Im dünnen Stab gibt es wenig Material — jedes Stückchen muss mehr tragen.</p>
+  <p>Wie viel Material quer im Stab steckt, beschreibt seine <b>Querschnittsfläche</b> \(A\). Wie man sie ausrechnet, lernst du in
+    <a href="#/thema/spannung/sp-flaechen">Abschnitt 3</a>. Hier zunächst nur die Ergebnisse:</p>
+  <table>
+    <tr><th></th><th>dicker Stab</th><th>dünner Stab</th></tr>
+    <tr><td>Durchmesser \(d\)</td><td>\(20\,\text{mm}\)</td><td>\(10\,\text{mm}\)</td></tr>
+    <tr><td>Querschnittsfläche \(A\)</td><td>\(\approx 314{,}16\,\text{mm}^2\)</td><td>\(\approx 78{,}54\,\text{mm}^2\)</td></tr>
+    <tr><td>Kraft \(\cF{F}\)</td><td>\(10\,000\,\text{N}\)</td><td>\(10\,000\,\text{N}\)</td></tr>
+    <tr><td>Kraft pro \(\text{mm}^2\)</td><td>\(10\,000 : 314{,}16 \approx 31{,}8\,\text{N}\)</td><td>\(10\,000 : 78{,}54 \approx 127{,}3\,\text{N}\)</td></tr>
+  </table>
+  <p>Jeder <b>Quadratmillimeter</b> (\(\text{mm}^2\), ein winziges Quadrat mit \(1\,\text{mm}\) Seitenlänge) des dünnen Stabes muss also etwa
+    \(127{,}3\,\text{N}\) tragen — im dicken Stab nur etwa \(31{,}8\,\text{N}\). Das ist <b>viermal so viel</b>. Darum reißt der dünne Stab zuerst.</p>
+  <div class="box warum"><div class="lbl">❓ Warum viermal und nicht doppelt?</div>
+    <p>Der dünne Stab hat den <b>halben</b> Durchmesser. Die Fläche hängt aber von „Durchmesser mal Durchmesser“ ab (\(d^2\)).
+      Halber Durchmesser heißt deshalb: \(\tfrac12\cdot\tfrac12 = \tfrac14\) — nur ein <b>Viertel</b> der Fläche. Die gleiche Kraft verteilt sich auf ein Viertel
+      der Fläche, also trägt jeder \(\text{mm}^2\) das Vierfache.</p>
+  </div>
+
+  <h3 id="sp-proflaeche">Die Idee: Kraft pro Fläche</h3>
+  <p>Teile einen Querschnitt in Gedanken in lauter kleine Kästchen von je \(1\,\text{mm}^2\) auf. Die Kraft verteilt sich gleichmäßig
+    auf alle Kästchen. Je weniger Kästchen es gibt, desto mehr muss jedes einzelne tragen.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 520 275" width="598" role="img" aria-label="Zwei quadratische Querschnitte, in Quadratmillimeter-Kästchen eingeteilt; beide tragen 1600 N">
+      <rect x="50" y="60" width="44" height="44" class="body"/>
+      <text x="72" y="87" class="ts" text-anchor="middle">100 N</text>
+      <rect x="50" y="104" width="44" height="44" class="body"/>
+      <text x="72" y="131" class="ts" text-anchor="middle">100 N</text>
+      <rect x="50" y="148" width="44" height="44" class="body"/>
+      <text x="72" y="175" class="ts" text-anchor="middle">100 N</text>
+      <rect x="50" y="192" width="44" height="44" class="body"/>
+      <text x="72" y="219" class="ts" text-anchor="middle">100 N</text>
+      <rect x="94" y="60" width="44" height="44" class="body"/>
+      <text x="116" y="87" class="ts" text-anchor="middle">100 N</text>
+      <rect x="94" y="104" width="44" height="44" class="body"/>
+      <text x="116" y="131" class="ts" text-anchor="middle">100 N</text>
+      <rect x="94" y="148" width="44" height="44" class="body"/>
+      <text x="116" y="175" class="ts" text-anchor="middle">100 N</text>
+      <rect x="94" y="192" width="44" height="44" class="body"/>
+      <text x="116" y="219" class="ts" text-anchor="middle">100 N</text>
+      <rect x="138" y="60" width="44" height="44" class="body"/>
+      <text x="160" y="87" class="ts" text-anchor="middle">100 N</text>
+      <rect x="138" y="104" width="44" height="44" class="body"/>
+      <text x="160" y="131" class="ts" text-anchor="middle">100 N</text>
+      <rect x="138" y="148" width="44" height="44" class="body"/>
+      <text x="160" y="175" class="ts" text-anchor="middle">100 N</text>
+      <rect x="138" y="192" width="44" height="44" class="body"/>
+      <text x="160" y="219" class="ts" text-anchor="middle">100 N</text>
+      <rect x="182" y="60" width="44" height="44" class="body"/>
+      <text x="204" y="87" class="ts" text-anchor="middle">100 N</text>
+      <rect x="182" y="104" width="44" height="44" class="body"/>
+      <text x="204" y="131" class="ts" text-anchor="middle">100 N</text>
+      <rect x="182" y="148" width="44" height="44" class="body"/>
+      <text x="204" y="175" class="ts" text-anchor="middle">100 N</text>
+      <rect x="182" y="192" width="44" height="44" class="body"/>
+      <text x="204" y="219" class="ts" text-anchor="middle">100 N</text>
+      <rect x="340" y="60" width="44" height="44" class="body"/>
+      <rect x="340" y="60" width="44" height="44" class="fillF"/>
+      <text x="362" y="87" class="ts" text-anchor="middle">400 N</text>
+      <rect x="340" y="104" width="44" height="44" class="body"/>
+      <rect x="340" y="104" width="44" height="44" class="fillF"/>
+      <text x="362" y="131" class="ts" text-anchor="middle">400 N</text>
+      <rect x="384" y="60" width="44" height="44" class="body"/>
+      <rect x="384" y="60" width="44" height="44" class="fillF"/>
+      <text x="406" y="87" class="ts" text-anchor="middle">400 N</text>
+      <rect x="384" y="104" width="44" height="44" class="body"/>
+      <rect x="384" y="104" width="44" height="44" class="fillF"/>
+      <text x="406" y="131" class="ts" text-anchor="middle">400 N</text>
+      <text x="138" y="45" class="tv" text-anchor="middle">4 mm × 4 mm = 16 mm²</text>
+      <text x="384" y="45" class="tv" text-anchor="middle">2 mm × 2 mm = 4 mm²</text>
+      <text x="138" y="260" class="ts" text-anchor="middle">σ = 1600 N : 16 mm² = 100 N/mm²</text>
+      <text x="384" y="172" class="ts" text-anchor="middle">σ = 1600 N : 4 mm² = 400 N/mm²</text>
+      <text x="384" y="192" class="ts" text-anchor="middle">(jedes Kästchen trägt 4-mal so viel)</text>
+    </svg>
+    <figcaption>Bild 2: Links verteilen sich \(1600\,\text{N}\) auf 16 Kästchen, jedes trägt \(100\,\text{N}\).
+      Rechts verteilen sich dieselben \(1600\,\text{N}\) auf nur 4 Kästchen, jedes trägt \(400\,\text{N}\).</figcaption>
+  </figure>
+  <p>Ob ein Material „aufgibt“ (sich bleibend verbiegt oder reißt), hängt davon ab, wie viel <b>jedes einzelne Kästchen</b> tragen muss.
+    Die Gesamtkraft allein verrät dir das nicht. Darum rechnet man in der Technik mit „Kraft pro Fläche“. Diese Größe heißt <b>Spannung</b>.</p>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p><b>Spannung = Kraft pro Fläche.</b> Sie sagt, wie stark jedes Stückchen Material im Inneren eines Bauteils belastet wird.
+      Ob ein Bauteil hält, entscheidet die Spannung — nicht die Kraft allein.</p>
+  </div>
+
+  <h3 id="sp-alltag">Aus dem Alltag: Schneeschuh und Messer</h3>
+  <p>Die Idee „Kraft pro Fläche“ kennst du schon aus dem Alltag, auch wenn sie dort nicht „Spannung“ heißt:</p>
+  <div class="figs">
+    <figure class="fig">
+      <svg viewBox="0 0 340 210" width="391" role="img" aria-label="Links ein Stiefel, der in den Schnee einsinkt; rechts ein Schneeschuh, der auf dem Schnee bleibt; beide mit 800 N belastet">
+        <rect x="10" y="130" width="320" height="70" class="fillR"/>
+        <line x1="10" y1="130" x2="55" y2="130" class="ln"/>
+        <line x1="118" y1="130" x2="330" y2="130" class="ln"/>
+        <path d="M55,60 L85,60 L85,135 L118,135 L118,165 L55,165 Z" class="body"/>
+        <line x1="70" y1="12" x2="70" y2="55" class="aF"/>
+        <text x="80" y="34" class="tx tF" text-anchor="start">F<tspan font-style="normal"> = 800 N</tspan></text>
+        <rect x="170" y="122" width="150" height="8" class="body"/>
+        <path d="M215,52 L245,52 L245,95 L278,95 L278,122 L215,122 Z" class="body"/>
+        <line x1="230" y1="8" x2="230" y2="47" class="aF"/>
+        <text x="240" y="30" class="tx tF" text-anchor="start">F<tspan font-style="normal"> = 800 N</tspan></text>
+        <text x="86" y="184" class="ts" text-anchor="middle">kleine Fläche</text>
+        <text x="86" y="200" class="ts" text-anchor="middle">→ sinkt ein</text>
+        <text x="245" y="160" class="ts" text-anchor="middle">große Fläche</text>
+        <text x="245" y="176" class="ts" text-anchor="middle">→ trägt</text>
+      </svg>
+      <figcaption>Bild 3: Gleiches Gewicht, verschieden große Fläche.</figcaption>
+    </figure>
+    <figure class="fig">
+      <svg viewBox="0 0 340 210" width="391" role="img" aria-label="Ein scharfes und ein stumpfes Messer drücken mit derselben Kraft auf ein Brot">
+        <rect x="10" y="140" width="320" height="60" class="body"/>
+        <rect x="72" y="35" width="26" height="20" class="body"/>
+        <path d="M65,55 L105,55 L85,140 Z" class="body"/>
+        <line x1="85" y1="4" x2="85" y2="30" class="aF"/>
+        <text x="95" y="22" class="tx tF" text-anchor="start">F<tspan font-style="normal"> = 50 N</tspan></text>
+        <rect x="237" y="35" width="26" height="20" class="body"/>
+        <path d="M230,55 L270,55 L258,140 L242,140 Z" class="body"/>
+        <line x1="250" y1="4" x2="250" y2="30" class="aF"/>
+        <text x="260" y="22" class="tx tF" text-anchor="start">F<tspan font-style="normal"> = 50 N</tspan></text>
+        <text x="85" y="165" class="ts" text-anchor="middle">scharf: winzige Fläche</text>
+        <text x="85" y="183" class="ts" text-anchor="middle">→ große Spannung</text>
+        <text x="250" y="165" class="ts" text-anchor="middle">stumpf: größere Fläche</text>
+        <text x="250" y="183" class="ts" text-anchor="middle">→ kleine Spannung</text>
+      </svg>
+      <figcaption>Bild 4: Gleiche Kraft, verschieden große Fläche an der Schneide.</figcaption>
+    </figure>
+  </div>
+  <div class="box alltag"><div class="lbl">🌍 Aus dem Alltag</div>
+    <ul>
+      <li><b>Schneeschuh:</b> Ein Mensch drückt mit etwa \(800\,\text{N}\) auf den Schnee. Mit Stiefeln (beide Sohlen zusammen etwa
+        \(300\,\text{cm}^2 = 30\,000\,\text{mm}^2\)) kommen auf jeden \(\text{mm}^2\) etwa \(800 : 30\,000 \approx 0{,}027\,\text{N}\).
+        Mit Schneeschuhen (zusammen etwa \(2400\,\text{cm}^2 = 240\,000\,\text{mm}^2\)) sind es nur etwa \(0{,}0033\,\text{N}\) — achtmal weniger.
+        Darum sinkst du mit Schneeschuhen nicht ein.</li>
+      <li><b>Messer:</b> Du drückst mit \(50\,\text{N}\). Eine scharfe Schneide berührt das Brot nur auf etwa \(0{,}8\,\text{mm}^2\):
+        \(50 : 0{,}8 = 62{,}5\,\text{N}\) pro \(\text{mm}^2\). Eine stumpfe Schneide berührt etwa \(20\,\text{mm}^2\): nur \(50 : 20 = 2{,}5\,\text{N}\) pro \(\text{mm}^2\).
+        Nur bei der scharfen Schneide gibt das Brot nach.</li>
+    </ul>
+    <p>Diese Beispiele sind nur ein <b>Bild</b> für die Idee „Kraft pro Fläche“. Genau genommen geht es dort um das Drücken auf eine Oberfläche
+      (Fachwort: <b>Flächenpressung</b>). Die <b>Spannung</b> dagegen beschreibt die Belastung <b>im Inneren</b> eines Bauteils.</p>
+  </div>
+</section>
+
+<!-- ================================================================== 2 -->
+<section class="sec" id="sp-definition">
+  <h2>2 · Die Formel für die Spannung</h2>
+  <p>Jetzt schreiben wir „Kraft pro Fläche“ als Formel. „Pro“ heißt in der Mathematik immer <b>geteilt durch</b>
+    (wie bei „Kilometer pro Stunde“: Kilometer geteilt durch Stunden).</p>
+  <div class="formel"><div class="lbl">Spannung</div>
+    \[ \cU{\sigma} = \frac{\cF{F}}{A} \]
+    <p>\(\cU{\sigma}\) — die <b>Spannung</b> in \(\text{N/mm}^2\). Das Zeichen \(\sigma\) ist der griechische Buchstabe <b>Sigma</b> (ein kleines „s“).<br>
+      \(\cF{F}\) — die <b>Kraft</b>, die am Bauteil zieht oder drückt, in \(\text{N}\) (Newton).<br>
+      \(A\) — die <b>Querschnittsfläche</b> des Bauteils in \(\text{mm}^2\).</p>
+    <p>Lies: „Sigma gleich F durch A“.</p>
+  </div>
+  <p>Probe mit Bild 1: Beim dicken Stab ist \(\cU{\sigma} = 10\,000\,\text{N} : 314{,}16\,\text{mm}^2 \approx 31{,}8\,\text{N/mm}^2\) —
+    genau die „Kraft pro \(\text{mm}^2\)“ aus der Tabelle in Abschnitt 1. Die Formel macht also nichts anderes als das, was wir dort von Hand überlegt haben.</p>
+
+  <h3 id="sp-querschnitt">Was ist die Querschnittsfläche A?</h3>
+  <p>Schneide ein Bauteil in Gedanken <b>quer</b> durch — also senkrecht zu seiner Längsrichtung, so wie man eine Scheibe von einer Salami abschneidet.
+    Die Fläche, die du dann an der Schnittstelle siehst, ist die <b>Querschnittsfläche</b> (kurz: der <b>Querschnitt</b>).
+    Die Längsrichtung eines Stabes nennt man auch <b>Stabachse</b>.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 560 180" width="644" role="img" aria-label="Ein Rundstab ist gedanklich quer durchgeschnitten; die Schnittfläche ist die Querschnittsfläche A">
+      <line x1="110" y1="100" x2="450" y2="100" class="help"/>
+      <path d="M110,64 L250,64 A13,36 0 0 1 250,136 L110,136 A13,36 0 0 1 110,64 Z" class="body"/>
+      <ellipse cx="250" cy="100" rx="13" ry="36" class="fillF"/>
+      <ellipse cx="250" cy="100" rx="13" ry="36" class="ln"/>
+      <path d="M310,64 L450,64 A13,36 0 0 1 450,136 L310,136 A13,36 0 0 1 310,64 Z" class="body"/>
+      <ellipse cx="450" cy="100" rx="13" ry="36" class="body"/>
+      <line x1="97" y1="100" x2="35" y2="100" class="aF"/>
+      <line x1="463" y1="100" x2="525" y2="100" class="aF"/>
+      <text x="64" y="88" class="tx tF" text-anchor="middle">F</text>
+      <text x="496" y="88" class="tx tF" text-anchor="middle">F</text>
+      <line x1="302" y1="40" x2="258" y2="78" class="thin"/>
+      <text x="306" y="36" class="tv" text-anchor="start">Querschnittsfläche A</text>
+      <text x="180" y="160" class="ts" text-anchor="middle">linkes Stück</text>
+      <text x="380" y="160" class="ts" text-anchor="middle">rechtes Stück</text>
+    </svg>
+    <figcaption>Bild 5: Der Stab wird quer zur Stabachse (gestrichelt) durchgeschnitten. Die rot getönte Schnittfläche ist der Querschnitt \(A\).
+      Die Kraft \(\cF{F}\) wirkt längs der Stabachse — also <b>senkrecht</b> auf diese Fläche.</figcaption>
+  </figure>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle</div>
+    <p>\(A\) ist <b>nicht</b> die Oberfläche des Stabes (die „Haut“ außen herum) und hat nichts mit der <b>Länge</b> des Stabes zu tun.
+      Ein \(1\,\text{m}\) langer und ein \(5\,\text{m}\) langer Stab mit gleichem Durchmesser haben dieselbe Querschnittsfläche — und bei gleicher Kraft dieselbe Spannung.</p>
+  </div>
+
+  <h3 id="sp-einheit">Die Einheit N/mm² (= MPa)</h3>
+  <p>Setzt man \(\cF{F}\) in Newton und \(A\) in Quadratmillimetern ein, kommt die Spannung in <b>Newton pro Quadratmillimeter</b> heraus:
+    \(\text{N/mm}^2\). Die Zahl sagt dir direkt, wie viele Newton jeder einzelne Quadratmillimeter trägt.</p>
+  <p>In der Physik misst man „Kraft pro Fläche“ in <b>Pascal</b> (\(\text{Pa}\)): \(1\,\text{Pa} = 1\,\text{N/m}^2\), also ein Newton pro Quadrat<b>meter</b>.
+    Ein Quadratmeter ist aber riesig im Vergleich zu einem Quadratmillimeter:</p>
+  <figure class="fig">
+    <svg viewBox="0 0 470 255" width="540" role="img" aria-label="Ein Quadratmeter mit 1000 mm Seitenlänge enthält eine Million Quadratmillimeter">
+      <rect x="40" y="30" width="180" height="180" class="body"/>
+      <rect x="40" y="30" width="6" height="6" class="fillF"/>
+      <line x1="46" y1="30" x2="330" y2="60" class="thin"/>
+      <line x1="46" y1="36" x2="330" y2="160" class="thin"/>
+      <rect x="330" y="60" width="100" height="100" class="fillF"/>
+      <rect x="330" y="60" width="100" height="100" class="ln"/>
+      <text x="380" y="116" class="tv" text-anchor="middle">1 mm²</text>
+      <text x="380" y="50" class="ts" text-anchor="middle">vergrößert</text>
+      <text x="130" y="125" class="tv" text-anchor="middle">1 m² = 1 000 000 mm²</text>
+      <line x1="40" y1="228" x2="220" y2="228" class="dim"/>
+      <text x="130" y="246" class="ts" text-anchor="middle">1 m = 1000 mm</text>
+      <line x1="330" y1="180" x2="430" y2="180" class="dim"/>
+      <text x="380" y="198" class="ts" text-anchor="middle">1 mm</text>
+    </svg>
+    <figcaption>Bild 6: Ein Quadratmeter hat \(1000\,\text{mm}\) Seitenlänge. Es passen \(1000\) Reihen mit je \(1000\) Kästchen hinein.</figcaption>
+  </figure>
+  <div class="calc">
+    <div class="r"><div class="e">\[ 1\,\text{m}^2 = 1\,\text{m}\cdot 1\,\text{m} = 1000\,\text{mm}\cdot 1000\,\text{mm} = 1\,000\,000\,\text{mm}^2 \]</div><div class="o">\(:1\,000\,000\)</div>
+      <div class="w">Ein Meter hat \(1000\) Millimeter. Eine Fläche ist „Länge mal Breite“, also rechnen wir \(1000\cdot 1000\). Dann teilen wir beide Seiten durch eine Million,
+        um zu sehen, wie groß ein einzelner Quadratmillimeter in \(\text{m}^2\) ist.</div></div>
+    <div class="r"><div class="e">\[ \frac{1}{1\,000\,000}\,\text{m}^2 = 1\,\text{mm}^2 \]</div><div class="o">einsetzen</div>
+      <div class="w">Ein Quadratmillimeter ist ein Millionstel Quadratmeter. Das setzen wir unten in den Bruch \(\text{N/mm}^2\) ein.</div></div>
+    <div class="r"><div class="e">\[ 1\,\frac{\text{N}}{\text{mm}^2} = \frac{1\,\text{N}}{\frac{1}{1\,000\,000}\,\text{m}^2} = 1\,000\,000\,\frac{\text{N}}{\text{m}^2} \]</div><div class="o">Kehrwert</div>
+      <div class="w">Durch einen Bruch teilt man, indem man mit dem <b>Kehrwert</b> (dem umgedrehten Bruch) malnimmt: \(1 : \tfrac{1}{1\,000\,000} = 1\cdot 1\,000\,000\).</div></div>
+    <div class="r res"><div class="e">\[ \underline{\underline{1\,\text{N/mm}^2 = 1\,000\,000\,\text{Pa} = 1\,\text{MPa}}} \]</div><div class="o"></div>
+      <div class="w">„Mega“ (Zeichen M) heißt Million. Darum ist \(1\,\text{N/mm}^2\) genau ein <b>Megapascal</b> (\(\text{MPa}\)). Beide Schreibweisen bedeuten dasselbe —
+        in manchen Büchern steht MPa, im Unterricht meistens N/mm².</div></div>
+  </div>
+
+  <h3 id="sp-warum-mm">Warum rechnet man in der Technik mit N und mm²?</h3>
+  <ul>
+    <li><b>Handliche Zahlen:</b> Baustahl S235 hält bis \(235\,\text{N/mm}^2\) aus, ohne sich bleibend zu verformen. In \(\text{N/m}^2\) wären das
+      \(235\,000\,000\,\text{N/m}^2\) — viel zu unhandlich.</li>
+    <li><b>Maße stehen in mm:</b> In technischen Zeichnungen sind alle Maße in Millimetern angegeben. Rechnest du die Fläche aus diesen Maßen aus,
+      hast du sie sofort in \(\text{mm}^2\).</li>
+    <li><b>Tabellen:</b> Werkstoffwerte (wie die Streckgrenze, Abschnitt 6) und Schraubenquerschnitte stehen in Tabellen in \(\text{N/mm}^2\) bzw. \(\text{mm}^2\).</li>
+  </ul>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p>Rechne die Spannung immer mit \(\cF{F}\) in <b>N</b> und \(A\) in <b>mm²</b>. Dann kommt \(\cU{\sigma}\) in <b>N/mm²</b> heraus — in der Einheit,
+      in der auch alle Tabellenwerte stehen.</p>
+  </div>
+
+  <h3 id="sp-kn">Die Falle: kN zuerst in N umrechnen</h3>
+  <p>In Aufgaben sind Kräfte fast immer in <b>Kilonewton</b> (\(\text{kN}\)) angegeben. „Kilo“ heißt tausend: \(1\,\text{kN} = 1000\,\text{N}\).
+    Bevor du teilst, musst du die Kraft in Newton umrechnen — sonst ist dein Ergebnis 1000-mal zu klein.</p>
+
+  <div class="bsp" id="sp-bsp1">
+    <div class="bsp-h">Beispiel 1 · Die erste Spannung</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Kraft \(\cF{F} = 12\,000\,\text{N}\), Querschnittsfläche \(A = 80\,\text{mm}^2\)</div>
+        <div><b>Gesucht:</b> Spannung \(\cU{\sigma}\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{\sigma} = \frac{\cF{F}}{A} = \frac{12\,000\,\text{N}}{80\,\text{mm}^2} \]</div><div class="o">einsetzen</div>
+          <div class="w">Die Kraft steht schon in N, die Fläche schon in mm² — wir dürfen direkt einsetzen.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{\sigma} = 150\,\text{N/mm}^2}} \]</div><div class="o">teilen</div>
+          <div class="w">\(12\,000 : 80 = 150\). Die Einheiten werden genauso „geteilt“: N geteilt durch mm² ergibt N/mm².</div></div>
+      </div>
+      <p>Bedeutung: Jeder einzelne Quadratmillimeter des Querschnitts trägt \(150\,\text{N}\) — ungefähr so viel, wie 15 kg wiegen.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="sp-bsp2">
+    <div class="bsp-h">Beispiel 2 · Die kN-Falle</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cF{F} = 50\,\text{kN}\), \(A \approx 314{,}16\,\text{mm}^2\) (Rundstab mit \(d = 20\,\text{mm}\))</div>
+        <div><b>Gesucht:</b> \(\cU{\sigma}\) in \(\text{N/mm}^2\)</div></div>
+      <p><b>So nicht:</b> \(50 : 314{,}16 \approx 0{,}159\). Das sieht nach einer sehr kleinen Spannung aus — ist aber falsch!
+        Die Einheit wäre nämlich \(\text{kN/mm}^2\), nicht \(\text{N/mm}^2\).</p>
+      <p><b>So ist es richtig:</b></p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cF{F} = 50\,\text{kN} = 50\cdot 1000\,\text{N} = 50\,000\,\text{N} \]</div><div class="o">\(\cdot 1000\)</div>
+          <div class="w">Zuerst kN in N umrechnen: \(1\,\text{kN} = 1000\,\text{N}\), also mal 1000 (das Komma rückt drei Stellen nach rechts).</div></div>
+        <div class="r"><div class="e">\[ \cU{\sigma} = \frac{\cF{F}}{A} = \frac{50\,000\,\text{N}}{314{,}16\,\text{mm}^2} \]</div><div class="o">einsetzen</div>
+          <div class="w">Jetzt passen die Einheiten: N durch mm².</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{\sigma} \approx 159{,}15\,\text{N/mm}^2}} \]</div><div class="o"></div>
+          <div class="w">Das ist genau 1000-mal so viel wie die falsche Zahl \(0{,}159\). Der falsche Wert würde dir vorgaukeln, der Stab sei kaum belastet.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="box tr"><div class="lbl">🧮 Taschenrechner</div>
+    <p>Tippe große Zahlen ohne Leerzeichen: <b>50000 ÷ 314.16</b> (am Taschenrechner ist das Komma ein Punkt). Wenn die Fläche erst noch ausgerechnet wird,
+      setze sie in <b>Klammern</b>: <b>50000 ÷ ( π × 20 x² ÷ 4 )</b> — ohne die Klammer rechnet der Rechner etwas anderes. Oder rechne die Fläche zuerst aus
+      und benutze dann die Taste <b>Ans</b> (letztes Ergebnis): <b>50000 ÷ Ans</b>. So rechnest du auch gleich mit dem ungerundeten Wert weiter.</p>
+  </div>
+  <details class="probe"><summary>Probier selbst: Ein Zugstab mit \(A = 40\,\text{mm}^2\) wird mit \(\cF{F} = 6\,\text{kN}\) gezogen. Wie groß ist die Spannung?</summary>
+    <div class="pb">
+      \[ \cF{F} = 6\,\text{kN} = 6000\,\text{N} \qquad\qquad \cU{\sigma} = \frac{6000\,\text{N}}{40\,\text{mm}^2} = \underline{\underline{150\,\text{N/mm}^2}} \]
+      <p>Hast du \(0{,}15\) herausbekommen? Dann hast du vergessen, kN in N umzurechnen.</p>
+    </div>
+  </details>
+  <details class="probe"><summary>Probier selbst: \(\cF{F} = 2{,}5\,\text{kN}\) wirkt auf eine Fläche von \(A = 0{,}5\,\text{cm}^2\). Wie groß ist \(\sigma\) in N/mm²?</summary>
+    <div class="pb">
+      <p>Beide Größen umrechnen: \(2{,}5\,\text{kN} = 2500\,\text{N}\). Ein Quadratzentimeter ist ein Quadrat mit \(10\,\text{mm}\) Seitenlänge:
+        \(1\,\text{cm}^2 = 10\,\text{mm}\cdot 10\,\text{mm} = 100\,\text{mm}^2\). Also ist \(0{,}5\,\text{cm}^2 = 50\,\text{mm}^2\).</p>
+      \[ \cU{\sigma} = \frac{2500\,\text{N}}{50\,\text{mm}^2} = \underline{\underline{50\,\text{N/mm}^2}} \]
+      <p>Achtung: \(1\,\text{cm}^2\) sind <b>100</b> mm², nicht 10 — weil Länge <b>und</b> Breite je zehnmal so groß sind.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 3 -->
+<section class="sec" id="sp-flaechen">
+  <h2>3 · Querschnittsflächen berechnen</h2>
+  <p>Für \(\sigma = F : A\) brauchst du die Querschnittsfläche \(A\). In der Technik kommen vor allem vier Formen vor:</p>
+  <ul>
+    <li><b>Kreis</b> — Rundstab, Bolzen, Achse, Seil (vereinfacht), Kettenglied,</li>
+    <li><b>Rechteck</b> — Flachstahl, Vierkantstahl, Lasche,</li>
+    <li><b>Kreisring</b> — Rohr, Hohlwelle,</li>
+    <li><b>Schraube</b> — hier rechnet man nicht selbst, sondern nimmt den <b>Spannungsquerschnitt</b> \(A_S\) aus einer Tabelle.</li>
+  </ul>
+
+  <h3 id="sp-kreis">Kreis: Rundstab, Bolzen, Seil</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 380 230" width="437" role="img" aria-label="Kreisquerschnitt mit Durchmesser d und Radius r">
+      <circle cx="140" cy="115" r="85" class="body"/>
+      <line x1="55" y1="115" x2="225" y2="115" class="dim"/>
+      <text x="100" y="107" class="tx" text-anchor="middle">d</text>
+      <line x1="140" y1="115" x2="194.64" y2="49.89" class="ln"/>
+      <circle cx="140" cy="115" r="3.5" class="dot"/>
+      <text x="178" y="93" class="tx" text-anchor="middle">r</text>
+      <text x="250" y="75" class="tv" text-anchor="start">r = d : 2</text>
+      <text x="250" y="110" class="tv" text-anchor="start">A = π · r²</text>
+      <text x="250" y="145" class="tv" text-anchor="start">A = π · d² / 4</text>
+    </svg>
+    <figcaption>Bild 7: Der Durchmesser \(d\) geht einmal ganz durch die Mitte. Der Radius \(r\) geht nur von der Mitte bis zum Rand — er ist halb so lang.</figcaption>
+  </figure>
+  <p>Die Fläche eines Kreises kennst du vielleicht als \(A = \pi\cdot r^2\). Dabei ist \(r\) der <b>Radius</b> (Abstand von der Mitte zum Rand) und
+    \(\pi \approx 3{,}14159\) die Kreiszahl „Pi“ (Taste π am Taschenrechner). In technischen Zeichnungen steht aber fast immer der <b>Durchmesser</b> \(d\)
+    (Zeichen Ø, zum Beispiel „Ø 20“). Darum bauen wir die Formel so um, dass der Durchmesser darin vorkommt:</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ A = \pi\cdot r^2 \]</div><div class="o">\(r = \tfrac{d}{2}\) einsetzen</div>
+      <div class="w">Der Radius ist der halbe Durchmesser: \(r = d : 2 = \tfrac{d}{2}\). Wir ersetzen \(r\) durch \(\tfrac{d}{2}\) und setzen eine Klammer,
+        weil der <b>ganze</b> Radius quadriert wird.</div></div>
+    <div class="r"><div class="e">\[ A = \pi\cdot\left(\frac{d}{2}\right)^2 \]</div><div class="o">Klammer quadrieren</div>
+      <div class="w">Quadrieren heißt „mit sich selbst malnehmen“: \(\left(\tfrac{d}{2}\right)^2 = \tfrac{d}{2}\cdot\tfrac{d}{2}\).
+        Brüche multipliziert man so: Zähler mal Zähler, Nenner mal Nenner: \(\tfrac{d\cdot d}{2\cdot 2} = \tfrac{d^2}{4}\).</div></div>
+    <div class="r res"><div class="e">\[ \underline{\underline{A = \frac{\pi\cdot d^2}{4}}} \]</div><div class="o"></div></div>
+  </div>
+  <div class="formel"><div class="lbl">Kreisfläche (aus dem Durchmesser)</div>
+    \[ A = \frac{\pi\cdot d^2}{4} \approx 0{,}7854\cdot d^2 \]
+    <p>\(d\) in mm einsetzen → \(A\) kommt in mm² heraus. (\(\tfrac{\pi}{4} \approx 0{,}7854\); rechne aber besser mit der π-Taste.)</p>
+  </div>
+
+  <div class="bsp" id="sp-bsp3">
+    <div class="bsp-h">Beispiel 3 · Querschnitt eines Rundstabes</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Rundstab mit \(d = 20\,\text{mm}\)</div><div><b>Gesucht:</b> Querschnittsfläche \(A\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ A = \frac{\pi\cdot d^2}{4} = \frac{\pi\cdot (20\,\text{mm})^2}{4} \]</div><div class="o">einsetzen</div>
+          <div class="w">Die Klammer um \(20\,\text{mm}\) zeigt: Zahl <b>und</b> Einheit werden quadriert.</div></div>
+        <div class="r"><div class="e">\[ A = \frac{\pi\cdot 400\,\text{mm}^2}{4} \]</div><div class="o">quadrieren</div>
+          <div class="w">\((20\,\text{mm})^2 = 20\,\text{mm}\cdot 20\,\text{mm} = 400\,\text{mm}^2\) (aus mm mal mm wird mm²).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{A \approx 314{,}16\,\text{mm}^2}} \]</div><div class="o">ausrechnen</div>
+          <div class="w">\(\pi\cdot 400 \approx 1256{,}64\), geteilt durch 4 ergibt \(314{,}16\). Taschenrechner: <b>π × 20 x² ÷ 4</b>.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle: Radius und Durchmesser verwechseln</div>
+    <ul>
+      <li>Durchmesser in \(\pi\cdot r^2\) eingesetzt: \(\pi\cdot 20^2 \approx 1256{,}64\,\text{mm}^2\) — <b>viermal zu groß</b>.</li>
+      <li>Radius in \(\tfrac{\pi\cdot d^2}{4}\) eingesetzt: \(\tfrac{\pi\cdot 10^2}{4} \approx 78{,}54\,\text{mm}^2\) — <b>viermal zu klein</b>.</li>
+    </ul>
+    <p>Merke dir: In \(\pi\cdot r^2\) gehört der <b>Radius</b>, in \(\tfrac{\pi\cdot d^2}{4}\) der <b>Durchmesser</b>. Das Quadrat gehört nur zu \(d\), nicht zu \(\pi\).</p>
+  </div>
+
+  <h3 id="sp-rechteck">Rechteck: Flachstahl</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 380 200" width="437" role="img" aria-label="Rechteckquerschnitt 30 mm mal 10 mm, eingeteilt in 300 Quadratmillimeter-Kästchen">
+      <rect x="60" y="50" width="180" height="60" class="body"/>
+      <line x1="66" y1="50" x2="66" y2="110" class="grid"/>
+      <line x1="72" y1="50" x2="72" y2="110" class="grid"/>
+      <line x1="78" y1="50" x2="78" y2="110" class="grid"/>
+      <line x1="84" y1="50" x2="84" y2="110" class="grid"/>
+      <line x1="90" y1="50" x2="90" y2="110" class="grid"/>
+      <line x1="96" y1="50" x2="96" y2="110" class="grid"/>
+      <line x1="102" y1="50" x2="102" y2="110" class="grid"/>
+      <line x1="108" y1="50" x2="108" y2="110" class="grid"/>
+      <line x1="114" y1="50" x2="114" y2="110" class="grid"/>
+      <line x1="120" y1="50" x2="120" y2="110" class="grid"/>
+      <line x1="126" y1="50" x2="126" y2="110" class="grid"/>
+      <line x1="132" y1="50" x2="132" y2="110" class="grid"/>
+      <line x1="138" y1="50" x2="138" y2="110" class="grid"/>
+      <line x1="144" y1="50" x2="144" y2="110" class="grid"/>
+      <line x1="150" y1="50" x2="150" y2="110" class="grid"/>
+      <line x1="156" y1="50" x2="156" y2="110" class="grid"/>
+      <line x1="162" y1="50" x2="162" y2="110" class="grid"/>
+      <line x1="168" y1="50" x2="168" y2="110" class="grid"/>
+      <line x1="174" y1="50" x2="174" y2="110" class="grid"/>
+      <line x1="180" y1="50" x2="180" y2="110" class="grid"/>
+      <line x1="186" y1="50" x2="186" y2="110" class="grid"/>
+      <line x1="192" y1="50" x2="192" y2="110" class="grid"/>
+      <line x1="198" y1="50" x2="198" y2="110" class="grid"/>
+      <line x1="204" y1="50" x2="204" y2="110" class="grid"/>
+      <line x1="210" y1="50" x2="210" y2="110" class="grid"/>
+      <line x1="216" y1="50" x2="216" y2="110" class="grid"/>
+      <line x1="222" y1="50" x2="222" y2="110" class="grid"/>
+      <line x1="228" y1="50" x2="228" y2="110" class="grid"/>
+      <line x1="234" y1="50" x2="234" y2="110" class="grid"/>
+      <line x1="60" y1="56" x2="240" y2="56" class="grid"/>
+      <line x1="60" y1="62" x2="240" y2="62" class="grid"/>
+      <line x1="60" y1="68" x2="240" y2="68" class="grid"/>
+      <line x1="60" y1="74" x2="240" y2="74" class="grid"/>
+      <line x1="60" y1="80" x2="240" y2="80" class="grid"/>
+      <line x1="60" y1="86" x2="240" y2="86" class="grid"/>
+      <line x1="60" y1="92" x2="240" y2="92" class="grid"/>
+      <line x1="60" y1="98" x2="240" y2="98" class="grid"/>
+      <line x1="60" y1="104" x2="240" y2="104" class="grid"/>
+      <rect x="60" y="50" width="180" height="60" class="ln"/>
+      <line x1="60" y1="113" x2="60" y2="142" class="thin"/>
+      <line x1="240" y1="113" x2="240" y2="142" class="thin"/>
+      <line x1="60" y1="135" x2="240" y2="135" class="dim"/>
+      <text x="150" y="155" class="tv" text-anchor="middle">b = 30 mm</text>
+      <line x1="243" y1="50" x2="272" y2="50" class="thin"/>
+      <line x1="243" y1="110" x2="272" y2="110" class="thin"/>
+      <line x1="265" y1="50" x2="265" y2="110" class="dim"/>
+      <text x="276" y="85" class="tv" text-anchor="start">h = 10 mm</text>
+      <text x="190" y="188" class="ts" text-anchor="middle">A = b · h = 30 mm · 10 mm = 300 mm²</text>
+    </svg>
+    <figcaption>Bild 8: Ein Flachstahl \(30\,\text{mm}\times 10\,\text{mm}\) im Querschnitt. Jedes Kästchen ist \(1\,\text{mm}^2\) groß —
+      es sind 30 Spalten und 10 Reihen, also \(300\) Kästchen.</figcaption>
+  </figure>
+  <p>Ein Rechteck mit der Breite \(b\) und der Höhe (Dicke) \(h\) hat die Fläche „Breite mal Höhe“. Das siehst du im Bild direkt: 30 Kästchen nebeneinander,
+    10 Reihen übereinander, zusammen \(30\cdot 10 = 300\) Kästchen.</p>
+  <div class="formel"><div class="lbl">Rechteck und Quadrat</div>
+    \[ A = b\cdot h \qquad\qquad \text{Quadrat (Vierkant) mit Seitenlänge } a: \quad A = a\cdot a = a^2 \]
+  </div>
+  <p>Für den Flachstahl aus dem Bild: \(A = 30\,\text{mm}\cdot 10\,\text{mm} = 300\,\text{mm}^2\). Auch hier gilt: mm mal mm ergibt mm².</p>
+
+  <h3 id="sp-rohr">Kreisring: Rohr</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 420 262" width="483" role="img" aria-label="Kreisring-Querschnitt eines Rohres mit Außendurchmesser D und Innendurchmesser d">
+      <path d="M70,120 A80,80 0 1 0 230,120 A80,80 0 1 0 70,120 Z M90,120 A60,60 0 1 0 210,120 A60,60 0 1 0 90,120 Z" class="body" fill-rule="evenodd"/>
+      <line x1="70" y1="120" x2="70" y2="232" class="thin"/>
+      <line x1="230" y1="120" x2="230" y2="232" class="thin"/>
+      <line x1="70" y1="225" x2="230" y2="225" class="dim"/>
+      <text x="150" y="250" class="tv" text-anchor="middle">D = 40 mm</text>
+      <line x1="90" y1="120" x2="210" y2="120" class="dim"/>
+      <text x="150" y="112" class="tv" text-anchor="middle">d = 30 mm</text>
+      <line x1="246" y1="50" x2="204" y2="69" class="thin"/>
+      <text x="250" y="48" class="ts" text-anchor="start">Wand (Dicke s = 5 mm)</text>
+      <text x="250" y="150" class="tv" text-anchor="start">A = π · (D² − d²) / 4</text>
+      <text x="250" y="176" class="tv" text-anchor="start">s = (D − d) / 2</text>
+    </svg>
+    <figcaption>Bild 9: Querschnitt eines Rohres. \(D\) ist der Außendurchmesser, \(d\) der Innendurchmesser (das Loch).
+      Stahl gibt es nur im grauen Ring.</figcaption>
+  </figure>
+  <p>Ein Rohr ist ein Rundstab mit einem Loch in der Mitte. Die Kraft tragen kann nur der Stahl im Ring. Darum rechnen wir:
+    <b>große Kreisfläche</b> (mit dem Außendurchmesser \(D\)) <b>minus Lochfläche</b> (mit dem Innendurchmesser \(d\)).</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ A = A_{\text{außen}} - A_{\text{innen}} = \frac{\pi\cdot D^2}{4} - \frac{\pi\cdot d^2}{4} \]</div><div class="o">\(\tfrac{\pi}{4}\) ausklammern</div>
+      <div class="w">Beide Kreisflächen mit der Formel von oben. Beide Teile enthalten \(\tfrac{\pi}{4}\). Gemeinsame Faktoren darf man vor eine Klammer ziehen —
+        genauso wie \(3\cdot a - 3\cdot b = 3\cdot(a - b)\). Mehr dazu in <a href="#/thema/grundlagen/g-ausklammern">Thema 0 · Ausklammern</a>.</div></div>
+    <div class="r res"><div class="e">\[ \underline{\underline{A = \frac{\pi\cdot\left(D^2 - d^2\right)}{4}}} \]</div><div class="o"></div></div>
+  </div>
+  <div class="formel"><div class="lbl">Kreisring (Rohr)</div>
+    \[ A = \frac{\pi\cdot\left(D^2 - d^2\right)}{4} \qquad\qquad s = \frac{D - d}{2} \quad\Longleftrightarrow\quad d = D - 2\cdot s \]
+    <p>\(D\) = Außendurchmesser, \(d\) = Innendurchmesser, \(s\) = Wanddicke. Ist statt \(d\) die Wanddicke gegeben, rechne zuerst \(d = D - 2\cdot s\)
+      (die Wand kommt links <b>und</b> rechts vom Loch vor, darum zweimal).</p>
+  </div>
+
+  <div class="bsp" id="sp-bsp4">
+    <div class="bsp-h">Beispiel 4 · Querschnitt eines Rohres</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Rohr mit \(D = 40\,\text{mm}\), \(d = 30\,\text{mm}\)</div><div><b>Gesucht:</b> Querschnittsfläche \(A\), Wanddicke \(s\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ A = \frac{\pi\cdot\left((40\,\text{mm})^2 - (30\,\text{mm})^2\right)}{4} \]</div><div class="o">einsetzen</div>
+          <div class="w">\(D = 40\,\text{mm}\) und \(d = 30\,\text{mm}\) in die Rohr-Formel einsetzen.</div></div>
+        <div class="r"><div class="e">\[ A = \frac{\pi\cdot\left(1600\,\text{mm}^2 - 900\,\text{mm}^2\right)}{4} = \frac{\pi\cdot 700\,\text{mm}^2}{4} \]</div><div class="o">Klammer zuerst</div>
+          <div class="w">Punkt vor Strich, aber Klammer zuerst: erst die Quadrate (\(40^2 = 1600\), \(30^2 = 900\)), dann die Differenz \(1600 - 900 = 700\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{A \approx 549{,}78\,\text{mm}^2}} \]</div><div class="o">ausrechnen</div>
+          <div class="w">\(\pi\cdot 700 \approx 2199{,}11\), geteilt durch 4. Taschenrechner: <b>π × ( 40 x² − 30 x² ) ÷ 4</b>.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{s = \frac{40\,\text{mm} - 30\,\text{mm}}{2} = 5\,\text{mm}}} \]</div><div class="o"></div>
+          <div class="w">Die Wanddicke ist der halbe Unterschied der Durchmesser.</div></div>
+      </div>
+      <p><b>Probe</b> über zwei getrennte Kreise: \(A_{\text{außen}} = \tfrac{\pi\cdot 1600}{4} \approx 1256{,}64\,\text{mm}^2\),
+        \(A_{\text{innen}} = \tfrac{\pi\cdot 900}{4} \approx 706{,}86\,\text{mm}^2\), Differenz \(\approx 549{,}78\,\text{mm}^2\). Stimmt.</p>
+    </div>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle: Klammer-Quadrat beim Rohr</div>
+    <p><b>\((D - d)^2\) ist nicht dasselbe wie \(D^2 - d^2\).</b></p>
+    <p>\((40 - 30)^2 = 10^2 = 100\), aber \(40^2 - 30^2 = 1600 - 900 = 700\). Wer \((D - d)^2\) rechnet, bekommt \(\tfrac{\pi\cdot 100}{4} \approx 78{,}54\,\text{mm}^2\) —
+      viel zu wenig. Immer <b>erst quadrieren, dann abziehen</b>.</p>
+  </div>
+
+  <h3 id="sp-schraube">Schraube: der Spannungsquerschnitt</h3>
+  <p>Eine Schraube ist kein glatter Rundstab. In sie ist ein <b>Gewinde</b> geschnitten: eine schraubenförmig umlaufende Rille. Wo die Rille ist, fehlt Stahl.
+    Die schwächste Stelle einer Schraube auf Zug ist deshalb das Gewinde, nicht der glatte Schaft.
+    Wie ein Gewinde aufgebaut ist und was die Steigung \(P\) bedeutet, lernst du in <a href="#/thema/steigung">Thema 6 · Steigung &amp; Gewinde</a>.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 560 262" width="644" role="img" aria-label="Seitenansicht eines Gewindes M12 mit Nenndurchmesser d, Flankendurchmesser d2, Kerndurchmesser d3 und Steigung P">
+      <path d="M20,46 L60,46 L63.06,46 L71.74,61.03 L75.82,61.03 L84.5,46 L87.56,46 L96.24,61.03 L100.32,61.03 L109,46 L112.06,46 L120.74,61.03 L124.82,61.03 L133.5,46 L136.56,46 L145.24,61.03 L149.32,61.03 L158,46 L161.06,46 L169.74,61.03 L173.82,61.03 L182.5,46 L185.56,46 L194.24,61.03 L198.32,61.03 L207,46 L210.06,46 L218.74,61.03 L222.82,61.03 L231.5,46 L234.56,46 L243.24,61.03 L247.32,61.03 L256,46 L259.06,46 L267.74,61.03 L271.82,61.03 L280.5,46 L283.56,46 L292.24,61.03 L296.32,61.03 L305,46 L308.06,46 L316.74,61.03 L320.82,61.03 L329.5,46 L332.56,46 L341.24,61.03 L345.32,61.03 L354,46 L357.06,46 L365.74,61.03 L369.82,61.03 L378.5,46 L387.5,61.03 L387.5,198.97 L378.5,198.97 L377.99,198.97 L369.31,214 L366.25,214 L357.57,198.97 L353.49,198.97 L344.81,214 L341.75,214 L333.07,198.97 L328.99,198.97 L320.31,214 L317.25,214 L308.57,198.97 L304.49,198.97 L295.81,214 L292.75,214 L284.07,198.97 L279.99,198.97 L271.31,214 L268.25,214 L259.57,198.97 L255.49,198.97 L246.81,214 L243.75,214 L235.07,198.97 L230.99,198.97 L222.31,214 L219.25,214 L210.57,198.97 L206.49,198.97 L197.81,214 L194.75,214 L186.07,198.97 L181.99,198.97 L173.31,214 L170.25,214 L161.57,198.97 L157.49,198.97 L148.81,214 L145.75,214 L137.07,198.97 L132.99,198.97 L124.31,214 L121.25,214 L112.57,198.97 L108.49,198.97 L99.81,214 L96.75,214 L88.07,198.97 L83.99,198.97 L75.31,214 L72.25,214 L63.57,198.97 L59.49,198.97 L50.81,214 L20,214 Z" class="body"/>
+      <line x1="10" y1="130" x2="400" y2="130" class="help"/>
+      <line x1="60" y1="61.03" x2="387.5" y2="61.03" class="thin"/>
+      <line x1="60" y1="198.97" x2="387.5" y2="198.97" class="thin"/>
+      <text x="215" y="112" class="tv" text-anchor="middle">Gewinde M12</text>
+      <line x1="110.53" y1="43" x2="110.53" y2="22" class="thin"/>
+      <line x1="135.03" y1="43" x2="135.03" y2="22" class="thin"/>
+      <line x1="110.53" y1="28" x2="135.03" y2="28" class="dim"/>
+      <text x="122.78" y="20" class="tx" text-anchor="middle">P</text>
+      <line x1="395" y1="46" x2="520" y2="46" class="help"/>
+      <line x1="395" y1="53.96" x2="520" y2="53.96" class="help"/>
+      <line x1="395" y1="61.03" x2="520" y2="61.03" class="help"/>
+      <line x1="395" y1="198.97" x2="520" y2="198.97" class="help"/>
+      <line x1="395" y1="206.04" x2="520" y2="206.04" class="help"/>
+      <line x1="395" y1="214" x2="520" y2="214" class="help"/>
+      <line x1="430" y1="46" x2="430" y2="214" class="dim"/>
+      <line x1="470" y1="53.96" x2="470" y2="206.04" class="dim"/>
+      <line x1="510" y1="61.03" x2="510" y2="198.97" class="dim"/>
+      <text x="430" y="238" class="tx" text-anchor="middle">d</text>
+      <text x="470" y="238" class="tx" text-anchor="middle">d<tspan dy="4" font-size="74%">2</tspan></text>
+      <text x="510" y="238" class="tx" text-anchor="middle">d<tspan dy="4" font-size="74%">3</tspan></text>
+      <text x="430" y="254" class="ts" text-anchor="middle">12</text>
+      <text x="470" y="254" class="ts" text-anchor="middle">10,86</text>
+      <text x="510" y="254" class="ts" text-anchor="middle">9,85</text>
+    </svg>
+    <figcaption>Bild 10: Gewinde M12 in der Seitenansicht (maßstäblich). Außen an den Spitzen misst man den Nenndurchmesser \(d = 12\,\text{mm}\),
+      am Grund der Rillen den Kerndurchmesser \(d_3 = 9{,}853\,\text{mm}\) (dünne Linie). Dazwischen liegt der Flankendurchmesser \(d_2 = 10{,}863\,\text{mm}\).
+      \(P = 1{,}75\,\text{mm}\) ist die Steigung (Abstand von Spitze zu Spitze).</figcaption>
+  </figure>
+  <ul>
+    <li><b>Nenndurchmesser</b> \(d\): die Zahl hinter dem „M“ (M12 → \(d = 12\,\text{mm}\)). Das ist der Außendurchmesser an den Gewindespitzen.</li>
+    <li><b>Flankendurchmesser</b> \(d_2\): Dort, wo die schrägen Seiten des Gewindes (die <b>Flanken</b>) ungefähr in der Mitte sind.</li>
+    <li><b>Kerndurchmesser</b> \(d_3\): der Durchmesser am Grund der Rillen. Hier ist am wenigsten Stahl.</li>
+  </ul>
+  <div class="box warum"><div class="lbl">❓ Warum nicht einfach die Kreisformel mit d = 12 mm?</div>
+    <p>Dann käme \(A = \tfrac{\pi\cdot 12^2}{4} \approx 113{,}1\,\text{mm}^2\) heraus. So viel Stahl hat die Schraube im Gewinde aber gar nicht — die Rillen fehlen ja.
+      Du würdest die Schraube für stärker halten, als sie ist: Die berechnete Spannung wäre zu klein. Das ist <b>gefährlich</b>.</p>
+    <p>Nur mit dem Kerndurchmesser zu rechnen (\(\tfrac{\pi\cdot d_3^2}{4} \approx 76{,}2\,\text{mm}^2\)) wäre dagegen zu vorsichtig: Versuche zeigen, dass die
+      Gewindegänge ein Stück mittragen. Deshalb hat man für jede Gewindegröße einen Wert <b>dazwischen</b> festgelegt: den <b>Spannungsquerschnitt</b> \(A_S\).</p>
+  </div>
+  <figure class="fig">
+    <svg viewBox="0 0 520 168" width="598" role="img" aria-label="Balkenvergleich der Flächen einer Schraube M12: Nennquerschnitt 113,1, Spannungsquerschnitt 84,3, Kernquerschnitt 76,2 Quadratmillimeter">
+      <rect x="200" y="25" width="294.05" height="28" class="body"/>
+      <text x="190" y="44" class="ts" text-anchor="end">Nennquerschnitt π·d²/4</text>
+      <text x="488.05" y="44" class="tv" text-anchor="end">113,1 mm²</text>
+      <rect x="200" y="70" width="219.18" height="28" class="body"/>
+      <rect x="200" y="70" width="219.18" height="28" class="fillF"/>
+      <text x="190" y="89" class="ts" text-anchor="end">Spannungsquerschnitt A<tspan dy="4" font-size="74%">S</tspan></text>
+      <text x="413.18" y="89" class="tv" text-anchor="end">84,3 mm²</text>
+      <rect x="200" y="115" width="198.25" height="28" class="body"/>
+      <text x="190" y="134" class="ts" text-anchor="end">Kernquerschnitt π·d₃²/4</text>
+      <text x="392.25" y="134" class="tv" text-anchor="end">76,2 mm²</text>
+      <text x="347" y="158" class="ts" text-anchor="middle">alle drei für M12</text>
+    </svg>
+    <figcaption>Bild 11: Drei Flächen für M12 im Vergleich. Mit dem Spannungsquerschnitt \(A_S = 84{,}3\,\text{mm}^2\) wird gerechnet —
+      er liegt zwischen Kernquerschnitt und Nennquerschnitt.</figcaption>
+  </figure>
+  <table>
+    <tr><th>Gewinde</th><th>Steigung \(P\) in mm</th><th>\(d_2\) in mm</th><th>\(d_3\) in mm</th><th>\(A_S\) in mm²</th><th>zum Vergleich \(\tfrac{\pi\cdot d^2}{4}\) in mm²</th><th>\(A_S\) davon</th></tr>
+    <tr><td>M4</td><td>\(0{,}7\)</td><td>\(3{,}545\)</td><td>\(3{,}141\)</td><td>\(8{,}78\)</td><td>\(12{,}57\)</td><td>\(69{,}9\,\%\)</td></tr>
+    <tr><td>M5</td><td>\(0{,}8\)</td><td>\(4{,}480\)</td><td>\(4{,}019\)</td><td>\(14{,}2\)</td><td>\(19{,}63\)</td><td>\(72{,}3\,\%\)</td></tr>
+    <tr><td>M6</td><td>\(1\)</td><td>\(5{,}350\)</td><td>\(4{,}773\)</td><td>\(20{,}1\)</td><td>\(28{,}27\)</td><td>\(71{,}1\,\%\)</td></tr>
+    <tr><td>M8</td><td>\(1{,}25\)</td><td>\(7{,}188\)</td><td>\(6{,}466\)</td><td>\(36{,}6\)</td><td>\(50{,}27\)</td><td>\(72{,}8\,\%\)</td></tr>
+    <tr><td>M10</td><td>\(1{,}5\)</td><td>\(9{,}026\)</td><td>\(8{,}160\)</td><td>\(58{,}0\)</td><td>\(78{,}54\)</td><td>\(73{,}8\,\%\)</td></tr>
+    <tr><td>M12</td><td>\(1{,}75\)</td><td>\(10{,}863\)</td><td>\(9{,}853\)</td><td>\(84{,}3\)</td><td>\(113{,}10\)</td><td>\(74{,}5\,\%\)</td></tr>
+    <tr><td>M16</td><td>\(2\)</td><td>\(14{,}701\)</td><td>\(13{,}546\)</td><td>\(157\)</td><td>\(201{,}06\)</td><td>\(78{,}1\,\%\)</td></tr>
+    <tr><td>M20</td><td>\(2{,}5\)</td><td>\(18{,}376\)</td><td>\(16{,}933\)</td><td>\(245\)</td><td>\(314{,}16\)</td><td>\(78{,}0\,\%\)</td></tr>
+    <tr><td>M24</td><td>\(3\)</td><td>\(22{,}051\)</td><td>\(20{,}319\)</td><td>\(353\)</td><td>\(452{,}39\)</td><td>\(78{,}0\,\%\)</td></tr>
+  </table>
+  <p><small>Werte: ISO-Regelgewinde nach DIN 13. Die letzten beiden Spalten sind nur zum Vergleich da — gerechnet wird mit \(A_S\).</small></p>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p>Bei Schrauben nimmst du für \(A\) <b>immer den Spannungsquerschnitt \(A_S\) aus der Tabelle</b> — nie \(\tfrac{\pi\cdot d^2}{4}\) mit dem Nenndurchmesser.
+      Faustregel: \(A_S\) ist nur etwa <b>70 bis 78 %</b> des Nennquerschnitts.</p>
+  </div>
+  <div class="box idee"><div class="lbl">💡 Für Profis: Woher kommt der Wert A_S?</div>
+    <p>Man rechnet mit einem Kreis, dessen Durchmesser genau in der Mitte zwischen \(d_2\) und \(d_3\) liegt:</p>
+    \[ A_S = \frac{\pi}{4}\cdot\left(\frac{d_2 + d_3}{2}\right)^2 \]
+    <p>Für M12: \(\tfrac{10{,}863 + 9{,}853}{2} = 10{,}358\,\text{mm}\) und \(\tfrac{\pi}{4}\cdot 10{,}358^2 \approx 84{,}26\,\text{mm}^2 \approx 84{,}3\,\text{mm}^2\) — genau der Tabellenwert.</p>
+  </div>
+
+  <div class="bsp" id="sp-bsp5">
+    <div class="bsp-h">Beispiel 5 · Wie viel Fläche kostet das Gewinde?</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Schraube M16, \(A_S = 157\,\text{mm}^2\) (Tabelle)</div>
+        <div><b>Gesucht:</b> Nennquerschnitt, Verlust durch das Gewinde in mm² und in Prozent</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ A_{\text{Nenn}} = \frac{\pi\cdot (16\,\text{mm})^2}{4} = \frac{\pi\cdot 256\,\text{mm}^2}{4} \approx 201{,}06\,\text{mm}^2 \]</div><div class="o">Kreisformel</div>
+          <div class="w">So viel Fläche hätte ein glatter Rundstab mit \(16\,\text{mm}\) Durchmesser.</div></div>
+        <div class="r"><div class="e">\[ \Delta A = 201{,}06\,\text{mm}^2 - 157\,\text{mm}^2 = 44{,}06\,\text{mm}^2 \]</div><div class="o">abziehen</div>
+          <div class="w">Das Zeichen \(\Delta\) („Delta“) bedeutet „Unterschied“. So viel Fläche fehlt durch die Rillen.</div></div>
+        <div class="r"><div class="e">\[ \frac{A_S}{A_{\text{Nenn}}} = \frac{157}{201{,}06} \approx 0{,}781 = 78{,}1\,\% \]</div><div class="o">\(\cdot 100\,\%\)</div>
+          <div class="w">Anteil ausrechnen: Teil durch Ganzes. Mal 100 % ergibt Prozent.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\text{Verlust} \approx 100\,\% - 78{,}1\,\% = 21{,}9\,\%}} \]</div><div class="o"></div>
+          <div class="w">Mehr als ein Fünftel der Fläche fehlt im Gewinde. Wer mit dem Nennquerschnitt rechnet, unterschätzt die Spannung um diesen Anteil.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <details class="probe"><summary>Probier selbst: Berechne die Querschnittsflächen: a) Rundstab \(d = 16\,\text{mm}\), b) Flachstahl \(40\,\text{mm}\times 8\,\text{mm}\),
+      c) Rohr \(D = 60\,\text{mm}\), \(d = 50\,\text{mm}\), d) Schraube M20</summary>
+    <div class="pb">
+      \[ \text{a)}\;\; A = \frac{\pi\cdot 16^2}{4}\,\text{mm}^2 = \frac{\pi\cdot 256}{4}\,\text{mm}^2 \approx \underline{\underline{201{,}06\,\text{mm}^2}} \qquad
+         \text{b)}\;\; A = 40\,\text{mm}\cdot 8\,\text{mm} = \underline{\underline{320\,\text{mm}^2}} \]
+      \[ \text{c)}\;\; A = \frac{\pi\cdot\left(60^2 - 50^2\right)}{4}\,\text{mm}^2 = \frac{\pi\cdot 1100}{4}\,\text{mm}^2 \approx \underline{\underline{863{,}94\,\text{mm}^2}} \qquad
+         \text{d)}\;\; A_S = \underline{\underline{245\,\text{mm}^2}}\ \text{(Tabelle)} \]
+      <p>Bei d) nicht \(\tfrac{\pi\cdot 20^2}{4} \approx 314{,}16\,\text{mm}^2\) nehmen — bei Schrauben zählt der Spannungsquerschnitt.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 4 -->
+<section class="sec" id="sp-zugdruck">
+  <h2>4 · Zug und Druck</h2>
+  <p>Eine Kraft längs der Stabachse kann einen Stab auf zwei Arten belasten: Sie kann ihn <b>auseinanderziehen</b> oder <b>zusammendrücken</b>.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 560 280" width="644" role="img" aria-label="Oben ein Zugstab, der gedehnt wird, unten ein Druckstab, der gestaucht wird; gestrichelt jeweils die ursprüngliche Form">
+      <text x="20" y="28" class="tv" text-anchor="start">Zugstab</text>
+      <rect x="135" y="55" width="290" height="40" class="body"/>
+      <path d="M150,50 L410,50 L410,100 L150,100 Z" class="help"/>
+      <line x1="135" y1="75" x2="63" y2="75" class="aF"/>
+      <line x1="425" y1="75" x2="497" y2="75" class="aF"/>
+      <text x="97" y="64" class="tx tF" text-anchor="middle">F</text>
+      <text x="462" y="64" class="tx tF" text-anchor="middle">F</text>
+      <text x="280" y="126" class="ts" text-anchor="middle">Zug: Der Stab wird länger und etwas dünner.</text>
+      <text x="20" y="163" class="tv" text-anchor="start">Druckstab</text>
+      <rect x="165" y="175" width="230" height="60" class="body"/>
+      <path d="M150,180 L410,180 L410,230 L150,230 Z" class="help"/>
+      <line x1="90" y1="205" x2="162" y2="205" class="aF"/>
+      <line x1="470" y1="205" x2="398" y2="205" class="aF"/>
+      <text x="127" y="194" class="tx tF" text-anchor="middle">F</text>
+      <text x="433" y="194" class="tx tF" text-anchor="middle">F</text>
+      <text x="280" y="262" class="ts" text-anchor="middle">Druck: Der Stab wird kürzer und etwas dicker.</text>
+    </svg>
+    <figcaption>Bild 12: Oben Zug, unten Druck. Gestrichelt: der Stab ohne Last. Die Verformung ist stark übertrieben gezeichnet —
+      in Wirklichkeit ist sie so klein, dass man sie mit bloßem Auge nicht sieht (mehr dazu in Abschnitt 6).</figcaption>
+  </figure>
+
+  <h3 id="sp-zug">Zugspannung</h3>
+  <p>Zeigen die Kräfte vom Stab <b>weg</b>, wird der Stab gezogen. Er wird ein wenig länger (Fachwort: <b>gedehnt</b>) und dabei etwas dünner.
+    Die Spannung im Stab heißt dann <b>Zugspannung</b>, Formelzeichen \(\sigma_z\) („z“ wie Zug).</p>
+  <p>Beispiele: Seile, Ketten, Schrauben, Kranhaken und Zugstäbe — wie der Zugstab \(Z\) am Drehkran in
+    <a href="#/aufgaben/a-55">Aufgabe B 55</a>.</p>
+
+  <h3 id="sp-druck">Druckspannung</h3>
+  <p>Zeigen die Kräfte <b>auf den Stab zu</b>, wird er zusammengedrückt. Er wird ein wenig kürzer (Fachwort: <b>gestaucht</b>) und dabei etwas dicker.
+    Die Spannung heißt dann <b>Druckspannung</b>, Formelzeichen \(\sigma_d\) („d“ wie Druck).</p>
+  <p>Beispiele: Stützen, Säulen, Tischbeine, Fundamente und Druckstäbe — wie der Druckstab \(D\) in Aufgabe B 55.
+    Wie man herausfindet, ob ein Stab auf Zug oder auf Druck belastet ist, steht in <a href="#/thema/seilkraefte/s-staebe">Thema 3 · Stäbe</a>.</p>
+  <div class="formel"><div class="lbl">Zug- und Druckspannung</div>
+    \[ \cU{\sigma_z} = \frac{\cF{F}}{A}\ \ (\text{Zug}) \qquad\qquad \cU{\sigma_d} = \frac{\cF{F}}{A}\ \ (\text{Druck}) \]
+    <p>Die Formel ist dieselbe. Man rechnet mit dem Betrag der Kraft (ohne Vorzeichen) und schreibt dazu, ob es Zug oder Druck ist.
+      In manchen Büchern bekommt die Druckspannung ein Minuszeichen — gemeint ist dasselbe.</p>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Für Profis: Knicken</div>
+    <p>Lange, schlanke Druckstäbe haben eine zusätzliche Gefahr: Sie können seitlich ausweichen (<b>knicken</b>), lange bevor die Druckspannung zu groß wird.
+      Probier es mit einem Lineal: Drückst du es an beiden Enden zusammen, biegt es sich zur Seite weg. Dafür gibt es eine eigene Rechnung (Knickung),
+      die hier nicht dran ist. \(\sigma_d = F : A\) gilt für kurze, gedrungene Druckteile.</p>
+  </div>
+
+  <h3 id="sp-schnittprinzip">Das Schnittprinzip: Was passiert im Inneren?</h3>
+  <p>In <a href="#/thema/seilkraefte/s-freimachen">Thema 3</a> hast du gelernt, Körper <b>freizumachen</b>: Man schneidet gedanklich ein Seil durch
+    und ersetzt es durch die Kraft, die es überträgt. Genau das machen wir jetzt mit dem Stab selbst — wir schneiden ihn in Gedanken mitten durch.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 560 290" width="644" role="img" aria-label="Schnittprinzip: Ein gezogener Stab wird gedanklich zerschnitten; an den Schnittflächen wirkt die Spannung sigma">
+      <rect x="140" y="40" width="280" height="60" class="body"/>
+      <line x1="140" y1="70" x2="68" y2="70" class="aF"/>
+      <line x1="420" y1="70" x2="492" y2="70" class="aF"/>
+      <text x="102" y="58" class="tx tF" text-anchor="middle">F</text>
+      <text x="458" y="58" class="tx tF" text-anchor="middle">F</text>
+      <line x1="280" y1="28" x2="280" y2="112" class="help"/>
+      <text x="280" y="20" class="ts" text-anchor="middle">gedachter Schnitt</text>
+      <rect x="80" y="190" width="140" height="60" class="body"/>
+      <line x1="80" y1="220" x2="23" y2="220" class="aF"/>
+      <text x="50" y="208" class="tx tF" text-anchor="middle">F</text>
+      <rect x="340" y="190" width="140" height="60" class="body"/>
+      <line x1="480" y1="220" x2="537" y2="220" class="aF"/>
+      <text x="510" y="208" class="tx tF" text-anchor="middle">F</text>
+      <line x1="220" y1="197.5" x2="259" y2="197.5" class="aU"/>
+      <line x1="340" y1="197.5" x2="301" y2="197.5" class="aU"/>
+      <line x1="220" y1="212.5" x2="259" y2="212.5" class="aU"/>
+      <line x1="340" y1="212.5" x2="301" y2="212.5" class="aU"/>
+      <line x1="220" y1="227.5" x2="259" y2="227.5" class="aU"/>
+      <line x1="340" y1="227.5" x2="301" y2="227.5" class="aU"/>
+      <line x1="220" y1="242.5" x2="259" y2="242.5" class="aU"/>
+      <line x1="340" y1="242.5" x2="301" y2="242.5" class="aU"/>
+      <text x="241" y="183" class="tx tU" text-anchor="middle">σ</text>
+      <text x="319" y="183" class="tx tU" text-anchor="middle">σ</text>
+      <text x="150" y="276" class="ts" text-anchor="middle">linkes Stück, freigemacht</text>
+      <text x="410" y="276" class="ts" text-anchor="middle">rechtes Stück, freigemacht</text>
+    </svg>
+    <figcaption>Bild 13: Oben wird der ganze Stab mit \(\cF{F}\) gezogen. Unten die beiden Stücke nach dem gedachten Schnitt.
+      An jeder Schnittfläche zieht das jeweils andere Stück an jedem Quadratmillimeter mit der Spannung \(\cU{\sigma}\) (orange Pfeile).</figcaption>
+  </figure>
+  <ol>
+    <li>Das linke Stück ist in Ruhe. Außen zieht \(\cF{F}\) nach links.</li>
+    <li>Damit es nicht nach links wegfliegt, muss an der Schnittfläche etwas nach <b>rechts</b> ziehen. Das ist das rechte Stück, das über die ganze
+      Schnittfläche am linken Stück festhält.</li>
+    <li>Diese innere Kraft verteilt sich gleichmäßig auf alle Quadratmillimeter der Schnittfläche. Pro \(\text{mm}^2\) ist das die Spannung \(\cU{\sigma}\).
+      Auf die ganze Fläche zusammen ergibt das die Kraft \(\cU{\sigma}\cdot A\) (so viele N pro mm², mal so viele mm²).</li>
+  </ol>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \sumH F_H = -\cF{F} + \cU{\sigma}\cdot A \soll 0 \]</div><div class="o">\(+\,\cF{F}\)</div>
+      <div class="w">Gleichgewicht am linken Stück (nach rechts positiv): \(\cF{F}\) zeigt nach links → Minus. Die Spannung an der Schnittfläche zieht nach rechts → Plus.
+        Das Stück ruht, also muss die Summe null sein. Dann bringen wir \(\cF{F}\) auf die andere Seite.</div></div>
+    <div class="r"><div class="e">\[ \cU{\sigma}\cdot A = \cF{F} \]</div><div class="o">\(:A\)</div>
+      <div class="w">\(\cU{\sigma}\) ist mit \(A\) malgenommen. Um \(\cU{\sigma}\) allein zu haben, teilen wir beide Seiten durch \(A\).</div></div>
+    <div class="r res"><div class="e">\[ \underline{\underline{\cU{\sigma} = \frac{\cF{F}}{A}}} \]</div><div class="o"></div>
+      <div class="w">Genau unsere Formel — sie folgt direkt aus dem Gleichgewicht am freigemachten Stück. Am rechten Stück kommt dasselbe heraus
+        (dort ist alles nur gespiegelt: \(\cF{F}\) zeigt nach rechts, \(\cU{\sigma}\cdot A\) nach links).</div></div>
+  </div>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p>Egal, wo du den Stab durchschneidest: Durch jeden Schnitt muss die ganze Kraft \(\cF{F}\) übertragen werden. Hat der Stab überall denselben Querschnitt,
+      ist die Spannung deshalb <b>überall gleich groß</b> — in der Mitte genauso wie kurz vor dem Ende.</p>
+  </div>
+
+  <h3 id="sp-abgesetzt">Wenn sich der Querschnitt ändert</h3>
+  <p>Viele Bauteile sind nicht überall gleich dick: Wellen und Bolzen haben Absätze, Schrauben haben ein Gewinde, Bleche haben Löcher.
+    Die Kraft muss durch <b>jeden</b> Querschnitt hindurch — aber die Fläche ist unterschiedlich groß. Also ist auch die Spannung unterschiedlich.</p>
+  <figure class="fig">
+    <svg viewBox="0 0 560 220" width="644" role="img" aria-label="Abgesetzter Rundstab mit 20 mm und 12 mm Durchmesser, beide Teile mit 20 kN gezogen">
+      <path d="M110,50 L290,50 L290,62 L450,62 L450,98 L290,98 L290,110 L110,110 Z" class="body"/>
+      <line x1="110" y1="80" x2="43" y2="80" class="aF"/>
+      <line x1="450" y1="80" x2="517" y2="80" class="aF"/>
+      <text x="68" y="68" class="tx tF" text-anchor="middle">F<tspan font-style="normal"> = 20 kN</tspan></text>
+      <text x="485" y="54" class="tx tF" text-anchor="middle">F<tspan font-style="normal"> = 20 kN</tspan></text>
+      <line x1="200" y1="38" x2="200" y2="122" class="help"/>
+      <line x1="370" y1="50" x2="370" y2="110" class="help"/>
+      <text x="200" y="30" class="ts" text-anchor="middle">Schnitt 1</text>
+      <text x="370" y="42" class="ts" text-anchor="middle">Schnitt 2</text>
+      <text x="200" y="146" class="tx" text-anchor="middle">d<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4" font-style="normal"> = 20 mm</tspan></text>
+      <text x="200" y="168" class="tx tU" text-anchor="middle">σ<tspan dy="4" font-size="74%">1</tspan><tspan dy="-4" font-style="normal"> ≈ 63,7 N/mm²</tspan></text>
+      <text x="370" y="146" class="tx" text-anchor="middle">d<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4" font-style="normal"> = 12 mm</tspan></text>
+      <text x="370" y="168" class="tx tU" text-anchor="middle">σ<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4" font-style="normal"> ≈ 176,8 N/mm²</tspan></text>
+      <text x="280" y="205" class="ts" text-anchor="middle">gleiche Kraft — an der dünnen Stelle ist die Spannung größer</text>
+    </svg>
+    <figcaption>Bild 14: Ein abgesetzter Rundstab. Durch Schnitt 1 und Schnitt 2 geht dieselbe Kraft, aber an Schnitt 2 ist weniger Fläche da.</figcaption>
+  </figure>
+
+  <div class="bsp" id="sp-bsp6">
+    <div class="bsp-h">Beispiel 6 · Abgesetzter Rundstab</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(\cF{F} = 20\,\text{kN}\) (Zug), dicker Teil \(d_1 = 20\,\text{mm}\), dünner Teil \(d_2 = 12\,\text{mm}\)</div>
+        <div><b>Gesucht:</b> Spannungen \(\cU{\sigma_1}\) und \(\cU{\sigma_2}\); wo ist der Stab am stärksten belastet?</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cF{F} = 20\,\text{kN} = 20\,000\,\text{N} \]</div><div class="o">\(\cdot 1000\)</div>
+          <div class="w">Zuerst kN in N umrechnen.</div></div>
+        <div class="r"><div class="e">\[ A_1 = \frac{\pi\cdot (20\,\text{mm})^2}{4} \approx 314{,}16\,\text{mm}^2 \qquad A_2 = \frac{\pi\cdot (12\,\text{mm})^2}{4} \approx 113{,}10\,\text{mm}^2 \]</div><div class="o">Kreisformel</div>
+          <div class="w">Beide Querschnitte sind Kreise: \(20^2 = 400\) und \(12^2 = 144\), jeweils mal \(\pi\) und durch 4.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{\sigma_1} = \frac{20\,000\,\text{N}}{314{,}16\,\text{mm}^2} \approx 63{,}66\,\text{N/mm}^2}} \]</div><div class="o"></div>
+          <div class="w">Spannung im dicken Teil (Schnitt 1).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{\sigma_2} = \frac{20\,000\,\text{N}}{113{,}10\,\text{mm}^2} \approx 176{,}84\,\text{N/mm}^2}} \]</div><div class="o"></div>
+          <div class="w">Spannung im dünnen Teil (Schnitt 2) — fast dreimal so groß.</div></div>
+      </div>
+      <p>Warum „fast dreimal“? Das Verhältnis der Spannungen ist das umgekehrte Verhältnis der Flächen:
+        \(\tfrac{\sigma_2}{\sigma_1} = \tfrac{A_1}{A_2} = \left(\tfrac{20}{12}\right)^2 \approx 2{,}78\). Der dünne Teil entscheidet, ob der Stab hält.</p>
+    </div>
+  </div>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p>Bei gleicher Kraft hat die Stelle mit dem <b>kleinsten Querschnitt</b> die <b>größte Spannung</b>. Diese Stelle heißt <b>gefährdeter Querschnitt</b> —
+      dort rechnet man nach. Bei einer Schraube ist das das Gewinde (darum \(A_S\)).</p>
+    <p><i>Für Profis:</i> An scharfen Absätzen, Kerben und Löchern ist die Spannung in Wirklichkeit sogar noch etwas höher als \(F : A\) (<b>Kerbwirkung</b>).
+      Darum macht man Absätze mit Rundungen.</p>
+  </div>
+  <details class="probe"><summary>Probier selbst: Ein abgesetzter Stab (\(d_1 = 16\,\text{mm}\), \(d_2 = 10\,\text{mm}\)) wird mit \(\cF{F} = 15\,\text{kN}\) gezogen. Berechne beide Spannungen.</summary>
+    <div class="pb">
+      \[ A_1 = \frac{\pi\cdot 16^2}{4}\,\text{mm}^2 \approx 201{,}06\,\text{mm}^2 \qquad \cU{\sigma_1} = \frac{15\,000\,\text{N}}{201{,}06\,\text{mm}^2} \approx \underline{\underline{74{,}60\,\text{N/mm}^2}} \]
+      \[ A_2 = \frac{\pi\cdot 10^2}{4}\,\text{mm}^2 \approx 78{,}54\,\text{mm}^2 \qquad \cU{\sigma_2} = \frac{15\,000\,\text{N}}{78{,}54\,\text{mm}^2} \approx \underline{\underline{190{,}99\,\text{N/mm}^2}} \]
+      <p>Gefährdet ist der dünne Teil mit \(d_2 = 10\,\text{mm}\).</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 5 -->
+<section class="sec" id="sp-umstellen">
+  <h2>5 · Die Formel umstellen: in alle Richtungen rechnen</h2>
+  <p>In \(\sigma = F : A\) stecken drei Größen. Kennst du zwei davon, kannst du die dritte ausrechnen. Das braucht man in der Technik ständig:</p>
+  <ul>
+    <li><b>\(\sigma\) gesucht</b> — Wie stark ist das Bauteil belastet? (<b>Nachrechnen</b>)</li>
+    <li><b>\(F\) gesucht</b> — Wie viel Kraft darf das Bauteil höchstens tragen? (<b>Belastbarkeit</b>)</li>
+    <li><b>\(A\) gesucht</b>, daraus oft der Durchmesser \(d\) — Wie dick muss das Bauteil sein? (<b>Bemessen</b>, auch <b>Auslegen</b> genannt)</li>
+  </ul>
+  <figure class="fig">
+    <svg viewBox="0 0 540 175" width="621" role="img" aria-label="Formeldreieck: F oben, sigma und A unten">
+      <path d="M130,15 L240,155 L20,155 Z" class="body"/>
+      <line x1="67.14" y1="95" x2="192.86" y2="95" class="ln"/>
+      <line x1="130" y1="95" x2="130" y2="155" class="ln"/>
+      <text x="130" y="78" class="tx tF" text-anchor="middle">F</text>
+      <text x="95" y="135" class="tx tU" text-anchor="middle">σ</text>
+      <text x="165" y="135" class="tx" text-anchor="middle">A</text>
+      <text x="270" y="45" class="tv" text-anchor="start">σ gesucht: F durch A  →  σ = F / A</text>
+      <text x="270" y="85" class="tv" text-anchor="start">F gesucht: σ mal A  →  F = σ · A</text>
+      <text x="270" y="125" class="tv" text-anchor="start">A gesucht: F durch σ  →  A = F / σ</text>
+      <text x="270" y="160" class="ts" text-anchor="start">Merkhilfe: Gesuchtes zuhalten, Rest ablesen</text>
+    </svg>
+    <figcaption>Bild 15: Das Formeldreieck als Merkhilfe. Halte die gesuchte Größe mit dem Finger zu — was übrig bleibt, ist die Rechnung.
+      Nebeneinander heißt „mal“, übereinander heißt „geteilt durch“.</figcaption>
+  </figure>
+  <p>Das Dreieck ist eine Gedächtnisstütze. Trotzdem solltest du das Umstellen auch richtig können — in anderen Formeln gibt es kein Dreieck.
+    Darum zeigen wir jede Umformung Schritt für Schritt. Die Regeln dazu stehen in <a href="#/thema/grundlagen/g-umformen">Thema 0 · Gleichungen umformen</a>.</p>
+
+  <h3 id="sp-nachF">Kraft gesucht: F = σ · A</h3>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \sigma = \frac{\cU{F}}{A} \]</div><div class="o">\(\cdot A\)</div>
+      <div class="w">\(\cU{F}\) steht oben im Bruch, \(A\) unten. Um das „durch \(A\)“ loszuwerden, nehmen wir beide Seiten mal \(A\)
+        (was man links tut, muss man auch rechts tun).</div></div>
+    <div class="r"><div class="e">\[ \sigma\cdot A = \frac{\cU{F}}{A}\cdot A \]</div><div class="o">\(A\) kürzen</div>
+      <div class="w">Rechts steht „durch \(A\), mal \(A\)“ — das hebt sich auf, so wie \(: 5\) und \(\cdot 5\) sich aufheben.</div></div>
+    <div class="r"><div class="e">\[ \sigma\cdot A = \cU{F} \]</div><div class="o">Seiten tauschen</div>
+      <div class="w">Die gesuchte Größe schreibt man gern nach links. Eine Gleichung darf man immer „umdrehen“.</div></div>
+    <div class="r res"><div class="e">\[ \underline{\underline{\cU{F} = \sigma\cdot A}} \]</div><div class="o"></div>
+      <div class="w">Einheiten-Probe: \(\tfrac{\text{N}}{\text{mm}^2}\cdot\text{mm}^2 = \text{N}\) — die mm² kürzen sich weg, es bleibt eine Kraft. Passt.</div></div>
+  </div>
+
+  <div class="bsp" id="sp-bsp7">
+    <div class="bsp-h">Beispiel 7 · Wie viel Kraft darf ein Flachstahl tragen?</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Flachstahl \(40\,\text{mm}\times 6\,\text{mm}\); die Spannung darf höchstens \(\sigma = 140\,\text{N/mm}^2\) betragen</div>
+        <div><b>Gesucht:</b> größte erlaubte Zugkraft \(\cU{F}\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ A = b\cdot h = 40\,\text{mm}\cdot 6\,\text{mm} = 240\,\text{mm}^2 \]</div><div class="o">Rechteck</div>
+          <div class="w">Zuerst die Querschnittsfläche des Rechtecks.</div></div>
+        <div class="r"><div class="e">\[ \cU{F} = \sigma\cdot A = 140\,\frac{\text{N}}{\text{mm}^2}\cdot 240\,\text{mm}^2 \]</div><div class="o">einsetzen</div>
+          <div class="w">Die umgestellte Formel benutzen. mm² kürzt sich.</div></div>
+        <div class="r"><div class="e">\[ \cU{F} = 33\,600\,\text{N} \]</div><div class="o">\(:1000\)</div>
+          <div class="w">\(140\cdot 240 = 33\,600\). Zum Schluss in kN umrechnen: durch 1000.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F} = 33{,}6\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 id="sp-nachA">Fläche gesucht: A = F / σ</h3>
+  <div class="calc">
+    <div class="r"><div class="e">\[ F = \sigma\cdot\cU{A} \]</div><div class="o">\(:\sigma\)</div>
+      <div class="w">Wir starten mit der Form von oben. \(\cU{A}\) ist mit \(\sigma\) malgenommen. Das Gegenteil von „mal \(\sigma\)“ ist „durch \(\sigma\)“ — auf beiden Seiten.</div></div>
+    <div class="r"><div class="e">\[ \frac{F}{\sigma} = \cU{A} \]</div><div class="o">Seiten tauschen</div>
+      <div class="w">Rechts hebt sich \(\sigma\) weg, links steht \(F\) durch \(\sigma\).</div></div>
+    <div class="r res"><div class="e">\[ \underline{\underline{\cU{A} = \frac{F}{\sigma}}} \]</div><div class="o"></div>
+      <div class="w">Einheiten-Probe: \(\text{N} : \tfrac{\text{N}}{\text{mm}^2} = \text{N}\cdot\tfrac{\text{mm}^2}{\text{N}} = \text{mm}^2\) (durch einen Bruch teilen = mit dem Kehrwert malnehmen). Passt.</div></div>
+  </div>
+  <p>Beim Rechteck mit bekannter Dicke \(h\) bekommst du daraus die nötige Breite: \(A = b\cdot h\;\big|\;:h\) ergibt \(b = A : h\) (siehe Beispiel 22).</p>
+
+  <h3 id="sp-nachd">Durchmesser gesucht: d aus der Fläche</h3>
+  <p>Bei Rundstäben will man meistens nicht \(A\) wissen, sondern gleich den <b>Durchmesser</b>. Dazu stellen wir die Kreisformel nach \(d\) um:</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ A = \frac{\pi\cdot\cU{d}^2}{4} \]</div><div class="o">\(\cdot 4\)</div>
+      <div class="w">Die 4 steht unten im Bruch. Um sie wegzubekommen, nehmen wir beide Seiten mal 4.</div></div>
+    <div class="r"><div class="e">\[ 4\cdot A = \pi\cdot\cU{d}^2 \]</div><div class="o">\(:\pi\)</div>
+      <div class="w">\(\cU{d}^2\) ist mit \(\pi\) malgenommen → beide Seiten durch \(\pi\).</div></div>
+    <div class="r"><div class="e">\[ \frac{4\cdot A}{\pi} = \cU{d}^2 \]</div><div class="o">\(\sqrt{\phantom{x}}\)</div>
+      <div class="w">Jetzt steht \(\cU{d}\) noch im Quadrat. Das Gegenteil von Quadrieren ist <b>Wurzelziehen</b>. Wir ziehen auf beiden Seiten die Wurzel.
+        (Mathematisch gäbe es auch eine negative Lösung — aber ein Durchmesser ist immer positiv.)</div></div>
+    <div class="r res"><div class="e">\[ \underline{\underline{\cU{d} = \sqrt{\frac{4\cdot A}{\pi}}}} \]</div><div class="o"></div>
+      <div class="w">Taschenrechner: <b>√( 4 × A ÷ π )</b> — die ganze Rechnung gehört unter die Wurzel, also Klammer setzen.</div></div>
+  </div>
+  <div class="formel"><div class="lbl">Alle Formen auf einen Blick</div>
+    \[ \sigma = \frac{F}{A} \qquad\qquad F = \sigma\cdot A \qquad\qquad A = \frac{F}{\sigma} \qquad\qquad d = \sqrt{\frac{4\cdot A}{\pi}} \]
+  </div>
+
+  <div class="bsp" id="sp-bsp8">
+    <div class="bsp-h">Beispiel 8 · Wie dick muss der Rundstab sein?</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Zugkraft \(\cF{F} = 80\,\text{kN}\); die Spannung darf höchstens \(\sigma = 160\,\text{N/mm}^2\) sein</div>
+        <div><b>Gesucht:</b> nötige Fläche \(\cU{A}\) und nötiger Durchmesser \(\cU{d}\) (ganze Millimeter)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{A} = \frac{\cF{F}}{\sigma} = \frac{80\,000\,\text{N}}{160\,\text{N/mm}^2} = 500\,\text{mm}^2 \]</div><div class="o">einsetzen</div>
+          <div class="w">kN in N umrechnen (\(80\,\text{kN} = 80\,000\,\text{N}\)), dann die nach \(A\) umgestellte Formel benutzen. So viel Fläche braucht der Stab mindestens.</div></div>
+        <div class="r"><div class="e">\[ \cU{d} = \sqrt{\frac{4\cdot 500\,\text{mm}^2}{\pi}} = \sqrt{636{,}62\,\text{mm}^2} \]</div><div class="o">einsetzen</div>
+          <div class="w">Die Fläche in die Durchmesser-Formel einsetzen: \(4\cdot 500 = 2000\), durch \(\pi\) ergibt \(636{,}62\).</div></div>
+        <div class="r"><div class="e">\[ \cU{d} \approx 25{,}23\,\text{mm} \]</div><div class="o">aufrunden</div>
+          <div class="w">Die Wurzel aus mm² ist mm. Das ist der <b>kleinste</b> Durchmesser, der gerade noch reicht. Ein echter Stab muss mindestens so dick sein —
+            also runden wir <b>auf</b>.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{d} = 26\,\text{mm}\ \text{(gewählt)}}} \]</div><div class="o"></div></div>
+      </div>
+      <p><b>Probe:</b> Mit \(d = 26\,\text{mm}\) ist \(A \approx 530{,}93\,\text{mm}^2\) und \(\sigma = 80\,000 : 530{,}93 \approx 150{,}68\,\text{N/mm}^2 \le 160\,\text{N/mm}^2\). Passt.
+        Mit \(d = 25\,\text{mm}\) wäre \(A \approx 490{,}87\,\text{mm}^2\) und \(\sigma \approx 162{,}97\,\text{N/mm}^2\) — zu viel!</p>
+    </div>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle: falsch gerundet</div>
+    <p>Einen <b>nötigen</b> Durchmesser (oder eine nötige Breite) rundet man immer <b>auf</b>, nie ab. Abrunden macht das Bauteil dünner als nötig — dann ist die
+      Spannung größer als erlaubt. Achtung, umgekehrt beim Rohr: Ein <b>Innen</b>durchmesser wird abgerundet, damit mehr Wand übrig bleibt (Beispiel 24).</p>
+  </div>
+  <details class="probe"><summary>Probier selbst: a) Welche Zugkraft darf eine Schraube M10 tragen, wenn die Spannung höchstens \(200\,\text{N/mm}^2\) sein darf?
+      b) Welcher Durchmesser (ganze mm) ist für \(\cF{F} = 40\,\text{kN}\) bei höchstens \(100\,\text{N/mm}^2\) nötig?</summary>
+    <div class="pb">
+      <p>a) M10: \(A_S = 58{,}0\,\text{mm}^2\) (Tabelle in Abschnitt 3).</p>
+      \[ \cU{F} = \sigma\cdot A_S = 200\,\frac{\text{N}}{\text{mm}^2}\cdot 58\,\text{mm}^2 = 11\,600\,\text{N} = \underline{\underline{11{,}6\,\text{kN}}} \]
+      <p>b) Erst die Fläche, dann der Durchmesser:</p>
+      \[ \cU{A} = \frac{40\,000\,\text{N}}{100\,\text{N/mm}^2} = 400\,\text{mm}^2 \qquad \cU{d} = \sqrt{\frac{4\cdot 400\,\text{mm}^2}{\pi}} \approx 22{,}57\,\text{mm}
+         \;\Rightarrow\; \underline{\underline{d = 23\,\text{mm}}} \]
+      <p>Probe: \(A = \tfrac{\pi\cdot 23^2}{4} \approx 415{,}48\,\text{mm}^2\), \(\sigma \approx 96{,}28\,\text{N/mm}^2 \le 100\,\text{N/mm}^2\).</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 6 -->
+<section class="sec" id="sp-werkstoff">
+  <h2>6 · Wie viel hält der Werkstoff aus?</h2>
+  <p>Jetzt kannst du die Spannung in einem Bauteil ausrechnen. Aber sind \(159\,\text{N/mm}^2\) viel oder wenig? Das hängt vom <b>Werkstoff</b> ab
+    (dem Material, aus dem das Bauteil besteht). Wie viel ein Werkstoff aushält, misst man im Labor.</p>
+
+  <h3 id="sp-zugversuch">Der Zugversuch</h3>
+  <p>Man spannt einen genormten <b>Probestab</b> aus dem Werkstoff in eine Zugprüfmaschine und zieht ihn ganz langsam auseinander, bis er reißt.
+    Dabei misst die Maschine ständig zwei Dinge: die Kraft \(F\) und die Verlängerung \(\Delta l\) (sprich „Delta l“, \(\Delta\) heißt „Unterschied“). Daraus rechnet man:</p>
+  <ul>
+    <li>die <b>Spannung</b> \(\sigma = F : A_0\) — Kraft durch den Anfangsquerschnitt \(A_0\) der Probe,</li>
+    <li>die <b>Dehnung</b> \(\varepsilon = \Delta l : l_0\) — Verlängerung durch die Anfangslänge \(l_0\) (mehr dazu weiter unten).</li>
+  </ul>
+  <p>Zeichnet man \(\sigma\) über \(\varepsilon\) auf, entsteht das <b>Spannungs-Dehnungs-Diagramm</b>. Es ist so etwas wie der Steckbrief eines Werkstoffs.</p>
+
+  <h3 id="sp-diagramm">Das Spannungs-Dehnungs-Diagramm</h3>
+  <figure class="fig">
+    <svg viewBox="0 0 580 345" width="667" role="img" aria-label="Spannungs-Dehnungs-Diagramm von Baustahl S235: elastischer Bereich, Streckgrenze, Zugfestigkeit, Einschnürung und Bruch">
+      <path d="M70,310 L100,169 L100,310 Z" class="fillV"/>
+      <line x1="70" y1="310" x2="545" y2="310" class="axis"/>
+      <line x1="70" y1="310" x2="70" y2="40" class="axis"/>
+      <path d="M552,310 L540,305 L540,315 Z" class="dot"/>
+      <path d="M70,32 L65,44 L75,44 Z" class="dot"/>
+      <text x="80" y="44" class="tx" text-anchor="start">σ<tspan font-style="normal"> in N/mm²</tspan></text>
+      <text x="548" y="334" class="tx" text-anchor="end">ε<tspan font-style="normal"> (Dehnung)</tspan></text>
+      <line x1="70" y1="169" x2="135" y2="169" class="help"/>
+      <line x1="70" y1="94" x2="330" y2="94" class="help"/>
+      <line x1="100" y1="169" x2="100" y2="310" class="help"/>
+      <text x="62" y="174" class="ts" text-anchor="end">235</text>
+      <text x="62" y="99" class="ts" text-anchor="end">360</text>
+      <path d="M70,310 L100,169 L104,175 L110,167 L116,173 L122,168 L128,171 L135,169 C190,125 270,94 330,94 C380,94 420,105 450,128" class="ln3"/>
+      <circle cx="330" cy="94" r="4.5" class="dot"/>
+      <circle cx="100" cy="169" r="4.5" class="dot"/>
+      <line x1="251.28" y1="107.73" x2="208.24" y2="310" class="help"/>
+      <line x1="444" y1="122" x2="456" y2="134" class="ln"/>
+      <line x1="444" y1="134" x2="456" y2="122" class="ln"/>
+      <text x="150" y="193" class="tv" text-anchor="start">Streckgrenze R<tspan dy="4" font-size="74%">e</tspan></text>
+      <text x="330" y="82" class="tv" text-anchor="middle">Zugfestigkeit R<tspan dy="4" font-size="74%">m</tspan></text>
+      <text x="462" y="132" class="tv" text-anchor="start">Bruch</text>
+      <text x="420" y="168" class="ts" text-anchor="middle">Einschnürung</text>
+      <text x="85" y="330" class="ts" text-anchor="middle">elastisch</text>
+      <text x="208.24" y="330" class="ts" text-anchor="middle">bleibende Dehnung</text>
+      <text x="370" y="240" class="ts" text-anchor="middle">plastischer Bereich: Verformung bleibt</text>
+      <text x="259.28" y="147.73" class="ts" text-anchor="start">entlasten</text>
+    </svg>
+    <figcaption>Bild 16: Spannungs-Dehnungs-Diagramm von Baustahl S235 (nur qualitativ: Der elastische Bereich ist in Wirklichkeit noch viel schmaler).
+      Grün getönt: der elastische Bereich. Das Kreuz markiert den Bruch.</figcaption>
+  </figure>
+  <p>Lies das Diagramm von links nach rechts — so, wie die Probe im Versuch immer weiter gezogen wird:</p>
+  <ol>
+    <li><b>Elastischer Bereich</b> (grün, die steile Gerade): Spannung und Dehnung wachsen gleichmäßig. Nimmt man die Last weg, geht der Stab wieder genau
+      auf seine alte Länge zurück — wie eine Feder oder ein Gummiband. <b>Elastisch</b> heißt „federnd“.</li>
+    <li><b>Streckgrenze</b> \(R_e\): Ab hier beginnt der Stahl zu „fließen“: Er dehnt sich weiter, ohne dass die Kraft steigt (die zackige Stelle).
+      Jetzt bleibt etwas zurück: Nimmt man die Last weg, geht der Stab nur ein Stück zurück (gestrichelte Linie „entlasten“) — er bleibt dauerhaft länger.
+      Das nennt man <b>plastische</b> (bleibende) Verformung. So wie bei einer Büroklammer, die man zu weit aufgebogen hat.</li>
+    <li><b>Verfestigung bis zur Zugfestigkeit</b> \(R_m\): Danach steigt die Spannung noch einmal an, bis zum höchsten Punkt der Kurve.
+      Dieser Wert heißt <b>Zugfestigkeit</b> \(R_m\). Mehr Spannung hält der Werkstoff nicht aus.</li>
+    <li><b>Einschnürung und Bruch:</b> Jetzt wird die Probe an einer Stelle deutlich dünner (sie „schnürt sich ein“) und reißt schließlich.
+      Die Kurve fällt hier ab, weil man immer durch die <b>Anfangs</b>fläche \(A_0\) teilt, obwohl die Probe an der Einschnürung schon viel dünner ist.</li>
+  </ol>
+  <div class="formel"><div class="lbl">Die zwei wichtigsten Werkstoffkennwerte</div>
+    \[ R_e = \text{Streckgrenze} \qquad\qquad R_m = \text{Zugfestigkeit} \qquad\qquad (\text{beide in N/mm}^2) \]
+    <p>\(R_e\): Bis zu dieser Spannung verformt sich der Werkstoff nur elastisch — nichts bleibt zurück.<br>
+      \(R_m\): die höchste Spannung, die der Werkstoff aushält; danach reißt er. Merkhilfe: „m“ wie <b>maximal</b>.</p>
+  </div>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p>Ein Bauteil soll sich im Betrieb <b>nicht bleibend verformen</b>. Deshalb muss die Spannung im Bauteil <b>unter der Streckgrenze \(R_e\)</b> bleiben — und zwar
+      mit Abstand (siehe Abschnitt 8). Die Zugfestigkeit \(R_m\) sagt, wann das Bauteil reißt. So weit darf es nie kommen.</p>
+  </div>
+
+  <h3 id="sp-kennwerte">Kennwerte wichtiger Werkstoffe</h3>
+  <table>
+    <tr><th>Werkstoff</th><th>Wofür?</th><th>\(R_e\) in N/mm²</th><th>\(R_m\) in N/mm²</th></tr>
+    <tr><td>S235</td><td>Baustahl: Träger, Bleche, einfache Bauteile</td><td>\(235\)</td><td>\(360\)</td></tr>
+    <tr><td>E295</td><td>Maschinenbaustahl: Wellen, Bolzen, Achsen</td><td>\(295\)</td><td>\(490\)</td></tr>
+    <tr><td>S355</td><td>höherfester Baustahl</td><td>\(355\)</td><td>\(470\)</td></tr>
+    <tr><td>Schraube 4.6</td><td>einfache Schrauben</td><td>\(240\)</td><td>\(400\)</td></tr>
+    <tr><td>Schraube 5.6</td><td>einfache Schrauben</td><td>\(300\)</td><td>\(500\)</td></tr>
+    <tr><td>Schraube 8.8</td><td>Standard im Maschinenbau</td><td>\(640\) *</td><td>\(800\)</td></tr>
+    <tr><td>Schraube 10.9</td><td>hochfeste Schrauben</td><td>\(900\) *</td><td>\(1000\)</td></tr>
+    <tr><td>Schraube 12.9</td><td>sehr hochfeste Schrauben</td><td>\(1080\) *</td><td>\(1200\)</td></tr>
+  </table>
+  <p><small>* Ab der Festigkeitsklasse 8.8 haben die Stähle keine deutlich sichtbare Streckgrenze mehr (keine zackige Stelle im Diagramm).
+    Man nimmt stattdessen die <b>0,2-%-Dehngrenze</b> \(R_{p0{,}2}\): die Spannung, bei der nach dem Entlasten \(0{,}2\,\%\) bleibende Dehnung übrig bleibt.
+    In der Rechnung benutzt du sie genau wie \(R_e\).</small></p>
+  <ul>
+    <li><b>S235:</b> „S“ steht für Stahl für den Stahlbau, „235“ für die Streckgrenze (mindestens) \(235\,\text{N/mm}^2\).
+      <b>E295:</b> „E“ steht für Maschinenbaustahl, „295“ wieder für die Streckgrenze.</li>
+    <li><b>Schrauben:</b> Die Festigkeit steht als Zahl auf dem Schraubenkopf, zum Beispiel „8.8“. Daraus rechnet man
+      \(R_m = 8\cdot 100 = 800\,\text{N/mm}^2\) und \(R_e = 8\cdot 8\cdot 10 = 640\,\text{N/mm}^2\). Wie das genau geht, lernst du in
+      <a href="#/thema/festigkeit">Thema 9 · Schrauben-Festigkeitsklassen</a>.</li>
+  </ul>
+
+  <div class="bsp" id="sp-bsp9">
+    <div class="bsp-h">Beispiel 9 · Ab welcher Kraft fließt der Stab, ab welcher reißt er?</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Rundstab aus S235, \(d = 20\,\text{mm}\), also \(A \approx 314{,}16\,\text{mm}^2\); \(R_e = 235\,\text{N/mm}^2\), \(R_m = 360\,\text{N/mm}^2\)</div>
+        <div><b>Gesucht:</b> Kraft \(\cU{F_e}\), bei der der Stab zu fließen beginnt; Kraft \(\cU{F_m}\), bei der er reißt</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{F_e} = R_e\cdot A = 235\,\frac{\text{N}}{\text{mm}^2}\cdot 314{,}16\,\text{mm}^2 \approx 73\,827\,\text{N} \]</div><div class="o">\(F = \sigma\cdot A\)</div>
+          <div class="w">Der Stab fängt an zu fließen, wenn die Spannung \(R_e\) erreicht. Wir setzen also \(\sigma = R_e\) in \(F = \sigma\cdot A\) ein (Abschnitt 5).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_e} \approx 73{,}8\,\text{kN}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \cU{F_m} = R_m\cdot A = 360\,\frac{\text{N}}{\text{mm}^2}\cdot 314{,}16\,\text{mm}^2 \approx 113\,097\,\text{N} \]</div><div class="o">\(F = \sigma\cdot A\)</div>
+          <div class="w">Genauso mit der Zugfestigkeit: Bei dieser Kraft reißt der Stab.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_m} \approx 113{,}1\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Mit \(50\,\text{kN}\) aus Beispiel 2 hat der Stab \(\sigma \approx 159{,}15\,\text{N/mm}^2\). Das ist weniger als \(R_e = 235\,\text{N/mm}^2\) —
+        der Stab bleibt elastisch und federt nach dem Entlasten wieder zurück.</p>
+    </div>
+  </div>
+
+  <h3 id="sp-hooke">Für Profis: Dehnung und Hookesches Gesetz</h3>
+  <p>Die <b>Dehnung</b> \(\varepsilon\) (griechischer Buchstabe „Epsilon“) sagt, um welchen <b>Anteil</b> der Stab länger geworden ist:
+    Verlängerung \(\Delta l\) geteilt durch Anfangslänge \(l_0\). Sie hat keine Einheit (mm durch mm kürzt sich) und wird oft in Prozent angegeben.
+    Beispiel: Ein \(2000\,\text{mm}\) langer Stab wird \(1\,\text{mm}\) länger → \(\varepsilon = 1 : 2000 = 0{,}0005 = 0{,}05\,\%\).</p>
+  <p>Im elastischen Bereich (der Geraden in Bild 16) gilt: Doppelte Spannung → doppelte Dehnung. Spannung und Dehnung sind <b>proportional</b>.
+    Das ist das <b>Hookesche Gesetz</b> (nach dem englischen Forscher Robert Hooke).</p>
+  <div class="formel"><div class="lbl">Dehnung und Hookesches Gesetz</div>
+    \[ \varepsilon = \frac{\Delta l}{l_0} \qquad\qquad \sigma = E\cdot\varepsilon \qquad\qquad E_{\text{Stahl}} \approx 210\,000\,\text{N/mm}^2 \]
+    <p>\(E\) heißt <b>Elastizitätsmodul</b> (kurz E-Modul). Er sagt, wie steif ein Werkstoff ist: Je größer \(E\), desto weniger dehnt er sich bei gleicher Spannung.
+      Das Hookesche Gesetz gilt nur im elastischen Bereich, also bis \(R_e\).</p>
+  </div>
+  <figure class="fig">
+    <svg viewBox="0 0 490 250" width="564" role="img" aria-label="Gerade im elastischen Bereich: Spannung sigma über der Dehnung epsilon, Steigung ist der Elastizitätsmodul E">
+      <line x1="70" y1="220" x2="445" y2="220" class="axis"/>
+      <line x1="70" y1="220" x2="70" y2="30" class="axis"/>
+      <path d="M452,220 L440,215 L440,225 Z" class="dot"/>
+      <path d="M70,22 L65,34 L75,34 Z" class="dot"/>
+      <text x="80" y="32" class="tx" text-anchor="start">σ<tspan font-style="normal"> in N/mm²</tspan></text>
+      <text x="455" y="244" class="tx" text-anchor="middle">ε</text>
+      <line x1="220" y1="141.25" x2="220" y2="220" class="help"/>
+      <line x1="70" y1="141.25" x2="220" y2="141.25" class="help"/>
+      <line x1="370" y1="62.5" x2="370" y2="220" class="help"/>
+      <line x1="70" y1="62.5" x2="370" y2="62.5" class="help"/>
+      <line x1="220" y1="141.25" x2="370" y2="141.25" class="thin"/>
+      <line x1="370" y1="141.25" x2="370" y2="62.5" class="thin"/>
+      <line x1="70" y1="220" x2="391" y2="51.48" class="ln3"/>
+      <circle cx="220" cy="141.25" r="4" class="dot"/>
+      <circle cx="370" cy="62.5" r="4" class="dot"/>
+      <text x="220" y="238" class="ts" text-anchor="middle">0,05 %</text>
+      <text x="370" y="238" class="ts" text-anchor="middle">0,1 %</text>
+      <text x="62" y="146.25" class="ts" text-anchor="end">105</text>
+      <text x="62" y="67.5" class="ts" text-anchor="end">210</text>
+      <text x="295" y="157.25" class="ts" text-anchor="middle">Δε = 0,05 %</text>
+      <text x="378" y="105.88" class="ts" text-anchor="start">Δσ = 105 N/mm²</text>
+      <text x="160" y="100" class="tx" text-anchor="middle">σ = E · ε</text>
+      <text x="160" y="118" class="ts" text-anchor="middle">E ≈ 210 000 N/mm²</text>
+    </svg>
+    <figcaption>Bild 17: Der elastische Bereich von Stahl, vergrößert. Bei \(0{,}05\,\%\) Dehnung ist \(\sigma = 105\,\text{N/mm}^2\), bei \(0{,}1\,\%\) sind es \(210\,\text{N/mm}^2\).
+      Die Steigung der Geraden ist der E-Modul: \(E = \tfrac{\Delta\sigma}{\Delta\varepsilon} = \tfrac{105\,\text{N/mm}^2}{0{,}0005} = 210\,000\,\text{N/mm}^2\).</figcaption>
+  </figure>
+
+  <div class="bsp" id="sp-bsp10">
+    <div class="bsp-h">Beispiel 10 · Um wie viel wird der Stab länger?</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Stahl-Rundstab, Länge \(l_0 = 2\,\text{m} = 2000\,\text{mm}\), Spannung \(\sigma \approx 159{,}15\,\text{N/mm}^2\) (aus Beispiel 2), \(E = 210\,000\,\text{N/mm}^2\)</div>
+        <div><b>Gesucht:</b> Dehnung \(\cU{\varepsilon}\), Verlängerung \(\cU{\Delta l}\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sigma = E\cdot\cU{\varepsilon} \]</div><div class="o">\(:E\)</div>
+          <div class="w">\(\sigma\) ist kleiner als \(R_e = 235\,\text{N/mm}^2\), also gilt das Hookesche Gesetz. \(\cU{\varepsilon}\) ist mit \(E\) malgenommen → durch \(E\) teilen.</div></div>
+        <div class="r"><div class="e">\[ \cU{\varepsilon} = \frac{\sigma}{E} = \frac{159{,}15\,\text{N/mm}^2}{210\,000\,\text{N/mm}^2} \approx 0{,}000758 = 0{,}0758\,\% \]</div><div class="o">einsetzen</div>
+          <div class="w">Die Einheiten kürzen sich — die Dehnung hat keine Einheit. Mal 100 % ergibt Prozent.</div></div>
+        <div class="r"><div class="e">\[ \cU{\varepsilon} = \frac{\cU{\Delta l}}{l_0} \]</div><div class="o">\(\cdot l_0\)</div>
+          <div class="w">Jetzt die Definition der Dehnung nach \(\cU{\Delta l}\) umstellen: \(l_0\) steht unten → beide Seiten mal \(l_0\).</div></div>
+        <div class="r"><div class="e">\[ \cU{\Delta l} = \cU{\varepsilon}\cdot l_0 = 0{,}000758\cdot 2000\,\text{mm} \]</div><div class="o">einsetzen</div>
+          <div class="w">Mit dem ungerundeten Wert weiterrechnen (Taste Ans).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{\Delta l} \approx 1{,}52\,\text{mm}}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Anderthalb Millimeter auf zwei Meter Länge — mit bloßem Auge sieht man das nicht. Darum war die Verformung in Bild 12 so stark übertrieben.</p>
+    </div>
+  </div>
+  <details class="probe"><summary>Probier selbst: Ein \(1{,}5\,\text{m}\) langer Stahlstab hat eine Zugspannung von \(105\,\text{N/mm}^2\). Um wie viel wird er länger?</summary>
+    <div class="pb">
+      \[ \cU{\varepsilon} = \frac{105\,\text{N/mm}^2}{210\,000\,\text{N/mm}^2} = 0{,}0005 \qquad\qquad \cU{\Delta l} = 0{,}0005\cdot 1500\,\text{mm} = \underline{\underline{0{,}75\,\text{mm}}} \]
+      <p>Nicht vergessen: \(1{,}5\,\text{m} = 1500\,\text{mm}\).</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 7 -->
+<section class="sec" id="sp-beispiele">
+  <h2>7 · Durchgerechnete Beispiele</h2>
+  <p>Jetzt rechnen wir viele typische Aufgaben komplett durch. Jedes Beispiel folgt demselben Rezept:</p>
+  <div class="box kern"><div class="lbl">🎯 Rezept für jede Spannungsaufgabe</div>
+    <ol>
+      <li><b>Gegeben / Gesucht</b> aufschreiben — mit Einheiten.</li>
+      <li><b>Kraft in N</b> umrechnen (kN mal 1000).</li>
+      <li><b>Querschnittsfläche in mm²</b>: Kreis \(\tfrac{\pi\cdot d^2}{4}\), Rechteck \(b\cdot h\), Rohr \(\tfrac{\pi\cdot(D^2 - d^2)}{4}\), Schraube \(A_S\) aus der Tabelle.</li>
+      <li><b>Formel</b> \(\sigma = F : A\) (oder umgestellt) — einsetzen, ausrechnen.</li>
+      <li><b>Ergebnis</b> runden, „Zug“ oder „Druck“ dazuschreiben und mit dem Werkstoff vergleichen (\(\sigma\) muss unter \(R_e\) bleiben).</li>
+    </ol>
+  </div>
+
+  <h3 id="sp-b-grund">Spannung ausrechnen</h3>
+
+  <div class="bsp" id="sp-bsp11">
+    <div class="bsp-h">Beispiel 11 · Rundstab unter Zug</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Rundstab aus S235 (\(R_e = 235\,\text{N/mm}^2\)), \(d = 20\,\text{mm}\), Zugkraft \(\cF{F} = 50\,\text{kN}\)</div>
+        <div><b>Gesucht:</b> Zugspannung \(\cU{\sigma_z}\); bleibt der Stab elastisch?</div></div>
+      <figure class="fig">
+        <svg viewBox="0 0 540 130" width="621" role="img" aria-label="Rundstab mit 20 mm Durchmesser, mit 50 kN gezogen">
+          <rect x="140" y="55" width="200" height="40" class="body"/>
+          <line x1="140" y1="75" x2="58" y2="75" class="aF"/>
+          <line x1="340" y1="75" x2="422" y2="75" class="aF"/>
+          <text x="97" y="62" class="tx tF" text-anchor="middle">F<tspan font-style="normal"> = 50 kN</tspan></text>
+          <text x="383" y="62" class="tx tF" text-anchor="middle">F<tspan font-style="normal"> = 50 kN</tspan></text>
+          <text x="240" y="80" class="ts" text-anchor="middle">Rundstab</text>
+          <text x="490" y="38" class="ts" text-anchor="middle">Querschnitt</text>
+          <circle cx="490" cy="75" r="20" class="body"/>
+          <line x1="470" y1="75" x2="510" y2="75" class="dim"/>
+          <text x="490" y="115" class="ts" text-anchor="middle">d = 20 mm</text>
+        </svg>
+        <figcaption>Bild 18: Rundstab mit \(d = 20\,\text{mm}\), an beiden Enden mit \(50\,\text{kN}\) gezogen.</figcaption>
+      </figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cF{F} = 50\,\text{kN} = 50\,000\,\text{N} \]</div><div class="o">\(\cdot 1000\)</div>
+          <div class="w">Schritt 2 des Rezepts: kN in N.</div></div>
+        <div class="r"><div class="e">\[ A = \frac{\pi\cdot d^2}{4} = \frac{\pi\cdot (20\,\text{mm})^2}{4} \approx 314{,}16\,\text{mm}^2 \]</div><div class="o">Kreisformel</div>
+          <div class="w">Schritt 3: Der Querschnitt ist ein Kreis. \(20^2 = 400\), mal \(\pi\), durch 4.</div></div>
+        <div class="r"><div class="e">\[ \cU{\sigma_z} = \frac{\cF{F}}{A} = \frac{50\,000\,\text{N}}{314{,}16\,\text{mm}^2} \]</div><div class="o">einsetzen</div>
+          <div class="w">Schritt 4: Kraft durch Fläche. Mit dem ungerundeten Wert der Fläche weiterrechnen (Ans-Taste).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{\sigma_z} \approx 159{,}15\,\text{N/mm}^2\ \text{(Zug)}}} \]</div><div class="o"></div>
+          <div class="w">Schritt 5: \(159{,}15\,\text{N/mm}^2 \lt 235\,\text{N/mm}^2 = R_e\) — der Stab bleibt elastisch.</div></div>
+      </div>
+      <p>Zum Nachrechnen mit anderen Zahlen: <a href="#/tool/spannung/rundstab">Werkzeug „Spannung“ · Rundstab</a>.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="sp-bsp12">
+    <div class="bsp-h">Beispiel 12 · Flachstahl unter Zug</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Flachstahl \(30\,\text{mm}\times 10\,\text{mm}\), Zugkraft \(\cF{F} = 45\,\text{kN}\)</div>
+        <div><b>Gesucht:</b> Zugspannung \(\cU{\sigma_z}\)</div></div>
+      <figure class="fig">
+        <svg viewBox="0 0 560 135" width="644" role="img" aria-label="Flachstahl 30 mm mal 10 mm, mit 45 kN gezogen">
+          <rect x="115" y="60" width="190" height="30" class="body"/>
+          <line x1="115" y1="75" x2="38" y2="75" class="aF"/>
+          <line x1="305" y1="75" x2="382" y2="75" class="aF"/>
+          <text x="72" y="62" class="tx tF" text-anchor="middle">F<tspan font-style="normal"> = 45 kN</tspan></text>
+          <text x="348" y="62" class="tx tF" text-anchor="middle">F<tspan font-style="normal"> = 45 kN</tspan></text>
+          <text x="210" y="80" class="ts" text-anchor="middle">Flachstahl</text>
+          <text x="465" y="45" class="ts" text-anchor="middle">Querschnitt</text>
+          <rect x="420" y="60" width="90" height="30" class="body"/>
+          <line x1="420" y1="108" x2="510" y2="108" class="dim"/>
+          <text x="465" y="125" class="ts" text-anchor="middle">30 mm</text>
+          <line x1="525" y1="60" x2="525" y2="90" class="dim"/>
+          <text x="531" y="80" class="ts" text-anchor="start">10</text>
+        </svg>
+        <figcaption>Bild 19: Links der Flachstahl von der Seite, rechts sein rechteckiger Querschnitt \(30\,\text{mm}\times 10\,\text{mm}\).</figcaption>
+      </figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cF{F} = 45\,\text{kN} = 45\,000\,\text{N} \]</div><div class="o">\(\cdot 1000\)</div>
+          <div class="w">kN in N.</div></div>
+        <div class="r"><div class="e">\[ A = b\cdot h = 30\,\text{mm}\cdot 10\,\text{mm} = 300\,\text{mm}^2 \]</div><div class="o">Rechteck</div>
+          <div class="w">Der Querschnitt ist ein Rechteck: Breite mal Dicke.</div></div>
+        <div class="r"><div class="e">\[ \cU{\sigma_z} = \frac{\cF{F}}{A} = \frac{45\,000\,\text{N}}{300\,\text{mm}^2} \]</div><div class="o">einsetzen</div>
+          <div class="w">\(45\,000 : 300 = 150\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{\sigma_z} = 150\,\text{N/mm}^2\ \text{(Zug)}}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Im Werkzeug: <a href="#/tool/spannung/rechteck">Werkzeug „Spannung“ · Rechteck</a>.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="sp-bsp13">
+    <div class="bsp-h">Beispiel 13 · Rohr unter Zug</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Rohr mit \(D = 40\,\text{mm}\), \(d = 30\,\text{mm}\), Zugkraft \(\cF{F} = 60\,\text{kN}\)</div>
+        <div><b>Gesucht:</b> Querschnittsfläche \(A\), Zugspannung \(\cU{\sigma_z}\)</div></div>
+      <figure class="fig">
+        <svg viewBox="0 0 540 160" width="621" role="img" aria-label="Rohr mit Außendurchmesser 40 mm und Innendurchmesser 30 mm, mit 60 kN gezogen">
+          <rect x="115" y="45" width="190" height="80" class="body"/>
+          <line x1="115" y1="55" x2="305" y2="55" class="help"/>
+          <line x1="115" y1="115" x2="305" y2="115" class="help"/>
+          <line x1="115" y1="85" x2="38" y2="85" class="aF"/>
+          <line x1="305" y1="85" x2="382" y2="85" class="aF"/>
+          <text x="72" y="72" class="tx tF" text-anchor="middle">F<tspan font-style="normal"> = 60 kN</tspan></text>
+          <text x="348" y="72" class="tx tF" text-anchor="middle">F<tspan font-style="normal"> = 60 kN</tspan></text>
+          <text x="465" y="32" class="ts" text-anchor="middle">Querschnitt</text>
+          <path d="M425,85 A40,40 0 1 0 505,85 A40,40 0 1 0 425,85 Z M435,85 A30,30 0 1 0 495,85 A30,30 0 1 0 435,85 Z" class="body" fill-rule="evenodd"/>
+          <text x="465" y="90" class="ts" text-anchor="middle">d = 30</text>
+          <text x="465" y="146" class="ts" text-anchor="middle">D = 40 mm</text>
+        </svg>
+        <figcaption>Bild 20: Das Rohr von der Seite (gestrichelt: die Bohrung innen) und sein Kreisring-Querschnitt.</figcaption>
+      </figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cF{F} = 60\,\text{kN} = 60\,000\,\text{N} \]</div><div class="o">\(\cdot 1000\)</div>
+          <div class="w">kN in N.</div></div>
+        <div class="r"><div class="e">\[ A = \frac{\pi\cdot\left(D^2 - d^2\right)}{4} = \frac{\pi\cdot\left(1600 - 900\right)}{4}\,\text{mm}^2 = \frac{\pi\cdot 700}{4}\,\text{mm}^2 \]</div><div class="o">Rohr-Formel</div>
+          <div class="w">Erst quadrieren (\(40^2 = 1600\), \(30^2 = 900\)), dann abziehen — nicht \((40 - 30)^2\)!</div></div>
+        <div class="r"><div class="e">\[ A \approx 549{,}78\,\text{mm}^2 \]</div><div class="o">ausrechnen</div>
+          <div class="w">\(\pi\cdot 700 : 4 \approx 549{,}78\). Das ist die Fläche des Stahlrings.</div></div>
+        <div class="r"><div class="e">\[ \cU{\sigma_z} = \frac{\cF{F}}{A} = \frac{60\,000\,\text{N}}{549{,}78\,\text{mm}^2} \]</div><div class="o">einsetzen</div>
+          <div class="w">Kraft durch die Ringfläche.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{\sigma_z} \approx 109{,}13\,\text{N/mm}^2\ \text{(Zug)}}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Im Werkzeug: <a href="#/tool/spannung/rohr">Werkzeug „Spannung“ · Rohr</a>.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="sp-bsp14">
+    <div class="bsp-h">Beispiel 14 · Schraube M12 unter Zug</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Gewindestange M12, Zugkraft \(\cF{F} = 20\,\text{kN}\)</div>
+        <div><b>Gesucht:</b> Zugspannung \(\cU{\sigma_z}\) im Gewinde</div></div>
+      <figure class="fig">
+        <svg viewBox="0 0 360 300" width="330" role="img" aria-label="Gewindestange M12 hängt an einer Decke; unten zieht über die Mutter eine Kraft von 20 kN">
+          <rect x="40" y="10" width="280" height="40" class="gnd"/>
+          <line x1="40" y1="50" x2="320" y2="50" class="ln"/>
+          <rect x="165" y="50" width="30" height="190" class="body"/>
+          <line x1="169" y1="50" x2="169" y2="240" class="thin"/>
+          <line x1="191" y1="50" x2="191" y2="240" class="thin"/>
+          <rect x="140" y="200" width="80" height="8" class="body"/>
+          <rect x="150" y="208" width="60" height="24" class="body"/>
+          <line x1="170" y1="208" x2="170" y2="232" class="thin"/>
+          <line x1="190" y1="208" x2="190" y2="232" class="thin"/>
+          <line x1="180" y1="242" x2="180" y2="289" class="aF"/>
+          <text x="192" y="274" class="tx tF" text-anchor="start">F<tspan font-style="normal"> = 20 kN</tspan></text>
+          <line x1="150" y1="125" x2="210" y2="125" class="help"/>
+          <text x="216" y="130" class="tx" text-anchor="start">A<tspan dy="4" font-size="74%">S</tspan><tspan dy="-4" font-style="normal"> (M12)</tspan></text>
+          <text x="310" y="68" class="ts" text-anchor="end">Decke</text>
+          <text x="226" y="225" class="ts" text-anchor="start">Mutter</text>
+        </svg>
+        <figcaption>Bild 21: Eine Gewindestange M12 hängt an der Decke; unten zieht über die Mutter eine Kraft von \(20\,\text{kN}\).
+          Gefährdet ist der Gewindequerschnitt (gestrichelt).</figcaption>
+      </figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cF{F} = 20\,\text{kN} = 20\,000\,\text{N} \]</div><div class="o">\(\cdot 1000\)</div>
+          <div class="w">kN in N.</div></div>
+        <div class="r"><div class="e">\[ A_S = 84{,}3\,\text{mm}^2 \]</div><div class="o">Tabelle</div>
+          <div class="w">Bei Schrauben gilt der Spannungsquerschnitt aus der Tabelle in Abschnitt 3 (Zeile M12) — <b>nicht</b> \(\tfrac{\pi\cdot 12^2}{4}\).</div></div>
+        <div class="r"><div class="e">\[ \cU{\sigma_z} = \frac{\cF{F}}{A_S} = \frac{20\,000\,\text{N}}{84{,}3\,\text{mm}^2} \]</div><div class="o">einsetzen</div>
+          <div class="w">Kraft durch Spannungsquerschnitt.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{\sigma_z} \approx 237{,}25\,\text{N/mm}^2\ \text{(Zug)}}} \]</div><div class="o"></div></div>
+      </div>
+      <p><b>Vergleich:</b> Mit dem falschen Nennquerschnitt \(113{,}10\,\text{mm}^2\) käme nur \(\approx 176{,}84\,\text{N/mm}^2\) heraus — die Schraube würde viel zu gut dastehen.
+        Ist die Schraube aus Festigkeitsklasse 8.8 (\(R_e = 640\,\text{N/mm}^2\)), hält sie locker. Eine Schraube 4.6 (\(R_e = 240\,\text{N/mm}^2\)) wäre dagegen
+        fast an ihrer Streckgrenze — viel zu knapp.</p>
+      <p>Im Werkzeug: <a href="#/tool/spannung/m12">Werkzeug „Spannung“ · Schraube M12</a>.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="sp-bsp15">
+    <div class="bsp-h">Beispiel 15 · Runde Stütze unter Druck</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> kurze runde Stütze, \(d = 50\,\text{mm}\), Druckkraft \(\cF{F} = 100\,\text{kN}\)</div>
+        <div><b>Gesucht:</b> Druckspannung \(\cU{\sigma_d}\)</div></div>
+      <figure class="fig">
+        <svg viewBox="0 0 300 270" width="280" role="img" aria-label="Runde Stütze mit 50 mm Durchmesser, von oben mit 100 kN belastet">
+          <rect x="30" y="245" width="240" height="15" class="gnd"/>
+          <line x1="30" y1="245" x2="270" y2="245" class="ln"/>
+          <rect x="125" y="70" width="50" height="175" class="body"/>
+          <rect x="100" y="60" width="100" height="10" class="body"/>
+          <line x1="150" y1="8" x2="150" y2="57" class="aF"/>
+          <text x="162" y="34" class="tx tF" text-anchor="start">F<tspan font-style="normal"> = 100 kN</tspan></text>
+          <line x1="125" y1="165" x2="175" y2="165" class="dim"/>
+          <text x="183" y="170" class="ts" text-anchor="start">d = 50 mm</text>
+          <text x="150" y="120" class="ts" text-anchor="middle">Stütze</text>
+        </svg>
+        <figcaption>Bild 22: Die Stütze steht auf dem Boden und wird von oben mit \(100\,\text{kN}\) belastet. Der Boden drückt genauso stark von unten zurück.</figcaption>
+      </figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cF{F} = 100\,\text{kN} = 100\,000\,\text{N} \]</div><div class="o">\(\cdot 1000\)</div>
+          <div class="w">kN in N.</div></div>
+        <div class="r"><div class="e">\[ A = \frac{\pi\cdot (50\,\text{mm})^2}{4} = \frac{\pi\cdot 2500\,\text{mm}^2}{4} \approx 1963{,}50\,\text{mm}^2 \]</div><div class="o">Kreisformel</div>
+          <div class="w">Der Querschnitt der Stütze ist ein Kreis mit \(50\,\text{mm}\) Durchmesser.</div></div>
+        <div class="r"><div class="e">\[ \cU{\sigma_d} = \frac{\cF{F}}{A} = \frac{100\,000\,\text{N}}{1963{,}50\,\text{mm}^2} \]</div><div class="o">einsetzen</div>
+          <div class="w">Bei Druck dieselbe Formel. Man rechnet mit dem Betrag der Kraft.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{\sigma_d} \approx 50{,}93\,\text{N/mm}^2\ \text{(Druck)}}} \]</div><div class="o"></div>
+          <div class="w">„(Druck)“ dazuschreiben, damit klar ist, dass die Stütze zusammengedrückt wird.</div></div>
+      </div>
+      <p>Im Werkzeug: <a href="#/tool/spannung/druck">Werkzeug „Spannung“ · Druckstütze</a>.</p>
+    </div>
+  </div>
+
+  <h3 id="sp-b-aufgaben">Aus den Aufgaben von Thema 3</h3>
+  <p>In <a href="#/thema/seilkraefte">Thema 3</a> hast du Seil- und Stabkräfte ausgerechnet. Die Frage danach ist immer: <b>Hält das Seil, hält der Stab?</b>
+    Dafür brauchst du die Spannung.</p>
+
+  <div class="bsp" id="sp-bsp16">
+    <div class="bsp-h">Beispiel 16 · Seil 1 aus Aufgabe B 57</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Seilkraft aus <a href="#/aufgaben/a-57">B 57</a>: \(\cF{F_{S1}} \approx 50{,}35\,\text{kN}\); Seil vereinfacht als voller Rundquerschnitt mit \(d = 16\,\text{mm}\)</div>
+        <div><b>Gesucht:</b> Zugspannung \(\cU{\sigma_z}\) im Seil 1</div></div>
+      <figure class="fig">
+        <svg viewBox="0 0 540 225" width="621" role="img" aria-label="Aufgabe B 57: Maschinenteil hängt an zwei Seilen am Kranhaken; Seil 1 hat 16 mm Durchmesser">
+          <rect x="60" y="155" width="360" height="60" class="body"/>
+          <text x="240" y="192" class="ts" text-anchor="middle">Maschinenteil, F<tspan dy="4" font-size="74%">G</tspan><tspan dy="-4"> = 50 kN</tspan></text>
+          <line x1="200" y1="60" x2="80" y2="155" class="ln3"/>
+          <line x1="200" y1="60" x2="400" y2="155" class="ln3"/>
+          <line x1="200" y1="60" x2="200" y2="12" class="ln"/>
+          <circle cx="200" cy="60" r="5" class="pin"/>
+          <text x="210" y="26" class="ts" text-anchor="start">Kranhaken</text>
+          <text x="118" y="95" class="tv" text-anchor="end">Seil 1</text>
+          <text x="118" y="116" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">S1</tspan><tspan dy="-4" font-style="normal"> ≈ 50,35 kN</tspan></text>
+          <text x="300" y="95" class="tv" text-anchor="start">Seil 2</text>
+          <text x="470" y="22" class="ts" text-anchor="middle">Querschnitt Seil 1</text>
+          <circle cx="470" cy="60" r="24" class="body"/>
+          <line x1="446" y1="60" x2="494" y2="60" class="dim"/>
+          <text x="470" y="104" class="ts" text-anchor="middle">d = 16 mm</text>
+        </svg>
+        <figcaption>Bild 23: Das Maschinenteil aus B 57 hängt an zwei Seilen am Kranhaken. Seil 1 ist das steilere, stärker belastete Seil.</figcaption>
+      </figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cF{F_{S1}} \approx 50{,}35\,\text{kN} = 50\,350\,\text{N} \]</div><div class="o">\(\cdot 1000\)</div>
+          <div class="w">Die Seilkraft kommt aus der Gleichgewichtsrechnung von B 57 (dort ausführlich hergeleitet). In N umrechnen.</div></div>
+        <div class="r"><div class="e">\[ A = \frac{\pi\cdot (16\,\text{mm})^2}{4} = \frac{\pi\cdot 256\,\text{mm}^2}{4} \approx 201{,}06\,\text{mm}^2 \]</div><div class="o">Kreisformel</div>
+          <div class="w">Wir tun so, als sei das Seil ein voller Rundstab mit \(16\,\text{mm}\) Durchmesser.</div></div>
+        <div class="r"><div class="e">\[ \cU{\sigma_z} = \frac{\cF{F_{S1}}}{A} = \frac{50\,350\,\text{N}}{201{,}06\,\text{mm}^2} \]</div><div class="o">einsetzen</div>
+          <div class="w">Kraft durch Fläche.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{\sigma_z} \approx 250{,}4\,\text{N/mm}^2\ \text{(Zug)}}} \]</div><div class="o"></div></div>
+      </div>
+      <p><b>Was heißt das?</b> Ein Rundstab aus S235 (\(R_e = 235\,\text{N/mm}^2\)) würde sich hier schon bleibend dehnen — \(250{,}4\) ist mehr als \(235\).
+        Echte Drahtseile bestehen aus vielen dünnen, sehr festen Stahldrähten und werden nach den Tabellen des Herstellers ausgewählt.
+        Die Rechnung zeigt aber: Ein \(16\,\text{mm}\) dicker Baustahl würde hier nicht reichen.
+        Die Kraft zum Nachrechnen gibt es im <a href="#/tool/knoten/a57">Werkzeug „Knoten“ · B 57</a>.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="sp-bsp17">
+    <div class="bsp-h">Beispiel 17 · Zugstab und Druckstab am Drehkran (B 55)</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Stabkräfte aus <a href="#/aufgaben/a-55">B 55</a>: Zugstab \(\cF{Z} \approx 28{,}48\,\text{kN}\), Druckstab \(\cF{D} \approx 40{,}14\,\text{kN}\).
+          Angenommene Querschnitte (stehen nicht auf dem Blatt): Zugstab Rundstahl \(d = 16\,\text{mm}\), Druckstab Rohr \(40\,\text{mm}\times 4\,\text{mm}\) (\(D = 40\,\text{mm}\), Wanddicke \(s = 4\,\text{mm}\))</div>
+        <div><b>Gesucht:</b> Spannungen in beiden Stäben</div></div>
+      <p><b>Zugstab:</b></p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ A_Z = \frac{\pi\cdot 16^2}{4}\,\text{mm}^2 \approx 201{,}06\,\text{mm}^2 \]</div><div class="o">Kreisformel</div>
+          <div class="w">Kreisquerschnitt mit \(16\,\text{mm}\) Durchmesser.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{\sigma_z} = \frac{28\,480\,\text{N}}{201{,}06\,\text{mm}^2} \approx 141{,}65\,\text{N/mm}^2\ \text{(Zug)}}} \]</div><div class="o"></div>
+          <div class="w">\(28{,}48\,\text{kN} = 28\,480\,\text{N}\), dann durch die Fläche teilen.</div></div>
+      </div>
+      <p><b>Druckstab:</b></p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ d = D - 2\cdot s = 40\,\text{mm} - 2\cdot 4\,\text{mm} = 32\,\text{mm} \]</div><div class="o">Innendurchmesser</div>
+          <div class="w">Gegeben ist die Wanddicke. Die Wand kommt auf beiden Seiten des Lochs vor, also zweimal abziehen.</div></div>
+        <div class="r"><div class="e">\[ A_D = \frac{\pi\cdot\left(40^2 - 32^2\right)}{4}\,\text{mm}^2 = \frac{\pi\cdot 576}{4}\,\text{mm}^2 \approx 452{,}39\,\text{mm}^2 \]</div><div class="o">Rohr-Formel</div>
+          <div class="w">\(40^2 = 1600\), \(32^2 = 1024\), Differenz \(576\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{\sigma_d} = \frac{40\,140\,\text{N}}{452{,}39\,\text{mm}^2} \approx 88{,}73\,\text{N/mm}^2\ \text{(Druck)}}} \]</div><div class="o"></div>
+          <div class="w">\(40{,}14\,\text{kN} = 40\,140\,\text{N}\). Für einen langen Druckstab müsste man zusätzlich das Knicken prüfen (Abschnitt 4).</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bsp" id="sp-bsp18">
+    <div class="bsp-h">Beispiel 18 · Das Gewinde am Kranhaken (B 57)</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Der Kranhaken trägt das ganze Maschinenteil: \(\cF{F} = F_G = 50\,\text{kN}\). Angenommen, sein Schaft ist mit einem Gewinde M20 in der Hakenflasche befestigt (steht nicht auf dem Blatt).</div>
+        <div><b>Gesucht:</b> Zugspannung \(\cU{\sigma_z}\) im Gewinde</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ A_S = 245\,\text{mm}^2 \]</div><div class="o">Tabelle</div>
+          <div class="w">Spannungsquerschnitt für M20 aus der Tabelle in Abschnitt 3.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{\sigma_z} = \frac{50\,000\,\text{N}}{245\,\text{mm}^2} \approx 204{,}08\,\text{N/mm}^2\ \text{(Zug)}}} \]</div><div class="o"></div>
+          <div class="w">\(50\,\text{kN} = 50\,000\,\text{N}\) durch \(A_S\). Vergleich mit Beispiel 16: Der Haken trägt etwa gleich viel Kraft wie Seil 1 (\(50\) statt \(50{,}35\,\text{kN}\)),
+            hat aber mehr Fläche (\(245\) statt \(201{,}06\,\text{mm}^2\)) — darum ist seine Spannung kleiner.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bsp" id="sp-bsp19">
+    <div class="bsp-h">Beispiel 19 · Kettenglied: zwei Querschnitte</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Rundstahlkette, Drahtdurchmesser \(d = 10\,\text{mm}\), Zugkraft \(\cF{F} = 20\,\text{kN}\)</div>
+        <div><b>Gesucht:</b> Zugspannung \(\cU{\sigma_z}\) im Kettenglied</div></div>
+      <figure class="fig">
+        <svg viewBox="0 0 540 175" width="621" role="img" aria-label="Kettenglied aus Rundstahl: ein Schnitt quer durch das Glied trifft zwei Kreisquerschnitte">
+          <path d="M140,50 L260,50 A40,40 0 0 1 260,130 L140,130 A40,40 0 0 1 140,50 Z M140,70 L260,70 A20,20 0 0 1 260,110 L140,110 A20,20 0 0 1 140,70 Z" class="body" fill-rule="evenodd"/>
+          <rect x="196" y="50" width="8" height="20" class="fillF"/>
+          <rect x="196" y="110" width="8" height="20" class="fillF"/>
+          <line x1="200" y1="35" x2="200" y2="145" class="help"/>
+          <text x="200" y="27" class="ts" text-anchor="middle">Schnitt</text>
+          <line x1="100" y1="90" x2="43" y2="90" class="aF"/>
+          <line x1="300" y1="90" x2="357" y2="90" class="aF"/>
+          <text x="70" y="78" class="tx tF" text-anchor="middle">F</text>
+          <text x="330" y="78" class="tx tF" text-anchor="middle">F</text>
+          <circle cx="450" cy="70" r="10" class="fillF"/>
+          <circle cx="450" cy="70" r="10" class="ln"/>
+          <circle cx="450" cy="110" r="10" class="fillF"/>
+          <circle cx="450" cy="110" r="10" class="ln"/>
+          <text x="450" y="45" class="ts" text-anchor="middle">Schnittflächen</text>
+          <text x="450" y="145" class="ts" text-anchor="middle">2 Kreise,</text>
+          <text x="450" y="162" class="ts" text-anchor="middle">je d = 10 mm</text>
+        </svg>
+        <figcaption>Bild 24: Schneidet man ein Kettenglied quer durch, trifft man den Draht <b>zweimal</b> (oben und unten). Die Kraft verteilt sich auf beide Kreise.</figcaption>
+      </figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ A = 2\cdot\frac{\pi\cdot (10\,\text{mm})^2}{4} = 2\cdot 78{,}54\,\text{mm}^2 = 157{,}08\,\text{mm}^2 \]</div><div class="o">zwei Kreise</div>
+          <div class="w">Jeder Schnitt durch das Glied geht durch beide Schenkel. Beide tragen gemeinsam — also zählt die doppelte Kreisfläche.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{\sigma_z} = \frac{20\,000\,\text{N}}{157{,}08\,\text{mm}^2} \approx 127{,}32\,\text{N/mm}^2\ \text{(Zug)}}} \]</div><div class="o"></div>
+          <div class="w">Wer den Faktor 2 vergisst, bekommt \(\approx 254{,}65\,\text{N/mm}^2\) — doppelt so viel wie in Wirklichkeit.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <details class="probe"><summary>Probier selbst: Eine Schraube M16 wird mit \(\cF{F} = 30\,\text{kN}\) gezogen. Wie groß ist die Spannung?</summary>
+    <div class="pb">
+      \[ A_S = 157\,\text{mm}^2 \ \text{(Tabelle)} \qquad \cU{\sigma_z} = \frac{30\,000\,\text{N}}{157\,\text{mm}^2} \approx \underline{\underline{191{,}08\,\text{N/mm}^2}}\ \text{(Zug)} \]
+      <p>Falsch wäre \(\tfrac{\pi\cdot 16^2}{4} \approx 201{,}06\,\text{mm}^2\) → \(\approx 149{,}21\,\text{N/mm}^2\) (zu wenig).</p>
+    </div>
+  </details>
+  <details class="probe"><summary>Probier selbst: Eine Kette mit \(d = 8\,\text{mm}\) trägt \(\cF{F} = 10\,\text{kN}\). Wie groß ist die Spannung im Kettenglied?</summary>
+    <div class="pb">
+      \[ A = 2\cdot\frac{\pi\cdot 8^2}{4}\,\text{mm}^2 \approx 2\cdot 50{,}27\,\text{mm}^2 \approx 100{,}53\,\text{mm}^2 \qquad
+         \cU{\sigma_z} = \frac{10\,000\,\text{N}}{100{,}53\,\text{mm}^2} \approx \underline{\underline{99{,}47\,\text{N/mm}^2}} \]
+    </div>
+  </details>
+
+  <h3 id="sp-b-umgekehrt">Umgekehrt: zulässige Kraft und nötige Größe</h3>
+  <p>Oft ist die Frage andersherum: Die Spannung darf einen bestimmten Wert nicht überschreiten. Wie viel Kraft ist dann erlaubt — oder wie dick muss das Bauteil sein?
+    Die höchste erlaubte Spannung heißt <b>zulässige Spannung</b> \(\sigma_{zul}\). Woher sie kommt, erfährst du in Abschnitt 8.</p>
+
+  <div class="bsp" id="sp-bsp20">
+    <div class="bsp-h">Beispiel 20 · Welche Kraft darf der Stab tragen?</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Rundstab \(d = 16\,\text{mm}\), zulässige Spannung \(\sigma_{zul} = 160\,\text{N/mm}^2\)</div>
+        <div><b>Gesucht:</b> höchste erlaubte Zugkraft \(\cU{F}\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ A = \frac{\pi\cdot 16^2}{4}\,\text{mm}^2 \approx 201{,}06\,\text{mm}^2 \]</div><div class="o">Kreisformel</div>
+          <div class="w">Zuerst die Fläche.</div></div>
+        <div class="r"><div class="e">\[ \cU{F} = \sigma_{zul}\cdot A = 160\,\frac{\text{N}}{\text{mm}^2}\cdot 201{,}06\,\text{mm}^2 \approx 32\,170\,\text{N} \]</div><div class="o">\(F = \sigma\cdot A\)</div>
+          <div class="w">Die nach \(F\) umgestellte Formel (Abschnitt 5). mm² kürzt sich, es bleibt N.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F} \approx 32{,}17\,\text{kN}}} \]</div><div class="o"></div>
+          <div class="w">Durch 1000 → kN. Mehr Kraft darf der Stab nicht bekommen.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bsp" id="sp-bsp21">
+    <div class="bsp-h">Beispiel 21 · Welcher Durchmesser ist nötig?</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Zugkraft \(\cF{F} = 30\,\text{kN}\), zulässige Spannung \(\sigma_{zul} = 120\,\text{N/mm}^2\)</div>
+        <div><b>Gesucht:</b> nötiger Durchmesser \(\cU{d}\) (ganze Millimeter)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{A} = \frac{\cF{F}}{\sigma_{zul}} = \frac{30\,000\,\text{N}}{120\,\text{N/mm}^2} = 250\,\text{mm}^2 \]</div><div class="o">\(A = F : \sigma\)</div>
+          <div class="w">So viel Fläche ist mindestens nötig.</div></div>
+        <div class="r"><div class="e">\[ \cU{d} = \sqrt{\frac{4\cdot 250\,\text{mm}^2}{\pi}} = \sqrt{318{,}31\,\text{mm}^2} \approx 17{,}84\,\text{mm} \]</div><div class="o">aufrunden</div>
+          <div class="w">Durchmesser aus der Fläche (Abschnitt 5). Das ist der kleinste mögliche Durchmesser → aufrunden.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{d} = 18\,\text{mm}}} \]</div><div class="o"></div></div>
+      </div>
+      <p><b>Probe:</b> \(A = \tfrac{\pi\cdot 18^2}{4} \approx 254{,}47\,\text{mm}^2\), \(\sigma = 30\,000 : 254{,}47 \approx 117{,}89\,\text{N/mm}^2 \le 120\,\text{N/mm}^2\). Passt.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="sp-bsp22">
+    <div class="bsp-h">Beispiel 22 · Wie breit muss der Flachstahl sein?</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Flachstahl mit Dicke \(h = 8\,\text{mm}\), Zugkraft \(\cF{F} = 36\,\text{kN}\), \(\sigma_{zul} = 150\,\text{N/mm}^2\)</div>
+        <div><b>Gesucht:</b> nötige Breite \(\cU{b}\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ A = \frac{\cF{F}}{\sigma_{zul}} = \frac{36\,000\,\text{N}}{150\,\text{N/mm}^2} = 240\,\text{mm}^2 \]</div><div class="o">\(A = F : \sigma\)</div>
+          <div class="w">Nötige Fläche.</div></div>
+        <div class="r"><div class="e">\[ A = \cU{b}\cdot h \]</div><div class="o">\(:h\)</div>
+          <div class="w">Die Fläche eines Rechtecks ist Breite mal Dicke. \(\cU{b}\) ist mit \(h\) malgenommen → durch \(h\) teilen.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{b} = \frac{A}{h} = \frac{240\,\text{mm}^2}{8\,\text{mm}} = 30\,\text{mm}}} \]</div><div class="o"></div>
+          <div class="w">mm² durch mm ergibt mm. Mit genau \(30\,\text{mm}\) ist \(\sigma = 150\,\text{N/mm}^2\) — genau die Grenze, das ist gerade noch erlaubt.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bsp" id="sp-bsp23">
+    <div class="bsp-h">Beispiel 23 · Welche Schraube reicht?</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Zugkraft \(\cF{F} = 12\,\text{kN}\) auf eine Schraube, \(\sigma_{zul} = 300\,\text{N/mm}^2\)</div>
+        <div><b>Gesucht:</b> kleinste passende Gewindegröße aus der Tabelle</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ A_{S,\text{nötig}} = \frac{\cF{F}}{\sigma_{zul}} = \frac{12\,000\,\text{N}}{300\,\text{N/mm}^2} = 40\,\text{mm}^2 \]</div><div class="o">\(A = F : \sigma\)</div>
+          <div class="w">Mindestens so groß muss der Spannungsquerschnitt sein.</div></div>
+        <div class="r"><div class="e">\[ \text{M8: } A_S = 36{,}6\,\text{mm}^2 \lt 40\,\text{mm}^2 \quad\text{(zu klein)} \qquad \text{M10: } A_S = 58{,}0\,\text{mm}^2 \ge 40\,\text{mm}^2 \]</div><div class="o">Tabelle</div>
+          <div class="w">In der Tabelle von oben nach unten suchen, bis \(A_S\) zum ersten Mal mindestens \(40\,\text{mm}^2\) ist.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\text{gewählt: M10}}} \]</div><div class="o"></div>
+          <div class="w">Probe: \(\sigma = 12\,000 : 58{,}0 \approx 206{,}90\,\text{N/mm}^2 \le 300\,\text{N/mm}^2\). Mit M8 wären es \(\approx 327{,}87\,\text{N/mm}^2\) — zu viel.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bsp" id="sp-bsp24">
+    <div class="bsp-h">Beispiel 24 · Für Profis: Wie groß darf das Loch im Rohr sein?</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Rohrstütze mit Außendurchmesser \(D = 60\,\text{mm}\), Druckkraft \(\cF{F} = 150\,\text{kN}\), \(\sigma_{zul} = 100\,\text{N/mm}^2\)</div>
+        <div><b>Gesucht:</b> größter erlaubter Innendurchmesser \(\cU{d}\) (ganze mm), Wanddicke \(s\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ A = \frac{\cF{F}}{\sigma_{zul}} = \frac{150\,000\,\text{N}}{100\,\text{N/mm}^2} = 1500\,\text{mm}^2 \]</div><div class="o">\(A = F : \sigma\)</div>
+          <div class="w">So viel Ringfläche braucht das Rohr mindestens.</div></div>
+        <div class="r"><div class="e">\[ A = \frac{\pi\cdot\left(D^2 - \cU{d}^2\right)}{4} \]</div><div class="o">\(\cdot 4\), dann \(:\pi\)</div>
+          <div class="w">Rohr-Formel. Die 4 unten loswerden (mal 4), dann das \(\pi\) (durch \(\pi\)).</div></div>
+        <div class="r"><div class="e">\[ \frac{4\cdot A}{\pi} = D^2 - \cU{d}^2 \]</div><div class="o">\(+\,\cU{d}^2\;-\tfrac{4\cdot A}{\pi}\)</div>
+          <div class="w">\(\cU{d}^2\) steht mit Minus rechts. Wir bringen es nach links (plus \(\cU{d}^2\)) und den Bruch nach rechts (minus \(\tfrac{4\cdot A}{\pi}\)).</div></div>
+        <div class="r"><div class="e">\[ \cU{d}^2 = D^2 - \frac{4\cdot A}{\pi} = 3600\,\text{mm}^2 - \frac{4\cdot 1500\,\text{mm}^2}{\pi} \approx 1690{,}14\,\text{mm}^2 \]</div><div class="o">\(\sqrt{\phantom{x}}\)</div>
+          <div class="w">\(60^2 = 3600\) und \(4\cdot 1500 : \pi \approx 1909{,}86\). Dann die Wurzel ziehen.</div></div>
+        <div class="r"><div class="e">\[ \cU{d} = \sqrt{1690{,}14\,\text{mm}^2} \approx 41{,}11\,\text{mm} \]</div><div class="o">abrunden</div>
+          <div class="w">Das ist der <b>größte</b> erlaubte Innendurchmesser. Ein größeres Loch hieße weniger Stahl → zu viel Spannung. Darum hier <b>ab</b>runden.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{d} = 41\,\text{mm}, \quad s = \frac{60\,\text{mm} - 41\,\text{mm}}{2} = 9{,}5\,\text{mm}}} \]</div><div class="o"></div></div>
+      </div>
+      <p><b>Probe:</b> \(A = \tfrac{\pi\cdot(3600 - 1681)}{4}\,\text{mm}^2 \approx 1507{,}18\,\text{mm}^2\), \(\sigma_d = 150\,000 : 1507{,}18 \approx 99{,}52\,\text{N/mm}^2 \le 100\,\text{N/mm}^2\). Passt.</p>
+    </div>
+  </div>
+
+  <details class="probe"><summary>Probier selbst: Eine Schraube soll \(\cF{F} = 25\,\text{kN}\) tragen, die Spannung darf höchstens \(200\,\text{N/mm}^2\) sein. Welche Gewindegröße reicht?</summary>
+    <div class="pb">
+      \[ A_{S,\text{nötig}} = \frac{25\,000\,\text{N}}{200\,\text{N/mm}^2} = 125\,\text{mm}^2 \]
+      <p>M12 hat nur \(84{,}3\,\text{mm}^2\) — zu klein. M16 hat \(157\,\text{mm}^2\) — reicht. <b>Gewählt: M16.</b>
+        Probe: \(\sigma = 25\,000 : 157 \approx 159{,}24\,\text{N/mm}^2 \le 200\,\text{N/mm}^2\).</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 8 -->
+<section class="sec" id="sp-ausblick">
+  <h2>8 · Ausblick: Wie viel Reserve brauche ich?</h2>
+  <p>Jetzt hast du zwei Zahlen, die du vergleichen kannst: die <b>vorhandene Spannung</b> \(\sigma_{vorh}\) (was das Bauteil aushalten <b>muss</b>, aus \(F : A\))
+    und die <b>Streckgrenze</b> \(R_e\) (was der Werkstoff aushalten <b>kann</b>, aus der Tabelle).</p>
+  <figure class="fig">
+    <svg viewBox="0 0 540 200" width="621" role="img" aria-label="Balken: vorhandene Spannung 159 N/mm², Streckgrenze 235 N/mm², Zugfestigkeit 360 N/mm²; die Lücke zur Streckgrenze ist die Reserve">
+      <rect x="135" y="25" width="159.15" height="28" class="body"/>
+      <text x="125" y="44" class="tx tU" text-anchor="end">σ<tspan dy="4" font-size="74%">vorh</tspan></text>
+      <text x="288.15" y="44" class="tv tU" text-anchor="end">159 N/mm²</text>
+      <rect x="135" y="70" width="235" height="28" class="body"/>
+      <text x="125" y="89" class="tx" text-anchor="end">R<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4" font-style="normal"> (S235)</tspan></text>
+      <text x="364" y="89" class="tv" text-anchor="end">235 N/mm²</text>
+      <rect x="135" y="115" width="360" height="28" class="body"/>
+      <text x="125" y="134" class="tx" text-anchor="end">R<tspan dy="4" font-size="74%">m</tspan><tspan dy="-4" font-style="normal"> (S235)</tspan></text>
+      <text x="489" y="134" class="tv" text-anchor="end">360 N/mm²</text>
+      <line x1="294.15" y1="20" x2="294.15" y2="63" class="help"/>
+      <line x1="294.15" y1="103" x2="294.15" y2="160" class="help"/>
+      <line x1="370" y1="65" x2="370" y2="160" class="help"/>
+      <line x1="294.15" y1="152" x2="370" y2="152" class="dim"/>
+      <text x="332" y="172" class="ts" text-anchor="middle">Reserve</text>
+      <text x="332" y="192" class="tv" text-anchor="middle">ν = 235 : 159,15 ≈ 1,48</text>
+    </svg>
+    <figcaption>Bild 25: Der Rundstab aus Beispiel 11 (S235, \(50\,\text{kN}\)). Die vorhandene Spannung liegt unter der Streckgrenze.
+      Der Abstand bis \(R_e\) ist die Reserve.</figcaption>
+  </figure>
+  <p>Wie groß ist die Reserve? Man teilt die beiden Zahlen. Das Ergebnis heißt <b>Sicherheitszahl</b> \(\nu\) (griechischer Buchstabe „Ny“).
+    Sie sagt, wievielmal so groß die Spannung noch werden dürfte, bis der Werkstoff zu fließen beginnt.</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \nu = \frac{R_e}{\sigma_{vorh}} = \frac{235\,\text{N/mm}^2}{159{,}15\,\text{N/mm}^2} \]</div><div class="o">einsetzen</div>
+      <div class="w">Werkstoffwert durch vorhandene Spannung. Die Einheiten kürzen sich — \(\nu\) hat keine Einheit.</div></div>
+    <div class="r res"><div class="e">\[ \underline{\underline{\nu \approx 1{,}48}} \]</div><div class="o"></div>
+      <div class="w">Der Stab könnte also etwa das \(1{,}48\)-Fache der Last tragen, bevor er sich bleibend verformt.</div></div>
+  </div>
+  <div class="formel"><div class="lbl">Sicherheitszahl und zulässige Spannung</div>
+    \[ \nu = \frac{R_e}{\sigma_{vorh}} \qquad\qquad \sigma_{zul} = \frac{R_e}{\nu} \]
+    <p>Ist eine bestimmte Sicherheit \(\nu\) verlangt, darf die Spannung höchstens \(\sigma_{zul}\) sein — die <b>zulässige Spannung</b> aus den Beispielen 20 bis 24.</p>
+  </div>
+  <p>Ob \(1{,}48\) genug ist, hängt davon ab, wie genau man die Kraft kennt und wie gefährlich ein Versagen wäre. Welche Sicherheit verlangt wird, steht in der Aufgabe
+    oder in Vorschriften. Verlangt die Aufgabe zum Beispiel \(\nu = 1{,}5\), dann ist \(\sigma_{zul} = 235 : 1{,}5 \approx 156{,}67\,\text{N/mm}^2\) —
+    und der Stab mit \(159{,}15\,\text{N/mm}^2\) reicht ganz knapp <b>nicht</b>.</p>
+  <div class="box idee"><div class="lbl">💡 Wie geht es weiter?</div>
+    <p>Alles über die Sicherheitszahl — Festigkeitsnachweis, Auslegen von Stäben und Schrauben mit verlangter Sicherheit — steht in
+      <a href="#/thema/sicherheit">Thema 10 · Sicherheitszahl</a>. Woher die Werte \(R_e\) und \(R_m\) von Schrauben kommen, steht in
+      <a href="#/thema/festigkeit">Thema 9 · Schrauben-Festigkeitsklassen</a>.</p>
+  </div>
+  <details class="probe"><summary>Probier selbst: Die Schraube M12 aus Beispiel 14 (\(\sigma \approx 237{,}25\,\text{N/mm}^2\)) hat die Festigkeitsklasse 8.8 (\(R_e = 640\,\text{N/mm}^2\)). Wie groß ist die Sicherheitszahl?</summary>
+    <div class="pb">
+      \[ \nu = \frac{R_e}{\sigma_{vorh}} = \frac{640\,\text{N/mm}^2}{237{,}25\,\text{N/mm}^2} \approx \underline{\underline{2{,}70}} \]
+      <p>Die Schraube hat eine gute Reserve: Die Spannung dürfte noch auf das \(2{,}7\)-Fache steigen, bevor die Schraube zu fließen beginnt.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 9 -->
+<section class="sec" id="sp-fallen">
+  <h2>9 · Typische Fallen</h2>
+  <p>Diese Fehler passieren am häufigsten. Bei jedem steht, woran du ihn erkennst.</p>
+  <table>
+    <tr><th>Falle</th><th>falsch</th><th>richtig</th><th>Woran erkennst du es?</th></tr>
+    <tr><td><b>kN nicht in N umgerechnet</b></td><td>\(50 : 314{,}16 \approx 0{,}159\)</td><td>\(50\,000\,\text{N} : 314{,}16\,\text{mm}^2 \approx 159{,}15\,\text{N/mm}^2\)</td>
+      <td>Bei Kräften von vielen kN kommt eine Spannung unter \(1\,\text{N/mm}^2\) heraus — verdächtig klein.</td></tr>
+    <tr><td><b>cm² statt mm²</b></td><td>\(50\,000 : 3{,}14 \approx 15\,923\)</td><td>\(3{,}14\,\text{cm}^2 = 314\,\text{mm}^2\) → \(\approx 159\,\text{N/mm}^2\)</td>
+      <td>Das Ergebnis ist riesig — viel größer als jede Zugfestigkeit. \(1\,\text{cm}^2 = 100\,\text{mm}^2\).</td></tr>
+    <tr><td><b>m² statt mm²</b></td><td>\(A = 0{,}000314\,\text{m}^2\) → \(\approx 159\,154\,943\)</td><td>Das sind \(\text{N/m}^2\) (Pascal). Durch \(1\,000\,000\) teilen → \(\approx 159{,}15\,\text{N/mm}^2\)</td>
+      <td>Riesige Zahl. Gleich in mm rechnen, dann passiert es nicht.</td></tr>
+    <tr><td><b>Radius statt Durchmesser</b> in \(\tfrac{\pi\cdot d^2}{4}\)</td><td>\(\tfrac{\pi\cdot 10^2}{4} \approx 78{,}54\,\text{mm}^2\)</td><td>\(\tfrac{\pi\cdot 20^2}{4} \approx 314{,}16\,\text{mm}^2\)</td>
+      <td>Die Spannung wird viermal zu groß. Schau nach: Steht in der Aufgabe \(d\), Ø oder \(r\)?</td></tr>
+    <tr><td><b>Durchmesser in \(\pi\cdot r^2\)</b></td><td>\(\pi\cdot 20^2 \approx 1256{,}64\,\text{mm}^2\)</td><td>\(\pi\cdot 10^2 \approx 314{,}16\,\text{mm}^2\)</td>
+      <td>Die Spannung wird viermal zu klein — gefährlich, weil das Bauteil zu stark aussieht.</td></tr>
+    <tr><td><b>Nenndurchmesser statt \(A_S\)</b> bei Schrauben</td><td>M12: \(\tfrac{\pi\cdot 12^2}{4} \approx 113{,}10\,\text{mm}^2\) → \(\approx 176{,}84\,\text{N/mm}^2\)</td>
+      <td>\(A_S = 84{,}3\,\text{mm}^2\) → \(\approx 237{,}25\,\text{N/mm}^2\)</td>
+      <td>Sobald „M…“ in der Aufgabe steht: Tabelle! Sonst schätzt du die Schraube zu stark ein.</td></tr>
+    <tr><td><b>Rohr: \((D - d)^2\)</b></td><td>\(\tfrac{\pi\cdot(40 - 30)^2}{4} \approx 78{,}54\,\text{mm}^2\)</td><td>\(\tfrac{\pi\cdot(40^2 - 30^2)}{4} \approx 549{,}78\,\text{mm}^2\)</td>
+      <td>Erst quadrieren, dann abziehen.</td></tr>
+    <tr><td><b>Kette: Faktor 2 vergessen</b></td><td>\(A = 78{,}54\,\text{mm}^2\)</td><td>\(A = 2\cdot 78{,}54 = 157{,}08\,\text{mm}^2\)</td>
+      <td>Ein Schnitt durch ein Kettenglied trifft den Draht zweimal.</td></tr>
+    <tr><td><b>Durchmesser abgerundet</b></td><td>\(17{,}84 \to 17\,\text{mm}\): \(\sigma \approx 132{,}17\,\text{N/mm}^2 \gt 120\)</td><td>\(17{,}84 \to 18\,\text{mm}\): \(\sigma \approx 117{,}89\,\text{N/mm}^2 \le 120\)</td>
+      <td>Nötige Durchmesser und Breiten immer aufrunden, Innendurchmesser von Rohren abrunden.</td></tr>
+    <tr><td><b>Länge oder Oberfläche statt Querschnitt</b></td><td>„Der Stab ist 2 m lang, also …“</td><td>Nur die Schnittfläche quer zur Stabachse zählt.</td>
+      <td>Die Länge kommt in \(\sigma = F : A\) gar nicht vor.</td></tr>
+  </table>
+  <div class="box falle"><div class="lbl">⚠️ Schnell-Check für jedes Ergebnis</div>
+    <ul>
+      <li>Ist die Einheit \(\text{N/mm}^2\)? (Kraft in N, Fläche in mm²)</li>
+      <li>Ist die Größenordnung sinnvoll? Bei Stahlbauteilen liegen Spannungen meistens zwischen etwa \(10\) und einigen hundert \(\text{N/mm}^2\).
+        Zahlen unter \(1\) oder über \(1000\) sind verdächtig.</li>
+      <li>Hast du „Zug“ oder „Druck“ dazugeschrieben und mit \(R_e\) verglichen?</li>
+    </ul>
+  </div>
+  <details class="probe"><summary>Probier selbst: Finde die zwei Fehler! Für eine Schraube M8 mit \(F = 8\,\text{kN}\) rechnet jemand:
+      \(A = \tfrac{\pi\cdot 8^2}{4} \approx 50{,}27\,\text{mm}^2\) und \(\sigma = 8 : 50{,}27 \approx 0{,}159\,\text{N/mm}^2\).</summary>
+    <div class="pb">
+      <p>Fehler 1: Bei einer Schraube gilt der Spannungsquerschnitt \(A_S = 36{,}6\,\text{mm}^2\), nicht der Nennquerschnitt.<br>
+        Fehler 2: Die Kraft muss in N eingesetzt werden: \(8\,\text{kN} = 8000\,\text{N}\).</p>
+      \[ \cU{\sigma_z} = \frac{8000\,\text{N}}{36{,}6\,\text{mm}^2} \approx \underline{\underline{218{,}58\,\text{N/mm}^2}}\ \text{(Zug)} \]
+      <p>Die falsche Lösung war über 1000-mal zu klein — die Schraube hätte völlig unbelastet ausgesehen.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 10 -->
+<section class="sec" id="sp-zusammenfassung">
+  <h2>10 · Alles auf einen Blick</h2>
+  <div class="formel"><div class="lbl">Formeln zur Spannung</div>
+    \[ \sigma = \frac{F}{A} \qquad\qquad F = \sigma\cdot A \qquad\qquad A = \frac{F}{\sigma} \qquad\qquad d = \sqrt{\frac{4\cdot A}{\pi}} \]
+    \[ \text{Kreis: } A = \frac{\pi\cdot d^2}{4} \qquad \text{Rechteck: } A = b\cdot h \qquad \text{Rohr: } A = \frac{\pi\cdot\left(D^2 - d^2\right)}{4} \qquad \text{Schraube: } A_S \text{ aus Tabelle} \]
+    \[ 1\,\text{N/mm}^2 = 1\,\text{MPa} \qquad\qquad 1\,\text{kN} = 1000\,\text{N} \qquad\qquad 1\,\text{cm}^2 = 100\,\text{mm}^2 \]
+    \[ \text{Für Profis:}\quad \varepsilon = \frac{\Delta l}{l_0} \qquad \sigma = E\cdot\varepsilon \qquad E_{\text{Stahl}} \approx 210\,000\,\text{N/mm}^2 \qquad\qquad \nu = \frac{R_e}{\sigma_{vorh}} \]
+  </div>
+  <div class="box kern"><div class="lbl">🎯 Kernidee</div>
+    <ul>
+      <li><b>Spannung = Kraft pro Querschnittsfläche.</b> Sie sagt, wie stark jeder Quadratmillimeter im Inneren belastet ist.</li>
+      <li>Immer mit <b>N und mm²</b> rechnen → \(\sigma\) in \(\text{N/mm}^2\).</li>
+      <li>Zug und Druck: gleiche Formel, „Zug“ oder „Druck“ dazuschreiben.</li>
+      <li>Die Stelle mit dem <b>kleinsten Querschnitt</b> entscheidet — bei Schrauben das Gewinde mit \(A_S\).</li>
+      <li>Die Spannung muss <b>unter der Streckgrenze \(R_e\)</b> bleiben, mit Reserve (Sicherheitszahl \(\nu\)).</li>
+    </ul>
+  </div>
+  <p>Weiter üben: im <a href="#/tool/spannung/rundstab">Werkzeug „Spannung“</a> mit den Beispielen
+    <a href="#/tool/spannung/rundstab">Rundstab</a>, <a href="#/tool/spannung/rechteck">Rechteck</a>, <a href="#/tool/spannung/rohr">Rohr</a>,
+    <a href="#/tool/spannung/m12">Schraube M12</a> und <a href="#/tool/spannung/druck">Druckstütze</a>.
+    Alle Formeln stehen auch in der <a href="#/formeln">Formelsammlung</a>. Als Nächstes: <a href="#/thema/festigkeit">Thema 9 · Schrauben-Festigkeitsklassen</a>.</p>
+</section>

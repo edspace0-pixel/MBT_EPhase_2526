@@ -64,7 +64,7 @@
     darf man eine Kraft <b>entlang ihrer Wirkungslinie verschieben</b>. Die Wirkung bleibt dabei genau gleich.
     Ob du einen Wagen von hinten schiebst oder von vorne ziehst: Liegt die Kraft auf derselben Linie, ist das Ergebnis dasselbe.</p>
   <figure class="fig"><svg viewBox="0 0 480 212" width="552" role="img" aria-label="Ein Wagen wird einmal von rechts gezogen und einmal von links geschoben, beide Kräfte auf derselben Wirkungslinie">
-  <line x1="15" y1="62" x2="465" y2="62" class="help"/>
+  <line x1="15" y1="57" x2="465" y2="57" class="help"/>
   <path d="M180,34 L300,34 L300,80 L180,80 z" class="body"/>
   <circle cx="205" cy="88" r="8" class="pin"/>
   <circle cx="275" cy="88" r="8" class="pin"/>
@@ -72,7 +72,7 @@
   <circle cx="300" cy="57" r="3.5" class="dot"/>
   <text x="360" y="47" class="tx tF" text-anchor="middle">F<tspan font-style="normal"> = 2 kN</tspan></text>
   <text x="60" y="50" class="tv" text-anchor="start">Ziehen</text>
-  <line x1="15" y1="152" x2="465" y2="152" class="help"/>
+  <line x1="15" y1="147" x2="465" y2="147" class="help"/>
   <path d="M180,124 L300,124 L300,170 L180,170 z" class="body"/>
   <circle cx="205" cy="178" r="8" class="pin"/>
   <circle cx="275" cy="178" r="8" class="pin"/>
@@ -286,13 +286,14 @@
         <figcaption>Bild 5: Die beiden Kräfte spannen ein Rechteck auf. Die gemeinsame Wirkung ist die Diagonale \(\cR{R}\).</figcaption>
       </figure>
       <div class="calc">
-        <div class="r"><div class="e">\[ \cR{R}^2 = (3\,\text{kN})^2 + (4\,\text{kN})^2 \]</div><div class="o">Pythagoras</div>
+        <div class="r"><div class="e">\[ \cR{R}^2 = (3\,\text{kN})^2 + (4\,\text{kN})^2 \]</div><div class="o">ausrechnen</div>
           <div class="w">Die beiden Kräfte stehen senkrecht aufeinander. Die Diagonale \(\cR{R}\) ist die Hypotenuse eines rechtwinkligen Dreiecks,
             die Kräfte sind die Katheten. Satz des Pythagoras: Kathete² + Kathete² = Hypotenuse².</div></div>
-        <div class="r"><div class="e">\[ \cR{R}^2 = 9\,\text{kN}^2 + 16\,\text{kN}^2 = 25\,\text{kN}^2 \]</div><div class="o">ausrechnen</div>
-          <div class="w">\(3^2 = 3\cdot 3 = 9\) und \(4^2 = 4\cdot 4 = 16\). Auch die Einheit wird quadriert.</div></div>
-        <div class="r"><div class="e">\[ \cR{R} = \sqrt{25\,\text{kN}^2} \]</div><div class="o">\(\sqrt{\;\;}\)</div>
-          <div class="w">Gesucht ist \(\cR{R}\), nicht \(\cR{R}^2\). Das Gegenteil von „hoch 2“ ist die Wurzel. Man zieht auf beiden Seiten die Wurzel.</div></div>
+        <div class="r"><div class="e">\[ \cR{R}^2 = 9\,\text{kN}^2 + 16\,\text{kN}^2 = 25\,\text{kN}^2 \]</div><div class="o">\(\sqrt{\;\;}\)</div>
+          <div class="w">\(3^2 = 3\cdot 3 = 9\) und \(4^2 = 4\cdot 4 = 16\). Auch die Einheit wird quadriert.
+            Gesucht ist aber \(\cR{R}\), nicht \(\cR{R}^2\). Das Gegenteil von „hoch 2“ ist die Wurzel. Darum zieht man auf beiden Seiten die Wurzel.</div></div>
+        <div class="r"><div class="e">\[ \cR{R} = \sqrt{25\,\text{kN}^2} \]</div><div class="o">ausrechnen</div>
+          <div class="w">\(\sqrt{25} = 5\), denn \(5\cdot 5 = 25\). Aus \(\sqrt{\text{kN}^2}\) wird wieder \(\text{kN}\).</div></div>
         <div class="r res"><div class="e">\[ \underline{\underline{\cR{R} = 5\,\text{kN}}} \quad\text{— nicht } 7\,\text{kN!} \]</div><div class="o"></div></div>
       </div>
       <p>Die beiden Kräfte ziehen in verschiedene Richtungen und arbeiten darum nicht voll zusammen. Das „Zusammenzählen“ von Kräften
@@ -395,20 +396,20 @@
   <h3 id="z-herleitung">Herleitung: \(F_H = F\cdot\cos\alpha\) und \(F_V = F\cdot\sin\alpha\)</h3>
   <p>Jetzt setzen wir die Namen aus Bild 6 in die Definition ein und stellen nach dem Anteil um. Zuerst der waagerechte Anteil:</p>
   <div class="calc">
-    <div class="r"><div class="e">\[ \cos\alpha = \frac{\text{Ankathete}}{\text{Hypotenuse}} \]</div><div class="o"></div>
+    <div class="r"><div class="e">\[ \cos\alpha = \frac{\text{Ankathete}}{\text{Hypotenuse}} \]</div><div class="o">einsetzen</div>
       <div class="w">Das ist die Definition des Kosinus. Sie gilt in jedem rechtwinkligen Dreieck. Wir nehmen den Kosinus, weil wir den Anteil suchen,
-        der am Winkel \(\alpha\) <b>anliegt</b> (\(\cH{F_H}\) ist die Ankathete).</div></div>
-    <div class="r"><div class="e">\[ \cos\alpha = \frac{\cH{F_H}}{\cF{F}} \]</div><div class="o">einsetzen</div>
-      <div class="w">In Bild 6 ist \(\cH{F_H}\) die Ankathete von \(\alpha\) und \(\cF{F}\) die Hypotenuse (gegenüber dem rechten Winkel).</div></div>
-    <div class="r"><div class="e">\[ \cos\alpha\cdot\cF{F} = \frac{\cH{F_H}}{\cF{F}}\cdot\cF{F} \]</div><div class="o">\(\cdot\,\cF{F}\)</div>
+        der am Winkel \(\alpha\) <b>anliegt</b> (\(\cH{F_H}\) ist die Ankathete). In Bild 6 ist \(\cH{F_H}\) die Ankathete von \(\alpha\) und \(\cF{F}\)
+        die Hypotenuse (gegenüber dem rechten Winkel). Diese Namen setzen wir ein.</div></div>
+    <div class="r"><div class="e">\[ \cos\alpha = \frac{\cH{F_H}}{\cF{F}} \]</div><div class="o">\(\cdot\,\cF{F}\)</div>
       <div class="w">Wir wollen \(\cH{F_H}\) allein haben. Im Moment wird \(\cH{F_H}\) durch \(\cF{F}\) geteilt. Das Gegenteil von „durch \(\cF{F}\)“
         ist „mal \(\cF{F}\)“. Wichtig: Was man auf einer Seite macht, muss man auch auf der anderen machen — wie bei einer Waage,
-        die im Gleichgewicht bleiben soll.</div></div>
-    <div class="r"><div class="e">\[ \cF{F}\cdot\cos\alpha = \cH{F_H} \]</div><div class="o">kürzen</div>
+        die im Gleichgewicht bleiben soll. Darum nehmen wir <b>beide</b> Seiten mal \(\cF{F}\).</div></div>
+    <div class="r"><div class="e">\[ \cos\alpha\cdot\cF{F} = \frac{\cH{F_H}}{\cF{F}}\cdot\cF{F} \]</div><div class="o">kürzen</div>
       <div class="w">Rechts steht \(\cF{F}\) einmal unter dem Bruchstrich und einmal als Faktor: \(\frac{F_H}{F}\cdot F = F_H\).
         Das \(\cF{F}\) kürzt sich weg. Links darf man die Reihenfolge tauschen (\(\cos\alpha\cdot F = F\cdot\cos\alpha\)), denn beim Malnehmen ist die Reihenfolge egal.</div></div>
-    <div class="r res"><div class="e">\[ \underline{\underline{\cH{F_H} = \cF{F}\cdot\cos\alpha}} \]</div><div class="o">Seiten tauschen</div>
+    <div class="r"><div class="e">\[ \cF{F}\cdot\cos\alpha = \cH{F_H} \]</div><div class="o">Seiten tauschen</div>
       <div class="w">Aus \(a = b\) darf man immer \(b = a\) machen. So steht das Gesuchte links.</div></div>
+    <div class="r res"><div class="e">\[ \underline{\underline{\cH{F_H} = \cF{F}\cdot\cos\alpha}} \]</div><div class="o"></div></div>
   </div>
   <p>Genauso für den senkrechten Anteil — nur dass \(\cV{F_V}\) dem Winkel <b>gegenüber</b> liegt, also die Gegenkathete ist. Darum nehmen wir den Sinus:</p>
   <div class="calc">
@@ -527,7 +528,7 @@
           <div class="w">Pythagoras ergibt wieder die Seilkraft. (Die winzige Abweichung kommt vom Runden.)</div></div>
       </div>
       <div class="box fazit"><div class="lbl">✅ Was bedeutet das?</div>
-        <p>Von deinen \(200\,\text{N}\) ziehen nur gut \(181\,\text{N}\) den Schlitten vorwärts. Die restliche Wirkung, \(84{,}5\,\text{N}\), hebt ihn an:
+        <p>Von deinen \(200\,\text{N}\) ziehen nur gut \(181\,\text{N}\) den Schlitten vorwärts. Der senkrechte Anteil, \(84{,}5\,\text{N}\), hebt ihn an:
           Er drückt um \(84{,}5\,\text{N}\) weniger auf den Schnee — und rutscht darum etwas leichter.</p>
       </div>
     </div>
@@ -1038,7 +1039,7 @@
         <p>Man kann sagen „\(\cH{F_{1H}} = -7{,}36\,\text{kN}\)“ (Anteil mit Vorzeichen) oder „\(\cH{F_{1H}} = 7{,}36\,\text{kN}\) nach links“ (Betrag plus Richtung).
           In den Gleichgewichtsgleichungen wie im Aufschrieb steht der <b>Betrag</b>, und das Vorzeichen wird davor geschrieben: \(-\cH{F_{1H}}\).
           Beides meint dasselbe. Wichtig: Das Minus darf <b>genau einmal</b> vorkommen — nicht vergessen und nicht doppelt setzen.
-          Beim Einsetzen in B 49 ist genau dieses Minus schon einmal verloren gegangen (siehe <a href="#/aufgaben/a-49">Lösung B 49</a>).</p>
+          Im Aufschrieb vom 01.12. ist beim Einsetzen in B 49 genau so ein Minus (das vor \(\cV{F_{2V}}\)) verloren gegangen (siehe <a href="#/aufgaben/a-49">Lösung B 49</a>).</p>
       </div>
     </div>
   </div>
@@ -1083,11 +1084,11 @@
 
   <h3 id="z-pyth">Der Betrag mit Pythagoras</h3>
   <div class="calc">
-    <div class="r"><div class="e">\[ \cU{F}^2 = \cH{F_H}^2 + \cV{F_V}^2 \]</div><div class="o">Pythagoras</div>
-      <div class="w">Im rechtwinkligen Dreieck gilt: Kathete² + Kathete² = Hypotenuse². Die Anteile sind die Katheten, die Kraft ist die Hypotenuse.</div></div>
-    <div class="r res"><div class="e">\[ \cU{F} = \sqrt{\cH{F_H}^2 + \cV{F_V}^2} \]</div><div class="o">\(\sqrt{\;\;}\)</div>
-      <div class="w">Gesucht ist \(F\), nicht \(F^2\). Das Gegenteil von „hoch 2“ ist die Wurzel → auf beiden Seiten die Wurzel ziehen.
-        (Die negative Lösung fällt weg: Ein Betrag ist nie negativ.)</div></div>
+    <div class="r"><div class="e">\[ \cU{F}^2 = \cH{F_H}^2 + \cV{F_V}^2 \]</div><div class="o">\(\sqrt{\;\;}\)</div>
+      <div class="w">Pythagoras: Im rechtwinkligen Dreieck gilt Kathete² + Kathete² = Hypotenuse². Die Anteile sind die Katheten, die Kraft ist die Hypotenuse.
+        Gesucht ist \(F\), nicht \(F^2\). Das Gegenteil von „hoch 2“ ist die Wurzel → auf beiden Seiten die Wurzel ziehen.</div></div>
+    <div class="r res"><div class="e">\[ \cU{F} = \sqrt{\cH{F_H}^2 + \cV{F_V}^2} \]</div><div class="o"></div>
+      <div class="w">Die negative Lösung fällt weg: Ein Betrag ist nie negativ.</div></div>
   </div>
   <div class="box falle"><div class="lbl">⚠️ Typische Fallen bei Pythagoras</div>
     <ul>
@@ -1215,8 +1216,8 @@
   <line x1="150" y1="40" x2="325" y2="215" class="ln3"/>
   <path d="M19,215 L79,215 L79,224 L19,224 z" class="gnd"/>
   <line x1="19" y1="215" x2="79" y2="215" class="ln"/>
-  <path d="M295,215 L350,215 L350,224 L295,224 z" class="gnd"/>
-  <line x1="295" y1="215" x2="350" y2="215" class="ln"/>
+  <path d="M295,215 L338,215 L338,224 L295,224 z" class="gnd"/>
+  <line x1="295" y1="215" x2="338" y2="215" class="ln"/>
   <path d="M83,215 A34,34 0 0 0 66,185.6" class="arc"/>
   <text x="90.5" y="196" class="tv" text-anchor="middle">60°</text>
   <path d="M301,191 A34,34 0 0 0 291,215" class="arc"/>
@@ -1238,7 +1239,7 @@
   <circle cx="95.1" cy="135.1" r="3.5" class="dot"/>
   <circle cx="204.9" cy="94.9" r="3.5" class="dot"/>
   <circle cx="150" cy="40" r="5" class="pin"/>
-  <text x="226.9" y="124.9" class="ts" text-anchor="start">∥ a</text>
+  <text x="193" y="133" class="ts" text-anchor="start">∥ a</text>
   <text x="109.1" y="175.1" class="ts" text-anchor="end">∥ b</text>
   <text x="143" y="165" class="tx tF" text-anchor="end">F</text>
 </svg><figcaption>Bild 24: Wirkungslinien (gestrichelt) und Parallelen durch die Pfeilspitze.</figcaption></figure>
@@ -1275,18 +1276,20 @@
             \(F_b\) zeigt nach rechts unten: waagerechter Anteil \(F_b\cdot\cos 45^\circ\), nach rechts → Plus. (Jeweils Ankathete des Winkels zur Waagerechten → cos.)</div></div>
         <div class="r"><div class="e">\[ \text{(II)}\quad -\cU{F_a}\cdot\sin 60^\circ - \cU{F_b}\cdot\sin 45^\circ = -10\,\text{kN} \]</div><div class="o">senkrecht</div>
           <div class="w">Beide senkrechten Anteile zeigen nach unten → Minus. Gegenkathete → sin. Rechts steht der senkrechte Anteil von \(\cF{F}\): \(10\,\text{kN}\) nach unten.</div></div>
-        <div class="r"><div class="e">\[ \cU{F_a}\cdot\cos 60^\circ = \cU{F_b}\cdot\cos 45^\circ \]</div><div class="o">\(+\,F_a\cos 60^\circ\)</div>
-          <div class="w">Gleichung (I): Wir bringen den Minus-Teil auf die andere Seite, indem wir auf beiden Seiten \(F_a\cdot\cos 60^\circ\) addieren. Dann Seiten tauschen.</div></div>
-        <div class="r"><div class="e">\[ \cU{F_a} = \cU{F_b}\cdot\frac{\cos 45^\circ}{\cos 60^\circ} = \cU{F_b}\cdot\frac{0{,}7071}{0{,}5} = 1{,}4142\cdot\cU{F_b} \]</div><div class="o">\(:\cos 60^\circ\)</div>
-          <div class="w">\(F_a\) wird mit \(\cos 60^\circ\) malgenommen. Das Gegenteil ist „durch \(\cos 60^\circ\)“ — auf beiden Seiten. Jetzt wissen wir: \(F_a\) ist etwa 1,41-mal so groß wie \(F_b\).</div></div>
-        <div class="r"><div class="e">\[ -1{,}4142\cdot\cU{F_b}\cdot 0{,}8660 - \cU{F_b}\cdot 0{,}7071 = -10\,\text{kN} \]</div><div class="o">in (II) einsetzen</div>
-          <div class="w">Überall, wo in (II) \(F_a\) steht, schreiben wir \(1{,}4142\cdot F_b\). Dann gibt es nur noch eine Unbekannte. (\(\sin 60^\circ \approx 0{,}8660\), \(\sin 45^\circ \approx 0{,}7071\).)</div></div>
-        <div class="r"><div class="e">\[ -1{,}2247\cdot\cU{F_b} - 0{,}7071\cdot\cU{F_b} = -10\,\text{kN} \]</div><div class="o">ausrechnen</div>
-          <div class="w">\(1{,}4142\cdot 0{,}8660 \approx 1{,}2247\).</div></div>
-        <div class="r"><div class="e">\[ -1{,}9319\cdot\cU{F_b} = -10\,\text{kN} \]</div><div class="o">zusammenfassen</div>
-          <div class="w">Beide Glieder enthalten \(F_b\). Man zählt die Zahlen davor zusammen (Ausklammern): \(-1{,}2247 - 0{,}7071 = -1{,}9318\ldots \approx -1{,}9319\).</div></div>
-        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_b} = \frac{-10\,\text{kN}}{-1{,}9319} \approx 5{,}18\,\text{kN}}} \]</div><div class="o">\(:(-1{,}9319)\)</div>
-          <div class="w">Durch die Zahl vor \(F_b\) teilen. Minus durch Minus ergibt Plus.</div></div>
+        <div class="r"><div class="e">\[ \cU{F_a}\cdot\cos 60^\circ = \cU{F_b}\cdot\cos 45^\circ \]</div><div class="o">\(:\cos 60^\circ\)</div>
+          <div class="w">So entsteht diese Zeile aus Gleichung (I): Wir bringen den Minus-Teil auf die andere Seite, indem wir auf beiden Seiten \(F_a\cdot\cos 60^\circ\) addieren.
+            Dann Seiten tauschen. Jetzt wird \(F_a\) noch mit \(\cos 60^\circ\) malgenommen. Das Gegenteil ist „durch \(\cos 60^\circ\)“ — auf beiden Seiten.</div></div>
+        <div class="r"><div class="e">\[ \cU{F_a} = \cU{F_b}\cdot\frac{\cos 45^\circ}{\cos 60^\circ} = \cU{F_b}\cdot\frac{0{,}7071}{0{,}5} = 1{,}4142\cdot\cU{F_b} \]</div><div class="o">in (II) einsetzen</div>
+          <div class="w">Jetzt wissen wir: \(F_a\) ist etwa 1,41-mal so groß wie \(F_b\). Überall, wo in (II) \(F_a\) steht, schreiben wir darum \(1{,}4142\cdot F_b\).
+            Dann gibt es nur noch eine Unbekannte. (\(\sin 60^\circ \approx 0{,}8660\), \(\sin 45^\circ \approx 0{,}7071\).)</div></div>
+        <div class="r"><div class="e">\[ -1{,}4142\cdot\cU{F_b}\cdot 0{,}8660 - \cU{F_b}\cdot 0{,}7071 = -10\,\text{kN} \]</div><div class="o">ausrechnen</div>
+          <div class="w">Die beiden Zahlen vor dem ersten \(F_b\) malnehmen: \(1{,}4142\cdot 0{,}8660 \approx 1{,}2247\).</div></div>
+        <div class="r"><div class="e">\[ -1{,}2247\cdot\cU{F_b} - 0{,}7071\cdot\cU{F_b} = -10\,\text{kN} \]</div><div class="o">zusammenfassen</div>
+          <div class="w">Beide Glieder enthalten \(F_b\). Man zählt die Zahlen davor zusammen (Ausklammern): \(-1{,}2247 - 0{,}7071 = -1{,}9318\).
+            Mit den ungerundeten Werten kommt \(-1{,}93185\ldots \approx -1{,}9319\) heraus — damit rechnen wir weiter.</div></div>
+        <div class="r"><div class="e">\[ -1{,}9319\cdot\cU{F_b} = -10\,\text{kN} \]</div><div class="o">\(:(-1{,}9319)\)</div>
+          <div class="w">Durch die Zahl vor \(F_b\) teilen — auf beiden Seiten. Minus durch Minus ergibt Plus.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_b} = \frac{-10\,\text{kN}}{-1{,}9319} \approx 5{,}18\,\text{kN}}} \]</div><div class="o"></div></div>
         <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_a} = 1{,}4142\cdot 5{,}176\,\text{kN} \approx 7{,}32\,\text{kN}}} \]</div><div class="o">einsetzen</div>
           <div class="w">\(F_b\) (ungerundet \(5{,}176\,\text{kN}\)) in die Gleichung \(F_a = 1{,}4142\cdot F_b\) einsetzen.</div></div>
       </div>
@@ -1420,13 +1423,14 @@
     <div class="r"><div class="e">\[ \text{Winkel bei Q zwischen Rampe und Senkrechter} = 180^\circ - 90^\circ - \alpha = 90^\circ - \alpha \]</div><div class="o">Winkelsumme</div>
       <div class="w">Schau auf das Dreieck aus Rampe, Boden und der senkrechten Linie (links in Bild 28). Unten links liegt \(\alpha\). Unten rechts ist ein rechter Winkel,
         weil die Senkrechte auf dem Boden steht. Die drei Winkel eines Dreiecks ergeben zusammen \(180^\circ\). Für den Winkel oben bei Q bleibt also \(90^\circ - \alpha\).</div></div>
-    <div class="r"><div class="e">\[ (90^\circ - \alpha) + x = 90^\circ \]</div><div class="o">rechter Winkel bei Q</div>
+    <div class="r"><div class="e">\[ (90^\circ - \alpha) + x = 90^\circ \]</div><div class="o">\(-(90^\circ - \alpha)\)</div>
       <div class="w">Bei Q steht die Normale (Richtung von \(\cV{F_N}\)) senkrecht auf der Rampe: Zwischen Rampe und Normale sind es \(90^\circ\).
-        Dieser rechte Winkel setzt sich aus zwei Teilen zusammen: dem Winkel \(90^\circ - \alpha\) (Rampe bis Senkrechte) und dem gesuchten Winkel \(x\) (Senkrechte bis Normale).</div></div>
-    <div class="r"><div class="e">\[ x = 90^\circ - (90^\circ - \alpha) \]</div><div class="o">\(-(90^\circ - \alpha)\)</div>
-      <div class="w">Auf beiden Seiten \((90^\circ - \alpha)\) abziehen, damit \(x\) allein steht.</div></div>
-    <div class="r res"><div class="e">\[ x = 90^\circ - 90^\circ + \alpha = \alpha \]</div><div class="o">Klammer auflösen</div>
-      <div class="w">Ein Minus vor der Klammer dreht alle Vorzeichen in der Klammer um: \(-(90^\circ - \alpha) = -90^\circ + \alpha\). Die \(90^\circ\) heben sich auf.</div></div>
+        Dieser rechte Winkel setzt sich aus zwei Teilen zusammen: dem Winkel \(90^\circ - \alpha\) (Rampe bis Senkrechte) und dem gesuchten Winkel \(x\) (Senkrechte bis Normale).
+        Damit \(x\) allein steht, ziehen wir auf beiden Seiten \((90^\circ - \alpha)\) ab.</div></div>
+    <div class="r"><div class="e">\[ x = 90^\circ - (90^\circ - \alpha) \]</div><div class="o">Klammer auflösen</div>
+      <div class="w">Ein Minus vor der Klammer dreht alle Vorzeichen in der Klammer um: \(-(90^\circ - \alpha) = -90^\circ + \alpha\).</div></div>
+    <div class="r res"><div class="e">\[ x = 90^\circ - 90^\circ + \alpha = \alpha \]</div><div class="o"></div>
+      <div class="w">Die \(90^\circ\) heben sich auf. Der Winkel bei Q zwischen \(\cF{F_G}\) und \(\cV{F_N}\) ist also genau \(\alpha\).</div></div>
   </div>
   <div class="box merke"><div class="lbl">🧠 Merke · Winkel mit paarweise senkrechten Schenkeln</div>
     <p>Die zwei Linien, die einen Winkel bilden, heißen seine <b>Schenkel</b>. Stehen die Schenkel eines Winkels jeweils senkrecht auf den Schenkeln eines anderen Winkels
@@ -1590,7 +1594,7 @@
     <ul>
       <li>Winkel zur Senkrechten gegeben, aber trotzdem „waagerecht = cos“ gerechnet → sin und cos vertauscht.</li>
       <li>Taschenrechner auf RAD statt DEG.</li>
-      <li>Vorzeichen vergessen oder doppelt gesetzt (Betrag \(-F_{1H}\) und zusätzlich \(F_{1H} = -7{,}36\) eingesetzt).</li>
+      <li>Vorzeichen vergessen oder doppelt gesetzt (zum Beispiel \(-F_{1H}\) geschrieben und dann zusätzlich \(F_{1H} = -7{,}36\,\text{kN}\) eingesetzt — dann steht das Minus zweimal da).</li>
       <li>Anteile direkt addiert, um \(F\) zu bekommen (\(F_H + F_V\) ist nicht \(F\) — richtig ist Pythagoras).</li>
       <li>Bei der schiefen Ebene \(F_{HA}\) mit cos gerechnet.</li>
       <li>Bei schrägen (nicht senkrechten) Richtungen \(F\cdot\cos\) benutzt, obwohl kein rechtwinkliges Dreieck vorliegt.</li>
@@ -1646,7 +1650,7 @@
   <details class="probe"><summary>Aufgabe T6: Wie lang wird bei 1 cm ≙ 2,5 kN der Pfeil für \(F_2 \approx 14{,}72\,\text{kN}\) aus B 49?</summary>
     <div class="pb">
       \[ l = \frac{14{,}72\,\text{kN}}{2{,}5\,\frac{\text{kN}}{\text{cm}}} \approx \underline{\underline{5{,}89\,\text{cm}}} \]
-      <p>Gezeichnet wird man auf etwa \(5{,}9\,\text{cm}\) runden — genauer kann man mit dem Lineal nicht zeichnen.</p>
+      <p>Zum Zeichnen rundet man auf etwa \(5{,}9\,\text{cm}\) — genauer kann man mit dem Lineal nicht zeichnen.</p>
     </div>
   </details>
 </section>

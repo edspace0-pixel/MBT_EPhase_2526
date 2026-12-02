@@ -4,20 +4,37 @@
    Formeln in Strings: String.raw`…` benutzen (dann braucht ein Backslash kein Escape).
    ===================================================================== */
 
-/* Themen in Lernreihenfolge. c = feste Kachel-/Akzentfarbe (weiße Schrift muss lesbar sein). */
+/* Gruppen der Startseite (Überschriften über den Kacheln) */
+const TGRUPPEN = [
+  { key: "statik", t: "STATIK — KRÄFTE IM GLEICHGEWICHT" },
+  { key: "arbeit", t: "ARBEIT, GEWINDE & FESTIGKEIT" }
+];
+
+/* Themen in Lernreihenfolge. c = feste Kachel-/Akzentfarbe (weiße Schrift muss lesbar sein). g = Gruppe.
+   Die Nummern 0–5 bleiben fest (Texte verweisen darauf); neue Themen bekommen die nächste freie Nummer. */
 const THEMEN = [
-  { key: "grundlagen", nr: 0, t: "Mathe-Werkzeugkasten", c: "#475569", tools: ["dreieck"],
+  { key: "grundlagen", nr: 0, g: "statik", t: "Mathe-Werkzeugkasten", c: "#475569", tools: ["dreieck"],
     u: "Rechtwinkliges Dreieck, sin / cos / tan, Pythagoras, Gleichungen umformen, Einheiten — alles, was du für die Mechanik brauchst." },
-  { key: "zerlegung", nr: 1, t: "Kräfte zerlegen", c: "#0e7490", tools: ["zerlegung"],
+  { key: "zerlegung", nr: 1, g: "statik", t: "Kräfte zerlegen", c: "#0e7490", tools: ["zerlegung"],
     u: "Eine schräge Kraft in einen waagerechten und einen senkrechten Anteil aufteilen — mit sin und cos." },
-  { key: "resultierende", nr: 2, t: "Resultierende", c: "#1d4ed8", tools: ["resultierende"],
+  { key: "resultierende", nr: 2, g: "statik", t: "Resultierende", c: "#1d4ed8", tools: ["resultierende"],
     u: "Mehrere Kräfte durch eine einzige Ersatzkraft ersetzen — zeichnerisch und rechnerisch." },
-  { key: "seilkraefte", nr: 3, t: "Seilkräfte & Gleichgewicht", c: "#15803d", tools: ["knoten"],
+  { key: "seilkraefte", nr: 3, g: "statik", t: "Seilkräfte & Gleichgewicht", c: "#15803d", tools: ["knoten"],
     u: "Unbekannte Kräfte am Knotenpunkt berechnen: Seile, Rollen, Zug- und Druckstäbe." },
-  { key: "auflager", nr: 4, t: "Momente & Auflagerkräfte", c: "#b45309", tools: ["auflager"],
+  { key: "auflager", nr: 4, g: "statik", t: "Momente & Auflagerkräfte", c: "#b45309", tools: ["auflager"],
     u: "Drehmoment, Hebelgesetz, Lagerarten — und wie man die Kräfte in den Lagern ausrechnet." },
-  { key: "wirkungsgrad", nr: 5, t: "Wirkungsgrad", c: "#9f1239", tools: ["wirkungsgrad"],
-    u: "Arbeit, Leistung, Verluste: Wie viel von der hineingesteckten Energie kommt hinten an?" }
+  { key: "wirkungsgrad", nr: 5, g: "arbeit", t: "Wirkungsgrad", c: "#9f1239", tools: ["wirkungsgrad"],
+    u: "Arbeit, Leistung, Verluste: Wie viel von der hineingesteckten Energie kommt hinten an?" },
+  { key: "steigung", nr: 6, g: "arbeit", t: "Steigung & Gewinde", c: "#a21caf", tools: ["steigung"],
+    u: "Steigung in Prozent und als Winkel, Gewindesteigung P, Steigungswinkel — das Gewinde als aufgewickelte schiefe Ebene." },
+  { key: "kraftweg", nr: 7, g: "arbeit", t: "Kraft × Weg", c: "#6d28d9", tools: ["kraftweg"],
+    u: "Mechanische Arbeit und die goldene Regel: Was man an Kraft spart, muss man an Weg zulegen — Hebel, Flaschenzug, Schraube." },
+  { key: "spannung", nr: 8, g: "arbeit", t: "Spannung", c: "#0f766e", tools: ["spannung"],
+    u: "Wie stark wird ein Bauteil innen belastet? σ = F / A — Zug, Druck, Querschnittsflächen, Spannungsquerschnitt der Schraube." },
+  { key: "festigkeit", nr: 9, g: "arbeit", t: "Schrauben-Festigkeitsklassen", c: "#4338ca", tools: ["festigkeit"],
+    u: "Was bedeutet „8.8“ auf dem Schraubenkopf? Zugfestigkeit R_m und Streckgrenze R_e ablesen und ausrechnen." },
+  { key: "sicherheit", nr: 10, g: "arbeit", t: "Sicherheitszahl", c: "#7c2d12", tools: ["sicherheit"],
+    u: "Wie viel Reserve hat ein Bauteil? ν = R_e / σ — Festigkeitsnachweis und Auslegung von Schrauben und Stäben." }
 ];
 
 /* Material (PDFs im Ordner). key wird von AUFGABEN.mat benutzt. Pfade relativ zum Ordner Jannick_MBT. */

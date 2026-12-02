@@ -243,7 +243,7 @@
 
   <div class="box warum"><div class="lbl">❓ Warum ist die Arbeit auf der Rampe genauso groß?</div>
     <p>Auf der Rampe (Bild 3b) muss man nur den Anteil der Gewichtskraft überwinden, der <b>den Hang hinunter</b> zieht — die Hangabtriebskraft
-      \(F_G\cdot\sin\alpha\) (in <a href="#/thema/zerlegung">Thema 1</a> bei der schiefen Ebene hergeleitet, im <a href="#/tool/zerlegung/ebene">Werkzeug</a> zum Ausprobieren).
+      \(F_G\cdot\sin\alpha\) (in <a href="#/thema/zerlegung/z-ebene">Thema 1</a> bei der schiefen Ebene hergeleitet, im <a href="#/tool/zerlegung/ebene">Werkzeug</a> zum Ausprobieren).
       Dafür ist der Weg die ganze Rampenlänge \(l\):</p>
     <div class="calc">
       <div class="r"><div class="e">\[ W = F\cdot s = F_G\cdot\sin\alpha\cdot l \]</div><div class="o">einsetzen</div>
@@ -257,7 +257,8 @@
         <div class="w">Dasselbe wie beim senkrechten Heben!</div></div>
     </div>
     <p>Das nennt man die <b>Goldene Regel der Mechanik</b>: <i>Was man an Kraft spart, muss man an Weg zulegen.</i>
-      Die Arbeit selbst kann man mit Rampe, Hebel oder Flaschenzug nicht verkleinern. Mehr dazu beim Flaschenzug in <a href="#/thema/wirkungsgrad/w-bsp13">Beispiel 13</a>.</p>
+      Die Arbeit selbst kann man mit Rampe, Hebel oder Flaschenzug nicht verkleinern. Mehr dazu beim Flaschenzug in <a href="#/thema/wirkungsgrad/w-bsp13">Beispiel 13</a>
+      und ausführlich (Hebel, Rampe, Flaschenzug, Schraube) in <a href="#/thema/kraftweg/kw-gold">Thema 7 · Kraft × Weg</a>.</p>
   </div>
 
   <div class="bsp" id="w-bsp3">
@@ -413,8 +414,8 @@
 <circle cx="250" cy="61.6" r="4" class="dot"/>
 <circle cx="430" cy="61.6" r="4" class="dot"/>
 <text x="335" y="52" class="ts" text-anchor="middle">gleiche Arbeit: 58,86 kJ</text>
-<text x="262" y="92" class="tv tR" text-anchor="start">Kran A: 20 s</text>
-<text x="262" y="110" class="tv tR" text-anchor="start">P = 2943 W</text>
+<text x="200" y="92" class="tv tR" text-anchor="end">Kran A: 20 s</text>
+<text x="200" y="110" class="tv tR" text-anchor="end">P = 2943 W</text>
 <text x="266" y="205" class="tv tU" text-anchor="start">Kran B: 40 s</text>
 <text x="266" y="223" class="tv tU" text-anchor="start">P = 1471,5 W</text>
 </svg>
@@ -843,6 +844,8 @@
         <div class="r res"><div class="e">\[ \underline{\underline{\cU{P_{\text{zu}}} = 4\,\text{kW}}} \]</div><div class="o"></div>
           <div class="w">Probe: größer als 3 kW ✓. Probe rückwärts: \(\frac{3\,\text{kW}}{4\,\text{kW}} = 0{,}75\) ✓. Verlust: \(4\,\text{kW} - 3\,\text{kW} = 1\,\text{kW}\).</div></div>
       </div>
+      <p>Genauso rückwärts rechnet das <a href="#/tool/wirkungsgrad/rueck">Werkzeug (Beispiel Rückwärts)</a>: \(P_{\text{ab}}\) ist gegeben, gesucht ist, was vorne hinein muss.
+        Stell dort eine einzige Stufe mit 75 % ein, dann siehst du genau dieses Beispiel.</p>
     </div>
   </div>
 
@@ -1115,12 +1118,13 @@
           <div class="w">Gleichgewicht senkrecht (nach oben positiv): vier Seilkräfte nach oben (+), die Gewichtskraft nach unten (−). Das Ausrufezeichen heißt: soll null sein.</div></div>
         <div class="r"><div class="e">\[ 4\cdot\cU{F_S} = \cF{F_G} \]</div><div class="o">\(:4\)</div>
           <div class="w">\(F_G\) auf die andere Seite bringen, dann durch 4 teilen.</div></div>
-        <div class="r res"><div class="e">\[ \cU{F_S} = \frac{\cF{F_G}}{4} = \frac{1962\,\text{N}}{4} = 490{,}5\,\text{N} \]</div><div class="o"></div>
-          <div class="w">Ideal müsste man am freien Ende also nur mit 490,5 N ziehen — ein Viertel der Gewichtskraft.</div></div>
+        <div class="r res"><div class="e">\[ \cU{F_{\text{ideal}}} = \cU{F_S} = \frac{\cF{F_G}}{4} = \frac{1962\,\text{N}}{4} = \underline{\underline{490{,}5\,\text{N}}} \]</div><div class="o"></div>
+          <div class="w">Am freien Ende zieht man am selben Seil, also auch mit \(F_S\). Ideal (ohne Reibung) müsste man also nur mit 490,5 N ziehen — ein Viertel der Gewichtskraft.</div></div>
       </div>
       <p><b>Schritt 2 — der Seilweg.</b> Hebt sich die Last um \(h\), wird <b>jeder</b> der 4 Stränge um \(h\) kürzer. Das fehlende Seil muss man am freien Ende herausziehen:</p>
-      \[ s = n\cdot h = 4\cdot 2\,\text{m} = 8\,\text{m} \]
-      <p>Man spart also Kraft (ein Viertel), muss aber den vierfachen Weg ziehen — die Goldene Regel der Mechanik aus Abschnitt 1.</p>
+      \[ s = n\cdot h = 4\cdot 2\,\text{m} = \underline{\underline{8\,\text{m}}} \]
+      <p>Man spart also Kraft (ein Viertel), muss aber den vierfachen Weg ziehen — die Goldene Regel der Mechanik aus Abschnitt 1
+        (ausführlich mit Bildern in <a href="#/thema/kraftweg/kw-flaschenzug">Thema 7 · Der Flaschenzug</a>).</p>
       <p><b>Schritt 3 — mit Reibung.</b> In den Rollenlagern und am Seil entsteht Reibung. Man muss mehr ziehen. Wir rechnen über die Arbeit:</p>
       <div class="calc">
         <div class="r"><div class="e">\[ \eta = \frac{W_{\text{nutz}}}{W_{\text{zu}}} = \frac{\cF{F_G}\cdot h}{\cU{F}\cdot s} = \frac{\cF{F_G}\cdot h}{\cU{F}\cdot n\cdot h} \]</div><div class="o">einsetzen</div>
@@ -1139,7 +1143,8 @@
         <p>\(n\) = Anzahl der tragenden Seilstränge (an der losen Flasche), \(\eta\) = Wirkungsgrad des Flaschenzugs.</p>
       </div>
       <p>Kontrolle über die Arbeit: \(W_{\text{zu}} = 577{,}06\,\text{N}\cdot 8\,\text{m} \approx 4616{,}5\,\text{J}\), \(W_{\text{nutz}} = 1962\,\text{N}\cdot 2\,\text{m} = 3924\,\text{J}\),
-        \(\frac{3924}{4616{,}5} \approx 0{,}85\) ✓. Im <a href="#/tool/wirkungsgrad/flaschenzug">Werkzeug (Beispiel Flaschenzug)</a> kannst du die Zahl der Stränge ändern.</p>
+        \(\frac{3924}{4616{,}5} \approx 0{,}85\) ✓. Im <a href="#/tool/wirkungsgrad/flaschenzug">Werkzeug (Beispiel Flaschenzug)</a> kannst du die Zahl der Stränge ändern.
+        Dort sind andere Zahlen voreingestellt (\(F_G = 1200\,\text{N}\), \(\eta = 80\,\%\)); zum Vergleich mit diesem Beispiel stellst du ungefähr 1960 N, 4 Stränge und 85 % ein.</p>
     </div>
   </div>
 
@@ -1158,7 +1163,7 @@
         <div class="r"><div class="e">\[ P_{\text{ab}} = \frac{W_{\text{H}}}{t} = \frac{441\,450\,\text{J}}{600\,\text{s}} = 735{,}75\,\text{W} \]</div><div class="o">einsetzen</div>
           <div class="w">Leistung, die die Pumpe an das Wasser abgibt.</div></div>
         <div class="r res"><div class="e">\[ \cU{P_{\text{zu}}} = \frac{P_{\text{ab}}}{\eta} = \frac{735{,}75\,\text{W}}{0{,}6} \approx \underline{\underline{1226\,\text{W} \approx 1{,}23\,\text{kW}}} \]</div><div class="o"></div>
-          <div class="w">Pumpen haben oft einen eher schlechten Wirkungsgrad (Reibung im Wasser, Wirbel). Fast die Hälfte geht verloren.</div></div>
+          <div class="w">Pumpen haben oft einen eher schlechten Wirkungsgrad (Reibung im Wasser, Wirbel). Hier gehen \(1-0{,}6 = 0{,}4 = 40\,\%\) verloren.</div></div>
       </div>
       <div class="box falle"><div class="lbl">⚠️ Nicht verwechseln</div>
         <p>Eine <b>Zeit</b> von Minuten in Sekunden: <b>mal 60</b> (10 min = 600 s). Eine <b>Drehzahl</b> von „pro Minute“ in „pro Sekunde“: <b>durch 60</b>.
@@ -1195,7 +1200,7 @@
 <line x1="460.3" y1="248" x2="460.3" y2="100" class="dim"/>
 <text x="468.3" y="179" class="tv" text-anchor="start">h = 4 m</text>
 <path d="M124,250 A54,54 0 0 0 119.5,228.4" class="arc"/>
-<text x="138.5" y="240.7" class="tx" text-anchor="middle">α</text>
+<text x="152" y="247" class="tx" text-anchor="middle">α</text>
 <text x="434.3" y="84" class="ts" text-anchor="start">oben ab</text>
 <rect x="406.3" y="238" width="12" height="12" class="thin"/>
 <text x="88" y="276" class="ts" text-anchor="start">unten drauf</text>
@@ -1212,7 +1217,7 @@
         <div class="r"><div class="e">\[ \cF{F_G} = m\cdot g = 600\,\text{kg}\cdot 9{,}81\,\frac{\text{m}}{\text{s}^2} = 5886\,\text{N} \]</div><div class="o">einsetzen</div>
           <div class="w">Gewichtskraft des Sandes, der in einer Minute befördert wird.</div></div>
         <div class="r"><div class="e">\[ \cH{F_{HA}} = \cF{F_G}\cdot\sin\alpha = 5886\,\text{N}\cdot 0{,}4 = 2354{,}4\,\text{N} \]</div><div class="o">einsetzen</div>
-          <div class="w">Das Band muss nur die <b>Hangabtriebskraft</b> überwinden (schiefe Ebene, <a href="#/thema/zerlegung">Thema 1</a>):
+          <div class="w">Das Band muss nur die <b>Hangabtriebskraft</b> überwinden (schiefe Ebene, <a href="#/thema/zerlegung/z-ebene">Thema 1</a>):
             Im Kräftedreieck am Sand ist \(F_G\) die Hypotenuse und \(F_{HA}\) die Gegenkathete des Neigungswinkels → Sinus.</div></div>
         <div class="r"><div class="e">\[ W = \cH{F_{HA}}\cdot l = 2354{,}4\,\text{N}\cdot 10\,\text{m} = 23\,544\,\text{J} \]</div><div class="o">einsetzen</div>
           <div class="w">Kraft entlang des Bandes mal Weg entlang des Bandes (beide in dieselbe Richtung).</div></div>
@@ -1306,7 +1311,7 @@
           <div class="w">Die Trommel dreht sich langsam: nicht einmal eine Umdrehung pro Sekunde. Für die Angabe pro Minute: mal 60.</div></div>
         <div class="r res"><div class="e">\[ \text{Weg 1:}\quad \cU{P} = 2\pi\cdot n\cdot\cM{M} \approx 2\pi\cdot 0{,}6366\,\text{s}^{-1}\cdot 735{,}75\,\text{N}\,\text{m} \approx 2943\,\text{W} \]</div><div class="o"></div></div>
         <div class="r res"><div class="e">\[ \text{Weg 2:}\quad \cU{P} = \cF{F}\cdot v = 4905\,\text{N}\cdot 0{,}6\,\frac{\text{m}}{\text{s}} = \underline{\underline{2943\,\text{W}}} \]</div><div class="o"></div>
-          <div class="w">Beide Wege liefern dieselbe Leistung — wie in Beispiel 5. Der Motor muss hier sehr schnell drehen (z. B. 1450 min⁻¹);
+          <div class="w">Beide Wege liefern dieselbe Leistung — wie in Beispiel 5. Ein Elektromotor dreht aber viel schneller (z. B. 1450 min⁻¹) als die Trommel (38,2 min⁻¹);
             darum sitzt zwischen Motor und Trommel ein Getriebe, das die Drehzahl verkleinert und das Drehmoment vergrößert.</div></div>
       </div>
     </div>
@@ -1402,7 +1407,7 @@
   </figure>
   <div class="box alltag"><div class="lbl">🌍 Warum gibt es keine Glühlampen mehr zu kaufen?</div>
     <p>Eine 60-W-Glühlampe macht aus 60 W nur etwa \(0{,}05\cdot 60\,\text{W} = 3\,\text{W}\) Licht. Eine LED mit 8 W und \(\eta \approx 0{,}35\) macht \(0{,}35\cdot 8\,\text{W} = 2{,}8\,\text{W}\) Licht —
-      fast gleich hell bei einem Siebtel des Stroms. Deshalb wurden Glühlampen in der EU nach und nach verboten.</p>
+      fast gleich hell bei nur etwa einem Siebtel des Stroms (\(60 : 8 = 7{,}5\)). Deshalb wurden Glühlampen in der EU nach und nach verboten.</p>
   </div>
 </section>
 
@@ -1535,5 +1540,5 @@
       \(\eta = \frac{\text{was rauskommt}}{\text{was reingeht}}\), immer kleiner als 1. Bei mehreren Stufen hintereinander wird malgenommen.</p>
   </div>
   <p>Jetzt selbst ausprobieren: <a href="#/tool/wirkungsgrad/motor">Motor</a> · <a href="#/tool/wirkungsgrad/kette">Antriebskette</a> ·
-    <a href="#/tool/wirkungsgrad/kran">Kran</a> · <a href="#/tool/wirkungsgrad/flaschenzug">Flaschenzug</a> — im Werkzeug läuft die Rechnung neben der Grafik mit.</p>
+    <a href="#/tool/wirkungsgrad/rueck">Rückwärts</a> · <a href="#/tool/wirkungsgrad/kran">Kran</a> · <a href="#/tool/wirkungsgrad/flaschenzug">Flaschenzug</a> — im Werkzeug läuft die Rechnung neben der Grafik mit.</p>
 </section>

@@ -72,9 +72,9 @@
 <line x1="-147.2" y1="85" x2="147.2" y2="-85" class="help"/>
 <line x1="0" y1="-170" x2="0" y2="170" class="help"/>
 <line x1="0" y1="0" x2="-75.3" y2="-43.5" class="aF"/>
-<text x="-88.6" y="-45" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">1</tspan></text>
+<text x="-84" y="-24" class="tx tF" text-anchor="end">F<tspan dy="4" font-size="74%">1</tspan></text>
 <line x1="0" y1="0" x2="92.7" y2="-53.5" class="aF"/>
-<text x="105.9" y="-55" class="tx tF">F<tspan dy="4" font-size="74%">2</tspan></text>
+<text x="98" y="-30" class="tx tF">F<tspan dy="4" font-size="74%">2</tspan></text>
 <line x1="0" y1="0" x2="0" y2="69" class="aF"/>
 <text x="0" y="96" class="tx tF" text-anchor="middle">F<tspan dy="4" font-size="74%">3</tspan></text>
 <circle cx="0" cy="0" r="7" class="pin"/>
@@ -571,7 +571,7 @@
 <text x="82.5" y="-11.4" class="tv tK" text-anchor="middle">≈ 22°</text>
 <text x="75" y="20" class="tx tF" text-anchor="middle">F<tspan dy="4" font-size="74%">1:</tspan><tspan dy="-4"> 5 cm</tspan></text>
 <text x="186" y="-25" class="tx tF">F<tspan dy="4" font-size="74%">2:</tspan><tspan dy="-4"> 3 cm</tspan></text>
-<text x="92.3" y="-51" class="tx tR" text-anchor="middle">F<tspan dy="4" font-size="74%">R:</tspan><tspan dy="-4"> 7,0 cm gemessen</tspan></text>
+<text x="45" y="-54" class="tx tR" text-anchor="middle">F<tspan dy="4" font-size="74%">R:</tspan><tspan dy="-4"> 7,0 cm gemessen</tspan></text>
 <text x="-28" y="-126" class="ts tG">Maßstab: 1 cm ≙ 1 kN</text>
 <circle cx="0" cy="0" r="3.2" class="dot"/>
 </svg>
@@ -591,7 +591,10 @@
       </div>
       <div class="box falle"><div class="lbl">⚠️ Grenzen der Zeichnung</div><p>Ein Messfehler von \(1\,\text{mm}\) bedeutet hier schon \(0{,}1\,\text{kN}\), und den Winkel trifft man nur auf etwa \(1^\circ\) genau.
         Zeichnerische Lösungen sind darum gut zum <b>Verstehen</b> und zum <b>Kontrollieren</b>. Genau wird es erst <b>rechnerisch</b> — das kommt jetzt.</p></div>
-      <p>Im <a href="#/tool/resultierende/zwei">Werkzeug „Resultierende“ (Beispiel „zwei Kräfte“)</a> kannst du die Pfeile verschieben und siehst Krafteck und Rechnung gleichzeitig.</p>
+      <p>Im <a href="#/tool/resultierende/zwei">Werkzeug „Resultierende“ (Beispiel „zwei Kräfte“)</a> kannst du die Pfeile verschieben und siehst Krafteck und Rechnung gleichzeitig.
+        Am Anfang sind dort die Kräfte aus <a href="#/thema/resultierende/r-bsp3">Beispiel 3</a> eingestellt. Für dieses Beispiel tippst du ein:
+        \(\cF{F_1} = 5\,\text{kN}\) mit \(\varphi = 0^\circ\) und \(\cF{F_2} = 3\,\text{kN}\) mit \(\varphi = 60^\circ\).
+        (Das Werkzeug misst den Richtungswinkel \(\varphi\) immer ab „nach rechts“ <b>gegen den Uhrzeigersinn</b>: \(0^\circ\) = rechts, \(90^\circ\) = oben, \(180^\circ\) = links, \(270^\circ\) = unten.)</p>
     </div>
   </div>
 </section>
@@ -851,7 +854,7 @@
 <section class="sec" id="r-beispiele">
   <h2>6 · Durchgerechnete Beispiele</h2>
   <p>Alle Beispiele laufen nach demselben Rezept (Abschnitt 5). Zu jedem gibt es links den Lageplan und rechts das Krafteck als Kontrolle.
-    Die gestrichelten Pfeile im Krafteck sind \(\cH{F_{RH}}\) (magenta) und \(\cV{F_{RV}}\) (grün).</p>
+    Wo im Krafteck gestrichelte Pfeile eingezeichnet sind, sind das \(\cH{F_{RH}}\) (magenta) und \(\cV{F_{RV}}\) (grün).</p>
 
   <div class="bsp" id="r-bsp7">
     <div class="bsp-h">Beispiel 7 · Zwei schräge Kräfte</div>
@@ -997,7 +1000,10 @@
         <div class="r res"><div class="e">\[ \underline{\underline{\alpha_R \approx 50{,}07^\circ}} \;\text{ zur Waagerechten, nach rechts oben} \]</div><div class="o"></div>
           <div class="w">Beide Summen positiv → 1. Viertel, rechts oben.</div></div>
       </div>
-      <p>Im <a href="#/tool/resultierende/drei">Werkzeug (Beispiel „drei Kräfte“)</a> kannst du die drei Kräfte verändern und zuschauen, wie sich Tabelle und Krafteck mitbewegen.</p>
+      <p>Im <a href="#/tool/resultierende/drei">Werkzeug (Beispiel „drei Kräfte“)</a> kannst du drei Kräfte verändern und zuschauen, wie sich Tabelle und Krafteck mitbewegen.
+        Dort sind am Anfang <b>andere</b> Zahlen eingestellt. Für Beispiel 8 tippst du ein: \(\cF{F_1} = 12\,\text{kN}\), \(\varphi = 30^\circ\);
+        \(\cF{F_2} = 8\,\text{kN}\), \(\varphi = 135^\circ\); \(\cF{F_3} = 6\,\text{kN}\), \(\varphi = 270^\circ\).
+        Warum diese Winkel? Das Werkzeug misst \(\varphi\) ab „nach rechts“ gegen den Uhrzeigersinn: „\(45^\circ\) nach links oben“ ist \(180^\circ - 45^\circ = 135^\circ\), „senkrecht nach unten“ ist \(270^\circ\).</p>
     </div>
   </div>
 
@@ -1072,7 +1078,10 @@
       </div>
       <div class="box falle"><div class="lbl">⚠️ Genau hier passiert der Fehler</div><p>Wer \(\tan^{-1}\!\left(\frac{-6{,}7317}{-4{,}0714}\right)\) eintippt, bekommt ebenfalls \(58{,}83^\circ\) und schreibt
         dann leicht „nach rechts oben“ — das wäre genau die <b>Gegenrichtung</b>. Ein Blick auf das Krafteck (Bild 21) zeigt sofort: \(\cR{F_R}\) zeigt nach links unten.</p></div>
-      <p>Zum Nachrechnen: <a href="#/tool/resultierende/vier">Werkzeug (Beispiel „vier Kräfte“)</a>.</p>
+      <p>Zum Nachrechnen: <a href="#/tool/resultierende/vier">Werkzeug (Beispiel „vier Kräfte“)</a>. Dort sind am Anfang <b>andere</b> Zahlen eingestellt.
+        Für Beispiel 9 tippst du ein: \(\cF{F_1} = 4\,\text{kN}\), \(\varphi = 30^\circ\); \(\cF{F_2} = 7\,\text{kN}\), \(\varphi = 180^\circ\);
+        \(\cF{F_3} = 5\,\text{kN}\), \(\varphi = 180^\circ + 45^\circ = 225^\circ\); \(\cF{F_4} = 6\,\text{kN}\), \(\varphi = 360^\circ - 60^\circ = 300^\circ\).
+        Das Werkzeug zeigt dann \(\varphi_R \approx 238{,}83^\circ\) — genau der Wert „für Profis“ von oben.</p>
     </div>
   </div>
 
@@ -1119,7 +1128,7 @@
 <line x1="0" y1="0" x2="32.1" y2="211.3" class="aR"/>
 <text x="7.3" y="139.8" class="tx tR" text-anchor="end">F<tspan dy="4" font-size="74%">R</tspan></text>
 <path d="M34,0 A34,34 0 0 1 5.1,33.6" class="arc"/>
-<text x="34.9" y="35" class="tx tK" text-anchor="middle">α<tspan dy="4" font-size="74%">R</tspan></text>
+<text x="18" y="22" class="tx tK" text-anchor="middle">α<tspan dy="4" font-size="74%">R</tspan></text>
 <circle cx="0" cy="0" r="3.2" class="dot"/>
 </svg>
 <figcaption>Bild 23: Krafteck. \(\cR{F_R}\) zeigt fast senkrecht nach unten, leicht nach rechts.</figcaption></figure>
@@ -1206,7 +1215,7 @@
         <div class="r res"><div class="e">\[ \underline{\underline{\cR{F_R} \approx 81{,}68\,\text{kN}}} \]</div><div class="o"></div></div>
         <div class="r"><div class="e">\[ \alpha_R = \tan^{-1}\!\left(\frac{2{,}8990}{81{,}6256}\right) = \tan^{-1}(0{,}0355) \]</div><div class="o">einsetzen</div></div>
         <div class="r res"><div class="e">\[ \underline{\underline{\alpha_R \approx 2{,}03^\circ}} \;\text{ zur Schiffsachse, im Bild nach rechts unten} \]</div><div class="o"></div>
-          <div class="w">\(\cH{F_{RH}} > 0\), \(\cV{F_{RV}} < 0\) → 4. Viertel. Das Schiff fährt also <b>fast</b> geradeaus und dreht ganz leicht zur Seite von Schlepper 2.</div></div>
+          <div class="w">\(\cH{F_{RH}} > 0\), \(\cV{F_{RV}} < 0\) → 4. Viertel. Das Schiff wird also <b>fast</b> geradeaus gezogen — nur ganz leicht zur Seite von Schlepper 2 hin.</div></div>
       </div>
       <details class="probe"><summary>Probier selbst: Wie stark müsste Schlepper 2 ziehen, damit das Schiff genau geradeaus fährt?</summary>
         <div class="pb"><p>Geradeaus heißt: kein seitlicher Anteil, also \(\cV{F_{RV}} = 0\). \(\cF{F_2}\) ist jetzt die Unbekannte.</p>
@@ -1311,7 +1320,7 @@
   </ul>
   <div class="formel"><div class="lbl">Gleichgewichtskraft</div>
     \[ \cU{F_{Gl}} = \cR{F_R} \qquad \cU{F_{Gl,H}} = -\cH{F_{RH}} \qquad \cU{F_{Gl,V}} = -\cV{F_{RV}} \qquad \alpha_{Gl} = \alpha_R \]
-    <p>Aus „rechts oben“ wird „links unten“, aus „links oben“ wird „rechts unten“ (und umgekehrt).</p>
+    <p>Die erste Gleichung gilt nur für die <b>Beträge</b> (gleich groß). Die Richtung dreht sich um: Aus „rechts oben“ wird „links unten“, aus „links oben“ wird „rechts unten“ (und umgekehrt).</p>
   </div>
   <div class="bsp" id="r-bsp13">
     <div class="bsp-h">Beispiel 13 · Gleichgewichtskraft zu Beispiel 8</div>
@@ -1411,8 +1420,8 @@
           <div class="w">kN · m = kNm (Kilonewtonmeter, die Einheit des Moments). Beim Teilen kürzt sich kN weg, übrig bleibt m — passt, denn \(x_R\) ist eine Länge.</div></div>
         <div class="r res"><div class="e">\[ \underline{\underline{x_R = 3\,\text{m}}} \;\text{ rechts von A} \]</div><div class="o"></div></div>
       </div>
-      <div class="box fazit"><div class="lbl">✅ Plausibel?</div><p>\(\cR{F_R}\) liegt \(1\,\text{m}\) neben \(\cF{F_2}\) und \(2\,\text{m}\) neben \(\cF{F_1}\) — näher an der <b>größeren</b> Last,
-        wie bei einer Wippe, bei der ein schweres Kind näher am Drehpunkt sitzen muss. Mehr zu Momenten und Hebeln in <a href="#/thema/auflager">Thema 4 · Momente &amp; Auflagerkräfte</a>.</p></div>
+      <div class="box fazit"><div class="lbl">✅ Plausibel?</div><p>\(\cR{F_R}\) liegt \(1\,\text{m}\) neben \(\cF{F_2}\) und \(2\,\text{m}\) neben \(\cF{F_1}\) — näher an der <b>größeren</b> Last.
+        Würde man den Balken genau bei \(x_R = 3\,\text{m}\) auf eine Spitze legen, bliebe er im Gleichgewicht — wie eine Wippe, bei der das schwere Kind näher am Drehpunkt sitzt. Mehr zu Momenten und Hebeln in <a href="#/thema/auflager">Thema 4 · Momente &amp; Auflagerkräfte</a>.</p></div>
     </div>
   </div>
 </section>
@@ -1523,9 +1532,9 @@
   <h3 id="r-werkzeug">Mit dem Werkzeug weiterüben</h3>
   <ul>
     <li><a href="#/tool/resultierende/linie">Kräfte auf einer Linie</a> — Tauziehen mit Vorzeichen (Abschnitt 2)</li>
-    <li><a href="#/tool/resultierende/zwei">Zwei Kräfte</a> — Parallelogramm, Krafteck und Rechnung (Beispiele 5 bis 7)</li>
-    <li><a href="#/tool/resultierende/drei">Drei Kräfte</a> — Tabelle mit Vorzeichen (Beispiel 8)</li>
-    <li><a href="#/tool/resultierende/vier">Vier Kräfte</a> — Resultierende in anderen Vierteln (Beispiel 9)</li>
+    <li><a href="#/tool/resultierende/zwei">Zwei Kräfte</a> — startet mit Beispiel 3; Krafteck und Rechnung. Die Zahlen für Beispiel 5/6 stehen dort bei Beispiel 5.</li>
+    <li><a href="#/tool/resultierende/drei">Drei Kräfte</a> — Tabelle mit Vorzeichen (andere Startwerte; die Zahlen für Beispiel 8 stehen bei Beispiel 8)</li>
+    <li><a href="#/tool/resultierende/vier">Vier Kräfte</a> — vier Kräfte gleichzeitig (andere Startwerte; die Zahlen für Beispiel 9 stehen bei Beispiel 9). Drehe Pfeile so, dass \(\cR{F_R}\) in jedes der vier Viertel zeigt.</li>
     <li><a href="#/tool/resultierende/gleichgewicht">Gleichgewicht</a> — das geschlossene Krafteck von B 49 (Beispiel 12)</li>
   </ul>
 

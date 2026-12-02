@@ -1,0 +1,1273 @@
+<!-- Thema 10 · Sicherheitszahl (Präfix si-). Grafiken: Koordinaten mit Python berechnet, alle Zahlen mit Python nachgerechnet. -->
+<p class="kurz">Kein Ingenieur belastet ein Bauteil bis kurz vor dem Kaputtgehen. Man lässt immer eine <b>Reserve</b> —
+  und die <b>Sicherheitszahl</b> \(\nu\) sagt dir, wie groß diese Reserve ist: Wie oft dürfte die Belastung noch größer werden, bis es kritisch wird?</p>
+
+<div class="box idee"><div class="lbl">💡 So arbeitest du mit dieser Seite</div>
+  <p>Dieses Thema ist der <b>Schlussstein</b> von drei Themen, die zusammengehören:</p>
+  <ul>
+    <li><a href="#/thema/spannung">Thema 8 · Spannung</a>: Wie stark wird ein Bauteil innen belastet? \(\sigma = F/A\).</li>
+    <li><a href="#/thema/festigkeit">Thema 9 · Schrauben-Festigkeitsklassen</a>: Wie viel hält der Werkstoff aus? \(R_e\) und \(R_m\).</li>
+    <li><b>Thema 10 · Sicherheitszahl</b> (diese Seite): Beides wird verglichen — hält das Bauteil, und mit wie viel Reserve?</li>
+  </ul>
+  <p>Lies die Abschnitte der Reihe nach. Rechne jedes Beispiel mit dem Taschenrechner <b>mit</b>, statt nur zu lesen.
+    Bei „Probier selbst“ erst selbst rechnen, dann die Lösung aufklappen. Zum Ausprobieren gibt es das
+    <a href="#/tool/sicherheit/nachweis">Werkzeug „Sicherheitszahl“</a> — dort stellst du Kraft, Schraube und Festigkeitsklasse ein,
+    und die ganze Rechnung läuft daneben mit.</p>
+</div>
+
+<!-- ================================================================== 1 -->
+<section class="sec" id="si-warum">
+  <h2>1 · Warum braucht man Sicherheit?</h2>
+  <p>Stell dir vor, ein Seil reißt genau bei einer Last von \(10\,\text{kN}\). Würdest du daran \(9{,}9\,\text{kN}\) hängen und dich darunter stellen?
+    Sicher nicht. Du weißt aus dem Bauch heraus: Das ist <b>zu knapp</b>. Ein kleiner Ruck, ein winziger Fehler im Seil — und es reißt.</p>
+  <p>Genau dieses Bauchgefühl macht man in der Technik zu einer Rechnung. Man sagt: Das Bauteil soll <b>deutlich mehr aushalten</b>,
+    als es im Betrieb aushalten muss. Diesen Abstand nennt man <b>Sicherheit</b> (oder Reserve).</p>
+
+  <h3 id="si-gruende">Vier Gründe für eine Reserve</h3>
+  <figure class="fig"><svg viewBox="0 0 600 320" width="600" role="img" aria-label="Vier Gründe für Sicherheit: schwankende Last, Werkstofffehler, vereinfachte Rechnung, Gefahr für Menschen">
+<rect x="5" y="5" width="292" height="152" class="thin"/>
+<rect x="303" y="5" width="292" height="152" class="thin"/>
+<rect x="5" y="163" width="292" height="152" class="thin"/>
+<rect x="303" y="163" width="292" height="152" class="thin"/>
+<text x="151" y="29" class="tv" text-anchor="middle">1 · Die Last schwankt</text>
+<line x1="30" y1="135" x2="272" y2="135" class="thin"/>
+<line x1="30" y1="100" x2="272" y2="100" class="help"/>
+<path d="M32,135 L55,104 L70,80 L86,110 L101,96 L122,100 L160,100 L176,70 L192,112 L207,96 L230,100 L268,100" class="ln"/>
+<text x="268" y="122" class="ts" text-anchor="end">gerechnet</text>
+<text x="70" y="68" class="ts" text-anchor="middle">Spitze</text>
+<text x="449" y="29" class="tv" text-anchor="middle">2 · Der Werkstoff hat Fehler</text>
+<rect x="330" y="62" width="240" height="50" class="body"/>
+<circle cx="375" cy="80" r="3.5" class="pin"/>
+<circle cx="392" cy="98" r="3" class="pin"/>
+<circle cx="470" cy="90" r="4" class="pin"/>
+<circle cx="522" cy="102" r="3" class="pin"/>
+<circle cx="540" cy="74" r="2.5" class="pin"/>
+<path d="M440,62 L446,73 L451,69 L456,82" class="ln"/>
+<text x="452" y="52" class="ts" text-anchor="middle">feiner Riss</text>
+<text x="450" y="134" class="ts" text-anchor="middle">kleine Hohlräume (Poren)</text>
+<text x="151" y="187" class="tv" text-anchor="middle">3 · Die Rechnung vereinfacht</text>
+<line x1="25" y1="290" x2="145" y2="290" class="thin"/>
+<line x1="160" y1="290" x2="280" y2="290" class="thin"/>
+<rect x="32" y="245" width="106" height="45" class="fillR"/>
+<line x1="32" y1="245" x2="138" y2="245" class="ln"/>
+<path d="M165,290 L165,212 Q180,248 200,250 L240,250 Q260,248 275,212 L275,290 Z" class="fillF"/>
+<path d="M165,212 Q180,248 200,250 L240,250 Q260,248 275,212" class="ln"/>
+<text x="85" y="308" class="ts" text-anchor="middle">gerechnet: gleichmäßig</text>
+<text x="220" y="308" class="ts" text-anchor="middle">wirklich: Spitzen</text>
+<text x="449" y="187" class="tv" text-anchor="middle">4 · Menschen sind in Gefahr</text>
+<line x1="320" y1="297" x2="588" y2="297" class="thin"/>
+<line x1="440" y1="196" x2="440" y2="222" class="ln3"/>
+<rect x="400" y="222" width="80" height="38" class="body"/>
+<text x="440" y="246" class="ts" text-anchor="middle">Last</text>
+<circle cx="545" cy="238" r="7" class="pin"/>
+<line x1="545" y1="245" x2="545" y2="274" class="ln"/>
+<line x1="532" y1="256" x2="558" y2="256" class="ln"/>
+<line x1="545" y1="274" x2="536" y2="295" class="ln"/>
+<line x1="545" y1="274" x2="554" y2="295" class="ln"/>
+<text x="318" y="290" class="ts" text-anchor="start">Reißt es, wird es gefährlich.</text>
+</svg>
+    <figcaption>Bild 1: Die vier Gründe, warum man ein Bauteil nie bis an seine Grenze belastet.</figcaption>
+  </figure>
+  <ol>
+    <li><b>Die Last schwankt.</b> Die Kraft, mit der man rechnet (die <b>Nennlast</b>), ist nur der „normale“ Wert.
+      Beim Anfahren, Bremsen, bei einem Ruck oder bei Wind wird die Kraft kurz größer. Das sieht man in Bild 2 weiter unten.</li>
+    <li><b>Der Werkstoff hat Fehler.</b> Kein Stück Stahl ist perfekt. Es kann winzige Hohlräume (<b>Poren</b>), Einschlüsse oder feine Risse haben,
+      die man von außen nicht sieht. Außerdem streuen die Festigkeitswerte: Der eine Stab hält etwas mehr, der andere etwas weniger.</li>
+    <li><b>Die Rechnung ist vereinfacht.</b> Wir rechnen mit \(\sigma = F/A\), also so, als wäre die Spannung überall im Querschnitt gleich groß.
+      In Wirklichkeit gibt es an Kerben, Bohrungen und im Gewindegrund <b>Spannungsspitzen</b> — dort ist die Spannung höher als gerechnet.</li>
+    <li><b>Menschen sind in Gefahr.</b> Wenn ein Kranhaken, ein Aufzugseil oder eine Brücke versagt, können Menschen sterben.
+      Je schlimmer die Folgen eines Bruchs, desto größer muss die Reserve sein.</li>
+  </ol>
+
+  <h3 id="si-schwankt">Die Last ist nicht immer gleich groß</h3>
+  <p>Schau dir an, wie sich die Kraft in einem Kranseil verändert, wenn eine Last angehoben wird:</p>
+  <figure class="fig"><svg viewBox="0 0 560 245" width="560" role="img" aria-label="Last über der Zeit: beim Anfahren und bei einem Ruck steigt die Last kurz über die Nennlast">
+<line x1="60" y1="210" x2="535" y2="210" class="aK"/>
+<line x1="60" y1="210" x2="60" y2="25" class="aK"/>
+<text x="532" y="232" class="ts" text-anchor="end">Zeit t</text>
+<text x="70" y="32" class="ts" text-anchor="start">Last F</text>
+<path d="M60,130 L60,130 L62,130 L64,130 L66,130 L68,130 L70,130 L72,130 L74,130 L76,130 L78,130 L80,130 L82,130 L84,130 L86,130 L88,130 L90,130 L92,130 L94,130 L96,130 L98,130 L100,130 L102,130 L104,130 L106,130 L108,130 L110,130 L112,121.5 L114,114.5 L116,109.2 L118,105.8 L120,104.3 L122,104.5 L124,106.3 L126,109.4 L128,113.4 L130,118.1 L132,122.9 L134,127.7 L136,130 L138,130 L140,130 L142,130 L144,130 L146,130 L148,130 L150,130 L152,130 L154,130 L156,130 L158,130 L160,130 L162,128 L164,126.3 L166,125 L168,124.2 L170,123.8 L172,123.9 L174,124.3 L176,125.1 L178,126 L180,127.1 L182,128.3 L184,129.5 L186,130 L188,130 L190,130 L192,130 L194,130 L196,130 L198,130 L200,130 L202,130 L204,130 L206,130 L208,130 L210,130 L212,129.5 L214,129.1 L216,128.8 L218,128.6 L220,128.5 L222,128.5 L224,128.6 L226,128.8 L228,129 L230,130 L232,129.2 L234,128.5 L236,128.1 L238,128 L240,128.3 L242,128.8 L244,129.6 L246,130 L248,130 L250,130 L252,130 L254,130 L256,130 L258,130 L260,130 L262,129.2 L264,128.5 L266,128.1 L268,128 L270,128.3 L272,128.8 L274,129.6 L276,130 L278,130 L280,130 L282,130 L284,130 L286,130 L288,130 L290,130 L292,129.2 L294,128.5 L296,128.1 L298,128 L300,128.3 L302,128.8 L304,129.6 L306,130 L308,130 L310,130 L312,130 L314,130 L316,130 L318,130 L320,130 L322,129.2 L324,128.5 L326,128.1 L328,128 L330,130 L332,117.3 L334,107.4 L336,100.9 L338,97.9 L340,98.5 L342,101.9 L344,107.7 L346,114.8 L348,122.5 L350,130 L352,130 L354,130 L356,130 L358,130 L360,130 L362,130 L364,130 L366,130 L368,130 L370,130 L372,126.6 L374,124 L376,122.3 L378,121.6 L380,121.7 L382,122.6 L384,124.1 L386,126 L388,128 L390,130 L392,130 L394,130 L396,130 L398,130 L400,130 L402,130 L404,130 L406,130 L408,130 L410,130 L412,129.1 L414,128.4 L416,128 L418,127.8 L420,127.8 L422,128.1 L424,128.4 L426,128.9 L428,129.5 L430,130 L432,130 L434,130 L436,130 L438,130 L440,130 L442,129.2 L444,128.5 L446,128.1 L448,128 L450,128.3 L452,128.8 L454,129.6 L456,130 L458,130 L460,130 L462,130 L464,130 L466,130 L468,130 L470,130 L472,129.2 L474,128.5 L476,128.1 L478,128 L480,128.3 L482,128.8 L484,129.6 L486,130 L488,130 L490,130 L492,130 L494,130 L496,130 L498,130 L500,130 L502,129.2 L504,128.5 L506,128.1 L508,128 L510,128.3 L512,128.8 L514,129.6 L516,130 L518,130 L520,130 L520,130 Z" class="fillF"/>
+<line x1="60" y1="130" x2="525" y2="130" class="help"/>
+<path d="M60,210 L62,210 L64,210 L66,210 L68,210 L70,210 L72,209.5 L74,208 L76,205.6 L78,202.4 L80,198.3 L82,193.5 L84,188.2 L86,182.4 L88,176.3 L90,170 L92,163.7 L94,157.6 L96,151.8 L98,146.5 L100,141.7 L102,137.6 L104,134.4 L106,132 L108,130.5 L110,130 L112,121.5 L114,114.5 L116,109.2 L118,105.8 L120,104.3 L122,104.5 L124,106.3 L126,109.4 L128,113.4 L130,118.1 L132,122.9 L134,127.7 L136,132.1 L138,136 L140,139 L142,141.1 L144,142.3 L146,142.6 L148,142.1 L150,140.9 L152,139.2 L154,137 L156,134.7 L158,132.3 L160,130 L162,128 L164,126.3 L166,125 L168,124.2 L170,123.8 L172,123.9 L174,124.3 L176,125.1 L178,126 L180,127.1 L182,128.3 L184,129.5 L186,130.5 L188,131.4 L190,132.2 L192,132.7 L194,133 L196,133 L198,132.9 L200,132.6 L202,132.2 L204,131.7 L206,131.1 L208,130.5 L210,130 L212,129.5 L214,129.1 L216,128.8 L218,128.6 L220,128.5 L222,128.5 L224,128.6 L226,128.8 L228,129 L230,130 L232,129.2 L234,128.5 L236,128.1 L238,128 L240,128.3 L242,128.8 L244,129.6 L246,130.4 L248,131.2 L250,131.7 L252,132 L254,131.9 L256,131.5 L258,130.8 L260,130 L262,129.2 L264,128.5 L266,128.1 L268,128 L270,128.3 L272,128.8 L274,129.6 L276,130.4 L278,131.2 L280,131.7 L282,132 L284,131.9 L286,131.5 L288,130.8 L290,130 L292,129.2 L294,128.5 L296,128.1 L298,128 L300,128.3 L302,128.8 L304,129.6 L306,130.4 L308,131.2 L310,131.7 L312,132 L314,131.9 L316,131.5 L318,130.8 L320,130 L322,129.2 L324,128.5 L326,128.1 L328,128 L330,130 L332,117.3 L334,107.4 L336,100.9 L338,97.9 L340,98.5 L342,101.9 L344,107.7 L346,114.8 L348,122.5 L350,130 L352,136.5 L354,141.6 L356,145 L358,146.5 L360,146.2 L362,144.4 L364,141.5 L366,137.8 L368,133.8 L370,130 L372,126.6 L374,124 L376,122.3 L378,121.6 L380,121.7 L382,122.6 L384,124.1 L386,126 L388,128 L390,130 L392,131.7 L394,133.1 L396,133.9 L398,134.3 L400,134.3 L402,133.8 L404,133 L406,132.1 L408,131 L410,130 L412,129.1 L414,128.4 L416,128 L418,127.8 L420,127.8 L422,128.1 L424,128.4 L426,128.9 L428,129.5 L430,130 L432,130.5 L434,130.8 L436,131 L438,131.1 L440,130 L442,129.2 L444,128.5 L446,128.1 L448,128 L450,128.3 L452,128.8 L454,129.6 L456,130.4 L458,131.2 L460,131.7 L462,132 L464,131.9 L466,131.5 L468,130.8 L470,130 L472,129.2 L474,128.5 L476,128.1 L478,128 L480,128.3 L482,128.8 L484,129.6 L486,130.4 L488,131.2 L490,131.7 L492,132 L494,131.9 L496,131.5 L498,130.8 L500,130 L502,129.2 L504,128.5 L506,128.1 L508,128 L510,128.3 L512,128.8 L514,129.6 L516,130.4 L518,131.2 L520,131.7" class="ln"/>
+<text x="120" y="95.3" class="ts" text-anchor="middle">Anfahren</text>
+<text x="342" y="88.9" class="ts" text-anchor="middle">Ruck / Bremsen</text>
+<text x="525" y="170" class="ts" text-anchor="end">Nennlast: damit wird gerechnet</text>
+<text x="300" y="58" class="ts tF" text-anchor="middle">rot: Last kurz größer als gerechnet</text>
+</svg>
+    <figcaption>Bild 2: Beim Anfahren und bei einem Ruck ist die Kraft für einen Moment größer als die Nennlast (gestrichelt).
+      Gerechnet wird aber meistens mit der Nennlast. Die rot getönten Spitzen muss die Reserve abfangen.</figcaption>
+  </figure>
+  <p>Am Anfang ist die Kraft null. Dann zieht der Kran an — und weil die Last erst <b>beschleunigt</b> werden muss, zieht das Seil kurz
+    <b>mehr</b> als das Gewicht. Danach schwingt die Kraft ein bisschen und beruhigt sich auf die Nennlast. Ein Ruck (zum Beispiel beim Bremsen)
+    erzeugt noch einmal eine Spitze. Würde das Seil nur genau die Nennlast aushalten, wäre es schon beim Anfahren gerissen.</p>
+
+  <h3 id="si-alltag">Sicherheit im Alltag</h3>
+  <div class="box alltag"><div class="lbl">🌍 Aus dem Alltag</div>
+    <ul>
+      <li><b>Aufzug:</b> Im Aufzug hängt ein Schild „max. 8 Personen“ oder „630 kg“. Die Tragseile könnten ein <b>Vielfaches</b> davon halten.
+        Trotzdem darf nicht mehr hinein — die Reserve ist für Rucke, Verschleiß und Fehler da, nicht zum Ausnutzen.</li>
+      <li><b>Kran:</b> Jeder Kran hat eine größte erlaubte Last (die <b>Tragfähigkeit</b>). Bei der Prüfung wird er sogar mit <b>mehr</b> als dieser Last
+        getestet. Im Betrieb ist die Tragfähigkeit aber die Grenze.</li>
+      <li><b>Brücke:</b> An kleinen Brücken steht manchmal „7,5 t“. Ein Lkw mit 8 t bringt die Brücke nicht sofort zum Einsturz —
+        aber er frisst die Reserve auf, die für Schnee, Rost und Materialfehler gedacht ist.</li>
+      <li><b>Regal:</b> Ein Regalbrett „bis 25 kg“ biegt sich bei 30 kg vielleicht nur durch. Bei 60 kg ist es kaputt.</li>
+    </ul>
+  </div>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p>In der Technik nutzt man die Festigkeit eines Werkstoffs <b>nie</b> voll aus. Man lässt immer eine Reserve.
+      Wie groß diese Reserve ist, beschreibt eine einzige Zahl: die <b>Sicherheitszahl</b> \(\nu\).</p>
+  </div>
+</section>
+
+<!-- ================================================================== 2 -->
+<section class="sec" id="si-nu">
+  <h2>2 · Die Sicherheitszahl ν</h2>
+  <p>Bevor wir die Sicherheitszahl aufschreiben, brauchen wir zwei Dinge, die du aus den beiden vorigen Themen kennst:
+    Wie stark wird das Bauteil belastet? Und wie viel hält der Werkstoff aus?</p>
+
+  <h3 id="si-wiederholung">Kurz wiederholt: Spannung und Werkstoffkennwerte</h3>
+  <p>Die <b>Spannung</b> \(\sigma\) (griechischer Buchstabe „sigma“) ist die Kraft, die auf jeden Quadratmillimeter des Querschnitts kommt
+    (ausführlich in <a href="#/thema/spannung/sp-proflaeche">Thema 8 · Spannung</a>):</p>
+  <div class="formel"><div class="lbl">Spannung</div>
+    \[ \sigma = \frac{\cF{F}}{A} \qquad\qquad \text{Einheit: } \frac{\text{N}}{\text{mm}^2} \]
+    <p>\(\cF{F}\) = Kraft in N, \(A\) = Querschnittsfläche in mm². Bei einer Schraube nimmt man für \(A\) den <b>Spannungsquerschnitt</b> \(A_S\) aus der Tabelle.</p>
+  </div>
+  <p>Die Spannung, die im Betrieb <b>wirklich</b> im Bauteil herrscht, nennen wir \(\sigma_{\text{vorh}}\) („vorh“ = <b>vorhanden</b>).</p>
+  <p>Wie viel ein Werkstoff aushält, misst man im <b>Zugversuch</b>: Ein Probestab wird in eine Maschine gespannt und langsam auseinandergezogen,
+    bis er reißt. Dabei misst man die Spannung und wie stark sich der Stab verlängert. Heraus kommt dieses Bild:</p>
+  <figure class="fig"><svg viewBox="0 0 560 295" width="560" role="img" aria-label="Spannungs-Dehnungs-Diagramm aus dem Zugversuch mit Streckgrenze Re und Zugfestigkeit Rm">
+<line x1="70" y1="260" x2="540" y2="260" class="aK"/>
+<line x1="70" y1="260" x2="70" y2="25" class="aK"/>
+<text x="538" y="282" class="ts" text-anchor="end">Dehnung ε (wie viel länger, in %)</text>
+<text x="78" y="32" class="ts" text-anchor="start">Spannung σ in N/mm²</text>
+<line x1="70" y1="140" x2="120" y2="140" class="help"/>
+<line x1="70" y1="80" x2="360" y2="80" class="help"/>
+<line x1="360" y1="80" x2="360" y2="260" class="help"/>
+<path d="M70,260 L120,140 L128,146 L140,141 L155,144 L175,141 Q240,82 360,80 Q430,82 470,118" class="ln3"/>
+<circle cx="120" cy="140" r="4" class="dot"/>
+<circle cx="360" cy="80" r="4" class="dot"/>
+<line x1="463" y1="111" x2="477" y2="125" class="ln"/>
+<line x1="463" y1="125" x2="477" y2="111" class="ln"/>
+<text x="62" y="145" class="tx tR" text-anchor="end">R<tspan dy="4" font-size="74%">e</tspan></text>
+<text x="62" y="85" class="tx tM" text-anchor="end">R<tspan dy="4" font-size="74%">m</tspan></text>
+<text x="108" y="192" class="ts" text-anchor="start">← elastisch: federt zurück</text>
+<text x="190" y="170" class="ts" text-anchor="start">plastisch: bleibt verformt</text>
+<text x="485" y="122" class="ts" text-anchor="start">Bruch</text>
+<text x="420" y="155" class="ts" text-anchor="middle">Einschnürung</text>
+<text x="122" y="127" class="ts" text-anchor="middle">Streckgrenze</text>
+<text x="368" y="70" class="ts" text-anchor="start">Zugfestigkeit (Höchstwert)</text>
+</svg>
+    <figcaption>Bild 3: Spannungs-Dehnungs-Diagramm eines Stahls (vereinfacht). Bis \(R_e\) federt der Stab zurück, danach bleibt er länger, bei \(R_m\) ist das Maximum erreicht.</figcaption>
+  </figure>
+  <ul>
+    <li><b>Streckgrenze \(R_e\)</b> (e = elastisch): Bis zu dieser Spannung verhält sich der Stahl wie eine Feder. Nimmt man die Kraft weg,
+      ist er wieder genau so lang wie vorher. Oberhalb von \(R_e\) fängt der Stahl an zu <b>fließen</b>: Er wird länger und
+      <b>bleibt</b> länger, auch wenn man die Kraft wegnimmt. Eine Schraube, die über \(R_e\) belastet wurde, ist gelängt und taugt nichts mehr.</li>
+    <li><b>Zugfestigkeit \(R_m\)</b> (m = maximal): die größte Spannung, die der Stab überhaupt aushält. Danach wird er an einer Stelle dünner
+      (<b>Einschnürung</b>) und reißt.</li>
+  </ul>
+  <p>Bei Schrauben liest man beide Werte aus der <b>Festigkeitsklasse</b> auf dem Schraubenkopf ab
+    (ausführlich in <a href="#/thema/festigkeit/fk-zahlen">Thema 9 · Schrauben-Festigkeitsklassen</a>). Für die Klasse \(x.y\) gilt:</p>
+  <div class="formel"><div class="lbl">Festigkeitsklasse x.y (Schulregel, Nennwerte)</div>
+    \[ R_m = x\cdot 100\,\frac{\text{N}}{\text{mm}^2} \qquad\qquad R_e = x\cdot y\cdot 10\,\frac{\text{N}}{\text{mm}^2} \]
+    <p>Beispiel 8.8: \(R_m = 8\cdot 100 = 800\,\text{N/mm}^2\), \(R_e = 8\cdot 8\cdot 10 = 640\,\text{N/mm}^2\).</p>
+  </div>
+  <table>
+    <tr><th>Klasse</th><th>4.6</th><th>4.8</th><th>5.6</th><th>5.8</th><th>6.8</th><th>8.8</th><th>9.8</th><th>10.9</th><th>12.9</th></tr>
+    <tr><td>\(R_m\) in N/mm²</td><td>400</td><td>400</td><td>500</td><td>500</td><td>600</td><td>800</td><td>900</td><td>1000</td><td>1200</td></tr>
+    <tr><td>\(R_e\) in N/mm²</td><td>240</td><td>320</td><td>300</td><td>400</td><td>480</td><td>640</td><td>720</td><td>900</td><td>1080</td></tr>
+  </table>
+  <table>
+    <tr><th>Stahl</th><th>S235</th><th>E295</th><th>S355</th></tr>
+    <tr><td>\(R_e\) in N/mm²</td><td>235</td><td>295</td><td>355</td></tr>
+    <tr><td>\(R_m\) in N/mm²</td><td>360</td><td>490</td><td>470</td></tr>
+  </table>
+  <div class="box warum"><div class="lbl">❓ Was heißt \(R_{p0{,}2}\)?</div>
+    <p>Sehr feste Stähle (bei Schrauben ab 8.8) haben im Diagramm keinen deutlichen „Knick“ bei der Streckgrenze. Man legt dann fest:
+      Die Grenze ist die Spannung, bei der nach dem Entlasten <b>0,2 %</b> bleibende Verlängerung übrig bleiben. Diese Grenze heißt
+      \(R_{p0{,}2}\) (<b>0,2-%-Dehngrenze</b>). Für unsere Rechnungen benutzt du sie genauso wie \(R_e\). Auf dieser Seite schreiben wir einfach \(R_e\).</p>
+  </div>
+
+  <h3 id="si-definition">Die Definition der Sicherheitszahl</h3>
+  <p>Jetzt vergleichen wir: Was <b>hält</b> der Werkstoff aus (\(R_e\))? Was <b>muss</b> er im Betrieb aushalten (\(\sigma_{\text{vorh}}\))?
+    Man teilt das eine durch das andere:</p>
+  <div class="formel"><div class="lbl">Sicherheitszahl</div>
+    \[ \cU{\nu} = \frac{R_e}{\sigma_{\text{vorh}}} \qquad\qquad \cU{\nu_B} = \frac{R_m}{\sigma_{\text{vorh}}} \]
+    <p>\(\nu\) = Sicherheit gegen <b>Fließen</b> (bleibende Verformung) · \(\nu_B\) = Sicherheit gegen <b>Bruch</b>. Lies „nü“ und „nü B“.</p>
+  </div>
+  <ul>
+    <li>\(\nu\) ist der griechische Buchstabe <b>„nü“</b> (sieht aus wie ein v, ist aber keins). In manchen Büchern heißt die Sicherheitszahl auch \(S\).</li>
+    <li>Oben im Bruch steht immer die <b>Grenze des Werkstoffs</b>, unten die <b>vorhandene Spannung</b>. „Was es aushält“ durch „was es aushalten muss“.</li>
+    <li>Im Normalfall rechnet man mit \(R_e\), also gegen Fließen. Denn ein Bauteil, das sich bleibend verformt hat, ist schon kaputt —
+      eine gelängte Schraube klemmt nicht mehr, ein verbogener Kranausleger ist unbrauchbar. Die Bruchsicherheit \(\nu_B\) ist eine zweite Angabe:
+      Wie weit ist es bis zum Reißen?</li>
+  </ul>
+
+  <h3 id="si-bedeutung">Was die Zahl bedeutet</h3>
+  <p>Die Sicherheitszahl beantwortet eine ganz anschauliche Frage:</p>
+  <div class="box kern"><div class="lbl">🎯 Kernidee</div>
+    <p>\(\nu\) sagt: <b>Wie oft größer dürfte die Spannung noch werden</b>, bis der Werkstoff zu fließen beginnt?
+      \(\nu = 2{,}47\) heißt: Die Spannung (und damit die Last) dürfte 2,47-mal so groß werden, bevor es kritisch wird.</p>
+  </div>
+  <p>Ein Beispiel (es kommt in Abschnitt 4 ausführlich): Eine Schraube der Klasse 8.8 hat \(R_e = 640\,\text{N/mm}^2\).
+    Im Betrieb herrscht in ihr \(\sigma_{\text{vorh}} \approx 258{,}6\,\text{N/mm}^2\). Wie oft passt \(258{,}6\) in \(640\)?</p>
+  <figure class="fig"><svg viewBox="0 0 600 178" width="600" role="img" aria-label="Die vorhandene Spannung passt 2,47-mal in die Streckgrenze">
+<rect x="40" y="28" width="512" height="30" class="fillR"/>
+<rect x="40" y="28" width="512" height="30" class="thin"/>
+<text x="296" y="48" class="tx tR" text-anchor="middle">R<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4" font-style="normal"> = 640 N/mm²</tspan></text>
+<rect x="40" y="88" width="206.9" height="30" class="fillF"/>
+<rect x="40" y="88" width="206.9" height="30" class="thin"/>
+<text x="143.4" y="108" class="tx tF" text-anchor="middle">σ<tspan dy="4" font-size="74%" font-style="normal">vorh</tspan></text>
+<text x="143.4" y="140" class="ts" text-anchor="middle">1. Mal</text>
+<rect x="246.9" y="88" width="206.9" height="30" class="fillF"/>
+<rect x="246.9" y="88" width="206.9" height="30" class="thin"/>
+<text x="350.3" y="108" class="tx tF" text-anchor="middle">σ<tspan dy="4" font-size="74%" font-style="normal">vorh</tspan></text>
+<text x="350.3" y="140" class="ts" text-anchor="middle">2. Mal</text>
+<rect x="453.8" y="88" width="98.2" height="30" class="fillF"/>
+<rect x="453.8" y="88" width="98.2" height="30" class="help"/>
+<text x="502.9" y="108" class="tv tF" text-anchor="middle">0,47</text>
+<text x="502.9" y="140" class="ts" text-anchor="middle">Rest</text>
+<line x1="552" y1="22" x2="552" y2="124" class="help"/>
+<text x="296" y="166" class="tv" text-anchor="middle">ν = 640 : 258,6 ≈ 2,47  →  σ<tspan dy="4" font-size="74%" font-style="normal">vorh</tspan><tspan dy="-4"> passt 2,47-mal in R</tspan><tspan dy="4" font-size="74%">e</tspan></text>
+</svg>
+    <figcaption>Bild 4: Die vorhandene Spannung (rot) passt zweimal ganz und dann noch zu 0,47 in die Streckgrenze (blau). Also \(\nu \approx 2{,}47\).</figcaption>
+  </figure>
+  <p>Teilen heißt ja genau: „Wie oft passt die untere Zahl in die obere?“ Darum ist \(\nu = R_e/\sigma_{\text{vorh}}\) die Antwort auf „wie oft größer“.</p>
+  <p>Weil \(\sigma = F/A\) ist und die Fläche \(A\) gleich bleibt, wächst die Spannung genauso wie die Kraft. Darum kannst du \(\nu\) auch
+    mit <b>Kräften</b> lesen: \(\nu = 2{,}47\) heißt, die <b>Last</b> dürfte 2,47-mal so groß werden, bis die Schraube fließt.</p>
+  <p>Alle vier Werte der Schraube nebeneinander:</p>
+  <figure class="fig"><svg viewBox="0 0 680 248" width="680" role="img" aria-label="Balken: vorhandene Spannung 258,6, zulässige Spannung 320, Streckgrenze 640, Zugfestigkeit 800 Newton pro Quadratmillimeter">
+<rect x="50" y="26" width="155.2" height="26" class="fillF"/>
+<line x1="205.2" y1="26" x2="205.2" y2="52" class="ln"/>
+<line x1="205.2" y1="52" x2="205.2" y2="200" class="help"/>
+<text x="213.2" y="44" class="tx tF" text-anchor="start">σ<tspan dy="4" font-size="74%" font-style="normal">vorh</tspan><tspan dy="-4" font-style="normal"> = 258,6 N/mm²</tspan></text>
+<rect x="50" y="68" width="192" height="26" class="fillV"/>
+<line x1="242" y1="68" x2="242" y2="94" class="ln"/>
+<text x="250" y="86" class="tx tV" text-anchor="start">σ<tspan dy="4" font-size="74%" font-style="normal">zul</tspan><tspan dy="-4" font-style="normal"> = 320 N/mm²  (bei ν</tspan><tspan dy="4" font-size="74%" font-style="normal">erf</tspan><tspan dy="-4" font-style="normal"> = 2)</tspan></text>
+<rect x="50" y="110" width="384" height="26" class="fillR"/>
+<line x1="434" y1="110" x2="434" y2="136" class="ln"/>
+<line x1="434" y1="136" x2="434" y2="200" class="help"/>
+<text x="442" y="128" class="tx tR" text-anchor="start">R<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4" font-style="normal"> = 640 N/mm²</tspan></text>
+<rect x="50" y="152" width="480" height="26" class="flowM"/>
+<line x1="530" y1="152" x2="530" y2="178" class="ln"/>
+<text x="538" y="170" class="tx tM" text-anchor="start">R<tspan dy="4" font-size="74%">m</tspan><tspan dy="-4" font-style="normal"> = 800 N/mm²</tspan></text>
+<line x1="50" y1="200" x2="600" y2="200" class="axis"/>
+<line x1="50" y1="196" x2="50" y2="204" class="axis"/>
+<text x="50" y="220" class="ts" text-anchor="middle">0</text>
+<line x1="110" y1="196" x2="110" y2="204" class="axis"/>
+<text x="110" y="220" class="ts" text-anchor="middle">100</text>
+<line x1="170" y1="196" x2="170" y2="204" class="axis"/>
+<text x="170" y="220" class="ts" text-anchor="middle">200</text>
+<line x1="230" y1="196" x2="230" y2="204" class="axis"/>
+<text x="230" y="220" class="ts" text-anchor="middle">300</text>
+<line x1="290" y1="196" x2="290" y2="204" class="axis"/>
+<text x="290" y="220" class="ts" text-anchor="middle">400</text>
+<line x1="350" y1="196" x2="350" y2="204" class="axis"/>
+<text x="350" y="220" class="ts" text-anchor="middle">500</text>
+<line x1="410" y1="196" x2="410" y2="204" class="axis"/>
+<text x="410" y="220" class="ts" text-anchor="middle">600</text>
+<line x1="470" y1="196" x2="470" y2="204" class="axis"/>
+<text x="470" y="220" class="ts" text-anchor="middle">700</text>
+<line x1="530" y1="196" x2="530" y2="204" class="axis"/>
+<text x="530" y="220" class="ts" text-anchor="middle">800</text>
+<line x1="590" y1="196" x2="590" y2="204" class="axis"/>
+<text x="590" y="220" class="ts" text-anchor="middle">900</text>
+<text x="600" y="240" class="ts" text-anchor="end">Spannung in N/mm²</text>
+</svg>
+    <figcaption>Bild 5: Vorhandene Spannung, zulässige Spannung (kommt in Abschnitt 3), Streckgrenze und Zugfestigkeit einer Schraube 8.8 im Vergleich.
+      Die gestrichelten Linien zeigen den Abstand zwischen \(\sigma_{\text{vorh}}\) und \(R_e\) — das ist die Reserve.</figcaption>
+  </figure>
+
+  <h3 id="si-einheit">Die Sicherheitszahl hat keine Einheit</h3>
+  <p>Oben und unten im Bruch steht eine Spannung, beide in \(\text{N/mm}^2\). Gleiche Einheiten kann man kürzen — genau wie Zahlen:</p>
+  \[ \nu = \frac{640\,\frac{\text{N}}{\text{mm}^2}}{258{,}6\,\frac{\text{N}}{\text{mm}^2}} = \frac{640}{258{,}6} \approx 2{,}47 \]
+  <p>Es bleibt eine <b>reine Zahl</b>. Man schreibt also \(\nu = 2{,}47\) — ohne Einheit, ohne Prozent.</p>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle</div>
+    <p>Beide Spannungen müssen in <b>derselben</b> Einheit stehen. Hast du \(R_e\) in \(\text{N/mm}^2\), muss auch \(\sigma_{\text{vorh}}\) in \(\text{N/mm}^2\) sein.
+      Darum rechnest du die Kraft vorher in <b>Newton</b> um (\(1\,\text{kN} = 1000\,\text{N}\)) — dann kommt \(\sigma\) automatisch in \(\text{N/mm}^2\) heraus.</p>
+  </div>
+
+  <div class="bsp" id="si-bsp1">
+    <div class="bsp-h">Beispiel 1 · Wie sicher ist der Stab?</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Stab aus S235, im Betrieb \(\sigma_{\text{vorh}} = 120\,\text{N/mm}^2\)</div>
+        <div><b>Gesucht:</b> Sicherheit gegen Fließen \(\cU{\nu}\) und gegen Bruch \(\cU{\nu_B}\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ R_e = 235\,\frac{\text{N}}{\text{mm}^2}, \qquad R_m = 360\,\frac{\text{N}}{\text{mm}^2} \]</div><div class="o">Tabelle</div>
+          <div class="w">Die Zahl im Namen „S235“ ist schon die Streckgrenze. \(R_m\) steht in der Tabelle oben (oder im Tabellenbuch).</div></div>
+        <div class="r"><div class="e">\[ \cU{\nu} = \frac{R_e}{\sigma_{\text{vorh}}} = \frac{235\,\frac{\text{N}}{\text{mm}^2}}{120\,\frac{\text{N}}{\text{mm}^2}} \]</div><div class="o">einsetzen</div>
+          <div class="w">Oben die Grenze des Werkstoffs, unten die vorhandene Spannung. Die Einheiten kürzen sich weg.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{\nu} \approx 1{,}96}} \]</div><div class="o"></div>
+          <div class="w">\(235 : 120 = 1{,}958\ldots\) Die Spannung dürfte also knapp doppelt so groß werden, bis der Stab zu fließen beginnt.</div></div>
+        <div class="r"><div class="e">\[ \cU{\nu_B} = \frac{R_m}{\sigma_{\text{vorh}}} = \frac{360\,\frac{\text{N}}{\text{mm}^2}}{120\,\frac{\text{N}}{\text{mm}^2}} \]</div><div class="o">einsetzen</div>
+          <div class="w">Dasselbe mit der Zugfestigkeit statt der Streckgrenze.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{\nu_B} = 3}} \]</div><div class="o"></div>
+          <div class="w">Bis zum Bruch dürfte die Spannung sogar dreimal so groß werden.</div></div>
+      </div>
+      <p>Beachte: \(\nu_B\) ist immer größer als \(\nu\), weil \(R_m\) immer größer ist als \(R_e\). Der Stahl reißt ja erst, <b>nachdem</b> er zu fließen begonnen hat.</p>
+    </div>
+  </div>
+
+  <details class="probe"><summary>Probier selbst: Ein Bauteil aus S355 hat \(\sigma_{\text{vorh}} = 142\,\text{N/mm}^2\). Wie groß sind \(\nu\) und \(\nu_B\)?</summary>
+    <div class="pb">
+      <p>Aus der Tabelle: S355 hat \(R_e = 355\,\text{N/mm}^2\) und \(R_m = 470\,\text{N/mm}^2\).</p>
+      \[ \nu = \frac{R_e}{\sigma_{\text{vorh}}} = \frac{355}{142} = \underline{\underline{2{,}5}} \qquad\qquad \nu_B = \frac{R_m}{\sigma_{\text{vorh}}} = \frac{470}{142} \approx \underline{\underline{3{,}31}} \]
+      <p>Die Spannung dürfte 2,5-mal so groß werden, bis das Bauteil fließt, und etwa 3,3-mal so groß, bis es reißt.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 3 -->
+<section class="sec" id="si-zul">
+  <h2>3 · Die zulässige Spannung σ<sub>zul</sub></h2>
+  <p>Bisher haben wir \(\nu\) <b>ausgerechnet</b>. In der Praxis wird aber vorher <b>festgelegt</b>, wie groß die Sicherheit mindestens sein muss.
+    Diese verlangte Mindest-Sicherheit heißt \(\nu_{\text{erf}}\) („erf“ = <b>erforderlich</b>).</p>
+
+  <h3 id="si-erf">Die erforderliche Sicherheit ν<sub>erf</sub> wird vorgegeben</h3>
+  <p>Wie groß \(\nu_{\text{erf}}\) sein muss, rechnest du <b>nicht</b> aus und denkst es dir auch nicht aus. Der Wert wird <b>vorgegeben</b>:
+    in der Aufgabe, vom Lehrer, aus dem Tabellenbuch oder (im Beruf) aus Normen und Vorschriften.
+    Bei <b>ruhender Last</b> (die Kraft bleibt immer gleich) liegt \(\nu_{\text{erf}}\) gegen Fließen oft etwa zwischen \(1{,}5\) und \(3\).</p>
+  <div class="box warum"><div class="lbl">❓ Warum ist \(\nu_{\text{erf}}\) mal größer, mal kleiner?</div>
+    <ul>
+      <li><b>Wie genau kennt man die Last?</b> Ein Regal mit bekanntem Inhalt: kleinere Sicherheit reicht. Ein Kran, an den jeder alles Mögliche hängt: größere.</li>
+      <li><b>Ruhig oder ruckartig?</b> Eine Last, die sich ständig ändert oder ruckt, braucht mehr Reserve als eine, die ruhig hängt.</li>
+      <li><b>Wie schlimm ist ein Versagen?</b> Wenn Menschen unter der Last stehen, nimmt man eine größere Sicherheit.</li>
+      <li><b>Wie gut ist der Werkstoff bekannt?</b> Geprüfter Stahl aus einer Lieferung mit Zeugnis: kleinere Sicherheit. Unbekannter Werkstoff: größere.</li>
+    </ul>
+  </div>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p>\(\nu_{\text{erf}}\) (verlangt) wird <b>vorgegeben</b>. \(\nu_{\text{vorh}}\) (vorhanden) wird <b>ausgerechnet</b>. Das Bauteil ist in Ordnung, wenn
+      \(\nu_{\text{vorh}} \geq \nu_{\text{erf}}\) ist.</p>
+  </div>
+
+  <h3 id="si-umstellen">Die zulässige Spannung: Formel umstellen</h3>
+  <p>Aus der verlangten Sicherheit kann man ausrechnen, wie groß die Spannung im Bauteil <b>höchstens</b> sein darf.
+    Diese Spannung heißt <b>zulässige Spannung</b> \(\sigma_{\text{zul}}\) („zul“ = zulässig, also erlaubt). Wir stellen die Definition um.
+    Dabei setzen wir für \(\nu\) die verlangte Sicherheit \(\nu_{\text{erf}}\) ein und suchen die Spannung, die genau dazu passt:</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \nu_{\text{erf}} = \frac{R_e}{\sigma_{\text{zul}}} \]</div><div class="o">\(\cdot\,\sigma_{\text{zul}}\)</div>
+      <div class="w">Die gesuchte Größe \(\sigma_{\text{zul}}\) steht unten im Bruch. Um sie aus dem Nenner herauszuholen, nehmen wir beide Seiten mal \(\sigma_{\text{zul}}\).
+        Rechts kürzt sich \(\sigma_{\text{zul}}\) dann weg.</div></div>
+    <div class="r"><div class="e">\[ \nu_{\text{erf}}\cdot\sigma_{\text{zul}} = R_e \]</div><div class="o">\(:\,\nu_{\text{erf}}\)</div>
+      <div class="w">Jetzt steht \(\sigma_{\text{zul}}\) mal \(\nu_{\text{erf}}\) da. Das Gegenteil von „mal“ ist „geteilt“ → beide Seiten durch \(\nu_{\text{erf}}\).</div></div>
+    <div class="r res"><div class="e">\[ \sigma_{\text{zul}} = \frac{R_e}{\nu_{\text{erf}}} \]</div><div class="o"></div>
+      <div class="w">Fertig: \(\sigma_{\text{zul}}\) steht allein. Lies: „Die zulässige Spannung ist die Streckgrenze geteilt durch die verlangte Sicherheit.“</div></div>
+  </div>
+  <div class="formel"><div class="lbl">Zulässige Spannung</div>
+    \[ \sigma_{\text{zul}} = \frac{R_e}{\nu_{\text{erf}}} \]
+    <p>Die Streckgrenze wird durch die Sicherheit <b>geteilt</b>: Man darf nur einen Teil der Festigkeit ausnutzen. Bei \(\nu_{\text{erf}} = 2\) ist das die Hälfte.</p>
+  </div>
+  <p>Damit sieht die Spannungs-Skala so aus — hier für S235 mit \(\nu_{\text{erf}} = 1{,}5\):</p>
+  <figure class="fig"><svg viewBox="0 0 620 190" width="620" role="img" aria-label="Spannungsbereiche für S235: erlaubt bis 156,7, Reserve bis 235, bleibende Verformung bis 360, darüber Bruch">
+<rect x="40" y="70" width="211.5" height="40" class="fillV"/>
+<rect x="251.5" y="70" width="105.7" height="40" class="flowU"/>
+<rect x="357.2" y="70" width="168.8" height="40" class="fillF"/>
+<rect x="526" y="70" width="74" height="40" class="gnd"/>
+<rect x="40" y="70" width="560" height="40" class="thin"/>
+<line x1="251.5" y1="64" x2="251.5" y2="116" class="ln"/>
+<line x1="357.2" y1="64" x2="357.2" y2="116" class="ln"/>
+<line x1="526" y1="64" x2="526" y2="116" class="ln"/>
+<text x="145.8" y="60" class="tv tV" text-anchor="middle">erlaubt</text>
+<text x="304.4" y="60" class="tv tU" text-anchor="middle">Reserve</text>
+<text x="441.6" y="60" class="tv tF" text-anchor="middle">bleibende Verformung</text>
+<text x="563" y="60" class="tv" text-anchor="middle">Bruch</text>
+<text x="40" y="132" class="ts" text-anchor="middle">0</text>
+<text x="251.5" y="134" class="tx tV" text-anchor="middle">σ<tspan dy="4" font-size="74%" font-style="normal">zul</tspan><tspan dy="-4" font-style="normal"> = 156,7</tspan></text>
+<text x="357.2" y="134" class="tx tR" text-anchor="middle">R<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4" font-style="normal"> = 235</tspan></text>
+<text x="526" y="134" class="tx tM" text-anchor="middle">R<tspan dy="4" font-size="74%">m</tspan><tspan dy="-4" font-style="normal"> = 360</tspan></text>
+<text x="145.8" y="160" class="ts" text-anchor="middle">hier muss σ liegen</text>
+<text x="304.4" y="178" class="ts" text-anchor="middle">Sicherheitsabstand</text>
+<text x="441.6" y="160" class="ts" text-anchor="middle">Teil bleibt länger/krumm</text>
+<text x="563" y="160" class="ts" text-anchor="middle">Teil reißt</text>
+<text x="40" y="26" class="ts" text-anchor="start">Beispiel: S235 mit ν = 1,5</text>
+<text x="600" y="26" class="ts" text-anchor="end">Spannung σ in N/mm²</text>
+</svg>
+    <figcaption>Bild 6: Grün darf die vorhandene Spannung liegen. Orange ist die Reserve. Rot verformt sich das Bauteil bleibend, schraffiert reißt es.</figcaption>
+  </figure>
+  <div class="box idee"><div class="lbl">💡 So kannst du es dir vorstellen</div>
+    <p>Die zulässige Spannung ist wie das Schild „höchstens 7,5 t“ an einer kleinen Brücke: Die Brücke würde mehr aushalten, aber die Grenze
+      auf dem Schild liegt absichtlich darunter. Der Abstand zwischen \(\sigma_{\text{zul}}\) und \(R_e\) ist die Reserve für alles, was man nicht genau weiß.</p>
+  </div>
+
+  <div class="bsp" id="si-bsp2">
+    <div class="bsp-h">Beispiel 2 · Zulässige Spannung einer Schraube 8.8</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Festigkeitsklasse 8.8, verlangte Sicherheit \(\nu_{\text{erf}} = 2\)</div>
+        <div><b>Gesucht:</b> \(\cU{\sigma_{\text{zul}}}\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ R_e = 8\cdot 8\cdot 10\,\frac{\text{N}}{\text{mm}^2} = 640\,\frac{\text{N}}{\text{mm}^2} \]</div><div class="o">Klasse 8.8</div>
+          <div class="w">Bei der Klasse \(x.y\) ist \(R_e = x\cdot y\cdot 10\). Hier ist \(x = 8\) und \(y = 8\).</div></div>
+        <div class="r"><div class="e">\[ \cU{\sigma_{\text{zul}}} = \frac{R_e}{\nu_{\text{erf}}} = \frac{640\,\frac{\text{N}}{\text{mm}^2}}{2} \]</div><div class="o">einsetzen</div>
+          <div class="w">Die Streckgrenze durch die verlangte Sicherheit teilen. \(\nu\) hat keine Einheit, darum bleibt \(\text{N/mm}^2\) stehen.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{\sigma_{\text{zul}}} = 320\,\frac{\text{N}}{\text{mm}^2}}} \]</div><div class="o"></div>
+          <div class="w">In einer Schraube 8.8 dürfen bei \(\nu_{\text{erf}} = 2\) höchstens \(320\,\text{N/mm}^2\) herrschen.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bsp" id="si-bsp3">
+    <div class="bsp-h">Beispiel 3 · Zulässige Spannung eines Stabs aus S235</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Stahl S235, verlangte Sicherheit \(\nu_{\text{erf}} = 1{,}5\)</div>
+        <div><b>Gesucht:</b> \(\cU{\sigma_{\text{zul}}}\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ R_e = 235\,\frac{\text{N}}{\text{mm}^2} \]</div><div class="o">Tabelle</div>
+          <div class="w">Bei S235 steht die Streckgrenze schon im Namen.</div></div>
+        <div class="r"><div class="e">\[ \cU{\sigma_{\text{zul}}} = \frac{R_e}{\nu_{\text{erf}}} = \frac{235\,\frac{\text{N}}{\text{mm}^2}}{1{,}5} \]</div><div class="o">einsetzen</div>
+          <div class="w">Taschenrechner: \(235 : 1{,}5 = 156{,}666\ldots\) Nicht zu früh runden — im Taschenrechner weiterrechnen (Taste Ans).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{\sigma_{\text{zul}}} \approx 156{,}67\,\frac{\text{N}}{\text{mm}^2}}} \]</div><div class="o"></div>
+          <div class="w">Das ist der Wert, den du in Bild 6 als Grenze zwischen Grün und Orange siehst.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <h3 id="si-zultabelle">Zulässige Spannungen zum Nachschlagen</h3>
+  <p>Hier ist \(\sigma_{\text{zul}} = R_e/\nu_{\text{erf}}\) für einige Werkstoffe schon ausgerechnet (alle Werte in N/mm², gerundet):</p>
+  <table>
+    <tr><th>Werkstoff</th><th>\(R_e\)</th><th>\(\nu_{\text{erf}} = 1{,}5\)</th><th>\(\nu_{\text{erf}} = 2\)</th><th>\(\nu_{\text{erf}} = 3\)</th></tr>
+    <tr><td>S235</td><td>235</td><td>156,67</td><td>117,5</td><td>78,33</td></tr>
+    <tr><td>E295</td><td>295</td><td>196,67</td><td>147,5</td><td>98,33</td></tr>
+    <tr><td>S355</td><td>355</td><td>236,67</td><td>177,5</td><td>118,33</td></tr>
+    <tr><td>Schraube 4.6</td><td>240</td><td>160</td><td>120</td><td>80</td></tr>
+    <tr><td>Schraube 5.6</td><td>300</td><td>200</td><td>150</td><td>100</td></tr>
+    <tr><td>Schraube 8.8</td><td>640</td><td>426,67</td><td>320</td><td>213,33</td></tr>
+    <tr><td>Schraube 10.9</td><td>900</td><td>600</td><td>450</td><td>300</td></tr>
+    <tr><td>Schraube 12.9</td><td>1080</td><td>720</td><td>540</td><td>360</td></tr>
+  </table>
+  <p>Du siehst: Je größer die verlangte Sicherheit, desto <b>kleiner</b> die zulässige Spannung. Mehr Sicherheit heißt: Man darf weniger ausnutzen.</p>
+
+  <details class="probe"><summary>Probier selbst: Wie groß ist \(\sigma_{\text{zul}}\) für eine Schraube 10.9 mit \(\nu_{\text{erf}} = 2{,}5\)? Und für 5.6 mit \(\nu_{\text{erf}} = 1{,}5\)?</summary>
+    <div class="pb">
+      <p><b>10.9:</b> \(R_e = 10\cdot 9\cdot 10 = 900\,\text{N/mm}^2\), also</p>
+      \[ \sigma_{\text{zul}} = \frac{R_e}{\nu_{\text{erf}}} = \frac{900\,\text{N/mm}^2}{2{,}5} = \underline{\underline{360\,\text{N/mm}^2}} \]
+      <p><b>5.6:</b> \(R_e = 5\cdot 6\cdot 10 = 300\,\text{N/mm}^2\), also</p>
+      \[ \sigma_{\text{zul}} = \frac{300\,\text{N/mm}^2}{1{,}5} = \underline{\underline{200\,\text{N/mm}^2}} \]
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 4 -->
+<section class="sec" id="si-nachweis">
+  <h2>4 · Der Festigkeitsnachweis: Hält das Bauteil?</h2>
+  <p>Ein <b>Festigkeitsnachweis</b> ist die Prüfung, ob ein schon <b>vorhandenes</b> Bauteil eine bestimmte Last mit genug Reserve aushält.
+    Alles ist bekannt: die Kraft, die Größe des Bauteils, der Werkstoff und die verlangte Sicherheit. Am Ende steht ein klares Urteil:
+    <b>hält</b> oder <b>hält nicht</b>.</p>
+
+  <h3 id="si-rezept">Das Rezept in vier Schritten</h3>
+  <figure class="fig"><svg viewBox="0 0 640 226" width="640" role="img" aria-label="Ablauf des Festigkeitsnachweises in vier Schritten mit Entscheidung hält oder hält nicht">
+<rect x="8" y="20" width="140" height="84" class="body"/>
+<text x="78" y="44" class="tv" text-anchor="middle">1 · Spannung</text>
+<text x="78" y="70" class="tx" text-anchor="middle">σ<tspan dy="4" font-size="74%" font-style="normal">vorh</tspan><tspan dy="-4" font-style="normal"> = F / A</tspan></text>
+<text x="78" y="94" class="ts" text-anchor="middle">F in N, A in mm²</text>
+<line x1="150" y1="62" x2="162" y2="62" class="aK"/>
+<rect x="166" y="20" width="140" height="84" class="body"/>
+<text x="236" y="44" class="tv" text-anchor="middle">2 · Werkstoff</text>
+<text x="236" y="70" class="tx" text-anchor="middle">R<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4" font-style="normal"> ablesen</tspan></text>
+<text x="236" y="94" class="ts" text-anchor="middle">Klasse/Stahl, Thema 9</text>
+<line x1="308" y1="62" x2="320" y2="62" class="aK"/>
+<rect x="324" y="20" width="140" height="84" class="body"/>
+<text x="394" y="44" class="tv" text-anchor="middle">3 · Sicherheit</text>
+<text x="394" y="70" class="tx" text-anchor="middle">ν = R<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4" font-style="normal"> / σ</tspan><tspan dy="4" font-size="74%" font-style="normal">vorh</tspan></text>
+<text x="394" y="94" class="ts" text-anchor="middle">ohne Einheit</text>
+<line x1="466" y1="62" x2="478" y2="62" class="aK"/>
+<rect x="482" y="20" width="140" height="84" class="body"/>
+<text x="552" y="44" class="tv" text-anchor="middle">4 · Vergleich</text>
+<text x="552" y="70" class="tx" text-anchor="middle">ν ≥ ν<tspan dy="4" font-size="74%" font-style="normal">erf</tspan><tspan dy="-4" font-style="normal"> ?</tspan></text>
+<text x="552" y="94" class="ts" text-anchor="middle">ν<tspan dy="4" font-size="74%" font-style="normal">erf</tspan><tspan dy="-4"> wird vorgegeben</tspan></text>
+<rect x="300" y="160" width="150" height="56" class="fillV"/>
+<rect x="300" y="160" width="150" height="56" class="thin"/>
+<rect x="476" y="160" width="156" height="56" class="fillF"/>
+<rect x="476" y="160" width="156" height="56" class="thin"/>
+<line x1="530" y1="106" x2="420" y2="156" class="aK"/>
+<line x1="570" y1="106" x2="560" y2="156" class="aK"/>
+<text x="458" y="132" class="tv tV" text-anchor="end">ja</text>
+<text x="572" y="132" class="tv tF" text-anchor="start">nein</text>
+<text x="375" y="184" class="tv tV" text-anchor="middle">Bauteil hält ✓</text>
+<text x="375" y="204" class="ts" text-anchor="middle">Nachweis erfüllt</text>
+<text x="554" y="184" class="tv tF" text-anchor="middle">hält nicht ✗</text>
+<text x="554" y="204" class="ts" text-anchor="middle">größer oder fester wählen</text>
+<text x="10" y="170" class="ts" text-anchor="start">gleichwertig:</text>
+<text x="10" y="194" class="tx" text-anchor="start">σ<tspan dy="4" font-size="74%" font-style="normal">vorh</tspan><tspan dy="-4" font-style="normal"> ≤ σ</tspan><tspan dy="4" font-size="74%" font-style="normal">zul</tspan></text>
+</svg>
+    <figcaption>Bild 7: Der Festigkeitsnachweis. Statt \(\nu\) zu vergleichen, kannst du auch \(\sigma_{\text{vorh}}\) mit \(\sigma_{\text{zul}}\) vergleichen — das Urteil ist dasselbe.</figcaption>
+  </figure>
+  <ol>
+    <li><b>Spannung ausrechnen:</b> Kraft \(\cF{F}\) in Newton umrechnen, Querschnitt \(A\) bestimmen (bei Schrauben \(A_S\) aus der Tabelle,
+      bei Rundstäben \(A = \pi\cdot d^2/4\)), dann \(\sigma_{\text{vorh}} = \cF{F}/A\).</li>
+    <li><b>Werkstoff:</b> \(R_e\) (und, falls verlangt, \(R_m\)) aus der Festigkeitsklasse oder der Stahl-Tabelle holen
+      (<a href="#/thema/festigkeit/fk-zahlen">Thema 9</a>).</li>
+    <li><b>Sicherheit ausrechnen:</b> \(\nu_{\text{vorh}} = R_e/\sigma_{\text{vorh}}\).</li>
+    <li><b>Vergleichen:</b> Ist \(\nu_{\text{vorh}} \geq \nu_{\text{erf}}\)? Dann hält das Bauteil (Nachweis erfüllt). Sonst: nicht erfüllt —
+      man muss ein größeres Bauteil oder einen festeren Werkstoff nehmen.</li>
+  </ol>
+
+  <div class="bsp" id="si-bsp4">
+    <div class="bsp-h">Beispiel 4 · Festigkeitsnachweis für eine Schraube M10, Klasse 8.8</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Schraube M10, Festigkeitsklasse 8.8, Zugkraft \(\cF{F} = 15\,\text{kN}\), verlangte Sicherheit \(\nu_{\text{erf}} = 2\)</div>
+        <div><b>Gesucht:</b> \(\sigma_{\text{vorh}}\), \(\cU{\nu_{\text{vorh}}}\), Urteil: hält die Schraube? Zusätzlich \(\cU{\nu_B}\).</div></div>
+      <figure class="fig"><svg viewBox="0 0 560 300" width="560" role="img" aria-label="Schraube M10 der Klasse 8.8 wird mit 15 kN auseinandergezogen; Schnitt durch das Gewinde mit Spannungsquerschnitt 58 Quadratmillimeter">
+<rect x="118" y="50" width="64" height="26" class="body"/>
+<rect x="136" y="76" width="28" height="156" class="body"/>
+<line x1="136" y1="150" x2="164" y2="154" class="thin"/>
+<line x1="136" y1="157" x2="164" y2="161" class="thin"/>
+<line x1="136" y1="164" x2="164" y2="168" class="thin"/>
+<line x1="136" y1="171" x2="164" y2="175" class="thin"/>
+<line x1="136" y1="178" x2="164" y2="182" class="thin"/>
+<line x1="136" y1="185" x2="164" y2="189" class="thin"/>
+<line x1="136" y1="192" x2="164" y2="196" class="thin"/>
+<line x1="136" y1="199" x2="164" y2="203" class="thin"/>
+<line x1="136" y1="206" x2="164" y2="210" class="thin"/>
+<line x1="136" y1="213" x2="164" y2="217" class="thin"/>
+<line x1="136" y1="220" x2="164" y2="224" class="thin"/>
+<line x1="136" y1="227" x2="164" y2="231" class="thin"/>
+<text x="150" y="68" class="ts" text-anchor="middle">8.8</text>
+<line x1="150" y1="50" x2="150" y2="12" class="aF"/>
+<line x1="150" y1="232" x2="150" y2="272" class="aF"/>
+<text x="164" y="30" class="tx tF" text-anchor="start">F<tspan font-style="normal"> = 15 kN</tspan></text>
+<text x="164" y="262" class="tx tF" text-anchor="start">F<tspan font-style="normal"> = 15 kN</tspan></text>
+<line x1="112" y1="192" x2="196" y2="192" class="help"/>
+<text x="200" y="196" class="ts" text-anchor="start">Schnitt durchs Gewinde</text>
+<text x="110" y="140" class="tv" text-anchor="end">M10</text>
+<circle cx="430" cy="150" r="65" class="help"/>
+<circle cx="430" cy="150" r="55.9" class="flowR"/>
+<circle cx="430" cy="150" r="55.9" class="ln"/>
+<text x="430" y="146" class="tx tR" text-anchor="middle">A<tspan dy="4" font-size="74%">S</tspan><tspan dy="-4" font-style="normal"> = 58 mm²</tspan></text>
+<text x="430" y="168" class="ts" text-anchor="middle">Spannungs-</text>
+<text x="430" y="183" class="ts" text-anchor="middle">querschnitt</text>
+<text x="430" y="75" class="ts" text-anchor="middle">Außen-Ø d = 10 mm (gestrichelt)</text>
+<text x="430" y="237" class="ts" text-anchor="middle">A<tspan dy="4" font-size="74%">S</tspan><tspan dy="-4"> ist kleiner als der volle Kreis</tspan></text>
+</svg>
+        <figcaption>Bild 8: Die Schraube wird an Kopf und Gewinde mit je \(15\,\text{kN}\) auseinandergezogen. Rechts der Schnitt durch das Gewinde:
+          Wegen der Gewinderillen trägt nicht der volle Kreis mit \(d = 10\,\text{mm}\), sondern nur der Spannungsquerschnitt \(A_S = 58\,\text{mm}^2\).</figcaption>
+      </figure>
+      <p><b>Schritt 1 · Spannung.</b> Zuerst die Kraft in Newton, dann den Querschnitt aus der Gewindetabelle (Abschnitt 5).</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cF{F} = 15\,\text{kN} = 15\cdot 1000\,\text{N} = 15\,000\,\text{N} \]</div><div class="o">kN → N</div>
+          <div class="w">Von kN nach N: Die Zahl mal 1000, denn \(1\,\text{kN} = 1000\,\text{N}\). So kommt die Spannung gleich in \(\text{N/mm}^2\) heraus — passend zu \(R_e\).</div></div>
+        <div class="r"><div class="e">\[ A_S = 58{,}0\,\text{mm}^2 \]</div><div class="o">Tabelle M10</div>
+          <div class="w">Die Schraube reißt dort, wo sie am dünnsten ist: im Gewinde. Darum nimmt man den Spannungsquerschnitt \(A_S\), nicht den vollen Kreis mit 10 mm.</div></div>
+        <div class="r"><div class="e">\[ \sigma_{\text{vorh}} = \frac{\cF{F}}{A_S} = \frac{15\,000\,\text{N}}{58\,\text{mm}^2} \]</div><div class="o">einsetzen</div>
+          <div class="w">Spannung = Kraft durch Fläche. \(15\,000 : 58 = 258{,}62\ldots\)</div></div>
+        <div class="r res"><div class="e">\[ \sigma_{\text{vorh}} \approx 258{,}62\,\frac{\text{N}}{\text{mm}^2} \]</div><div class="o"></div>
+          <div class="w">Auf jeden Quadratmillimeter im Gewinde kommen also gut 258 Newton.</div></div>
+      </div>
+      <p><b>Schritt 2 · Werkstoff.</b> Klasse 8.8: \(R_e = 8\cdot 8\cdot 10 = 640\,\text{N/mm}^2\) und \(R_m = 8\cdot 100 = 800\,\text{N/mm}^2\).</p>
+      <p><b>Schritt 3 · Sicherheit.</b></p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{\nu_{\text{vorh}}} = \frac{R_e}{\sigma_{\text{vorh}}} = \frac{640\,\frac{\text{N}}{\text{mm}^2}}{258{,}62\,\frac{\text{N}}{\text{mm}^2}} \]</div><div class="o">einsetzen</div>
+          <div class="w">Oben die Grenze des Werkstoffs, unten die vorhandene Spannung. Mit dem ungerundeten Wert aus dem Taschenrechner weiterrechnen.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{\nu_{\text{vorh}}} \approx 2{,}47}} \]</div><div class="o"></div>
+          <div class="w">Die Last dürfte knapp zweieinhalbmal so groß werden, bis die Schraube zu fließen beginnt.</div></div>
+      </div>
+      <p><b>Schritt 4 · Vergleich.</b></p>
+      \[ \nu_{\text{vorh}} \approx 2{,}47 \;\geq\; \nu_{\text{erf}} = 2 \quad\checkmark \]
+      <div class="box fazit"><div class="lbl">✅ Fazit</div>
+        <p>Die vorhandene Sicherheit (2,47) ist größer als die verlangte (2). <b>Die Schraube M10 · 8.8 hält die 15 kN mit ausreichender Sicherheit.</b></p>
+      </div>
+      <p><b>Zusatz · Bruchsicherheit.</b></p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{\nu_B} = \frac{R_m}{\sigma_{\text{vorh}}} = \frac{800\,\frac{\text{N}}{\text{mm}^2}}{258{,}62\,\frac{\text{N}}{\text{mm}^2}} \approx \underline{\underline{3{,}09}} \]</div><div class="o">einsetzen</div>
+          <div class="w">Bis zum Reißen dürfte die Last sogar etwa 3,1-mal so groß werden.</div></div>
+      </div>
+      <p><b>Gegenprobe mit den Spannungen.</b> \(\sigma_{\text{zul}} = R_e/\nu_{\text{erf}} = 640/2 = 320\,\text{N/mm}^2\) (Beispiel 2). Vergleich:</p>
+      \[ \sigma_{\text{vorh}} \approx 258{,}62\,\frac{\text{N}}{\text{mm}^2} \;\leq\; \sigma_{\text{zul}} = 320\,\frac{\text{N}}{\text{mm}^2} \quad\checkmark \]
+      <p>Gleiches Urteil. Das ist kein Zufall — warum, steht gleich darunter. Mit eigenen Zahlen kannst du das im
+        <a href="#/tool/sicherheit/nachweis">Werkzeug, Beispiel „Nachweis“</a> nachrechnen.</p>
+    </div>
+  </div>
+
+  <h3 id="si-gleichwertig">Zwei Wege zum selben Urteil</h3>
+  <p>Du kannst entweder die Sicherheitszahlen vergleichen (\(\nu_{\text{vorh}} \geq \nu_{\text{erf}}\)) oder die Spannungen (\(\sigma_{\text{vorh}} \leq \sigma_{\text{zul}}\)).
+    Beide Vergleiche sagen genau dasselbe. Das sieht man, wenn man den ersten umformt:</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \frac{R_e}{\sigma_{\text{vorh}}} \geq \nu_{\text{erf}} \]</div><div class="o">\(\cdot\,\sigma_{\text{vorh}}\)</div>
+      <div class="w">Das ist „\(\nu_{\text{vorh}} \geq \nu_{\text{erf}}\)“, nur mit der Definition von \(\nu_{\text{vorh}}\) ausgeschrieben. \(\sigma_{\text{vorh}}\) ist positiv,
+        darum darf man mit ihm malnehmen, ohne dass sich das Zeichen \(\geq\) umdreht.</div></div>
+    <div class="r"><div class="e">\[ R_e \geq \nu_{\text{erf}}\cdot\sigma_{\text{vorh}} \]</div><div class="o">\(:\,\nu_{\text{erf}}\)</div>
+      <div class="w">Auch \(\nu_{\text{erf}}\) ist positiv. Durch eine positive Zahl teilen ändert das Zeichen ebenfalls nicht.</div></div>
+    <div class="r res"><div class="e">\[ \frac{R_e}{\nu_{\text{erf}}} \geq \sigma_{\text{vorh}} \quad\Longleftrightarrow\quad \sigma_{\text{zul}} \geq \sigma_{\text{vorh}} \]</div><div class="o"></div>
+      <div class="w">Links steht genau die Formel für \(\sigma_{\text{zul}}\). Also: „\(\nu\) groß genug“ heißt dasselbe wie „Spannung klein genug“.</div></div>
+  </div>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p>Bei der <b>Sicherheit</b> muss die vorhandene Zahl <b>größer</b> sein (\(\nu_{\text{vorh}} \geq \nu_{\text{erf}}\)).<br>
+      Bei der <b>Spannung</b> muss die vorhandene Zahl <b>kleiner</b> sein (\(\sigma_{\text{vorh}} \leq \sigma_{\text{zul}}\)).<br>
+      Viel Sicherheit ist gut, viel Spannung ist schlecht.</p>
+  </div>
+
+  <h3 id="si-bruch">Fließkraft, Bruchkraft und Bruchsicherheit</h3>
+  <p>Manchmal will man wissen, bei welcher <b>Kraft</b> eine Schraube zu fließen beginnt oder reißt. Dafür stellt man \(\sigma = F/A\) nach \(F\) um
+    (beide Seiten mal \(A\)) und setzt die Werkstoffgrenze ein:</p>
+  <div class="formel"><div class="lbl">Fließkraft und Bruchkraft</div>
+    \[ F_{\text{F}} = R_e\cdot A_S \qquad\qquad F_{\text{B}} = R_m\cdot A_S \]
+    <p>\(F_{\text{F}}\) = Kraft, bei der die Schraube zu fließen beginnt · \(F_{\text{B}}\) = Kraft, bei der sie reißt.</p>
+  </div>
+
+  <div class="bsp" id="si-bsp5">
+    <div class="bsp-h">Beispiel 5 · Wie weit ist es bis zum Fließen und bis zum Bruch?</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Schraube M12, Klasse 8.8 (\(A_S = 84{,}3\,\text{mm}^2\)), Zugkraft \(\cF{F} = 20\,\text{kN}\)</div>
+        <div><b>Gesucht:</b> Fließkraft \(F_{\text{F}}\), Bruchkraft \(F_{\text{B}}\), \(\cU{\nu}\) und \(\cU{\nu_B}\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ F_{\text{F}} = R_e\cdot A_S = 640\,\frac{\text{N}}{\text{mm}^2}\cdot 84{,}3\,\text{mm}^2 = 53\,952\,\text{N} \approx 53{,}95\,\text{kN} \]</div><div class="o">einsetzen</div>
+          <div class="w">\(\text{mm}^2\) kürzt sich weg, es bleibt \(\text{N}\). Bei dieser Kraft würde die Schraube anfangen, sich bleibend zu längen.</div></div>
+        <div class="r"><div class="e">\[ F_{\text{B}} = R_m\cdot A_S = 800\,\frac{\text{N}}{\text{mm}^2}\cdot 84{,}3\,\text{mm}^2 = 67\,440\,\text{N} = 67{,}44\,\text{kN} \]</div><div class="o">einsetzen</div>
+          <div class="w">Bei dieser Kraft reißt die Schraube.</div></div>
+        <div class="r"><div class="e">\[ \cU{\nu} = \frac{F_{\text{F}}}{\cF{F}} = \frac{53\,952\,\text{N}}{20\,000\,\text{N}} \approx \underline{\underline{2{,}70}} \qquad \cU{\nu_B} = \frac{F_{\text{B}}}{\cF{F}} = \frac{67\,440\,\text{N}}{20\,000\,\text{N}} \approx \underline{\underline{3{,}37}} \]</div><div class="o">Kräfte teilen</div>
+          <div class="w">Die Sicherheit kann man auch mit Kräften ausrechnen: „Grenzkraft durch vorhandene Kraft“. Das ist dasselbe wie mit Spannungen,
+            denn bei beiden Brüchen steht dieselbe Fläche \(A_S\) oben und unten und kürzt sich weg.</div></div>
+      </div>
+      <p><b>Probe mit Spannungen:</b> \(\sigma_{\text{vorh}} = 20\,000\,\text{N}/84{,}3\,\text{mm}^2 \approx 237{,}25\,\text{N/mm}^2\),
+        \(\nu = 640/237{,}25 \approx 2{,}70\) ✓, \(\nu_B = 800/237{,}25 \approx 3{,}37\) ✓. Zum Ausprobieren: <a href="#/tool/sicherheit/bruch">Werkzeug, Beispiel „Bruch“</a>.</p>
+    </div>
+  </div>
+
+  <details class="probe"><summary>Probier selbst: Hält eine Schraube M8 der Klasse 8.8 eine Zugkraft von \(10\,\text{kN}\) mit \(\nu_{\text{erf}} = 2\)?</summary>
+    <div class="pb">
+      <p>1. Kraft in N: \(F = 10\,000\,\text{N}\). Tabelle M8: \(A_S = 36{,}6\,\text{mm}^2\).</p>
+      \[ \sigma_{\text{vorh}} = \frac{F}{A_S} = \frac{10\,000\,\text{N}}{36{,}6\,\text{mm}^2} \approx 273{,}22\,\frac{\text{N}}{\text{mm}^2} \]
+      <p>2. Klasse 8.8: \(R_e = 640\,\text{N/mm}^2\), \(R_m = 800\,\text{N/mm}^2\).</p>
+      \[ \nu_{\text{vorh}} = \frac{R_e}{\sigma_{\text{vorh}}} = \frac{640}{273{,}22} \approx \underline{\underline{2{,}34}} \;\geq\; 2 \quad\checkmark \qquad\qquad \nu_B = \frac{800}{273{,}22} \approx 2{,}93 \]
+      <p>Ja, die Schraube hält mit ausreichender Sicherheit (2,34 ist mehr als die verlangten 2).</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 5 -->
+<section class="sec" id="si-auslegung">
+  <h2>5 · Auslegung: Wie groß muss das Bauteil sein?</h2>
+  <p>Beim Nachweis war das Bauteil schon da. Oft ist es aber umgekehrt: Man kennt die Kraft, den Werkstoff und die verlangte Sicherheit —
+    und sucht die <b>Größe</b> des Bauteils. Das nennt man <b>Auslegung</b> oder <b>Bemessung</b>. Man rechnet sozusagen rückwärts.</p>
+
+  <h3 id="si-ausl-rezept">Das Rezept</h3>
+  <ol>
+    <li><b>Zulässige Spannung:</b> \(\sigma_{\text{zul}} = R_e/\nu_{\text{erf}}\).</li>
+    <li><b>Erforderlicher Querschnitt:</b> \(A_{\text{erf}} = \cF{F}/\sigma_{\text{zul}}\) — so viel Fläche braucht man mindestens.</li>
+    <li><b>Bauteil wählen:</b>
+      <ul>
+        <li>Schraube: in der Gewindetabelle die <b>kleinste</b> Schraube suchen, deren \(A_S\) <b>mindestens</b> so groß ist wie \(A_{\text{erf}}\).</li>
+        <li>Rundstab: \(d_{\text{erf}} = \sqrt{4\cdot A_{\text{erf}}/\pi}\) ausrechnen und <b>aufrunden</b>.</li>
+      </ul></li>
+    <li><b>Kontrolle:</b> mit dem gewählten Bauteil einen Nachweis rechnen (Abschnitt 4). Es muss \(\nu_{\text{vorh}} \geq \nu_{\text{erf}}\) herauskommen.</li>
+  </ol>
+
+  <h3 id="si-umstellen-a">Den erforderlichen Querschnitt finden: σ = F/A nach A umstellen</h3>
+  <p>Die Spannung darf höchstens \(\sigma_{\text{zul}}\) sein. Wir setzen also \(\sigma_{\text{zul}}\) in die Spannungsformel ein und suchen die Fläche, die dazu gehört:</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \sigma_{\text{zul}} = \frac{\cF{F}}{A_{\text{erf}}} \]</div><div class="o">\(\cdot\,A_{\text{erf}}\)</div>
+      <div class="w">Gesucht ist \(A_{\text{erf}}\), und es steht unten im Bruch. Erst holen wir es heraus: beide Seiten mal \(A_{\text{erf}}\).</div></div>
+    <div class="r"><div class="e">\[ \sigma_{\text{zul}}\cdot A_{\text{erf}} = \cF{F} \]</div><div class="o">\(:\,\sigma_{\text{zul}}\)</div>
+      <div class="w">Jetzt steht \(A_{\text{erf}}\) mal \(\sigma_{\text{zul}}\) da. Beide Seiten durch \(\sigma_{\text{zul}}\) teilen.</div></div>
+    <div class="r res"><div class="e">\[ A_{\text{erf}} = \frac{\cF{F}}{\sigma_{\text{zul}}} \]</div><div class="o"></div>
+      <div class="w">Lies: „Erforderliche Fläche = Kraft durch zulässige Spannung.“ Kraft in N und \(\sigma_{\text{zul}}\) in \(\text{N/mm}^2\) → Fläche in \(\text{mm}^2\).</div></div>
+  </div>
+  <div class="box warum"><div class="lbl">❓ Warum kommt mm² heraus?</div>
+    <p>\(\text{N} : \frac{\text{N}}{\text{mm}^2} = \text{N}\cdot\frac{\text{mm}^2}{\text{N}} = \text{mm}^2\). Durch einen Bruch teilt man, indem man mit dem
+      Kehrwert (Bruch umgedreht) malnimmt. Dann kürzt sich \(\text{N}\) weg.</p>
+  </div>
+
+  <h3 id="si-umstellen-d">Den Durchmesser finden: Kreisfläche nach d umstellen</h3>
+  <p>Ein Rundstab hat einen kreisförmigen Querschnitt mit der Fläche \(A = \pi\cdot d^2/4\). Wir kennen die Fläche und suchen \(d\):</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ A_{\text{erf}} = \frac{\pi\cdot d_{\text{erf}}^2}{4} \]</div><div class="o">\(\cdot\,4\)</div>
+      <div class="w">Gesucht ist \(d_{\text{erf}}\). Zuerst muss die 4 unter dem Bruchstrich weg: beide Seiten mal 4.</div></div>
+    <div class="r"><div class="e">\[ 4\cdot A_{\text{erf}} = \pi\cdot d_{\text{erf}}^2 \]</div><div class="o">\(:\,\pi\)</div>
+      <div class="w">Jetzt steht \(\pi\) mal \(d^2\) da. Beide Seiten durch \(\pi\) teilen.</div></div>
+    <div class="r"><div class="e">\[ \frac{4\cdot A_{\text{erf}}}{\pi} = d_{\text{erf}}^2 \]</div><div class="o">\(\sqrt{\phantom{x}}\)</div>
+      <div class="w">Übrig ist \(d^2\) („d hoch zwei“). Das Gegenteil vom Quadrieren ist die Wurzel. Wir ziehen auf beiden Seiten die Wurzel.
+        (Ein Durchmesser ist immer positiv, die negative Lösung fällt weg.)</div></div>
+    <div class="r res"><div class="e">\[ d_{\text{erf}} = \sqrt{\frac{4\cdot A_{\text{erf}}}{\pi}} \]</div><div class="o"></div>
+      <div class="w">Taschenrechner: erst \(4\cdot A : \pi\) ausrechnen, dann die Wurzel davon. Klammern setzen: \(\sqrt{(4\times A\div\pi)}\).</div></div>
+  </div>
+  <div class="formel"><div class="lbl">Auslegung</div>
+    \[ \sigma_{\text{zul}} = \frac{R_e}{\nu_{\text{erf}}} \quad\Longrightarrow\quad A_{\text{erf}} = \frac{\cF{F}}{\sigma_{\text{zul}}} \quad\Longrightarrow\quad d_{\text{erf}} = \sqrt{\frac{4\cdot A_{\text{erf}}}{\pi}} \;\text{ (aufrunden!)} \]
+  </div>
+
+  <h3 id="si-tabelle">Die Gewindetabelle (ISO-Regelgewinde, DIN 13)</h3>
+  <p>Für Schrauben brauchst du den Durchmesser nicht auszurechnen: Du suchst in der Tabelle die Spalte \(A_S\) ab.
+    \(P\) = Steigung, \(d_2\) = Flankendurchmesser, \(d_3\) = Kerndurchmesser (mehr dazu in <a href="#/thema/steigung/st-durchmesser">Thema 6</a> und
+    <a href="#/thema/spannung/sp-schraube">Thema 8</a>).</p>
+  <table>
+    <tr><th>Gewinde</th><th>M4</th><th>M5</th><th>M6</th><th>M8</th><th>M10</th><th>M12</th><th>M16</th><th>M20</th><th>M24</th></tr>
+    <tr><td>\(P\) in mm</td><td>0,7</td><td>0,8</td><td>1</td><td>1,25</td><td>1,5</td><td>1,75</td><td>2</td><td>2,5</td><td>3</td></tr>
+    <tr><td>\(d_2\) in mm</td><td>3,545</td><td>4,480</td><td>5,350</td><td>7,188</td><td>9,026</td><td>10,863</td><td>14,701</td><td>18,376</td><td>22,051</td></tr>
+    <tr><td>\(d_3\) in mm</td><td>3,141</td><td>4,019</td><td>4,773</td><td>6,466</td><td>8,160</td><td>9,853</td><td>13,546</td><td>16,933</td><td>20,319</td></tr>
+    <tr><th>\(A_S\) in mm²</th><th>8,78</th><th>14,2</th><th>20,1</th><th>36,6</th><th>58,0</th><th>84,3</th><th>157</th><th>245</th><th>353</th></tr>
+  </table>
+
+  <div class="bsp" id="si-bsp6">
+    <div class="bsp-h">Beispiel 6 · Welche Schraube 8.8 trägt 25 kN?</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Zugkraft \(\cF{F} = 25\,\text{kN}\), Festigkeitsklasse 8.8, verlangte Sicherheit \(\nu_{\text{erf}} = 2\)</div>
+        <div><b>Gesucht:</b> die kleinste passende Schraube</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sigma_{\text{zul}} = \frac{R_e}{\nu_{\text{erf}}} = \frac{640\,\frac{\text{N}}{\text{mm}^2}}{2} = 320\,\frac{\text{N}}{\text{mm}^2} \]</div><div class="o">Schritt 1</div>
+          <div class="w">Klasse 8.8 → \(R_e = 8\cdot 8\cdot 10 = 640\,\text{N/mm}^2\). Durch die verlangte Sicherheit teilen (wie in Beispiel 2).</div></div>
+        <div class="r"><div class="e">\[ A_{\text{erf}} = \frac{\cF{F}}{\sigma_{\text{zul}}} = \frac{25\,000\,\text{N}}{320\,\frac{\text{N}}{\text{mm}^2}} = 78{,}125\,\text{mm}^2 \]</div><div class="o">Schritt 2</div>
+          <div class="w">Die Kraft vorher in Newton umrechnen: \(25\,\text{kN} = 25\,000\,\text{N}\). So viel Fläche braucht die Schraube mindestens.</div></div>
+        <div class="r"><div class="e">\[ A_S(\text{M10}) = 58\,\text{mm}^2 < 78{,}13\,\text{mm}^2 \;\text{✗} \qquad A_S(\text{M12}) = 84{,}3\,\text{mm}^2 \geq 78{,}13\,\text{mm}^2 \;\checkmark \]</div><div class="o">Schritt 3</div>
+          <div class="w">In der Tabelle von klein nach groß gehen. M10 ist zu klein, M12 ist die erste Schraube, die reicht.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\text{gewählt: M12 (8.8)}}} \]</div><div class="o"></div></div>
+      </div>
+      <figure class="fig"><svg viewBox="0 0 540 262" width="540" role="img" aria-label="Spannungsquerschnitte von M8 bis M16 im Vergleich mit dem erforderlichen Querschnitt 78,13 Quadratmillimeter">
+<rect x="85" y="193.4" width="70" height="36.6" class="fillF"/>
+<rect x="85" y="193.4" width="70" height="36.6" class="thin"/>
+<text x="120" y="186.4" class="tv" text-anchor="middle">36,6</text>
+<text x="120" y="250" class="tv tF" text-anchor="middle">M8 ✗</text>
+<rect x="185" y="172" width="70" height="58" class="fillF"/>
+<rect x="185" y="172" width="70" height="58" class="thin"/>
+<text x="220" y="165" class="tv" text-anchor="middle">58</text>
+<text x="220" y="250" class="tv tF" text-anchor="middle">M10 ✗</text>
+<rect x="285" y="145.7" width="70" height="84.3" class="fillV"/>
+<rect x="285" y="145.7" width="70" height="84.3" class="thin"/>
+<text x="320" y="138.7" class="tv" text-anchor="middle">84,3</text>
+<text x="320" y="250" class="tv tV" text-anchor="middle">M12 ✓</text>
+<rect x="385" y="73" width="70" height="157" class="fillV"/>
+<rect x="385" y="73" width="70" height="157" class="thin"/>
+<text x="420" y="66" class="tv" text-anchor="middle">157</text>
+<text x="420" y="250" class="tv tV" text-anchor="middle">M16 ✓</text>
+<line x1="50" y1="230" x2="520" y2="230" class="ln"/>
+<line x1="50" y1="151.9" x2="520" y2="151.9" class="help"/>
+<text x="52" y="146" class="tx tU" text-anchor="start">A<tspan dy="4" font-size="74%" font-style="normal">erf</tspan><tspan dy="-4" font-style="normal"> = 78,13 mm²</tspan></text>
+<text x="320" y="94" class="ts" text-anchor="middle">kleinste, die reicht</text>
+<line x1="320" y1="99" x2="320" y2="121" class="aK"/>
+<text x="520" y="22" class="ts" text-anchor="end">Spannungsquerschnitt A<tspan dy="4" font-size="74%">S</tspan><tspan dy="-4"> in mm²</tspan></text>
+</svg>
+        <figcaption>Bild 9: Die Spannungsquerschnitte von M8 bis M16 im Vergleich mit \(A_{\text{erf}} = 78{,}13\,\text{mm}^2\) (gestrichelt).
+          Die Balken von M8 und M10 bleiben darunter. M12 ist die kleinste Schraube, deren Balken darüber reicht.</figcaption>
+      </figure>
+      <p><b>Schritt 4 · Kontrolle</b> mit M12:</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sigma_{\text{vorh}} = \frac{25\,000\,\text{N}}{84{,}3\,\text{mm}^2} \approx 296{,}56\,\frac{\text{N}}{\text{mm}^2} \qquad \nu_{\text{vorh}} = \frac{640}{296{,}56} \approx 2{,}16 \geq 2 \;\checkmark \]</div><div class="o">Nachweis</div>
+          <div class="w">Die gewählte Schraube hat etwas mehr Fläche als nötig, darum ist die Sicherheit auch etwas größer als verlangt. So soll es sein.</div></div>
+      </div>
+      <p>Und warum nicht M10? Mit M10 wäre \(\sigma_{\text{vorh}} = 25\,000/58 \approx 431{,}03\,\text{N/mm}^2\) und \(\nu = 640/431{,}03 \approx 1{,}48\) — weniger als die verlangten 2.
+        Im <a href="#/tool/sicherheit/auslegung">Werkzeug, Beispiel „Auslegung“</a> kannst du die Kraft verändern und zusehen, ab wann die nächste Schraube nötig wird.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="si-bsp7">
+    <div class="bsp-h">Beispiel 7 · Durchmesser eines Rundstabs aus S235</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Rundstab aus S235, Zugkraft \(\cF{F} = 30\,\text{kN}\), verlangte Sicherheit \(\nu_{\text{erf}} = 1{,}5\)</div>
+        <div><b>Gesucht:</b> erforderlicher Durchmesser \(\cU{d_{\text{erf}}}\) und gewählter Durchmesser</div></div>
+      <figure class="fig"><svg viewBox="0 0 600 160" width="600" role="img" aria-label="Rundstab aus S235 wird mit 30 kN gezogen; gesucht ist der Durchmesser d">
+<rect x="110" y="68" width="280" height="34" class="body"/>
+<line x1="110" y1="85" x2="32" y2="85" class="aF"/>
+<line x1="390" y1="85" x2="468" y2="85" class="aF"/>
+<text x="70" y="70" class="tx tF" text-anchor="middle">F<tspan font-style="normal"> = 30 kN</tspan></text>
+<text x="430" y="70" class="tx tF" text-anchor="middle">F<tspan font-style="normal"> = 30 kN</tspan></text>
+<text x="190" y="90" class="ts" text-anchor="middle">Rundstab aus S235</text>
+<line x1="320" y1="58" x2="320" y2="112" class="help"/>
+<text x="320" y="128" class="ts" text-anchor="middle">Schnitt</text>
+<circle cx="535" cy="85" r="36" class="flowR"/>
+<circle cx="535" cy="85" r="36" class="ln"/>
+<line x1="500" y1="85" x2="570" y2="85" class="dim"/>
+<text x="535" y="76" class="tx tU" text-anchor="middle">d = ?</text>
+<text x="535" y="38" class="ts" text-anchor="middle">Querschnitt</text>
+<text x="535" y="142" class="ts" text-anchor="middle">A = π·d²/4</text>
+</svg>
+        <figcaption>Bild 10: Der Rundstab wird an beiden Enden mit \(30\,\text{kN}\) gezogen. Gesucht ist der Durchmesser seines kreisförmigen Querschnitts.</figcaption>
+      </figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sigma_{\text{zul}} = \frac{R_e}{\nu_{\text{erf}}} = \frac{235\,\frac{\text{N}}{\text{mm}^2}}{1{,}5} \approx 156{,}67\,\frac{\text{N}}{\text{mm}^2} \]</div><div class="o">Schritt 1</div>
+          <div class="w">S235 → \(R_e = 235\,\text{N/mm}^2\). Wie in Beispiel 3. Im Taschenrechner den ungerundeten Wert behalten.</div></div>
+        <div class="r"><div class="e">\[ A_{\text{erf}} = \frac{\cF{F}}{\sigma_{\text{zul}}} = \frac{30\,000\,\text{N}}{156{,}67\,\frac{\text{N}}{\text{mm}^2}} \approx 191{,}49\,\text{mm}^2 \]</div><div class="o">Schritt 2</div>
+          <div class="w">Kraft in Newton: \(30\,\text{kN} = 30\,000\,\text{N}\). Mit dem ungerundeten \(\sigma_{\text{zul}}\) (= \(156{,}666\ldots\)) teilen.</div></div>
+        <div class="r"><div class="e">\[ \cU{d_{\text{erf}}} = \sqrt{\frac{4\cdot A_{\text{erf}}}{\pi}} = \sqrt{\frac{4\cdot 191{,}49\,\text{mm}^2}{\pi}} = \sqrt{243{,}81\,\text{mm}^2} \]</div><div class="o">Schritt 3</div>
+          <div class="w">Formel von oben. Erst \(4\cdot 191{,}49 = 765{,}96\), dann \(: \pi \approx 243{,}81\). Unter der Wurzel steht \(\text{mm}^2\) → die Wurzel daraus ist \(\text{mm}\).</div></div>
+        <div class="r res"><div class="e">\[ \cU{d_{\text{erf}}} \approx 15{,}61\,\text{mm} \quad\Longrightarrow\quad \underline{\underline{\text{gewählt: } d = 16\,\text{mm}}} \]</div><div class="o">aufrunden</div>
+          <div class="w">\(15{,}61\,\text{mm}\) ist das Mindestmaß. Man nimmt den nächsten <b>größeren</b> ganzen Millimeter (in der Praxis: den nächsten Durchmesser, den es zu kaufen gibt).
+            Warum man nie abrundet, steht in Abschnitt 7.</div></div>
+      </div>
+      <p><b>Kontrolle</b> mit \(d = 16\,\text{mm}\):</p>
+      \[ A = \frac{\pi\cdot (16\,\text{mm})^2}{4} \approx 201{,}06\,\text{mm}^2 \qquad \sigma_{\text{vorh}} = \frac{30\,000\,\text{N}}{201{,}06\,\text{mm}^2} \approx 149{,}21\,\frac{\text{N}}{\text{mm}^2} \qquad \nu_{\text{vorh}} = \frac{235}{149{,}21} \approx 1{,}57 \geq 1{,}5 \;\checkmark \]
+      <p>Diese Rechnung findest du auch im <a href="#/tool/sicherheit/stab">Werkzeug, Beispiel „Stab“</a>.</p>
+    </div>
+  </div>
+
+  <details class="probe"><summary>Probier selbst: Ein Rundstab aus S355 soll \(40\,\text{kN}\) Zug mit \(\nu_{\text{erf}} = 2\) tragen. Welchen Durchmesser wählst du?</summary>
+    <div class="pb">
+      \[ \sigma_{\text{zul}} = \frac{355\,\text{N/mm}^2}{2} = 177{,}5\,\frac{\text{N}}{\text{mm}^2} \qquad A_{\text{erf}} = \frac{40\,000\,\text{N}}{177{,}5\,\text{N/mm}^2} \approx 225{,}35\,\text{mm}^2 \]
+      \[ d_{\text{erf}} = \sqrt{\frac{4\cdot 225{,}35\,\text{mm}^2}{\pi}} = \sqrt{286{,}93\,\text{mm}^2} \approx 16{,}94\,\text{mm} \quad\Longrightarrow\quad \underline{\underline{d = 17\,\text{mm}}} \]
+    </div>
+  </details>
+  <details class="probe"><summary>Probier selbst: Welche Schraube der Klasse 8.8 brauchst du für \(12\,\text{kN}\) Zug bei \(\nu_{\text{erf}} = 2\)? (Achtung, knapp!)</summary>
+    <div class="pb">
+      \[ \sigma_{\text{zul}} = \frac{640}{2} = 320\,\frac{\text{N}}{\text{mm}^2} \qquad A_{\text{erf}} = \frac{12\,000\,\text{N}}{320\,\text{N/mm}^2} = 37{,}5\,\text{mm}^2 \]
+      <p>M8 hat \(A_S = 36{,}6\,\text{mm}^2\) — das ist <b>etwas weniger</b> als \(37{,}5\,\text{mm}^2\). Also reicht M8 <b>nicht</b>, auch wenn es nur knapp ist.
+        Probe: Mit M8 wäre \(\nu = 640 : (12\,000/36{,}6) \approx 1{,}95\), weniger als 2.</p>
+      <p>\(\underline{\underline{\text{gewählt: M10}}}\) (\(A_S = 58\,\text{mm}^2\)). Kontrolle: \(\nu = 640 : (12\,000/58) \approx 3{,}09 \geq 2\) ✓.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 6 -->
+<section class="sec" id="si-mehr">
+  <h2>6 · Weitere Beispiele</h2>
+  <p>Jetzt wendest du alles auf Bauteile an, die du schon kennst — zum Beispiel aus den Aufgaben B 55 und B 57. Die Kräfte dort hast du in
+    <a href="#/thema/seilkraefte">Thema 3 · Seilkräfte</a> ausgerechnet. Jetzt fragen wir: <b>Wie dick</b> müssen die Bauteile sein, damit sie diese Kräfte sicher aushalten?</p>
+
+  <div class="bsp" id="si-bsp8">
+    <div class="bsp-h">Beispiel 8 · Zugstab Z am Drehkran (B 55)</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Stabkraft im Zugstab \(\cF{Z} \approx 28{,}48\,\text{kN}\) (aus <a href="#/aufgaben/a-55">B 55</a>), Rundstahl S235, \(\nu_{\text{erf}} = 2\)</div>
+        <div><b>Gesucht:</b> erforderlicher Durchmesser \(\cU{d_{\text{erf}}}\) des Zugstabs, gewählter Durchmesser</div></div>
+      <figure class="fig"><svg viewBox="0 92 470 300" width="440" role="img" aria-label="Drehkran aus B 55; der Zugstab Z ist hervorgehoben, sein Durchmesser ist gesucht">
+<rect x="126" y="176" width="12" height="36" class="gnd"/>
+<line x1="138" y1="176" x2="138" y2="212" class="ln"/>
+<line x1="138" y1="194" x2="161" y2="194" class="ln"/>
+<line x1="161" y1="183" x2="161" y2="205" class="ln"/>
+<line x1="179" y1="183" x2="179" y2="205" class="ln"/>
+<path d="M170,350 L155,374 L185,374 z" class="body"/>
+<rect x="142" y="374" width="56" height="10" class="gnd"/>
+<line x1="142" y1="374" x2="198" y2="374" class="ln"/>
+<line x1="170" y1="350" x2="170" y2="194" class="ln3"/>
+<g class="ar gU"><path class="arl" stroke-width="6" d="M170,194 L378,116"/></g>
+<line x1="170" y1="350" x2="378" y2="116" class="ln3"/>
+<circle cx="170" cy="350" r="4.5" class="pin"/>
+<circle cx="170" cy="194" r="4" class="pin"/>
+<circle cx="378" cy="116" r="5.5" class="pin"/>
+<line x1="378" y1="116" x2="378" y2="206" class="aF"/>
+<text x="388" y="186" class="tx tF" text-anchor="start">F</text>
+<text x="388" y="204" class="tv tF" text-anchor="start">20 kN</text>
+<text x="258" y="116" class="tx tU" text-anchor="middle">Z<tspan font-style="normal"> = 28,48 kN (Zugstab)</tspan></text>
+<text x="288" y="249" class="tx" text-anchor="start">D</text>
+<text x="388" y="108" class="tx" text-anchor="start">A</text>
+<text x="183" y="222" class="tx" text-anchor="start">B</text>
+<text x="190" y="370" class="tx" text-anchor="start">C</text>
+<circle cx="400" cy="302" r="24" class="flowR"/>
+<circle cx="400" cy="302" r="24" class="ln"/>
+<line x1="377" y1="302" x2="423" y2="302" class="dim"/>
+<text x="400" y="266" class="ts" text-anchor="middle">Querschnitt von Z</text>
+<text x="400" y="348" class="tx tU" text-anchor="middle">d = ?</text>
+</svg>
+        <figcaption>Bild 11: Der Drehkran aus B 55. Der Zugstab Z (orange) wird mit etwa \(28{,}48\,\text{kN}\) gezogen. Wie dick muss er sein?</figcaption>
+      </figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sigma_{\text{zul}} = \frac{R_e}{\nu_{\text{erf}}} = \frac{235\,\frac{\text{N}}{\text{mm}^2}}{2} = 117{,}5\,\frac{\text{N}}{\text{mm}^2} \]</div><div class="o">Schritt 1</div>
+          <div class="w">Werkstoff S235, also \(R_e = 235\,\text{N/mm}^2\). Durch die verlangte Sicherheit 2 teilen.</div></div>
+        <div class="r"><div class="e">\[ A_{\text{erf}} = \frac{\cF{Z}}{\sigma_{\text{zul}}} = \frac{28\,480\,\text{N}}{117{,}5\,\frac{\text{N}}{\text{mm}^2}} \approx 242{,}38\,\text{mm}^2 \]</div><div class="o">Schritt 2</div>
+          <div class="w">Die Stabkraft Z ist hier die Kraft \(F\). In Newton: \(28{,}48\,\text{kN} = 28\,480\,\text{N}\).</div></div>
+        <div class="r"><div class="e">\[ \cU{d_{\text{erf}}} = \sqrt{\frac{4\cdot 242{,}38\,\text{mm}^2}{\pi}} = \sqrt{308{,}61\,\text{mm}^2} \approx 17{,}57\,\text{mm} \]</div><div class="o">Schritt 3</div>
+          <div class="w">\(4\cdot 242{,}383\ldots \approx 969{,}53\) (mit dem ungerundeten Wert aus dem Taschenrechner); geteilt durch \(\pi\) ergibt \(308{,}61\); die Wurzel daraus ist \(17{,}57\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\text{gewählt: } d = 18\,\text{mm}}} \]</div><div class="o">aufrunden</div>
+          <div class="w">Den nächsten größeren ganzen Millimeter nehmen.</div></div>
+      </div>
+      <p><b>Kontrolle:</b> \(A = \pi\cdot 18^2/4 \approx 254{,}47\,\text{mm}^2\), \(\sigma_{\text{vorh}} = 28\,480/254{,}47 \approx 111{,}92\,\text{N/mm}^2\),
+        \(\nu_{\text{vorh}} = 235/111{,}92 \approx 2{,}10 \geq 2\) ✓.</p>
+      <div class="box idee"><div class="lbl">💡 Und der Druckstab D?</div>
+        <p>Der Druckstab D (\(\approx 40{,}14\,\text{kN}\)) wird zusammengedrückt. Für kurze, gedrungene Druckstäbe rechnet man genauso.
+          Lange, schlanke Druckstäbe können aber seitlich ausknicken, lange bevor die Spannung \(R_e\) erreicht. Dieses <b>Knicken</b> braucht eine eigene Rechnung
+          und kommt hier nicht vor.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bsp" id="si-bsp9">
+    <div class="bsp-h">Beispiel 9 · Zugstangen statt Seilspreizen (B 57)</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> In <a href="#/aufgaben/a-57">B 57</a> hängt ein Maschinenteil an zwei Seilspreizen mit \(\cF{F_{S1}} \approx 50{,}35\,\text{kN}\)
+          und \(\cF{F_{S2}} \approx 43{,}70\,\text{kN}\). Statt der Seile sollen zwei gleich dicke Zugstangen aus S355 eingebaut werden, \(\nu_{\text{erf}} = 2\).</div>
+        <div><b>Gesucht:</b> der Durchmesser der Stangen</div></div>
+      <div class="box idee"><div class="lbl">💡 Idee</div>
+        <p>Beide Stangen sollen gleich dick sein. Dann bestimmt die <b>größere</b> Kraft die Dicke: Was \(50{,}35\,\text{kN}\) aushält, hält auch \(43{,}70\,\text{kN}\) aus.</p>
+      </div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sigma_{\text{zul}} = \frac{R_e}{\nu_{\text{erf}}} = \frac{355\,\frac{\text{N}}{\text{mm}^2}}{2} = 177{,}5\,\frac{\text{N}}{\text{mm}^2} \]</div><div class="o">Schritt 1</div>
+          <div class="w">S355 → \(R_e = 355\,\text{N/mm}^2\).</div></div>
+        <div class="r"><div class="e">\[ A_{\text{erf}} = \frac{\cF{F_{S1}}}{\sigma_{\text{zul}}} = \frac{50\,350\,\text{N}}{177{,}5\,\frac{\text{N}}{\text{mm}^2}} \approx 283{,}66\,\text{mm}^2 \]</div><div class="o">Schritt 2</div>
+          <div class="w">Mit der größeren Seilkraft rechnen, in Newton.</div></div>
+        <div class="r"><div class="e">\[ \cU{d_{\text{erf}}} = \sqrt{\frac{4\cdot 283{,}66\,\text{mm}^2}{\pi}} = \sqrt{361{,}17\,\text{mm}^2} \approx 19{,}004\,\text{mm} \]</div><div class="o">Schritt 3</div>
+          <div class="w">Achtung: Das Ergebnis ist <b>ganz knapp über</b> 19 mm.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\text{gewählt: } d = 20\,\text{mm}}} \]</div><div class="o">aufrunden</div>
+          <div class="w">Auch wenn es nur vier Tausendstel Millimeter über 19 sind: 19 mm wäre zu dünn. Aufrunden heißt aufrunden.</div></div>
+      </div>
+      <p><b>Warum nicht 19 mm?</b> \(A = \pi\cdot 19^2/4 \approx 283{,}53\,\text{mm}^2\) — das ist weniger als \(283{,}66\,\text{mm}^2\).
+        Dann wäre \(\sigma_{\text{vorh}} \approx 177{,}58\,\text{N/mm}^2 > \sigma_{\text{zul}}\) und \(\nu \approx 1{,}999 < 2\). Knapp daneben ist auch daneben.</p>
+      <p><b>Kontrolle</b> mit 20 mm (\(A \approx 314{,}16\,\text{mm}^2\)): Stange 1: \(\sigma \approx 160{,}27\,\text{N/mm}^2\), \(\nu \approx 2{,}22\) ✓.
+        Stange 2: \(\sigma = 43\,700/314{,}16 \approx 139{,}10\,\text{N/mm}^2\), \(\nu \approx 2{,}55\) ✓.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="si-bsp10">
+    <div class="bsp-h">Beispiel 10 · Die Schraube am Kranhaken</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Ein Lasthaken hängt an einer Schraube M16 der Klasse 5.6 unter einem Träger. Last \(m = 2\,\text{t}\).
+          Weil Menschen in der Nähe arbeiten, verlangt der Betrieb \(\nu_{\text{erf}} = 3\).</div>
+        <div><b>Gesucht:</b> Hält die Schraube? Wenn nicht: Was kann man tun?</div></div>
+      <figure class="fig"><svg viewBox="0 0 500 340" width="460" role="img" aria-label="Lasthaken an einer Schraube M16 der Klasse 5.6 unter einem Träger, Last 2 Tonnen">
+<rect x="110" y="50" width="280" height="34" class="body"/>
+<text x="122" y="72" class="ts" text-anchor="start">Träger</text>
+<rect x="241" y="22" width="18" height="130" class="body"/>
+<line x1="241" y1="24" x2="259" y2="27" class="thin"/>
+<line x1="241" y1="30" x2="259" y2="33" class="thin"/>
+<line x1="241" y1="36" x2="259" y2="39" class="thin"/>
+<line x1="241" y1="42" x2="259" y2="45" class="thin"/>
+<line x1="241" y1="48" x2="259" y2="51" class="thin"/>
+<rect x="226" y="32" width="48" height="18" class="body"/>
+<text x="282" y="30" class="ts" text-anchor="start">Mutter</text>
+<text x="268" y="124" class="tv" text-anchor="start">Schraube M16 · 5.6</text>
+<path d="M250,152 L250,185 A28,28 0 1 0 278,213 L278,200" class="ln3"/>
+<text x="290" y="222" class="ts" text-anchor="start">Haken</text>
+<line x1="250" y1="238" x2="205" y2="285" class="ln"/>
+<line x1="250" y1="238" x2="295" y2="285" class="ln"/>
+<rect x="180" y="285" width="140" height="40" class="body"/>
+<text x="250" y="310" class="ts" text-anchor="middle">Last m = 2 t</text>
+<line x1="345" y1="282" x2="345" y2="332" class="aF"/>
+<text x="355" y="314" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">G</tspan><tspan dy="-4" font-style="normal"> = 19,62 kN</tspan></text>
+</svg>
+        <figcaption>Bild 12: Die Schraube geht durch den Träger und wird oben mit einer Mutter gehalten. Unten hängt der Haken mit der Last daran.
+          Die ganze Gewichtskraft zieht an der Schraube.</figcaption>
+      </figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cF{F_G} = m\cdot g = 2000\,\text{kg}\cdot 9{,}81\,\frac{\text{N}}{\text{kg}} = 19\,620\,\text{N} \]</div><div class="o">Gewichtskraft</div>
+          <div class="w">\(2\,\text{t} = 2000\,\text{kg}\). Die Gewichtskraft ist Masse mal \(g\). Sie zieht die Schraube auseinander (Zug).</div></div>
+        <div class="r"><div class="e">\[ \sigma_{\text{vorh}} = \frac{\cF{F_G}}{A_S} = \frac{19\,620\,\text{N}}{157\,\text{mm}^2} \approx 124{,}97\,\frac{\text{N}}{\text{mm}^2} \]</div><div class="o">Schritt 1</div>
+          <div class="w">Tabelle M16: \(A_S = 157\,\text{mm}^2\).</div></div>
+        <div class="r"><div class="e">\[ R_e = 5\cdot 6\cdot 10\,\frac{\text{N}}{\text{mm}^2} = 300\,\frac{\text{N}}{\text{mm}^2} \]</div><div class="o">Schritt 2</div>
+          <div class="w">Klasse 5.6: \(x = 5\), \(y = 6\).</div></div>
+        <div class="r"><div class="e">\[ \cU{\nu_{\text{vorh}}} = \frac{R_e}{\sigma_{\text{vorh}}} = \frac{300}{124{,}97} \approx 2{,}40 \]</div><div class="o">Schritt 3</div>
+          <div class="w">Die Schraube würde erst bei der 2,4-fachen Last fließen.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\nu_{\text{vorh}} \approx 2{,}40}} < \nu_{\text{erf}} = 3 \quad\text{✗} \]</div><div class="o">Schritt 4</div>
+          <div class="w">Die Schraube würde die Last zwar tragen (sie fließt nicht), aber die Reserve ist <b>kleiner als verlangt</b>. Der Nachweis ist <b>nicht erfüllt</b>.</div></div>
+      </div>
+      <p><b>Zwei Auswege:</b></p>
+      <ul>
+        <li><b>Festere Klasse, gleiche Größe:</b> M16 · 8.8 hat \(R_e = 640\,\text{N/mm}^2\) → \(\nu = 640/124{,}97 \approx 5{,}12 \geq 3\) ✓.</li>
+        <li><b>Gleiche Klasse, dickere Schraube:</b> \(\sigma_{\text{zul}} = 300/3 = 100\,\text{N/mm}^2\), \(A_{\text{erf}} = 19\,620/100 = 196{,}2\,\text{mm}^2\)
+          → M16 (157) reicht nicht, <b>M20</b> (245) reicht. Kontrolle: \(\sigma = 19\,620/245 \approx 80{,}08\,\text{N/mm}^2\), \(\nu = 300/80{,}08 \approx 3{,}75 \geq 3\) ✓.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="bsp" id="si-bsp11">
+    <div class="bsp-h">Beispiel 11 · Eine Stütze auf Druck</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> kurze runde Stütze aus S235, \(d = 30\,\text{mm}\), Druckkraft \(\cF{F} = 80\,\text{kN}\), \(\nu_{\text{erf}} = 2\)</div>
+        <div><b>Gesucht:</b> Hält die Stütze? Welche Kraft dürfte sie höchstens tragen?</div></div>
+      <figure class="fig"><svg viewBox="0 0 520 255" width="480" role="img" aria-label="Kurze runde Stütze aus S235 mit 30 mm Durchmesser wird mit 80 kN zusammengedrückt">
+<rect x="60" y="230" width="240" height="12" class="gnd"/>
+<line x1="60" y1="230" x2="300" y2="230" class="ln"/>
+<rect x="150" y="70" width="60" height="160" class="body"/>
+<rect x="130" y="58" width="100" height="12" class="body"/>
+<line x1="180" y1="8" x2="180" y2="55" class="aF"/>
+<text x="192" y="32" class="tx tF" text-anchor="start">F<tspan font-style="normal"> = 80 kN</tspan></text>
+<text x="220" y="140" class="ts" text-anchor="start">kurze Stütze</text>
+<text x="220" y="158" class="ts" text-anchor="start">S235, d = 30 mm</text>
+<circle cx="410" cy="140" r="45" class="flowR"/>
+<circle cx="410" cy="140" r="45" class="ln"/>
+<line x1="365" y1="140" x2="455" y2="140" class="dim"/>
+<text x="410" y="129" class="tv" text-anchor="middle">d = 30 mm</text>
+<text x="410" y="80" class="ts" text-anchor="middle">Querschnitt</text>
+<text x="410" y="210" class="ts" text-anchor="middle">A = π·d²/4 ≈ 706,86 mm²</text>
+</svg>
+        <figcaption>Bild 13: Die Stütze wird von oben mit \(80\,\text{kN}\) zusammengedrückt. Rechts ihr kreisförmiger Querschnitt.</figcaption>
+      </figure>
+      <p>Bei <b>Druck</b> rechnet man genauso wie bei Zug — nur dass die Spannung den Stab zusammendrückt statt ihn auseinanderzuziehen.
+        Für Stahl setzt man in der Schule als Grenze denselben Wert \(R_e\) ein wie bei Zug.</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ A = \frac{\pi\cdot d^2}{4} = \frac{\pi\cdot (30\,\text{mm})^2}{4} = \frac{\pi\cdot 900\,\text{mm}^2}{4} \approx 706{,}86\,\text{mm}^2 \]</div><div class="o">Fläche</div>
+          <div class="w">Die Stütze ist ein voller Rundstab, kein Gewinde. Also ist die Fläche einfach die Kreisfläche.</div></div>
+        <div class="r"><div class="e">\[ \sigma_{\text{vorh}} = \frac{\cF{F}}{A} = \frac{80\,000\,\text{N}}{706{,}86\,\text{mm}^2} \approx 113{,}18\,\frac{\text{N}}{\text{mm}^2} \]</div><div class="o">Schritt 1</div>
+          <div class="w">\(80\,\text{kN} = 80\,000\,\text{N}\).</div></div>
+        <div class="r"><div class="e">\[ \cU{\nu_{\text{vorh}}} = \frac{R_e}{\sigma_{\text{vorh}}} = \frac{235}{113{,}18} \approx \underline{\underline{2{,}08}} \geq 2 \quad\checkmark \]</div><div class="o">Schritt 3 + 4</div>
+          <div class="w">Die Sicherheit reicht — aber nur knapp.</div></div>
+        <div class="r res"><div class="e">\[ F_{\text{zul}} = \sigma_{\text{zul}}\cdot A = 117{,}5\,\frac{\text{N}}{\text{mm}^2}\cdot 706{,}86\,\text{mm}^2 \approx 83\,056\,\text{N} \approx \underline{\underline{83{,}06\,\text{kN}}} \]</div><div class="o">höchste Last</div>
+          <div class="w">\(\sigma = F/A\) nach \(F\) umgestellt (mal \(A\)), mit \(\sigma_{\text{zul}} = 235/2 = 117{,}5\,\text{N/mm}^2\). Mehr als etwa \(83\,\text{kN}\) darf die Stütze nicht tragen.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bsp" id="si-bsp12">
+    <div class="bsp-h">Beispiel 12 · Zwei Festigkeitsklassen im Vergleich: 4.6 oder 10.9?</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Zugkraft \(\cF{F} = 25\,\text{kN}\), \(\nu_{\text{erf}} = 2\); einmal Schrauben der Klasse 4.6, einmal 10.9</div>
+        <div><b>Gesucht:</b> jeweils die kleinste passende Schraube</div></div>
+      <table>
+        <tr><th></th><th>Klasse 4.6</th><th>Klasse 10.9</th></tr>
+        <tr><td>\(R_e\)</td><td>\(4\cdot 6\cdot 10 = 240\,\text{N/mm}^2\)</td><td>\(10\cdot 9\cdot 10 = 900\,\text{N/mm}^2\)</td></tr>
+        <tr><td>\(\sigma_{\text{zul}} = R_e/2\)</td><td>\(120\,\text{N/mm}^2\)</td><td>\(450\,\text{N/mm}^2\)</td></tr>
+        <tr><td>\(A_{\text{erf}} = 25\,000\,\text{N}/\sigma_{\text{zul}}\)</td><td>\(\approx 208{,}33\,\text{mm}^2\)</td><td>\(\approx 55{,}56\,\text{mm}^2\)</td></tr>
+        <tr><td>Tabelle</td><td>M16 (157) zu klein → <b>M20</b> (245)</td><td>M8 (36,6) zu klein → <b>M10</b> (58)</td></tr>
+        <tr><td>Kontrolle \(\nu_{\text{vorh}}\)</td><td>\(240 : (25\,000/245) \approx 2{,}35\) ✓</td><td>\(900 : (25\,000/58) \approx 2{,}09\) ✓</td></tr>
+      </table>
+      <figure class="fig"><svg viewBox="0 0 560 256" width="520" role="img" aria-label="Querschnitte im gleichen Maßstab: M20 der Klasse 4.6 und M10 der Klasse 10.9 tragen dieselbe Last">
+<circle cx="150" cy="115" r="70" class="help"/>
+<circle cx="150" cy="115" r="61.8" class="flowR"/>
+<circle cx="150" cy="115" r="61.8" class="ln"/>
+<text x="150" y="210" class="tv" text-anchor="middle">M20 · 4.6</text>
+<text x="150" y="228" class="tx" text-anchor="middle">R<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4" font-style="normal"> = 240 N/mm²</tspan></text>
+<text x="150" y="246" class="tx tR" text-anchor="middle">A<tspan dy="4" font-size="74%">S</tspan><tspan dy="-4" font-style="normal"> = 245 mm²</tspan></text>
+<circle cx="410" cy="115" r="35" class="help"/>
+<circle cx="410" cy="115" r="30.1" class="flowR"/>
+<circle cx="410" cy="115" r="30.1" class="ln"/>
+<text x="410" y="210" class="tv" text-anchor="middle">M10 · 10.9</text>
+<text x="410" y="228" class="tx" text-anchor="middle">R<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4" font-style="normal"> = 900 N/mm²</tspan></text>
+<text x="410" y="246" class="tx tR" text-anchor="middle">A<tspan dy="4" font-size="74%">S</tspan><tspan dy="-4" font-style="normal"> = 58 mm²</tspan></text>
+<text x="280" y="22" class="ts" text-anchor="middle">beide tragen F = 25 kN mit ν = 2 (Kreise im gleichen Maßstab)</text>
+</svg>
+        <figcaption>Bild 14: Die tragenden Querschnitte (blau) und die Außendurchmesser (gestrichelt) im gleichen Maßstab. Die feste Schraube 10.9 braucht
+          nur etwa ein Viertel der Fläche.</figcaption>
+      </figure>
+      <div class="box fazit"><div class="lbl">✅ Fazit</div>
+        <p>Eine festere Klasse erlaubt eine viel kleinere Schraube: Statt M20 reicht M10. Das spart Platz und Gewicht.
+          Dafür ist die feste Schraube teurer, und auch die Teile drumherum (Mutter, Gewinde im Bauteil) müssen die höhere Spannung aushalten.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bsp" id="si-bsp13">
+    <div class="bsp-h">Beispiel 13 · Welche Last darf eine Schraube höchstens tragen?</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Schraube M16, Klasse 8.8 (\(A_S = 157\,\text{mm}^2\)), verlangte Sicherheit \(\nu_{\text{erf}} = 2{,}5\)</div>
+        <div><b>Gesucht:</b> zulässige Zugkraft \(\cU{F_{\text{zul}}}\)</div></div>
+      <p>Das ist der dritte Aufgabentyp: Bauteil und Werkstoff stehen fest, gesucht ist die <b>Kraft</b>.</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sigma_{\text{zul}} = \frac{R_e}{\nu_{\text{erf}}} = \frac{640\,\frac{\text{N}}{\text{mm}^2}}{2{,}5} = 256\,\frac{\text{N}}{\text{mm}^2} \]</div><div class="o">zulässige Spannung</div>
+          <div class="w">Klasse 8.8 → \(R_e = 640\,\text{N/mm}^2\), geteilt durch 2,5.</div></div>
+        <div class="r"><div class="e">\[ \sigma_{\text{zul}} = \frac{\cU{F_{\text{zul}}}}{A_S} \]</div><div class="o">\(\cdot\,A_S\)</div>
+          <div class="w">Spannungsformel mit den „zulässigen“ Werten. Gesucht ist die Kraft, sie steht oben im Bruch. Beide Seiten mal \(A_S\) → der Bruch verschwindet.</div></div>
+        <div class="r res"><div class="e">\[ \cU{F_{\text{zul}}} = \sigma_{\text{zul}}\cdot A_S = 256\,\frac{\text{N}}{\text{mm}^2}\cdot 157\,\text{mm}^2 = 40\,192\,\text{N} \approx \underline{\underline{40{,}19\,\text{kN}}} \]</div><div class="o"></div>
+          <div class="w">Die Einheit \(\text{mm}^2\) kürzt sich weg, es bleibt \(\text{N}\). Die Schraube darf mit höchstens etwa \(40\,\text{kN}\) belastet werden.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <details class="probe"><summary>Probier selbst: Welche Zugkraft darf eine Schraube M12 der Klasse 6.8 bei \(\nu_{\text{erf}} = 2{,}5\) höchstens tragen?</summary>
+    <div class="pb">
+      <p>Klasse 6.8: \(R_e = 6\cdot 8\cdot 10 = 480\,\text{N/mm}^2\). Tabelle M12: \(A_S = 84{,}3\,\text{mm}^2\).</p>
+      \[ \sigma_{\text{zul}} = \frac{480}{2{,}5} = 192\,\frac{\text{N}}{\text{mm}^2} \qquad F_{\text{zul}} = \sigma_{\text{zul}}\cdot A_S = 192\cdot 84{,}3\,\text{N} = 16\,185{,}6\,\text{N} \approx \underline{\underline{16{,}19\,\text{kN}}} \]
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 7 -->
+<section class="sec" id="si-runden">
+  <h2>7 · Aufrunden, nie abrunden — und was bei ν kleiner 1 passiert</h2>
+
+  <h3 id="si-aufrunden">Warum man beim Bemessen immer aufrundet</h3>
+  <p>In der Mathematik lernt man: Ab ,5 rundet man auf, darunter ab. <b>Beim Bemessen von Bauteilen gilt das nicht!</b>
+    Der ausgerechnete Wert \(d_{\text{erf}}\) oder \(A_{\text{erf}}\) ist das <b>Mindestmaß</b>. Alles, was kleiner ist, ist zu klein —
+    egal, wie wenig. Darum wählt man immer den nächsten <b>größeren</b> Wert.</p>
+  <figure class="fig"><svg viewBox="0 0 560 176" width="560" role="img" aria-label="Zahlenstrahl: 15 mm ist zu dünn, 16 mm reicht, weil der erforderliche Durchmesser 15,61 mm ist">
+<rect x="60" y="70" width="242.1" height="20" class="fillF"/>
+<rect x="302.1" y="70" width="207.9" height="20" class="fillV"/>
+<line x1="45" y1="90" x2="532" y2="90" class="aK"/>
+<line x1="60" y1="84" x2="60" y2="96" class="ln"/>
+<text x="60" y="112" class="ts" text-anchor="middle">14 mm</text>
+<line x1="210" y1="84" x2="210" y2="96" class="ln"/>
+<text x="210" y="112" class="ts" text-anchor="middle">15 mm</text>
+<line x1="360" y1="84" x2="360" y2="96" class="ln"/>
+<text x="360" y="112" class="ts" text-anchor="middle">16 mm</text>
+<line x1="510" y1="84" x2="510" y2="96" class="ln"/>
+<text x="510" y="112" class="ts" text-anchor="middle">17 mm</text>
+<line x1="302.1" y1="58" x2="302.1" y2="100" class="ln"/>
+<text x="302.1" y="50" class="tx tU" text-anchor="middle">d<tspan dy="4" font-size="74%" font-style="normal">erf</tspan><tspan dy="-4" font-style="normal"> = 15,61 mm</tspan></text>
+<text x="150" y="84" class="ts tF" text-anchor="middle">zu dünn</text>
+<text x="450" y="84" class="ts tV" text-anchor="middle">dick genug</text>
+<circle cx="210" cy="90" r="5" class="dot"/>
+<circle cx="360" cy="90" r="5" class="dot"/>
+<text x="290" y="140" class="tv tF" text-anchor="end">abrunden auf 15 mm: ν ≈ 1,38 ✗</text>
+<text x="330" y="164" class="tv tV" text-anchor="start">aufrunden auf 16 mm: ν ≈ 1,57 ✓</text>
+</svg>
+    <figcaption>Bild 15: Rundstab aus Beispiel 7 (\(d_{\text{erf}} \approx 15{,}61\,\text{mm}\)). Links vom Mindestmaß ist der Stab zu dünn (rot), rechts dick genug (grün).
+      Abrunden auf 15 mm landet im roten Bereich.</figcaption>
+  </figure>
+  <p>Rechnen wir nach, was passiert, wenn man in Beispiel 7 auf 15 mm <b>ab</b>rundet:</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ A = \frac{\pi\cdot (15\,\text{mm})^2}{4} \approx 176{,}71\,\text{mm}^2 \]</div><div class="o">Fläche bei 15 mm</div>
+      <div class="w">Weniger als die erforderlichen \(191{,}49\,\text{mm}^2\)!</div></div>
+    <div class="r"><div class="e">\[ \sigma_{\text{vorh}} = \frac{30\,000\,\text{N}}{176{,}71\,\text{mm}^2} \approx 169{,}77\,\frac{\text{N}}{\text{mm}^2} > \sigma_{\text{zul}} \approx 156{,}67\,\frac{\text{N}}{\text{mm}^2} \]</div><div class="o">Spannung</div>
+      <div class="w">Weniger Fläche → dieselbe Kraft verteilt sich auf weniger Quadratmillimeter → mehr Spannung.</div></div>
+    <div class="r res"><div class="e">\[ \nu_{\text{vorh}} = \frac{235}{169{,}77} \approx 1{,}38 < \nu_{\text{erf}} = 1{,}5 \quad\text{✗} \]</div><div class="o">Sicherheit</div>
+      <div class="w">Die verlangte Sicherheit wird nicht erreicht. Der abgerundete Stab ist nicht zulässig.</div></div>
+  </div>
+  <p>Dasselbe gilt für Schrauben: In Beispiel 6 war \(A_{\text{erf}} = 78{,}13\,\text{mm}^2\). M10 mit \(58\,\text{mm}^2\) liegt „in der Nähe“ — aber darunter.
+    Das Ergebnis wäre \(\nu \approx 1{,}48\) statt mindestens 2. Und in Beispiel 9 war \(d_{\text{erf}} = 19{,}004\,\text{mm}\): Selbst da muss man auf 20 mm gehen.</p>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <ul>
+      <li>Durchmesser und Querschnitte beim Bemessen <b>immer aufrunden</b> (bzw. die nächstgrößere Schraube wählen).</li>
+      <li>Beim Vergleich \(\nu_{\text{vorh}} \geq \nu_{\text{erf}}\) mit dem <b>ungerundeten</b> Wert vergleichen. \(1{,}999\) ist <b>kleiner</b> als 2,
+        auch wenn es gerundet „2,00“ aussieht.</li>
+      <li>Am Ende immer eine <b>Kontrolle</b> rechnen: Hat das gewählte Bauteil wirklich \(\nu_{\text{vorh}} \geq \nu_{\text{erf}}\)?</li>
+    </ul>
+  </div>
+
+  <h3 id="si-kleiner1">Was bedeutet ν kleiner 1?</h3>
+  <p>Ist \(\nu\) kleiner als 1, dann ist der Bruch \(R_e/\sigma_{\text{vorh}}\) kleiner als 1. Das heißt: Unten steht die größere Zahl —
+    die vorhandene Spannung ist <b>größer als die Streckgrenze</b>. Das Bauteil wird schon im Betrieb über seine Grenze belastet.</p>
+  <figure class="fig"><svg viewBox="0 0 600 184" width="600" role="img" aria-label="Skala der Sicherheitszahl: unter 1 verformt sich das Teil, zwischen 1 und dem verlangten Wert ist die Reserve zu klein, darüber ist es zulässig">
+<rect x="50" y="66" width="125" height="38" class="fillF"/>
+<rect x="175" y="66" width="125" height="38" class="flowU"/>
+<rect x="300" y="66" width="262" height="38" class="fillV"/>
+<rect x="50" y="66" width="512" height="38" class="thin"/>
+<text x="112.5" y="90" class="tv tF" text-anchor="middle">verformt sich</text>
+<text x="237.5" y="90" class="tv tU" text-anchor="middle">zu wenig Reserve</text>
+<text x="431" y="90" class="tv tV" text-anchor="middle">zulässig ✓</text>
+<line x1="300" y1="54" x2="300" y2="112" class="ln3"/>
+<line x1="175" y1="60" x2="175" y2="110" class="ln"/>
+<text x="300" y="44" class="tx" text-anchor="middle">ν<tspan dy="4" font-size="74%" font-style="normal">erf</tspan><tspan dy="-4" font-style="normal"> = 2 (Beispiel)</tspan></text>
+<text x="175" y="44" class="tx" text-anchor="middle">ν = 1</text>
+<text x="50" y="126" class="ts" text-anchor="middle">0</text>
+<text x="175" y="126" class="ts" text-anchor="middle">1</text>
+<text x="300" y="126" class="ts" text-anchor="middle">2</text>
+<text x="425" y="126" class="ts" text-anchor="middle">3</text>
+<text x="550" y="126" class="ts" text-anchor="middle">4</text>
+<text x="580" y="126" class="tx" text-anchor="end">ν</text>
+<text x="112.5" y="152" class="ts" text-anchor="middle">σ größer als R<tspan dy="4" font-size="74%">e</tspan></text>
+<text x="237.5" y="172" class="ts" text-anchor="middle">hält noch, ist aber nicht erlaubt</text>
+<text x="431" y="152" class="ts" text-anchor="middle">Reserve wie verlangt oder mehr</text>
+</svg>
+    <figcaption>Bild 16: Die Skala der Sicherheitszahl. Unter 1 verformt sich das Bauteil bleibend. Zwischen 1 und dem verlangten Wert hält es zwar,
+      ist aber nicht erlaubt. Erst ab \(\nu_{\text{erf}}\) ist alles in Ordnung.</figcaption>
+  </figure>
+  <table>
+    <tr><th>Sicherheit</th><th>Was heißt das?</th><th>Urteil</th></tr>
+    <tr><td>\(\nu_{\text{vorh}} \geq \nu_{\text{erf}}\)</td><td>Reserve mindestens so groß wie verlangt</td><td>✓ zulässig</td></tr>
+    <tr><td>\(1 < \nu_{\text{vorh}} < \nu_{\text{erf}}\)</td><td>Bauteil verformt sich (noch) nicht, aber die Reserve ist zu klein</td><td>✗ nicht zulässig</td></tr>
+    <tr><td>\(\nu_{\text{vorh}} = 1\)</td><td>Spannung genau an der Streckgrenze: keinerlei Reserve</td><td>✗ nicht zulässig</td></tr>
+    <tr><td>\(\nu_{\text{vorh}} < 1\)</td><td>\(\sigma_{\text{vorh}} > R_e\): Das Bauteil verformt sich <b>bleibend</b> (wird länger, biegt sich)</td><td>✗ kaputt</td></tr>
+    <tr><td>\(\nu_B < 1\)</td><td>\(\sigma_{\text{vorh}} > R_m\): Das Bauteil <b>reißt</b></td><td>✗ gebrochen</td></tr>
+  </table>
+
+  <div class="bsp" id="si-bsp14">
+    <div class="bsp-h">Beispiel 14 · Eine zu kleine Schraube: ν kleiner 1</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Schraube M6, Klasse 4.6 (\(A_S = 20{,}1\,\text{mm}^2\)), Zugkraft \(\cF{F} = 6\,\text{kN}\)</div>
+        <div><b>Gesucht:</b> \(\cU{\nu}\) und \(\cU{\nu_B}\) — was passiert mit der Schraube?</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sigma_{\text{vorh}} = \frac{6000\,\text{N}}{20{,}1\,\text{mm}^2} \approx 298{,}51\,\frac{\text{N}}{\text{mm}^2} \]</div><div class="o">Spannung</div>
+          <div class="w">\(6\,\text{kN} = 6000\,\text{N}\).</div></div>
+        <div class="r"><div class="e">\[ \cU{\nu} = \frac{R_e}{\sigma_{\text{vorh}}} = \frac{240}{298{,}51} \approx \underline{\underline{0{,}80}} < 1 \]</div><div class="o">gegen Fließen</div>
+          <div class="w">Klasse 4.6: \(R_e = 4\cdot 6\cdot 10 = 240\,\text{N/mm}^2\). Die Spannung ist größer als die Streckgrenze!</div></div>
+        <div class="r res"><div class="e">\[ \cU{\nu_B} = \frac{R_m}{\sigma_{\text{vorh}}} = \frac{400}{298{,}51} \approx \underline{\underline{1{,}34}} > 1 \]</div><div class="o">gegen Bruch</div>
+          <div class="w">\(R_m = 4\cdot 100 = 400\,\text{N/mm}^2\). Bis zum Reißen ist es noch etwas hin.</div></div>
+      </div>
+      <div class="box fazit"><div class="lbl">✅ Fazit</div>
+        <p>Die Schraube <b>reißt nicht</b>, aber sie <b>längt sich bleibend</b>. Danach klemmt sie nicht mehr richtig und muss ausgetauscht werden.
+          Eine solche Verbindung ist natürlich unzulässig.</p>
+      </div>
+    </div>
+  </div>
+
+  <details class="probe"><summary>Probier selbst: Drei Nachweise mit \(\nu_{\text{erf}} = 2\) ergeben \(\nu_{\text{vorh}} = 2{,}6\); \(1{,}7\); \(0{,}9\). Was bedeutet jeweils das Ergebnis?</summary>
+    <div class="pb">
+      <ul>
+        <li>\(2{,}6 \geq 2\): <b>zulässig</b>. Die Reserve ist sogar größer als verlangt.</li>
+        <li>\(1{,}7\): größer als 1, also verformt sich das Bauteil nicht. Aber \(1{,}7 < 2\): <b>nicht zulässig</b> — zu wenig Reserve.</li>
+        <li>\(0{,}9 < 1\): Die Spannung liegt über der Streckgrenze. Das Bauteil <b>verformt sich bleibend</b>. Ob es auch reißt, sagt erst \(\nu_B\).</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 8 -->
+<section class="sec" id="si-fallen">
+  <h2>8 · Typische Fallen</h2>
+  <p>Diese Fehler passieren in Klassenarbeiten am häufigsten. Zu jeder Falle siehst du, wie man sie erkennt. Als Beispiel dient fast immer
+    die Schraube aus Beispiel 4 (M10, 8.8, \(F = 15\,\text{kN}\), richtiges Ergebnis \(\nu \approx 2{,}47\)).</p>
+
+  <h3 id="si-f-herum">Falle 1: ν falsch herum gebildet</h3>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle</div>
+    <p>Falsch: \(\nu = \dfrac{\sigma_{\text{vorh}}}{R_e} = \dfrac{258{,}62}{640} \approx 0{,}40\). Das würde heißen: „Die Schraube ist schon kaputt“ — obwohl sie gut hält.</p>
+    <p>Richtig: \(\nu = \dfrac{R_e}{\sigma_{\text{vorh}}}\). Oben steht, was der Werkstoff <b>aushält</b>, unten, was er <b>aushalten muss</b>.</p>
+    <p><b>So erkennst du den Fehler:</b> Bei einem Bauteil, das hält, muss \(\nu\) größer als 1 sein. Kommt bei einer harmlosen Belastung etwas wie 0,4 heraus,
+      hast du den Bruch umgedreht.</p>
+  </div>
+
+  <h3 id="si-f-rm">Falle 2: R<sub>m</sub> statt R<sub>e</sub></h3>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle</div>
+    <p>Bei „Sicherheit“ ohne Zusatz ist die Sicherheit gegen <b>Fließen</b> gemeint, also mit \(R_e\). Wer \(R_m\) nimmt, rechnet die Sicherheit
+      <b>zu groß</b> und fühlt sich sicherer, als er ist.</p>
+    <p>Beispiel: Schraube M8 · 8.8, \(F = 12\,\text{kN}\), \(\nu_{\text{erf}} = 2\). Dann ist \(\sigma_{\text{vorh}} = 12\,000/36{,}6 \approx 327{,}87\,\text{N/mm}^2\).</p>
+    <ul>
+      <li>Richtig mit \(R_e\): \(\nu = 640/327{,}87 \approx 1{,}95 < 2\) → <b>nicht zulässig</b>.</li>
+      <li>Falsch mit \(R_m\): \(800/327{,}87 \approx 2{,}44 \geq 2\) → „zulässig“. <b>Falsches Urteil!</b></li>
+    </ul>
+    <p>\(R_m\) brauchst du nur, wenn ausdrücklich nach der Sicherheit gegen <b>Bruch</b> (\(\nu_B\)) gefragt ist.</p>
+  </div>
+
+  <h3 id="si-f-runden">Falle 3: Durchmesser abgerundet</h3>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle</div>
+    <p>\(d_{\text{erf}} = 15{,}61\,\text{mm}\) → „also 15 mm“. Falsch! Das ist das <b>Mindestmaß</b>, man muss auf 16 mm <b>auf</b>runden.
+      Mit 15 mm wäre \(\nu \approx 1{,}38\) statt mindestens 1,5 (siehe Abschnitt 7). Dasselbe bei Schrauben: immer die Schraube mit \(A_S \geq A_{\text{erf}}\).</p>
+  </div>
+
+  <h3 id="si-f-einheit">Falle 4: kN und N gemischt</h3>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle</div>
+    <p>Falsch: \(\sigma = \dfrac{15\,\text{kN}}{58\,\text{mm}^2} \approx 0{,}2586\) und dann \(\nu = 640/0{,}2586 \approx 2475\).
+      Eine Sicherheit von fast 2500 — das kann nicht stimmen.</p>
+    <p>Richtig: Erst \(15\,\text{kN} = 15\,000\,\text{N}\), dann \(\sigma \approx 258{,}62\,\text{N/mm}^2\). \(R_e\) steht in \(\text{N/mm}^2\), also muss die Kraft in \(\text{N}\) sein.</p>
+    <p><b>So erkennst du den Fehler:</b> Übliche Sicherheitszahlen liegen ungefähr zwischen 1 und 10. Kommen Hunderte oder Tausende heraus, stimmt eine Einheit nicht.</p>
+  </div>
+
+  <h3 id="si-f-as">Falle 5: Spannungsquerschnitt vergessen</h3>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle</div>
+    <p>Falsch: Bei der Schraube M10 die volle Kreisfläche mit \(d = 10\,\text{mm}\) nehmen:
+      \(A = \pi\cdot 10^2/4 \approx 78{,}54\,\text{mm}^2\) → \(\sigma \approx 190{,}99\,\text{N/mm}^2\) → \(\nu \approx 3{,}35\).</p>
+    <p>Richtig: Die Schraube ist im Gewinde dünner (Bild 8). Man nimmt den <b>Spannungsquerschnitt</b> \(A_S = 58\,\text{mm}^2\) aus der Tabelle → \(\nu \approx 2{,}47\).
+      Mit der vollen Kreisfläche wäre die Sicherheit viel zu optimistisch.</p>
+  </div>
+
+  <h3 id="si-f-klasse">Falle 6: Festigkeitsklasse falsch gelesen</h3>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle</div>
+    <p>Bei 8.8 ist \(R_e\) <b>nicht</b> 88 und auch nicht 880, sondern \(8\cdot 8\cdot 10 = 640\,\text{N/mm}^2\). Und \(R_m = 8\cdot 100 = 800\,\text{N/mm}^2\).
+      Bei 10.9 ist \(x = 10\) (nicht 1): \(R_e = 10\cdot 9\cdot 10 = 900\,\text{N/mm}^2\).
+      Mehr dazu in <a href="#/thema/festigkeit/fk-fallen">Thema 9</a>.</p>
+  </div>
+
+  <h3 id="si-f-erf">Falle 7: ν<sub>erf</sub> und ν<sub>vorh</sub> verwechselt</h3>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle</div>
+    <p>\(\nu_{\text{erf}}\) steht in der Aufgabe (vorgegeben), \(\nu_{\text{vorh}}\) rechnest du aus. Bei der Auslegung setzt man \(\nu_{\text{erf}}\) in
+      \(\sigma_{\text{zul}} = R_e/\nu_{\text{erf}}\) ein, beim Nachweis rechnet man \(\nu_{\text{vorh}}\) aus und vergleicht. Und das Zeichen:
+      Die vorhandene Sicherheit muss <b>größer oder gleich</b> der verlangten sein — nicht kleiner.</p>
+  </div>
+
+  <details class="probe"><summary>Probier selbst: Finde die Fehler! Ein Schüler rechnet für eine Schraube M12 · 8.8 mit \(F = 20\,\text{kN}\): \(A = \pi\cdot 12^2/4 = 113{,}1\,\text{mm}^2\), \(\sigma = 20/113{,}1 = 0{,}177\), \(\nu = 0{,}177/640\).</summary>
+    <div class="pb">
+      <ol>
+        <li><b>Spannungsquerschnitt vergessen:</b> Für M12 gilt \(A_S = 84{,}3\,\text{mm}^2\), nicht die volle Kreisfläche.</li>
+        <li><b>kN statt N:</b> \(F = 20\,000\,\text{N}\) einsetzen.</li>
+        <li><b>ν falsch herum:</b> \(R_e\) gehört nach oben.</li>
+      </ol>
+      <p>Richtig: \(\sigma_{\text{vorh}} = 20\,000/84{,}3 \approx 237{,}25\,\text{N/mm}^2\), \(\nu = 640/237{,}25 \approx \underline{\underline{2{,}70}}\) (wie in Beispiel 5).</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 9 -->
+<section class="sec" id="si-blick">
+  <h2>9 · Das Wichtigste auf einen Blick</h2>
+  <div class="formel"><div class="lbl">Alle Formeln</div>
+    \[ \sigma_{\text{vorh}} = \frac{\cF{F}}{A} \qquad\qquad \nu_{\text{vorh}} = \frac{R_e}{\sigma_{\text{vorh}}} \qquad\qquad \nu_B = \frac{R_m}{\sigma_{\text{vorh}}} \]
+    \[ \sigma_{\text{zul}} = \frac{R_e}{\nu_{\text{erf}}} \qquad\qquad A_{\text{erf}} = \frac{\cF{F}}{\sigma_{\text{zul}}} \qquad\qquad d_{\text{erf}} = \sqrt{\frac{4\cdot A_{\text{erf}}}{\pi}} \qquad\qquad F_{\text{zul}} = \sigma_{\text{zul}}\cdot A \]
+    <p>Festigkeitsklasse \(x.y\): \(R_m = x\cdot 100\,\text{N/mm}^2\), \(R_e = x\cdot y\cdot 10\,\text{N/mm}^2\). Bei Schrauben ist \(A = A_S\) aus der Tabelle.</p>
+  </div>
+  <table>
+    <tr><th>Aufgabentyp</th><th>gegeben</th><th>gesucht</th><th>Weg</th></tr>
+    <tr><td><b>Nachweis</b> (Abschnitt 4)</td><td>\(F\), Bauteil, Werkstoff, \(\nu_{\text{erf}}\)</td><td>hält / hält nicht</td><td>\(\sigma_{\text{vorh}}\) → \(\nu_{\text{vorh}}\) → \(\nu_{\text{vorh}} \geq \nu_{\text{erf}}\)?</td></tr>
+    <tr><td><b>Auslegung</b> (Abschnitt 5)</td><td>\(F\), Werkstoff, \(\nu_{\text{erf}}\)</td><td>Größe des Bauteils</td><td>\(\sigma_{\text{zul}}\) → \(A_{\text{erf}}\) → Tabelle bzw. \(d_{\text{erf}}\) → aufrunden → Kontrolle</td></tr>
+    <tr><td><b>zulässige Last</b> (Beispiel 13)</td><td>Bauteil, Werkstoff, \(\nu_{\text{erf}}\)</td><td>\(F_{\text{zul}}\)</td><td>\(\sigma_{\text{zul}}\) → \(F_{\text{zul}} = \sigma_{\text{zul}}\cdot A\)</td></tr>
+  </table>
+  <div class="box kern"><div class="lbl">🎯 Kernidee</div>
+    <p>Die Sicherheitszahl vergleicht, was der Werkstoff <b>aushält</b>, mit dem, was er <b>aushalten muss</b>. \(\nu = 2\) heißt: Die Last dürfte doppelt so groß werden,
+      bis das Bauteil zu fließen beginnt. Verlangt wird ein vorgegebener Mindestwert \(\nu_{\text{erf}}\). Bemessen wird immer mit Aufrunden.</p>
+  </div>
+  <div class="box merke"><div class="lbl">🧠 Checkliste für jede Aufgabe</div>
+    <ol>
+      <li>Kraft in <b>Newton</b>?</li>
+      <li>Bei Schrauben \(A_S\) aus der <b>Tabelle</b> (nicht der volle Kreis)?</li>
+      <li>\(R_e\) richtig aus Klasse oder Stahl? (nicht \(R_m\), außer bei \(\nu_B\))</li>
+      <li>\(\nu = R_e/\sigma\) — <b>Grenze oben</b>?</li>
+      <li>Richtig verglichen: \(\nu_{\text{vorh}} \geq \nu_{\text{erf}}\) bzw. \(\sigma_{\text{vorh}} \leq \sigma_{\text{zul}}\)?</li>
+      <li>Beim Bemessen <b>aufgerundet</b> und eine <b>Kontrolle</b> gerechnet?</li>
+    </ol>
+  </div>
+  <p>Zum Üben mit eigenen Zahlen: das Werkzeug „Sicherheitszahl“ mit den Beispielen
+    <a class="chip" href="#/tool/sicherheit/nachweis">Nachweis</a>
+    <a class="chip" href="#/tool/sicherheit/auslegung">Auslegung</a>
+    <a class="chip" href="#/tool/sicherheit/stab">Stab</a>
+    <a class="chip" href="#/tool/sicherheit/bruch">Bruch</a>.
+    Die Kräfte der Bauteile aus den Beispielen 8 und 9 kommen aus den Aufgaben <a href="#/aufgaben/a-55">B 55</a> und <a href="#/aufgaben/a-57">B 57</a>.</p>
+</section>

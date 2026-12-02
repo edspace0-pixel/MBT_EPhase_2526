@@ -4,6 +4,8 @@ Aufruf (im Ordner Jannick_MBT):
   py -I website_data/check.py thema_zerlegung
   py -I website_data/check.py tool_knoten
   py -I website_data/check.py aufgabe_49 --shot "#/aufgaben/a-49" C:/pfad/bild.png [--h 2600] [--w 1400] [--dark]
+  py -I website_data/check.py thema_zerlegung --shot "#/thema/zerlegung/z-bsp3" C:/pfad/bsp3.png --h 1400
+      (Anker → nur dieses Element wird fotografiert; Standard ist hell, --dark für dunkel)
   py -I website_data/check.py all
 
 Ablauf: baut die Vorschau website_data/preview/<einheit>.html (alle Einheiten drin), öffnet sie mit ?selftest=all
@@ -17,6 +19,7 @@ import pathlib
 import re
 import subprocess
 import sys
+import urllib.parse
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -57,6 +60,7 @@ def main():
     ap.add_argument("--w", type=int, default=1400)
     ap.add_argument("--h", type=int, default=2400)
     ap.add_argument("--dark", action="store_true")
+    ap.add_argument("--solo", help="nur das Element mit dieser id fotografieren")
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     unit = a.unit
@@ -109,7 +113,23 @@ def main():
         print("JS-Fehler (gesamte Seite):", rep["errors"][:10])
     if a.shot:
         route, png = a.shot
-        shot_url = file_url(out) + ("?dark" if a.dark else "") + route
+        # Route als ?r=… übergeben (das #-Zeichen geht auf der Kommandozeile manchmal verloren).
+        # Anker (Stelle in einer Seite) → ?solo=<id>: nur dieses Element wird gezeigt, oben im Bild.
+        # Git-Bash macht aus "#/thema/…" manchmal "C:/Program Files/Git/thema/…" → reparieren
+        route = re.sub(r"^.*?Program Files/Git(/usr)?/", "/", route.replace("\\", "/"))
+        parts = [p for p in route.lstrip("#").split("/") if p]
+        solo = a.solo
+        if not solo and len(parts) >= 3 and parts[0] == "thema":
+            solo, parts = parts[2], parts[:2]
+        elif not solo and len(parts) >= 2 and parts[0] == "formeln":
+            solo, parts = parts[1], parts[:1]
+        elif not solo and len(parts) >= 2 and parts[0] == "aufgaben":
+            solo = parts[1]
+        q = ["dark" if a.dark else "light", "r=" + urllib.parse.quote("/" + "/".join(parts))]
+        if solo:
+            q.append("solo=" + urllib.parse.quote(solo))
+        shot_url = file_url(out) + "?" + "&".join(q)
+        print("Foto-URL:", shot_url)
         subprocess.run([chrome(), "--headless=new", "--disable-gpu", "--no-sandbox", "--hide-scrollbars", "--virtual-time-budget=8000",
                         f"--window-size={a.w},{a.h}", "--screenshot=" + png] + (["--force-dark-mode"] if a.dark else []) + [shot_url],
                        capture_output=True, text=True, timeout=180)

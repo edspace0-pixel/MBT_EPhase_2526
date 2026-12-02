@@ -65,7 +65,7 @@
       <text x="172" y="253" class="tv" text-anchor="middle">30°</text>
       <text x="282" y="279" class="tv" text-anchor="middle">60°</text>
     </svg>
-    <figcaption>Bild 2: Freikörperbild mit Anteilen, maßstäblich (1 kN ≙ 12 Pixel). Waagerechte Anteile magenta, senkrechte grün — wie im Aufschrieb.</figcaption>
+    <figcaption>Bild 2: <b>Freikörperbild</b> (= der Knoten allein, mit allen Kräften, die an ihm angreifen) mit Anteilen, maßstäblich (1 kN ≙ 12 Pixel). Waagerechte Anteile magenta, senkrechte grün — wie im Aufschrieb.</figcaption>
   </figure>
 </div>
 
@@ -74,8 +74,8 @@
     und verbinden sie mit \(\tan\). Am Ende holen wir \(\cU{F_1}\) und \(\cU{F_2}\) mit Pythagoras. Das ist der längste Weg, aber jeder Schritt ist klein.</p>
   <p><b>Weg 2 — direkt mit sin und cos:</b> Wir schreiben die Anteile gleich als \(\cU{F_1}\cdot\cos 30^\circ\) usw. Dann gibt es nur zwei Unbekannte.
     Das ist der Standardweg für Seilkraft-Aufgaben.</p>
-  <p><b>Weg 3 — Abkürzung mit dem Krafteck:</b> Hier stehen \(\cU{F_1}\) und \(\cU{F_2}\) genau im rechten Winkel zueinander. Dann geht es in zwei Zeilen.
-    Gut zur Kontrolle.</p>
+  <p><b>Weg 3 — Abkürzung mit dem Krafteck:</b> Hier stehen \(\cU{F_1}\) und \(\cU{F_2}\) genau im rechten Winkel zueinander. Dann reichen zwei kurze Rechnungen —
+    eine mit \(\sin\), eine mit \(\cos\). Gut zur Kontrolle.</p>
 </div>
 
 <!-- ============================ WEG 1 ============================ -->
@@ -146,7 +146,7 @@
       <ul><li><b>Hypotenuse</b> = die längste Seite, sie liegt dem rechten Winkel gegenüber → \(\cU{F_1}\)</li>
         <li><b>Ankathete</b> = die Kathete, die <b>am</b> Winkel anliegt (sie berührt ihn) → \(\cH{F_{1H}}\)</li>
         <li><b>Gegenkathete</b> = die Kathete, die dem Winkel <b>gegenüber</b> liegt → \(\cV{F_{1V}}\)</li></ul>
-      <p><b>Warum gerade tan?</b> Der Tangens verbindet genau die beiden <b>Katheten</b>: \(\tan = \dfrac{\text{Gegenkathete}}{\text{Ankathete}}\).
+      <p><b>Warum gerade tan?</b> Der Tangens verbindet genau die beiden <b>Katheten</b> (so heißen die zwei Seiten, die den rechten Winkel bilden):\(\tan = \dfrac{\text{Gegenkathete}}{\text{Ankathete}}\).
         Die Hypotenuse \(\cU{F_1}\) kommt darin gar nicht vor. Das ist praktisch, denn \(\cU{F_1}\) kennen wir noch nicht — wir rechnen es erst ganz am Ende aus.
         Mehr zu sin, cos und tan im <a href="#/thema/grundlagen">Mathe-Werkzeugkasten</a>.</p>
       <div class="calc">
@@ -336,7 +336,7 @@
         <div class="r"><div class="e">\[ \tan 30^\circ + \tan 60^\circ = \frac{\sqrt3}{3} + \frac{3\sqrt3}{3} = \frac{4\sqrt3}{3} \]</div><div class="o">in \(\cH{F_{1H}}\) einsetzen</div>
           <div class="w">Gleicher Nenner → Zähler addieren: \(1\cdot\sqrt3 + 3\cdot\sqrt3 = 4\cdot\sqrt3\) — so wie 1 Apfel + 3 Äpfel = 4 Äpfel.</div></div>
         <div class="r"><div class="e">\[ \cH{F_{1H}} = \frac{17}{\;\dfrac{4\sqrt3}{3}\;}\,\text{kN} = 17\cdot\frac{3}{4\sqrt3}\,\text{kN} = \frac{51}{4\sqrt3}\,\text{kN} \]</div><div class="o">mit \(\sqrt3\) erweitern</div>
-          <div class="w">Durch einen Bruch teilt man, indem man mit seinem <b>Kehrwert</b> (dem umgedrehten Bruch) malnimmt: \(: \dfrac{4\sqrt3}{3}\) wird zu \(\cdot\dfrac{3}{4\sqrt3}\).
+          <div class="w">Durch einen Bruch teilt man, indem man mit seinem <b>Kehrwert</b> (dem umgedrehten Bruch) malnimmt — aus \(: \dfrac{4\sqrt3}{3}\) wird \(\cdot\dfrac{3}{4\sqrt3}\).
             Dann \(17\cdot 3 = 51\).</div></div>
         <div class="r"><div class="e">\[ \cH{F_{1H}} = \frac{51\cdot\sqrt3}{4\sqrt3\cdot\sqrt3}\,\text{kN} = \frac{51\sqrt3}{4\cdot 3}\,\text{kN} = \frac{51\sqrt3}{12}\,\text{kN} \]</div><div class="o">kürzen durch 3</div>
           <div class="w">Die Wurzel soll aus dem Nenner verschwinden: oben und unten mal \(\sqrt3\). Unten wird \(\sqrt3\cdot\sqrt3 = 3\), also \(4\cdot 3 = 12\).</div></div>
@@ -418,7 +418,7 @@
 <!-- ============================ WEG 2 ============================ -->
 <div class="loes" id="a49-l2"><div class="lh"><span class="lbl">LÖSUNG</span> · Weg 2: direkt mit \(F_1\) und \(F_2\) — mit sin und cos</div><div class="lb">
   <div class="box idee"><div class="lbl">💡 Idee</div>
-    <p>Statt vier Unbekannter (den Anteilen) nehmen wir gleich die zwei gesuchten Beträge \(\cU{F_1}\) und \(\cU{F_2}\) als Unbekannte.
+    <p>Statt vier Unbekannter (der vier Anteile) nehmen wir gleich die zwei gesuchten Beträge \(\cU{F_1}\) und \(\cU{F_2}\) als Unbekannte.
       Jeden Anteil schreiben wir als „Betrag mal cos“ oder „Betrag mal sin“. Dann haben wir zwei Gleichungen (waagerecht und senkrecht) für zwei Unbekannte.</p></div>
   <ol class="steps">
     <li class="st"><div class="sh"><span>Anteile mit sin und cos ausdrücken</span></div><div class="sb rv">
@@ -567,8 +567,10 @@
       <p>Die Waagerechte durch den Knoten ist eine gerade Linie. Eine gerade Linie bildet einen <b>gestreckten Winkel</b> von \(180^\circ\).
         Unterhalb der Linie liegen drei Winkel lückenlos nebeneinander: \(\beta_1\) (links), der Winkel \(\gamma\) zwischen \(\cU{F_1}\) und \(\cU{F_2}\), und \(\beta_2\) (rechts).</p>
       <div class="calc">
-        <div class="r"><div class="e">\[ 30^\circ + \gamma + 60^\circ = 180^\circ \]</div><div class="o">\(-90^\circ\)</div>
-          <div class="w">Die drei Winkel ergeben zusammen den gestreckten Winkel. Links zusammengefasst: \(30^\circ + 60^\circ = 90^\circ\); die ziehen wir auf beiden Seiten ab.</div></div>
+        <div class="r"><div class="e">\[ 30^\circ + \gamma + 60^\circ = 180^\circ \]</div><div class="o">zusammenfassen</div>
+          <div class="w">Die drei Winkel ergeben zusammen den gestreckten Winkel. Links fassen wir die bekannten Winkel zusammen: \(30^\circ + 60^\circ = 90^\circ\).</div></div>
+        <div class="r"><div class="e">\[ \gamma + 90^\circ = 180^\circ \]</div><div class="o">\(-90^\circ\)</div>
+          <div class="w">Wir wollen \(\gamma\) allein haben. Zu \(\gamma\) werden \(90^\circ\) dazugezählt → auf beiden Seiten \(90^\circ\) abziehen.</div></div>
         <div class="r res"><div class="e">\[ \gamma = 90^\circ \]</div><div class="o"></div>
           <div class="w">\(\cU{F_1}\) und \(\cU{F_2}\) stehen also genau <b>senkrecht</b> aufeinander. Das ist der Schlüssel für die Abkürzung.</div></div>
       </div>
@@ -653,6 +655,8 @@
   <div class="calc">
     <div class="r"><div class="e">\[ 0 = -\tan 30^\circ\cdot\cH{F_{1H}} + 17 \;\underbrace{+\;\tan 60^\circ\cdot\cH{F_{1H}}}_{\text{hier müsste ein Minus stehen}} \]</div><div class="o">\(+\tan 30^\circ\cdot\cH{F_{1H}} - \tan 60^\circ\cdot\cH{F_{1H}}\)</div>
       <div class="w">Die Umformung selbst ist richtig (so steht sie auf Seite 4 des Aufschriebs) — nur die Ausgangszeile war schon falsch.</div></div>
+    <div class="r"><div class="e">\[ \tan 30^\circ\cdot\cH{F_{1H}} - \tan 60^\circ\cdot\cH{F_{1H}} = 17 \]</div><div class="o">ausklammern</div>
+      <div class="w">Rechts bleibt nur die 17 übrig. Weil das Plus vor \(\tan 60^\circ\) falsch war, steht hier jetzt ein Minus zwischen den beiden Gliedern.</div></div>
     <div class="r"><div class="e">\[ \cH{F_{1H}}\cdot\bigl(\tan 30^\circ - \tan 60^\circ\bigr) = 17 \]</div><div class="o">\(:\bigl(\tan 30^\circ - \tan 60^\circ\bigr)\)</div>
       <div class="w">In der Klammer steht jetzt ein <b>Minus</b>. Weil \(\tan 60^\circ\) größer ist als \(\tan 30^\circ\), ist die Klammer negativ:
         \(\dfrac{\sqrt3}{3} - \sqrt3 = -\dfrac{2\sqrt3}{3} \approx -1{,}1547\).</div></div>

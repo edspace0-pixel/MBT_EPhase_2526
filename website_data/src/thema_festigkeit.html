@@ -1,0 +1,1388 @@
+<!-- Thema 9 · Schrauben-Festigkeitsklassen (Präfix fk-). Grafiken: Koordinaten mit Python berechnet. -->
+<p class="kurz">Auf fast jedem Schraubenkopf stehen zwei Zahlen mit einem Punkt dazwischen, zum Beispiel <b>8.8</b>.
+  Diese zwei Zahlen verraten dir, wie fest der Stahl der Schraube ist — und mit einer einzigen Malaufgabe rechnest du daraus aus,
+  welche Kraft die Schraube aushält.</p>
+
+<div class="box idee"><div class="lbl">💡 So arbeitest du mit dieser Seite</div>
+  <p>Lies die Abschnitte der Reihe nach — jeder baut auf dem vorigen auf. Rechne jedes Beispiel mit dem Taschenrechner <b>mit</b>,
+    statt nur zu lesen. Bei „Probier selbst“ erst selbst rechnen, dann die Lösung aufklappen.</p>
+  <p>Du brauchst dafür die <b>Spannung</b> \(\sigma = \frac{F}{A}\) aus <a href="#/thema/spannung">Thema 8 · Spannung</a>.
+    Keine Sorge: Alles, was du davon hier brauchst, wird unten noch einmal kurz erklärt.
+    Zum Ausprobieren gibt es das <a href="#/tool/festigkeit/k88m10">Werkzeug „Schrauben-Festigkeitsklassen“</a> —
+    dort wählst du Gewinde und Klasse, und die ganze Rechnung läuft daneben mit.</p>
+</div>
+
+<!-- ================================================================== 1 -->
+<section class="sec" id="fk-wozu">
+  <h2>1 · Wozu Festigkeitsklassen?</h2>
+  <p>Schrauben halten Bauteile zusammen: den Zylinderkopf am Motor, das Rad am Auto, den Träger an der Wand, das Gehäuse an der Maschine.
+    Dabei wird eine Schraube fast immer <b>auf Zug</b> belastet — das heißt, die Kräfte versuchen, sie in Längsrichtung auseinanderzuziehen.</p>
+  <p>Schrauben werden aus verschiedenen Stählen gemacht. Manche sind aus einfachem, eher weichem Stahl. Andere sind aus besonderem Stahl,
+    der nach dem Formen noch <b>vergütet</b> wird. <b>Vergüten</b> heißt: Der Stahl wird stark erhitzt, schnell abgekühlt (dadurch wird er hart)
+    und danach noch einmal mäßig erwärmt (dadurch wird er wieder etwas zäher). Das Ergebnis ist ein Stahl, der viel mehr aushält.</p>
+  <p>Das Problem: <b>Von außen sieht man das nicht.</b> Eine weiche und eine vergütete Schraube gleicher Größe sehen fast gleich aus.
+    Deshalb bekommt jede Schraube eine <b>Festigkeitsklasse</b>. Das ist ein kurzer Code aus zwei Zahlen, der auf den Kopf geprägt wird.
+    Das Wort <b>Festigkeit</b> bedeutet: wie viel Belastung ein Werkstoff aushält, bevor er nachgibt oder bricht.</p>
+
+  <h3 id="fk-gleich">Gleich groß, aber nicht gleich stark</h3>
+  <p>In Bild 1 siehst du zwei Schrauben mit demselben Gewinde M10. Sie sind gleich dick und gleich lang.
+    Die linke hat die Klasse <b>4.6</b>, die rechte die Klasse <b>10.9</b>. Unten im Bild steht, bis zu welcher Zugkraft sich jede Schraube
+    noch <b>nicht bleibend verformt</b> (wie man das ausrechnet, lernst du in Abschnitt 4).</p>
+  <figure class="fig"><svg viewBox="0 0 520 285" width="520" role="img" aria-label="Zwei gleich aussehende Schrauben M10 mit den Klassen 4.6 und 10.9 und ihre sehr unterschiedliche Tragkraft">
+<path d="M188,80 L159,130.2 L101,130.2 L72,80 L101,29.8 L159,29.8 z" class="body"/>
+<circle cx="130" cy="80" r="47" class="thin"/>
+<text x="130" y="90" class="tv" text-anchor="middle"><tspan font-size="200%" font-weight="700">4.6</tspan></text>
+<text x="130" y="156" class="tv" text-anchor="middle">M10 · 4.6</text>
+<path d="M448,80 L419,130.2 L361,130.2 L332,80 L361,29.8 L419,29.8 z" class="body"/>
+<circle cx="390" cy="80" r="47" class="thin"/>
+<text x="390" y="90" class="tv" text-anchor="middle"><tspan font-size="200%" font-weight="700">10.9</tspan></text>
+<text x="390" y="156" class="tv" text-anchor="middle">M10 · 10.9</text>
+<text x="260" y="192" class="ts" text-anchor="middle">Zugkraft, bis zu der sich die Schraube nicht bleibend verformt (F<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4">)</tspan></text>
+<text x="140" y="221" class="tv" text-anchor="end">M10 · 4.6</text>
+<rect x="150" y="205" width="69.6" height="22" class="flowR"/>
+<rect x="150" y="205" width="69.6" height="22" class="thin"/>
+<text x="226.6" y="221" class="tv" text-anchor="start">13,9 kN</text>
+<text x="140" y="259" class="tv" text-anchor="end">M10 · 10.9</text>
+<rect x="150" y="243" width="261" height="22" class="flowR"/>
+<rect x="150" y="243" width="261" height="22" class="thin"/>
+<text x="418" y="259" class="tv" text-anchor="start">52,2 kN</text>
+</svg>
+    <figcaption>Bild 1: Zwei Schrauben M10, die von außen gleich aussehen. Die Schraube 10.9 hält etwa \(52{,}2\,\text{kN}\),
+      die Schraube 4.6 nur etwa \(13{,}9\,\text{kN}\) — das ist fast der vierfache Unterschied.</figcaption>
+  </figure>
+  <p>Rechne nach, wie groß der Unterschied ist (mit den genauen Werten in Newton): \(\frac{52\,200\,\text{N}}{13\,920\,\text{N}} = 3{,}75\).
+    Die Schraube 10.9 hält also <b>3,75-mal so viel</b> wie die Schraube 4.6 — bei genau gleicher Größe!
+    Wer beim Einbau die falsche Schraube erwischt, hat eine Verbindung, die nur gut ein Viertel von dem hält, was sie halten soll.</p>
+  <div class="box alltag"><div class="lbl">🌍 Aus der Praxis</div>
+    <ul>
+      <li>Im Maschinenbau ist <b>8.8</b> die übliche Standard-Klasse.</li>
+      <li>Wo es auf jedes Gramm und jeden Millimeter ankommt — zum Beispiel am Motor oder am Fahrwerk eines Autos — nimmt man
+        <b>10.9</b> oder <b>12.9</b>. So kann man kleinere Schrauben benutzen.</li>
+      <li>Für einfache, wenig belastete Verbindungen reichen <b>4.6</b> oder <b>5.6</b>.</li>
+    </ul>
+  </div>
+  <div class="box warum"><div class="lbl">❓ Warum nimmt man nicht immer die stärkste Schraube?</div>
+    <p>Hochfeste Schrauben sind teurer. Außerdem ist ihr Stahl weniger dehnbar: Er verformt sich vor dem Bruch weniger stark.
+      Eine weichere Schraube „warnt“ eher — sie wird sichtbar länger, bevor sie reißt. Man wählt also die Klasse, die zur Aufgabe passt.</p>
+  </div>
+
+  <h3 id="fk-kopf">Die Kennzeichnung auf dem Schraubenkopf</h3>
+  <p>Bei Sechskantschrauben ab etwa M5 ist die Festigkeitsklasse oben in den Kopf <b>geprägt</b> (eingedrückt oder erhaben).
+    Daneben steht ein <b>Herstellerzeichen</b>: ein Kürzel, an dem man erkennt, welche Firma die Schraube gemacht hat.
+    Die Firma steht damit dafür ein, dass die Schraube die angegebene Klasse wirklich erfüllt.</p>
+  <div class="figs">
+    <figure class="fig"><svg viewBox="0 0 460 260" width="460" role="img" aria-label="Sechskantkopf von oben mit der Prägung 8.8 und einem Herstellerzeichen">
+<path d="M245,130 L192.5,220.9 L87.5,220.9 L35,130 L87.5,39.1 L192.5,39.1 z" class="body"/>
+<circle cx="140" cy="130" r="86" class="thin"/>
+<text x="140" y="128" class="tv" text-anchor="middle"><tspan font-size="260%" font-weight="700">8.8</tspan></text>
+<text x="140" y="174" class="tv" text-anchor="middle"><tspan font-size="160%">XY</tspan></text>
+<line x1="174" y1="112" x2="290" y2="84" class="thin"/>
+<text x="296" y="88" class="tv" text-anchor="start">Festigkeitsklasse</text>
+<text x="296" y="106" class="ts" text-anchor="start">der Schraube, hier 8.8</text>
+<line x1="162" y1="166" x2="290" y2="182" class="thin"/>
+<text x="296" y="186" class="tv" text-anchor="start">Herstellerzeichen</text>
+<text x="296" y="204" class="ts" text-anchor="start">Kürzel der Firma</text>
+</svg>
+      <figcaption>Bild 2: Sechskantkopf von oben. Die große Prägung ist die Festigkeitsklasse 8.8, das Kürzel darunter das Herstellerzeichen
+        (hier als Platzhalter „XY“).</figcaption>
+    </figure>
+    <figure class="fig"><svg viewBox="0 0 580 215" width="580" role="img" aria-label="Sechskantschraube M10 mal 50 von der Seite mit Kopf, Schaft und Gewinde">
+<line x1="28" y1="100" x2="452" y2="100" class="help"/>
+<path d="M44,37 L85,37 L85,163 L44,163 L40,159 L40,41 z" class="body"/>
+<line x1="40" y1="68.5" x2="85" y2="68.5" class="thin"/>
+<line x1="40" y1="131.5" x2="85" y2="131.5" class="thin"/>
+<path d="M85,65 L430,65 L435,70 L435,130 L430,135 L85,135 z" class="body"/>
+<line x1="253" y1="71.4" x2="432" y2="71.4" class="thin"/>
+<line x1="253" y1="128.6" x2="432" y2="128.6" class="thin"/>
+<line x1="253" y1="65" x2="253" y2="135" class="ln"/>
+<text x="62" y="26" class="tv" text-anchor="middle">Kopf</text>
+<text x="169" y="56" class="tv" text-anchor="middle">Schaft</text>
+<text x="344" y="56" class="tv" text-anchor="middle">Gewinde</text>
+<text x="566" y="26" class="tv" text-anchor="end">M10 × 50</text>
+<line x1="440" y1="65" x2="482" y2="65" class="thin"/>
+<line x1="440" y1="135" x2="482" y2="135" class="thin"/>
+<line x1="475" y1="65" x2="475" y2="135" class="dim"/>
+<text x="485" y="105" class="tx" text-anchor="start">d<tspan font-style="normal"> = 10 mm</tspan></text>
+<line x1="85" y1="167" x2="85" y2="186" class="thin"/>
+<line x1="435" y1="139" x2="435" y2="186" class="thin"/>
+<line x1="85" y1="180" x2="435" y2="180" class="dim"/>
+<text x="260" y="171" class="tx" text-anchor="middle">l<tspan font-style="normal"> = 50 mm</tspan></text>
+<line x1="42" y1="194" x2="42" y2="166" class="thin"/>
+<text x="16" y="208" class="ts" text-anchor="start">Kopf-Oberseite: hier steht 8.8</text>
+</svg>
+      <figcaption>Bild 3: Dieselbe Art Schraube von der Seite: Kopf, Schaft (glatter Teil) und Gewinde. Die Prägung steht auf der Kopf-Oberseite
+        (im Bild links).</figcaption>
+    </figure>
+  </div>
+  <p>Zur Schraube gehört auch eine <b>Bezeichnung</b> wie <b>M10 × 50</b>. Die liest man so:</p>
+  <ul>
+    <li><b>M</b> = metrisches ISO-Gewinde (das normale Gewinde, mit Maßen in Millimetern).</li>
+    <li><b>10</b> = <b>Nenndurchmesser</b> \(d = 10\,\text{mm}\). Das ist der Außendurchmesser des Gewindes, also wie dick die Schraube außen ist.</li>
+    <li><b>50</b> = Länge \(l = 50\,\text{mm}\), gemessen von der Unterseite des Kopfes bis zur Spitze.</li>
+  </ul>
+  <p>Bei Zylinderschrauben mit Innensechskant (Inbus) steht die Klasse oben auf dem Kopf oder seitlich am Kopf.</p>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p>Die <b>Größe</b> (z. B. M10) sagt, wie <b>dick</b> die Schraube ist. Die <b>Festigkeitsklasse</b> (z. B. 8.8) sagt, wie <b>fest ihr Stahl</b> ist.
+      Was eine Schraube aushält, hängt von <b>beidem</b> ab: Dicke mal Festigkeit.</p>
+  </div>
+</section>
+
+<!-- ================================================================== 2 -->
+<section class="sec" id="fk-zahlen">
+  <h2>2 · Die zwei Zahlen entschlüsseln</h2>
+  <p>Eine Festigkeitsklasse sieht immer so aus: <b>erste Zahl · Punkt · zweite Zahl</b>, zum Beispiel <b>8.8</b>, <b>10.9</b> oder <b>4.6</b>.
+    Wir nennen die erste Zahl \(x\) und die zweite Zahl \(y\). Bei 10.9 ist also \(x = 10\) und \(y = 9\).</p>
+  <div class="box falle"><div class="lbl">⚠️ Gleich am Anfang: Der Punkt ist kein Komma!</div>
+    <p>„8.8“ ist <b>keine</b> Dezimalzahl „acht Komma acht“. Der Punkt <b>trennt nur</b> zwei Zahlen, die verschiedene Dinge bedeuten.
+      Lies „8.8“ am besten als „acht-punkt-acht“ oder „acht acht“.</p>
+  </div>
+  <p>Bevor wir die Zahlen entschlüsseln, brauchen wir zwei Fachbegriffe: die <b>Zugfestigkeit</b> \(R_m\) und die <b>Streckgrenze</b> \(R_e\).</p>
+
+  <h3 id="fk-begriffe">Vorher: Was bedeuten \(R_m\) und \(R_e\)?</h3>
+  <p>Wie fest ein Stahl ist, findet man im <b>Zugversuch</b> heraus. Dabei wird ein Probestab aus dem Stahl in eine Maschine eingespannt
+    und ganz langsam immer stärker auseinandergezogen, bis er reißt. Die Maschine misst dabei ständig zwei Dinge:</p>
+  <ul>
+    <li>die <b>Spannung</b> \(\sigma\) (griechischer Buchstabe „sigma“): die Kraft geteilt durch die Querschnittsfläche, \(\sigma = \frac{F}{A}\).
+      Sie sagt, wie stark jedes Stückchen Fläche im Inneren belastet wird. Einheit: \(\text{N/mm}^2\) (Newton pro Quadratmillimeter).</li>
+    <li>die <b>Dehnung</b> \(\varepsilon\) (griechisch „epsilon“): um wie viel Prozent der Stab länger geworden ist.</li>
+  </ul>
+  <p>Trägt man beides in ein Diagramm ein, bekommt man das <b>Spannungs-Dehnungs-Diagramm</b> (Bild 4). Mehr dazu in
+    <a href="#/thema/spannung">Thema 8 · Spannung</a>.</p>
+  <figure class="fig"><svg viewBox="0 0 540 310" width="540" role="img" aria-label="Spannungs-Dehnungs-Diagramm eines Stahls mit Streckgrenze R_e und Zugfestigkeit R_m">
+<rect x="80" y="40" width="28" height="240" class="fillV"/>
+<rect x="108" y="40" width="345" height="240" class="fillF"/>
+<line x1="80" y1="280" x2="515" y2="280" class="axis"/>
+<line x1="80" y1="280" x2="80" y2="30" class="axis"/>
+<line x1="80" y1="140" x2="106" y2="140" class="help"/>
+<line x1="80" y1="70" x2="330" y2="70" class="help"/>
+<path d="M80,280 L106,140 L110,147 L116,141 L122,147 L128,142 L134,147 L140,143 C200,95 260,70 330,70 C380,70 415,88 440,112" class="ln"/>
+<line x1="434" y1="106" x2="446" y2="118" class="ln"/>
+<line x1="434" y1="118" x2="446" y2="106" class="ln"/>
+<text x="453" y="117" class="tv" text-anchor="start">Bruch</text>
+<text x="72" y="145" class="tx" text-anchor="end">R<tspan dy="4" font-size="74%">e</tspan></text>
+<text x="72" y="75" class="tx" text-anchor="end">R<tspan dy="4" font-size="74%">m</tspan></text>
+<line x1="113" y1="146" x2="170" y2="172" class="thin"/>
+<text x="174" y="178" class="tv" text-anchor="start">Streckgrenze R<tspan dy="4" font-size="74%">e</tspan></text>
+<text x="174" y="196" class="ts" text-anchor="start">ab hier bleibt eine Verformung</text>
+<text x="330" y="58" class="tv" text-anchor="middle">Zugfestigkeit R<tspan dy="4" font-size="74%">m</tspan><tspan dy="-4"> = größte Spannung</tspan></text>
+<text x="94" y="298" class="ts" text-anchor="middle">elastisch</text>
+<text x="280" y="298" class="ts" text-anchor="middle">plastisch (bleibend verformt)</text>
+<text x="515" y="298" class="ts" text-anchor="end">Dehnung ε</text>
+<text x="86" y="26" class="ts" text-anchor="start">Spannung σ in N/mm²</text>
+</svg>
+    <figcaption>Bild 4: Spannungs-Dehnungs-Diagramm eines weicheren Stahls (schematisch). Grüner Bereich: elastisch — der Stab federt zurück.
+      Roter Bereich: plastisch — der Stab bleibt länger. \(R_e\) ist die Grenze dazwischen, \(R_m\) die höchste Spannung.</figcaption>
+  </figure>
+  <p>Gehen wir die Kurve in Bild 4 von links nach rechts durch:</p>
+  <ol>
+    <li><b>Steiler gerader Anstieg (grün):</b> Der Stab wird nur ganz wenig länger. Lässt man los, geht er wieder auf seine alte Länge zurück —
+      wie eine Feder oder ein Gummiband. Das nennt man <b>elastisch</b> (= federnd, umkehrbar).</li>
+    <li><b>Die Streckgrenze \(R_e\):</b> Hier „gibt der Stahl nach“. Die Kurve wird plötzlich flach und zittert etwas: Der Stab wird länger,
+      obwohl die Spannung kaum steigt. Ab hier bleibt eine Verlängerung übrig, auch wenn man loslässt. Das nennt man <b>plastisch</b>
+      (= bleibend verformt, wie Knete). Merkhilfe: das „e“ in \(R_e\) wie „elastisch“ — bis hierhin ist alles elastisch.</li>
+    <li><b>Weiterer Anstieg bis \(R_m\):</b> Der Stahl wird beim Verformen wieder etwas fester. Die Spannung steigt bis zu einem Höchstwert.
+      Dieser Höchstwert ist die <b>Zugfestigkeit</b> \(R_m\) (Merkhilfe: „m“ wie „maximal“).</li>
+    <li><b>Bruch:</b> Nach \(R_m\) wird der Stab an einer Stelle dünner (er „schnürt sich ein“) und reißt schließlich.</li>
+  </ol>
+  <div class="box alltag"><div class="lbl">🌍 Die Büroklammer</div>
+    <p>Biege eine Büroklammer nur ein kleines bisschen und lass los: Sie federt zurück — das war <b>elastisch</b>.
+      Biege sie stärker: Sie bleibt krumm — du warst über der <b>Streckgrenze</b>, die Verformung ist <b>plastisch</b>.
+      Biege sie oft hin und her, bricht sie irgendwann.</p>
+  </div>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <ul>
+      <li>\(R_e\) = <b>Streckgrenze</b>: bis zu dieser Spannung verformt sich der Stahl <b>nicht bleibend</b>. Darüber bleibt er verformt.</li>
+      <li>\(R_m\) = <b>Zugfestigkeit</b>: die <b>größte</b> Spannung, die der Stahl aushält. Darüber reißt er.</li>
+      <li>Immer gilt: \(R_e\) ist kleiner als \(R_m\).</li>
+    </ul>
+  </div>
+  <div class="box warum"><div class="lbl">❓ Warum ist \(R_e\) für Schrauben so wichtig?</div>
+    <p>Eine Schraube soll die Teile <b>fest zusammenpressen</b>. Dafür wird sie beim Anziehen ein klein wenig gedehnt — wie eine sehr steife Feder.
+      Wird sie über \(R_e\) belastet, wird sie bleibend länger. Dann drückt sie die Teile nicht mehr richtig zusammen,
+      und die Verbindung wird locker. Darum rechnet man bei Schrauben fast immer mit \(R_e\), nicht mit \(R_m\).</p>
+  </div>
+
+  <h3 id="fk-nmm2">Was bedeutet die Einheit \(\text{N/mm}^2\)?</h3>
+  <p>\(R_e\) und \(R_m\) sind Spannungen und haben die Einheit \(\text{N/mm}^2\), gelesen „Newton pro Quadratmillimeter“.
+    Das bedeutet: <b>So viele Newton kann jeder einzelne Quadratmillimeter</b> des Querschnitts tragen.</p>
+  <p>Ein Quadratmillimeter ist ein winziges Quadrat: \(1\,\text{mm}\) breit und \(1\,\text{mm}\) hoch — etwa so groß wie ein Stecknadelkopf.
+    Wenn ein Stahl \(R_e = 640\,\text{N/mm}^2\) hat, dann kann so ein winziges Quadrat \(640\,\text{N}\) tragen, ohne sich bleibend zu verformen.
+    \(640\,\text{N}\) ist ungefähr die Gewichtskraft eines Menschen von \(65\,\text{kg}\) (denn \(65\,\text{kg}\cdot 9{,}81\,\tfrac{\text{N}}{\text{kg}} \approx 638\,\text{N}\)).
+    Ein Stecknadelkopf voll Stahl trägt also einen Menschen!</p>
+  <div class="box idee"><div class="lbl">💡 Gut zu wissen</div>
+    <p>In Tabellen steht manchmal \(\text{MPa}\) (Megapascal) statt \(\text{N/mm}^2\). Das ist genau dasselbe: \(1\,\text{MPa} = 1\,\text{N/mm}^2\).</p>
+  </div>
+
+  <h3 id="fk-erste">Die erste Zahl: die Zugfestigkeit \(R_m\)</h3>
+  <p>Die erste Zahl \(x\) gibt die Zugfestigkeit an — allerdings <b>durch 100 geteilt</b>, damit sie auf den Kopf passt.
+    Um \(R_m\) zu bekommen, rechnest du also die erste Zahl <b>mal 100</b>:</p>
+  <div class="formel"><div class="lbl">Regel 1 · erste Zahl</div>
+    \[ R_m = x\cdot 100\,\frac{\text{N}}{\text{mm}^2} \]
+    <p>Beispiel 8.8: \(x = 8\), also \(R_m = 8\cdot 100\,\tfrac{\text{N}}{\text{mm}^2} = 800\,\tfrac{\text{N}}{\text{mm}^2}\).</p>
+  </div>
+
+  <h3 id="fk-zweite">Die zweite Zahl: das Streckgrenzenverhältnis</h3>
+  <p>Die zweite Zahl \(y\) sagt, wie groß die Streckgrenze <b>im Vergleich</b> zur Zugfestigkeit ist. Man teilt sie durch 10 und bekommt
+    das <b>Streckgrenzenverhältnis</b> \(\frac{R_e}{R_m}\) — also den Anteil, den \(R_e\) von \(R_m\) ausmacht:</p>
+  <div class="formel"><div class="lbl">Regel 2 · zweite Zahl</div>
+    \[ \frac{R_e}{R_m} = \frac{y}{10} \]
+    <p>Beispiel 8.8: \(y = 8\), also \(\frac{R_e}{R_m} = \frac{8}{10} = 0{,}8\). Das heißt: \(R_e\) ist \(0{,}8\)-mal \(R_m\), also \(80\,\%\) von \(R_m\).</p>
+  </div>
+  <p>Bei \(y = 6\) ist \(R_e\) also \(60\,\%\) von \(R_m\), bei \(y = 9\) sind es \(90\,\%\). Je größer die zweite Zahl, desto näher liegt
+    die Streckgrenze an der Zugfestigkeit — und desto weniger Reserve hat der Stahl zwischen „bleibt verformt“ und „reißt“.</p>
+
+  <h3 id="fk-re">Daraus folgt die Streckgrenze \(R_e\)</h3>
+  <p>Jetzt verbinden wir die beiden Regeln. Wir wollen \(R_e\) direkt aus \(x\) und \(y\) ausrechnen. Dazu stellen wir Regel 2 nach \(R_e\) um
+    und setzen Regel 1 ein:</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \frac{R_e}{R_m} = \frac{y}{10} \]</div><div class="o">\(\cdot\, R_m\)</div>
+      <div class="w">Das ist Regel 2. Wir wollen \(R_e\) allein auf einer Seite haben. \(R_e\) wird gerade durch \(R_m\) geteilt —
+        das Gegenteil von „geteilt durch“ ist „mal“. Also nehmen wir beide Seiten mal \(R_m\).</div></div>
+    <div class="r"><div class="e">\[ R_e = \frac{y}{10}\cdot R_m \]</div><div class="o">\(R_m = x\cdot 100\) einsetzen</div>
+      <div class="w">Links bleibt \(R_e\) allein übrig, denn \(\frac{R_e}{R_m}\cdot R_m = R_e\). Für \(R_m\) wissen wir aus Regel 1: \(R_m = x\cdot 100\).
+        Das setzen wir ein.</div></div>
+    <div class="r"><div class="e">\[ R_e = \frac{y}{10}\cdot x\cdot 100 \]</div><div class="o">\(100 : 10 = 10\)</div>
+      <div class="w">Jetzt steht da „mal 100“ und „durch 10“. Das kann man zusammenfassen: \(100\) geteilt durch \(10\) ist \(10\).
+        Die Reihenfolge beim Malnehmen ist egal, darum schreiben wir \(x\) nach vorn.</div></div>
+    <div class="r res"><div class="e">\[ \underline{\underline{R_e = x\cdot y\cdot 10\,\frac{\text{N}}{\text{mm}^2}}} \]</div><div class="o"></div>
+      <div class="w">Fertig: erste Zahl mal zweite Zahl mal 10 gibt die Streckgrenze.</div></div>
+  </div>
+  <div class="formel"><div class="lbl">Festigkeitsklasse x.y — alles auf einen Blick</div>
+    \[ R_m = x\cdot 100\,\frac{\text{N}}{\text{mm}^2} \qquad\qquad \frac{R_e}{R_m} = \frac{y}{10} \qquad\qquad R_e = x\cdot y\cdot 10\,\frac{\text{N}}{\text{mm}^2} \]
+    <p>erste Zahl mal 100 → Zugfestigkeit · zweite Zahl durch 10 → Verhältnis · erste mal zweite mal 10 → Streckgrenze</p>
+  </div>
+  <figure class="fig"><svg viewBox="0 0 560 285" width="560" role="img" aria-label="Die Prägung 8.8 entschlüsselt: erste Zahl mal 100 gibt R_m, zweite Zahl durch 10 gibt das Verhältnis R_e zu R_m">
+<text x="250" y="72" class="tv tR" text-anchor="middle"><tspan font-size="300%" font-weight="700">8</tspan></text>
+<text x="280" y="72" class="ts" text-anchor="middle"><tspan font-size="300%" font-weight="700">.</tspan></text>
+<text x="310" y="72" class="tv tM" text-anchor="middle"><tspan font-size="300%" font-weight="700">8</tspan></text>
+<line x1="244" y1="84" x2="152" y2="140" class="aK"/>
+<line x1="316" y1="84" x2="408" y2="140" class="aK"/>
+<rect x="30" y="146" width="220" height="68" class="body"/>
+<text x="140" y="172" class="tv" text-anchor="middle">erste Zahl · 100</text>
+<text x="140" y="200" class="tv tR" text-anchor="middle">8 · 100 = 800 N/mm²</text>
+<text x="140" y="240" class="tv tR" text-anchor="middle">= Zugfestigkeit R<tspan dy="4" font-size="74%">m</tspan></text>
+<rect x="310" y="146" width="220" height="68" class="body"/>
+<text x="420" y="172" class="tv" text-anchor="middle">zweite Zahl : 10</text>
+<text x="420" y="200" class="tv tM" text-anchor="middle">8 : 10 = 0,8 = 80 %</text>
+<text x="420" y="240" class="tv tM" text-anchor="middle">= Verhältnis R<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4"> : </tspan>R<tspan dy="4" font-size="74%">m</tspan></text>
+<text x="280" y="274" class="tv" text-anchor="middle" font-weight="700">R<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4"> = 0,8 · 800 N/mm² = 640 N/mm²</tspan></text>
+</svg>
+    <figcaption>Bild 5: So liest du 8.8. Die erste 8 (blau) führt zur Zugfestigkeit, die zweite 8 (lila) zum Verhältnis.
+      Zusammen ergibt sich die Streckgrenze \(R_e = 640\,\text{N/mm}^2\).</figcaption>
+  </figure>
+  <div class="box warum"><div class="lbl">❓ Warum steht nicht einfach „640“ auf dem Kopf?</div>
+    <p>Auf einem Schraubenkopf ist wenig Platz. Zwei kurze Zahlen verraten <b>beides</b> — \(R_m\) und \(R_e\) — auf einmal.
+      Eine Zahl allein würde nur einen der beiden Werte angeben.</p>
+  </div>
+
+  <h3 id="fk-vorrechnen">Schritt für Schritt: fünf Klassen vorgerechnet</h3>
+  <p>Jetzt wenden wir die Regeln an. Rechne jedes Beispiel selbst mit. Am Ende machen wir immer eine <b>Probe</b>:
+    \(R_e\) muss genau \(\frac{y}{10}\)-mal \(R_m\) sein.</p>
+
+  <div class="bsp" id="fk-bsp1">
+    <div class="bsp-h">Beispiel 1 · Festigkeitsklasse 8.8</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Festigkeitsklasse 8.8</div>
+        <div><b>Gesucht:</b> \(\cU{R_m}\), Verhältnis \(\frac{R_e}{R_m}\), \(\cU{R_e}\)</div></div>
+      <p><b>Schritt 1 — Zahlen ablesen:</b> Vor dem Punkt steht 8, also \(x = 8\). Nach dem Punkt steht 8, also \(y = 8\).</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{R_m} = x\cdot 100\,\frac{\text{N}}{\text{mm}^2} = 8\cdot 100\,\frac{\text{N}}{\text{mm}^2} \]</div><div class="o">\(x = 8\) einsetzen</div>
+          <div class="w">Regel 1: erste Zahl mal 100.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{R_m} = 800\,\frac{\text{N}}{\text{mm}^2}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \frac{R_e}{R_m} = \frac{y}{10} = \frac{8}{10} = 0{,}8 = 80\,\% \]</div><div class="o">\(y = 8\) einsetzen</div>
+          <div class="w">Regel 2: zweite Zahl durch 10. \(0{,}8\) ist dasselbe wie \(80\,\%\) (mal 100 gibt die Prozentzahl).</div></div>
+        <div class="r"><div class="e">\[ \cU{R_e} = x\cdot y\cdot 10\,\frac{\text{N}}{\text{mm}^2} = 8\cdot 8\cdot 10\,\frac{\text{N}}{\text{mm}^2} \]</div><div class="o">einsetzen</div>
+          <div class="w">Erste Zahl mal zweite Zahl mal 10: \(8\cdot 8 = 64\), dann \(64\cdot 10 = 640\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{R_e} = 640\,\frac{\text{N}}{\text{mm}^2}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \text{Probe:}\quad 0{,}8\cdot 800\,\frac{\text{N}}{\text{mm}^2} = 640\,\frac{\text{N}}{\text{mm}^2}\ \checkmark \]</div><div class="o">Probe</div>
+          <div class="w">Verhältnis mal Zugfestigkeit muss die Streckgrenze ergeben — passt.</div></div>
+      </div>
+      <p><b>Bedeutung:</b> Jeder Quadratmillimeter dieser Schraube trägt bis \(640\,\text{N}\), ohne bleibend länger zu werden,
+        und reißt erst bei \(800\,\text{N}\) pro Quadratmillimeter.
+        Nachrechnen im <a href="#/tool/festigkeit/k88m10">Werkzeug (M10 · 8.8)</a>.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="fk-bsp2">
+    <div class="bsp-h">Beispiel 2 · Festigkeitsklasse 10.9</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Festigkeitsklasse 10.9</div>
+        <div><b>Gesucht:</b> \(\cU{R_m}\), Verhältnis \(\frac{R_e}{R_m}\), \(\cU{R_e}\)</div></div>
+      <p><b>Schritt 1 — Zahlen ablesen:</b> Vor dem Punkt steht <b>10</b> — die erste Zahl hat hier zwei Ziffern! Also \(x = 10\).
+        Nach dem Punkt steht 9, also \(y = 9\).</p>
+      <div class="box falle"><div class="lbl">⚠️ Achtung</div>
+        <p>Die erste Zahl ist alles <b>vor</b> dem Punkt, die zweite alles <b>nach</b> dem Punkt. Bei 10.9 ist die erste Zahl 10, nicht 1.</p>
+      </div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{R_m} = x\cdot 100\,\frac{\text{N}}{\text{mm}^2} = 10\cdot 100\,\frac{\text{N}}{\text{mm}^2} \]</div><div class="o">\(x = 10\) einsetzen</div>
+          <div class="w">Regel 1: erste Zahl mal 100. Mal 100 heißt: zwei Nullen anhängen.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{R_m} = 1000\,\frac{\text{N}}{\text{mm}^2}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \frac{R_e}{R_m} = \frac{y}{10} = \frac{9}{10} = 0{,}9 = 90\,\% \]</div><div class="o">\(y = 9\) einsetzen</div>
+          <div class="w">Regel 2: zweite Zahl durch 10. Die Streckgrenze liegt bei \(90\,\%\) der Zugfestigkeit.</div></div>
+        <div class="r"><div class="e">\[ \cU{R_e} = x\cdot y\cdot 10\,\frac{\text{N}}{\text{mm}^2} = 10\cdot 9\cdot 10\,\frac{\text{N}}{\text{mm}^2} \]</div><div class="o">einsetzen</div>
+          <div class="w">\(10\cdot 9 = 90\), dann \(90\cdot 10 = 900\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{R_e} = 900\,\frac{\text{N}}{\text{mm}^2}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \text{Probe:}\quad 0{,}9\cdot 1000\,\frac{\text{N}}{\text{mm}^2} = 900\,\frac{\text{N}}{\text{mm}^2}\ \checkmark \]</div><div class="o">Probe</div></div>
+      </div>
+      <p>Nachrechnen im <a href="#/tool/festigkeit/k109m12">Werkzeug (M12 · 10.9)</a>.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="fk-bsp3">
+    <div class="bsp-h">Beispiel 3 · Festigkeitsklasse 12.9</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Festigkeitsklasse 12.9</div>
+        <div><b>Gesucht:</b> \(\cU{R_m}\), Verhältnis \(\frac{R_e}{R_m}\), \(\cU{R_e}\)</div></div>
+      <p><b>Schritt 1 — Zahlen ablesen:</b> \(x = 12\) (vor dem Punkt), \(y = 9\) (nach dem Punkt).</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{R_m} = 12\cdot 100\,\frac{\text{N}}{\text{mm}^2} \]</div><div class="o">\(x = 12\) einsetzen</div>
+          <div class="w">Regel 1: erste Zahl mal 100.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{R_m} = 1200\,\frac{\text{N}}{\text{mm}^2}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \frac{R_e}{R_m} = \frac{9}{10} = 0{,}9 = 90\,\% \]</div><div class="o">\(y = 9\) einsetzen</div>
+          <div class="w">Regel 2: zweite Zahl durch 10.</div></div>
+        <div class="r"><div class="e">\[ \cU{R_e} = 12\cdot 9\cdot 10\,\frac{\text{N}}{\text{mm}^2} = 108\cdot 10\,\frac{\text{N}}{\text{mm}^2} \]</div><div class="o">\(12\cdot 9 = 108\)</div>
+          <div class="w">Erst die beiden Zahlen malnehmen: \(12\cdot 9 = 108\). Dann mal 10: eine Null anhängen.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{R_e} = 1080\,\frac{\text{N}}{\text{mm}^2}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \text{Probe:}\quad 0{,}9\cdot 1200\,\frac{\text{N}}{\text{mm}^2} = 1080\,\frac{\text{N}}{\text{mm}^2}\ \checkmark \]</div><div class="o">Probe</div></div>
+      </div>
+      <p>12.9 ist die festeste übliche Klasse. Nachrechnen im <a href="#/tool/festigkeit/k129m16">Werkzeug (M16 · 12.9)</a>.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="fk-bsp4">
+    <div class="bsp-h">Beispiel 4 · Festigkeitsklasse 4.6</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Festigkeitsklasse 4.6</div>
+        <div><b>Gesucht:</b> \(\cU{R_m}\), Verhältnis \(\frac{R_e}{R_m}\), \(\cU{R_e}\)</div></div>
+      <p><b>Schritt 1 — Zahlen ablesen:</b> \(x = 4\), \(y = 6\).</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{R_m} = 4\cdot 100\,\frac{\text{N}}{\text{mm}^2} \]</div><div class="o">\(x = 4\) einsetzen</div>
+          <div class="w">Regel 1: erste Zahl mal 100.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{R_m} = 400\,\frac{\text{N}}{\text{mm}^2}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \frac{R_e}{R_m} = \frac{6}{10} = 0{,}6 = 60\,\% \]</div><div class="o">\(y = 6\) einsetzen</div>
+          <div class="w">Regel 2: zweite Zahl durch 10. Hier liegt die Streckgrenze nur bei \(60\,\%\) der Zugfestigkeit — viel Reserve bis zum Bruch.</div></div>
+        <div class="r"><div class="e">\[ \cU{R_e} = 4\cdot 6\cdot 10\,\frac{\text{N}}{\text{mm}^2} = 24\cdot 10\,\frac{\text{N}}{\text{mm}^2} \]</div><div class="o">\(4\cdot 6 = 24\)</div>
+          <div class="w">Erste mal zweite Zahl: \(4\cdot 6 = 24\). Dann mal 10.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{R_e} = 240\,\frac{\text{N}}{\text{mm}^2}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \text{Probe:}\quad 0{,}6\cdot 400\,\frac{\text{N}}{\text{mm}^2} = 240\,\frac{\text{N}}{\text{mm}^2}\ \checkmark \]</div><div class="o">Probe</div></div>
+      </div>
+      <p>\(240\,\text{N/mm}^2\) — das ist fast genau die Streckgrenze des einfachen Baustahls S235 (\(235\,\text{N/mm}^2\)), siehe
+        <a href="#/thema/festigkeit/fk-staehle">Abschnitt 3</a>. Nachrechnen im <a href="#/tool/festigkeit/k46m8">Werkzeug (M8 · 4.6)</a>.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="fk-bsp5">
+    <div class="bsp-h">Beispiel 5 · Festigkeitsklasse 5.6 (und Vergleich mit 4.6)</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Festigkeitsklasse 5.6</div>
+        <div><b>Gesucht:</b> \(\cU{R_m}\), \(\cU{R_e}\); Vergleich mit 4.6</div></div>
+      <p><b>Schritt 1 — Zahlen ablesen:</b> \(x = 5\), \(y = 6\).</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{R_m} = 5\cdot 100\,\frac{\text{N}}{\text{mm}^2} = 500\,\frac{\text{N}}{\text{mm}^2} \]</div><div class="o">\(x = 5\) einsetzen</div>
+          <div class="w">Regel 1: erste Zahl mal 100.</div></div>
+        <div class="r"><div class="e">\[ \cU{R_e} = 5\cdot 6\cdot 10\,\frac{\text{N}}{\text{mm}^2} = 30\cdot 10\,\frac{\text{N}}{\text{mm}^2} = 300\,\frac{\text{N}}{\text{mm}^2} \]</div><div class="o">\(5\cdot 6 = 30\)</div>
+          <div class="w">Erste mal zweite Zahl mal 10.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{R_m} = 500\,\frac{\text{N}}{\text{mm}^2},\qquad \cU{R_e} = 300\,\frac{\text{N}}{\text{mm}^2}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \text{Probe:}\quad 0{,}6\cdot 500\,\frac{\text{N}}{\text{mm}^2} = 300\,\frac{\text{N}}{\text{mm}^2}\ \checkmark \]</div><div class="o">Probe</div></div>
+      </div>
+      <p><b>Vergleich:</b> 4.6 und 5.6 haben dieselbe zweite Zahl, also dasselbe Verhältnis (\(60\,\%\)). Die erste Zahl ist um 1 größer —
+        darum ist \(R_m\) um \(100\,\text{N/mm}^2\) größer (\(500\) statt \(400\)). Weil \(R_e\) immer \(60\,\%\) davon ist,
+        steigt \(R_e\) um \(60\,\text{N/mm}^2\) (\(300\) statt \(240\)).</p>
+    </div>
+  </div>
+
+  <details class="probe"><summary>Probier selbst: Entschlüssle die Klasse 9.8</summary>
+    <div class="pb"><p>\(x = 9\), \(y = 8\).
+      \(R_m = 9\cdot 100 = 900\,\text{N/mm}^2\) · Verhältnis \(\frac{8}{10} = 0{,}8 = 80\,\%\) ·
+      \(R_e = 9\cdot 8\cdot 10 = 720\,\text{N/mm}^2\). Probe: \(0{,}8\cdot 900 = 720\) ✓</p></div>
+  </details>
+  <details class="probe"><summary>Probier selbst: Entschlüssle 4.8 und vergleiche mit 4.6</summary>
+    <div class="pb"><p>4.8: \(R_m = 4\cdot 100 = 400\,\text{N/mm}^2\), \(R_e = 4\cdot 8\cdot 10 = 320\,\text{N/mm}^2\) (\(80\,\%\)).</p>
+      <p>4.6 hatte \(R_m = 400\), \(R_e = 240\). Gleiche Zugfestigkeit, aber 4.8 hat die höhere Streckgrenze (\(320\) statt \(240\)).
+        Dafür ist der Abstand bis zum Bruch kleiner: \(400 - 320 = 80\) statt \(400 - 240 = 160\,\text{N/mm}^2\).</p></div>
+  </details>
+  <details class="probe"><summary>Probier selbst: Entschlüssle 6.8</summary>
+    <div class="pb"><p>\(R_m = 6\cdot 100 = 600\,\text{N/mm}^2\), Verhältnis \(0{,}8\), \(R_e = 6\cdot 8\cdot 10 = 480\,\text{N/mm}^2\).
+      Probe: \(0{,}8\cdot 600 = 480\) ✓</p></div>
+  </details>
+
+  <h3 id="fk-rp02">Ab 8.8: die 0,2-%-Dehngrenze \(R_{p0{,}2}\)</h3>
+  <p>Bei den festeren, vergüteten Stählen (Klassen 8.8, 9.8, 10.9, 12.9) sieht das Spannungs-Dehnungs-Diagramm anders aus als in Bild 4:
+    Es gibt <b>keinen deutlichen Knick</b> und kein flaches, zitterndes Stück. Die Kurve geht ganz allmählich von der Geraden in eine Krümmung über.
+    Wo genau „bleibend“ anfängt, kann man darum nicht ablesen.</p>
+  <p>Man hilft sich mit einer Festlegung: Als Grenze nimmt man die Spannung, bei der nach dem Entlasten <b>0,2 % bleibende Dehnung</b>
+    übrig bleiben. Diese Spannung heißt <b>0,2-%-Dehngrenze</b> und bekommt das Zeichen \(R_{p0{,}2}\)
+    (lies: „R p null komma zwei“; Merkhilfe: „p“ wie „plastisch“, also bleibend).</p>
+  <p>Im Diagramm findet man sie so (Bild 6): Man zeichnet eine Linie <b>parallel</b> zum geraden Anfangsstück, aber um \(0{,}2\,\%\) nach rechts
+    verschoben. Wo diese Linie die Kurve schneidet, liest man \(R_{p0{,}2}\) ab.</p>
+  <figure class="fig"><svg viewBox="0 0 540 310" width="540" role="img" aria-label="Spannungs-Dehnungs-Kurve ohne ausgeprägte Streckgrenze mit der 0,2-Prozent-Parallele und der Dehngrenze R_p0,2">
+<line x1="80" y1="280" x2="515" y2="280" class="axis"/>
+<line x1="80" y1="280" x2="80" y2="30" class="axis"/>
+<path d="M80.0,280.0 L81.0,275.5 L82.0,271.0 L83.0,266.5 L84.0,261.9 L85.0,257.4 L86.0,252.9 L87.0,248.4 L88.0,243.9 L89.0,239.4 L90.0,234.9 L91.0,230.3 L92.0,225.8 L93.0,221.3 L94.0,216.8 L95.0,212.3 L96.0,207.8 L97.0,203.2 L98.0,198.7 L99.0,194.2 L100.0,189.7 L102.0,180.7 L104.0,171.6 L106.0,163.1 L108.0,155.2 L110.0,147.9 L112.0,141.2 L114.0,135.1 L116.0,129.4 L118.0,124.2 L120.0,119.5 L122.0,115.1 L124.0,111.0 L126.0,107.3 L128.0,103.9 L130.0,100.8 L132.0,97.9 L134.0,95.2 L136.0,92.8 L138.0,90.6 L140.0,88.5 L142.0,86.6 L144.0,84.9 L146.0,83.3 L148.0,81.8 L150.0,80.4 L152.0,79.2 L154.0,78.1 L156.0,77.0 L158.0,76.0 L160.0,75.2 L162.0,74.3 L164.0,73.6 L166.0,72.9 L168.0,72.3 L170.0,71.7 L172.0,71.1 L174.0,70.6 L176.0,70.2 L178.0,69.8 L180.0,69.4 L182.0,69.0 L184.0,68.7 L186.0,68.4 L188.0,68.1 L190.0,67.9 L192.0,67.6 L194.0,67.4 L196.0,67.2 L198.0,67.1 L200.0,66.9 L202.0,66.7 L204.0,66.6 L206.0,66.5 L208.0,66.4 L210.0,66.2 L212.0,66.1 L214.0,66.1 L216.0,66.0 L218.0,65.9 L220.0,65.8 L222.0,65.8 L224.0,65.7 L226.0,65.6 L228.0,65.6 L230.0,65.5 L232.0,65.5 L234.0,65.5 L236.0,65.4 L238.0,65.4 L240.0,65.4 L242.0,65.3 L244.0,65.3 L246.0,65.3 L248.0,65.3 L250.0,65.2 L252.0,65.2 L254.0,65.2 L256.0,65.2 L258.0,65.2 L260.0,65.2 L262.0,65.1 L264.0,65.1 L266.0,65.1 L268.0,65.1 L270.0,65.1 L272.0,65.1 L274.0,65.1 L276.0,65.1 L278.0,65.1 L280.0,65.1 L282.0,65.1 L284.0,65.1 L286.0,65.1 L288.0,65.0 L290.0,65.0 L292.0,65.0 L294.0,65.0 L296.0,65.0 L298.0,65.0 L300.0,65.0 L302.0,65.0 L304.0,65.0 L306.0,65.0 L308.0,65.0 L310.0,65.0 L312.0,65.0 L314.0,65.0 L316.0,65.0 L318.0,65.0 L320.0,65.0 L322.0,65.0 L324.0,65.0 L326.0,65.0 L328.0,65.0 L330.0,65.0 L332.0,65.0 L334.0,65.0 L336.0,65.0 L338.0,65.0 L340.0,65.0 L342.0,65.0 L344.0,65.0 L346.0,65.1 L348.0,65.1 L350.0,65.2 L352.0,65.2 L354.0,65.3 L356.0,65.4 L358.0,65.5 L360.0,65.6 L362.0,65.7 L364.0,65.9 L366.0,66.0 L368.0,66.2 L370.0,66.4 L372.0,66.5 L374.0,66.7 L376.0,67.0 L378.0,67.2 L380.0,67.4 L382.0,67.7 L384.0,67.9 L386.0,68.2 L388.0,68.5 L390.0,68.8 L392.0,69.1 L394.0,69.4 L396.0,69.7 L398.0,70.1 L400.0,70.4 L402.0,70.8 L404.0,71.2 L406.0,71.6 L408.0,72.0 L410.0,72.4 L412.0,72.8 L414.0,73.2 L416.0,73.7 L418.0,74.2 L420.0,74.6 L422.0,75.1 L424.0,75.6 L426.0,76.1 L428.0,76.7 L430.0,77.2" class="ln"/>
+<line x1="424" y1="71.2" x2="436" y2="83.2" class="ln"/>
+<line x1="424" y1="83.2" x2="436" y2="71.2" class="ln"/>
+<line x1="100" y1="280" x2="146.5" y2="69.9" class="help"/>
+<line x1="80" y1="85.7" x2="143" y2="85.7" class="help"/>
+<line x1="80" y1="65" x2="335" y2="65" class="help"/>
+<circle cx="143" cy="85.7" r="4.5" class="dot"/>
+<line x1="100" y1="276" x2="100" y2="284" class="ln"/>
+<text x="100" y="298" class="ts" text-anchor="middle">0,2 %</text>
+<text x="74" y="296" class="ts" text-anchor="end">0</text>
+<text x="72" y="90.7" class="tx" text-anchor="end">R<tspan dy="4" font-size="74%">p0,2</tspan></text>
+<text x="72" y="70" class="tx" text-anchor="end">R<tspan dy="4" font-size="74%">m</tspan></text>
+<line x1="149" y1="89.7" x2="190" y2="150" class="thin"/>
+<text x="194" y="156" class="tv" text-anchor="start">Schnittpunkt: R<tspan dy="4" font-size="74%">p0,2</tspan></text>
+<text x="194" y="174" class="ts" text-anchor="start">nach Entlasten bleiben 0,2 % Dehnung</text>
+<line x1="118" y1="230" x2="160" y2="238" class="thin"/>
+<text x="164" y="243" class="ts" text-anchor="start">Parallele zur Anfangsgeraden,</text>
+<text x="164" y="259" class="ts" text-anchor="start">um 0,2 % nach rechts verschoben</text>
+<text x="515" y="298" class="ts" text-anchor="end">Dehnung ε (nicht maßstäblich)</text>
+<text x="86" y="26" class="ts" text-anchor="start">Spannung σ in N/mm²</text>
+</svg>
+    <figcaption>Bild 6: Hochfester Stahl ohne deutliche Streckgrenze (schematisch, ähnlich 10.9). Die gestrichelte Parallele startet bei \(0{,}2\,\%\);
+      ihr Schnittpunkt mit der Kurve liefert \(R_{p0{,}2}\), hier etwa \(900\,\text{N/mm}^2\) bei \(R_m = 1000\,\text{N/mm}^2\).</figcaption>
+  </figure>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p>Ab 8.8 heißt die Grenze genau genommen \(R_{p0{,}2}\) statt \(R_e\). <b>Für die Rechnung macht das keinen Unterschied:</b>
+      Du rechnest genauso \(x\cdot y\cdot 10\) und benutzt das Ergebnis wie \(R_e\). Auf dieser Seite schreiben wir der Einfachheit halber
+      immer \(R_e\).</p>
+  </div>
+
+  <h3 id="fk-rueck">Rückwärts: von \(R_m\) und \(R_e\) zur Klasse</h3>
+  <p>Manchmal sind \(R_m\) und \(R_e\) gegeben, und du sollst die Klasse herausfinden. Dann stellst du die beiden Regeln um.</p>
+  <div class="bsp" id="fk-bsp6">
+    <div class="bsp-h">Beispiel 6 · Welche Klasse hat \(R_m = 600\) und \(R_e = 480\,\text{N/mm}^2\)?</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> \(R_m = 600\,\text{N/mm}^2\), \(R_e = 480\,\text{N/mm}^2\)</div>
+        <div><b>Gesucht:</b> Festigkeitsklasse \(\cU{x}.\cU{y}\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ R_m = x\cdot 100 \]</div><div class="o">\(:100\)</div>
+          <div class="w">Regel 1 (ohne Einheit geschrieben). Wir wollen \(x\). \(x\) wird mal 100 genommen — das Gegenteil ist „durch 100“.</div></div>
+        <div class="r"><div class="e">\[ \cU{x} = \frac{R_m}{100} = \frac{600}{100} = 6 \]</div><div class="o">einsetzen</div>
+          <div class="w">Die erste Zahl ist 6.</div></div>
+        <div class="r"><div class="e">\[ \frac{y}{10} = \frac{R_e}{R_m} \]</div><div class="o">\(\cdot\, 10\)</div>
+          <div class="w">Regel 2. \(y\) wird durch 10 geteilt — das Gegenteil ist „mal 10“.</div></div>
+        <div class="r"><div class="e">\[ \cU{y} = 10\cdot\frac{R_e}{R_m} = 10\cdot\frac{480}{600} = 10\cdot 0{,}8 = 8 \]</div><div class="o">einsetzen</div>
+          <div class="w">\(480 : 600 = 0{,}8\), mal 10 gibt 8. Die zweite Zahl ist 8.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\text{Festigkeitsklasse } 6.8}} \]</div><div class="o"></div>
+          <div class="w">Probe: \(6\cdot 8\cdot 10 = 480\) ✓</div></div>
+      </div>
+    </div>
+  </div>
+  <details class="probe"><summary>Probier selbst: \(R_m = 500\,\text{N/mm}^2\), \(R_e = 400\,\text{N/mm}^2\) — welche Klasse?</summary>
+    <div class="pb"><p>\(x = \frac{500}{100} = 5\), \(y = 10\cdot\frac{400}{500} = 10\cdot 0{,}8 = 8\) → <b>5.8</b>. Probe: \(5\cdot 8\cdot 10 = 400\) ✓</p></div>
+  </details>
+</section>
+
+<!-- ================================================================== 3 -->
+<section class="sec" id="fk-tabelle">
+  <h2>3 · Alle Klassen auf einen Blick</h2>
+  <p>Für Schrauben aus Stahl gibt es diese neun üblichen Festigkeitsklassen. Alle Werte sind mit den Regeln aus Abschnitt 2 berechnet
+    (es sind die <b>Nennwerte</b>, also die Werte, mit denen man in der Schule und in einfachen Rechnungen arbeitet).</p>
+  <h3 id="fk-tab">Die Tabelle</h3>
+  <table>
+    <tr><th>Klasse</th><th>erste Zahl \(x\)</th><th>zweite Zahl \(y\)</th><th>\(R_m = x\cdot 100\) in \(\text{N/mm}^2\)</th>
+      <th>\(R_e = x\cdot y\cdot 10\) in \(\text{N/mm}^2\)</th><th>\(\frac{R_e}{R_m} = \frac{y}{10}\)</th><th>Gruppe</th></tr>
+    <tr><td><b>4.6</b></td><td>4</td><td>6</td><td>400</td><td>240</td><td>0,6 (60 %)</td><td rowspan="4">niedrigfest</td></tr>
+    <tr><td><b>4.8</b></td><td>4</td><td>8</td><td>400</td><td>320</td><td>0,8 (80 %)</td></tr>
+    <tr><td><b>5.6</b></td><td>5</td><td>6</td><td>500</td><td>300</td><td>0,6 (60 %)</td></tr>
+    <tr><td><b>5.8</b></td><td>5</td><td>8</td><td>500</td><td>400</td><td>0,8 (80 %)</td></tr>
+    <tr><td><b>6.8</b></td><td>6</td><td>8</td><td>600</td><td>480</td><td>0,8 (80 %)</td><td>mittel</td></tr>
+    <tr><td><b>8.8</b></td><td>8</td><td>8</td><td>800</td><td>640</td><td>0,8 (80 %)</td><td rowspan="4">hochfest (vergütet);<br>8.8 ist der Standard im Maschinenbau</td></tr>
+    <tr><td><b>9.8</b></td><td>9</td><td>8</td><td>900</td><td>720</td><td>0,8 (80 %)</td></tr>
+    <tr><td><b>10.9</b></td><td>10</td><td>9</td><td>1000</td><td>900</td><td>0,9 (90 %)</td></tr>
+    <tr><td><b>12.9</b></td><td>12</td><td>9</td><td>1200</td><td>1080</td><td>0,9 (90 %)</td></tr>
+  </table>
+  <p>Ab 8.8 ist die Spalte \(R_e\) genau genommen die 0,2-%-Dehngrenze \(R_{p0{,}2}\) (siehe <a href="#/thema/festigkeit/fk-rp02">Abschnitt 2</a>).</p>
+
+  <h3 id="fk-balken">Die Klassen im Bild</h3>
+  <p>In Bild 7 ist jede Klasse ein Balken. Die ganze Balkenhöhe (grau) ist die Zugfestigkeit \(R_m\).
+    Der blaue Teil unten ist die Streckgrenze \(R_e\). Das graue Stück oben drüber ist die Reserve zwischen „bleibt verformt“ und „reißt“.
+    Unter jedem Balken steht das Verhältnis \(\frac{R_e}{R_m}\) in Prozent.</p>
+  <figure class="fig"><svg viewBox="0 0 620 332" width="620" role="img" aria-label="Balkendiagramm: Zugfestigkeit und Streckgrenze aller Festigkeitsklassen von 4.6 bis 12.9">
+<text x="62" y="289" class="ts" text-anchor="end">0</text>
+<line x1="70" y1="247" x2="600" y2="247" class="grid"/>
+<text x="62" y="251" class="ts" text-anchor="end">200</text>
+<line x1="70" y1="209" x2="600" y2="209" class="grid"/>
+<text x="62" y="213" class="ts" text-anchor="end">400</text>
+<line x1="70" y1="171" x2="600" y2="171" class="grid"/>
+<text x="62" y="175" class="ts" text-anchor="end">600</text>
+<line x1="70" y1="133" x2="600" y2="133" class="grid"/>
+<text x="62" y="137" class="ts" text-anchor="end">800</text>
+<line x1="70" y1="95" x2="600" y2="95" class="grid"/>
+<text x="62" y="99" class="ts" text-anchor="end">1000</text>
+<line x1="70" y1="57" x2="600" y2="57" class="grid"/>
+<text x="62" y="61" class="ts" text-anchor="end">1200</text>
+<text x="30" y="40" class="ts" text-anchor="start">N/mm²</text>
+<line x1="70" y1="285" x2="600" y2="285" class="axis"/>
+<rect x="250" y="11" width="14" height="14" class="body"/>
+<text x="270" y="23" class="ts" text-anchor="start">R<tspan dy="4" font-size="74%">m</tspan><tspan dy="-4"> Zugfestigkeit (Bruch)</tspan></text>
+<rect x="440" y="11" width="14" height="14" class="flowR"/>
+<rect x="440" y="11" width="14" height="14" class="thin"/>
+<text x="460" y="23" class="ts" text-anchor="start">R<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4"> Streckgrenze</tspan></text>
+<rect x="87" y="209" width="36" height="76" class="body"/>
+<rect x="87" y="239.4" width="36" height="45.6" class="flowR"/>
+<line x1="87" y1="239.4" x2="123" y2="239.4" class="ln"/>
+<text x="105" y="204" class="ts" text-anchor="middle">400</text>
+<text x="105" y="254.4" class="ts" text-anchor="middle">240</text>
+<text x="105" y="304" class="tv" text-anchor="middle"><tspan font-size="110%" font-weight="700">4.6</tspan></text>
+<text x="105" y="322" class="ts" text-anchor="middle">60 %</text>
+<rect x="145" y="209" width="36" height="76" class="body"/>
+<rect x="145" y="224.2" width="36" height="60.8" class="flowR"/>
+<line x1="145" y1="224.2" x2="181" y2="224.2" class="ln"/>
+<text x="163" y="204" class="ts" text-anchor="middle">400</text>
+<text x="163" y="239.2" class="ts" text-anchor="middle">320</text>
+<text x="163" y="304" class="tv" text-anchor="middle"><tspan font-size="110%" font-weight="700">4.8</tspan></text>
+<text x="163" y="322" class="ts" text-anchor="middle">80 %</text>
+<rect x="203" y="190" width="36" height="95" class="body"/>
+<rect x="203" y="228" width="36" height="57" class="flowR"/>
+<line x1="203" y1="228" x2="239" y2="228" class="ln"/>
+<text x="221" y="185" class="ts" text-anchor="middle">500</text>
+<text x="221" y="243" class="ts" text-anchor="middle">300</text>
+<text x="221" y="304" class="tv" text-anchor="middle"><tspan font-size="110%" font-weight="700">5.6</tspan></text>
+<text x="221" y="322" class="ts" text-anchor="middle">60 %</text>
+<rect x="261" y="190" width="36" height="95" class="body"/>
+<rect x="261" y="209" width="36" height="76" class="flowR"/>
+<line x1="261" y1="209" x2="297" y2="209" class="ln"/>
+<text x="279" y="185" class="ts" text-anchor="middle">500</text>
+<text x="279" y="224" class="ts" text-anchor="middle">400</text>
+<text x="279" y="304" class="tv" text-anchor="middle"><tspan font-size="110%" font-weight="700">5.8</tspan></text>
+<text x="279" y="322" class="ts" text-anchor="middle">80 %</text>
+<rect x="319" y="171" width="36" height="114" class="body"/>
+<rect x="319" y="193.8" width="36" height="91.2" class="flowR"/>
+<line x1="319" y1="193.8" x2="355" y2="193.8" class="ln"/>
+<text x="337" y="166" class="ts" text-anchor="middle">600</text>
+<text x="337" y="208.8" class="ts" text-anchor="middle">480</text>
+<text x="337" y="304" class="tv" text-anchor="middle"><tspan font-size="110%" font-weight="700">6.8</tspan></text>
+<text x="337" y="322" class="ts" text-anchor="middle">80 %</text>
+<rect x="377" y="133" width="36" height="152" class="body"/>
+<rect x="377" y="163.4" width="36" height="121.6" class="flowR"/>
+<line x1="377" y1="163.4" x2="413" y2="163.4" class="ln"/>
+<text x="395" y="128" class="ts" text-anchor="middle">800</text>
+<text x="395" y="178.4" class="ts" text-anchor="middle">640</text>
+<text x="395" y="304" class="tv" text-anchor="middle"><tspan font-size="110%" font-weight="700">8.8</tspan></text>
+<text x="395" y="322" class="ts" text-anchor="middle">80 %</text>
+<rect x="435" y="114" width="36" height="171" class="body"/>
+<rect x="435" y="148.2" width="36" height="136.8" class="flowR"/>
+<line x1="435" y1="148.2" x2="471" y2="148.2" class="ln"/>
+<text x="453" y="109" class="ts" text-anchor="middle">900</text>
+<text x="453" y="163.2" class="ts" text-anchor="middle">720</text>
+<text x="453" y="304" class="tv" text-anchor="middle"><tspan font-size="110%" font-weight="700">9.8</tspan></text>
+<text x="453" y="322" class="ts" text-anchor="middle">80 %</text>
+<rect x="493" y="95" width="36" height="190" class="body"/>
+<rect x="493" y="114" width="36" height="171" class="flowR"/>
+<line x1="493" y1="114" x2="529" y2="114" class="ln"/>
+<text x="511" y="90" class="ts" text-anchor="middle">1000</text>
+<text x="511" y="129" class="ts" text-anchor="middle">900</text>
+<text x="511" y="304" class="tv" text-anchor="middle"><tspan font-size="110%" font-weight="700">10.9</tspan></text>
+<text x="511" y="322" class="ts" text-anchor="middle">90 %</text>
+<rect x="551" y="57" width="36" height="228" class="body"/>
+<rect x="551" y="79.8" width="36" height="205.2" class="flowR"/>
+<line x1="551" y1="79.8" x2="587" y2="79.8" class="ln"/>
+<text x="569" y="52" class="ts" text-anchor="middle">1200</text>
+<text x="569" y="94.8" class="ts" text-anchor="middle">1080</text>
+<text x="569" y="304" class="tv" text-anchor="middle"><tspan font-size="110%" font-weight="700">12.9</tspan></text>
+<text x="569" y="322" class="ts" text-anchor="middle">90 %</text>
+</svg>
+    <figcaption>Bild 7: Zugfestigkeit \(R_m\) (ganzer Balken) und Streckgrenze \(R_e\) (blauer Teil) aller Klassen.
+      Je weiter rechts, desto fester. Bei 10.9 und 12.9 ist fast der ganze Balken blau: \(R_e\) liegt bei \(90\,\%\) von \(R_m\).</figcaption>
+  </figure>
+
+  <h3 id="fk-muster">Was man aus Tabelle und Bild ablesen kann</h3>
+  <ul>
+    <li><b>Die erste Zahl bestimmt die Höhe.</b> Jede Stufe der ersten Zahl bringt genau \(100\,\text{N/mm}^2\) mehr Zugfestigkeit.</li>
+    <li><b>Die zweite Zahl ist fast immer 6, 8 oder 9.</b> Sie bestimmt, welcher Anteil des Balkens blau ist (60 %, 80 % oder 90 %).</li>
+    <li><b>Gleiche erste Zahl, verschiedene zweite Zahl:</b> 4.6 und 4.8 halten bis zum Bruch gleich viel (\(400\,\text{N/mm}^2\)),
+      aber 4.8 verformt sich erst später bleibend (\(320\) statt \(240\,\text{N/mm}^2\)).</li>
+    <li><b>Die Reserve wird bei hohen Klassen kleiner.</b> Bei 4.6 liegen zwischen \(R_e\) und \(R_m\) noch \(40\,\%\) von \(R_m\),
+      bei 8.8 noch \(20\,\%\), bei 10.9 und 12.9 nur noch \(10\,\%\). Hochfeste Schrauben „warnen“ also weniger, bevor sie brechen.</li>
+  </ul>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p>Erste Zahl groß → Stahl fest. Zweite Zahl groß → Streckgrenze nah an der Zugfestigkeit (wenig Reserve bis zum Bruch).</p>
+  </div>
+  <details class="probe"><summary>Probier selbst: Welche Klasse hat \(R_e = 720\,\text{N/mm}^2\)? Welche Klassen haben das Verhältnis 0,9?</summary>
+    <div class="pb"><p>\(R_e = 720\,\text{N/mm}^2\) hat die Klasse <b>9.8</b> (\(9\cdot 8\cdot 10 = 720\)).
+      Das Verhältnis \(0{,}9\) gehört zur zweiten Zahl 9: Das sind <b>10.9</b> und <b>12.9</b>.</p></div>
+  </details>
+
+  <h3 id="fk-staehle">Vergleich mit Baustählen</h3>
+  <p>Auch normale Stähle für Träger, Bleche und Wellen haben eine Streckgrenze und eine Zugfestigkeit. Bei ihnen steht die Streckgrenze
+    <b>direkt im Namen</b>: Die Zahl im Namen ist \(R_e\) in \(\text{N/mm}^2\).</p>
+  <table>
+    <tr><th>Stahl</th><th>\(R_e\) in \(\text{N/mm}^2\)</th><th>\(R_m\) in \(\text{N/mm}^2\)</th><th>ähnliche Schraubenklasse</th></tr>
+    <tr><td><b>S235</b></td><td>235</td><td>360</td><td>4.6 (\(R_e = 240\))</td></tr>
+    <tr><td><b>E295</b></td><td>295</td><td>490</td><td>5.6 (\(R_e = 300\))</td></tr>
+    <tr><td><b>S355</b></td><td>355</td><td>470</td><td>zwischen 4.8 (\(320\)) und 5.8 (\(400\))</td></tr>
+  </table>
+  <p>Du siehst: Eine Schraube 8.8 (\(R_e = 640\,\text{N/mm}^2\)) ist etwa 2,7-mal so fest wie ein einfacher Baustahl S235
+    (\(640 : 235 \approx 2{,}7\)).</p>
+  <div class="box falle"><div class="lbl">⚠️ Nicht verwechseln</div>
+    <p>Bei <b>S235</b> ist die Zahl direkt die Streckgrenze. Bei der Schraube <b>8.8</b> musst du erst rechnen (\(8\cdot 8\cdot 10\)).
+      Die Zahl auf dem Schraubenkopf ist also „verschlüsselt“, die Zahl im Stahlnamen nicht.</p>
+  </div>
+</section>
+
+<!-- ================================================================== 4 -->
+<section class="sec" id="fk-kraft">
+  <h2>4 · Welche Kraft hält eine Schraube aus?</h2>
+  <p>Bis jetzt kennen wir nur Spannungen in \(\text{N/mm}^2\) — also „wie viel jeder Quadratmillimeter trägt“.
+    Für die Praxis wollen wir aber wissen: <b>Welche Kraft in Newton hält die ganze Schraube?</b> Dazu brauchen wir die Fläche,
+    die die Kraft trägt.</p>
+
+  <h3 id="fk-as">Welche Fläche? Der Spannungsquerschnitt \(A_S\)</h3>
+  <p>Man könnte denken: Die Schraube M10 ist \(10\,\text{mm}\) dick, also ist die Fläche ein Kreis mit \(d = 10\,\text{mm}\).
+    <b>Das stimmt nicht!</b> Das Gewinde ist in die Schraube <b>hineingeschnitten</b> (oder hineingewalzt). Zwischen den Gewindegängen ist die
+    Schraube dünner. Und genau dort, im Gewinde, reißt eine überlastete Schraube.</p>
+  <p>Beim Gewinde unterscheidet man drei Durchmesser (Bild 8):</p>
+  <ul>
+    <li>\(d\) = <b>Außendurchmesser</b> (Nenndurchmesser), außen an den Spitzen der Gewindegänge.</li>
+    <li>\(d_3\) = <b>Kerndurchmesser</b>, ganz innen am Grund der Gewinderillen. Das ist der dünnste Kern der Schraube.</li>
+    <li>\(d_2\) = <b>Flankendurchmesser</b>, ungefähr in der Mitte der schrägen Gewindeflanken
+      (<b>Flanken</b> = die schrägen Seitenflächen der Gewindegänge).</li>
+  </ul>
+  <p>Die Fläche, mit der man die Spannung in der Schraube ausrechnet, heißt <b>Spannungsquerschnitt</b> \(A_S\) (das S steht für „Spannung“).
+    Sie ist etwas größer als der Kreis mit \(d_3\) und etwas kleiner als der Kreis mit \(d_2\), denn die Gewindegänge tragen ein wenig mit.
+    \(A_S\) steht in jeder Gewindetabelle — <b>du musst ihn nicht selbst ausrechnen, sondern ablesen.</b></p>
+  <div class="figs">
+    <figure class="fig"><svg viewBox="0 0 370 268" width="370" role="img" aria-label="Längsschnitt durch ein Gewinde M10 mit Außendurchmesser d, Flankendurchmesser d2 und Kerndurchmesser d3">
+<path d="M60,50 L63,50 L71.5,64.7 L75.5,64.7 L84,50 L87,50 L95.5,64.7 L99.5,64.7 L108,50 L111,50 L119.5,64.7 L123.5,64.7 L132,50 L135,50 L143.5,64.7 L147.5,64.7 L156,50 L159,50 L167.5,64.7 L171.5,64.7 L180,50 L183,50 L191.5,64.7 L195.5,64.7 L204,50 L207,50 L215.5,64.7 L219.5,64.7 L228,50 L231,50 L239.5,64.7 L243.5,64.7 L252,50 L252,195.3 L251.5,195.3 L243,210 L240,210 L231.5,195.3 L227.5,195.3 L219,210 L216,210 L207.5,195.3 L203.5,195.3 L195,210 L192,210 L183.5,195.3 L179.5,195.3 L171,210 L168,210 L159.5,195.3 L155.5,195.3 L147,210 L144,210 L135.5,195.3 L131.5,195.3 L123,210 L120,210 L111.5,195.3 L107.5,195.3 L99,210 L96,210 L87.5,195.3 L83.5,195.3 L75,210 L72,210 L63.5,195.3 L60,195.3 z" class="body"/>
+<path d="M60,50 L63,50 L71.5,64.7 L75.5,64.7 L84,50 L87,50 L95.5,64.7 L99.5,64.7 L108,50 L111,50 L119.5,64.7 L123.5,64.7 L132,50 L135,50 L143.5,64.7 L147.5,64.7 L156,50 L159,50 L167.5,64.7 L171.5,64.7 L180,50 L183,50 L191.5,64.7 L195.5,64.7 L204,50 L207,50 L215.5,64.7 L219.5,64.7 L228,50 L231,50 L239.5,64.7 L243.5,64.7 L252,50 L252,195.3 L251.5,195.3 L243,210 L240,210 L231.5,195.3 L227.5,195.3 L219,210 L216,210 L207.5,195.3 L203.5,195.3 L195,210 L192,210 L183.5,195.3 L179.5,195.3 L171,210 L168,210 L159.5,195.3 L155.5,195.3 L147,210 L144,210 L135.5,195.3 L131.5,195.3 L123,210 L120,210 L111.5,195.3 L107.5,195.3 L99,210 L96,210 L87.5,195.3 L83.5,195.3 L75,210 L72,210 L63.5,195.3 L60,195.3 z" class="gnd"/>
+<line x1="44" y1="130" x2="266" y2="130" class="help"/>
+<line x1="52" y1="57.8" x2="262" y2="57.8" class="help"/>
+<line x1="52" y1="202.2" x2="262" y2="202.2" class="help"/>
+<line x1="256" y1="50" x2="292" y2="50" class="thin"/>
+<line x1="256" y1="210" x2="292" y2="210" class="thin"/>
+<line x1="256" y1="57.8" x2="318" y2="57.8" class="thin"/>
+<line x1="256" y1="202.2" x2="318" y2="202.2" class="thin"/>
+<line x1="256" y1="64.7" x2="344" y2="64.7" class="thin"/>
+<line x1="256" y1="195.3" x2="344" y2="195.3" class="thin"/>
+<line x1="286" y1="50" x2="286" y2="210" class="dim"/>
+<line x1="312" y1="57.8" x2="312" y2="202.2" class="dim"/>
+<line x1="338" y1="64.7" x2="338" y2="195.3" class="dim"/>
+<text x="286" y="236" class="tx" text-anchor="middle">d</text>
+<text x="312" y="236" class="tx" text-anchor="middle">d<tspan dy="4" font-size="74%">2</tspan></text>
+<text x="338" y="236" class="tx" text-anchor="middle">d<tspan dy="4" font-size="74%">3</tspan></text>
+<line x1="108" y1="30" x2="132" y2="30" class="dim"/>
+<line x1="108" y1="34" x2="108" y2="48" class="thin"/>
+<line x1="132" y1="34" x2="132" y2="48" class="thin"/>
+<text x="120" y="22" class="tx" text-anchor="middle">P<tspan font-style="normal"> = 1,5 mm</tspan></text>
+<text x="160" y="258" class="ts" text-anchor="middle">Schnitt durch ein Gewinde M10 (vergrößert)</text>
+</svg>
+      <figcaption>Bild 8: Längsschnitt durch ein Gewinde M10 (Steigung \(P = 1{,}5\,\text{mm}\)). Außen \(d\), innen \(d_3\),
+        gestrichelt der Flankendurchmesser \(d_2\).</figcaption>
+    </figure>
+    <figure class="fig"><svg viewBox="0 0 390 268" width="390" role="img" aria-label="Querschnitt durch das Gewinde M10: Kreise für d, d2, d3 und der blaue Spannungsquerschnitt A_S">
+<circle cx="140" cy="130" r="80" class="thin"/>
+<circle cx="140" cy="130" r="72.2" class="help"/>
+<circle cx="140" cy="130" r="68.7" class="fillR"/>
+<circle cx="140" cy="130" r="65.3" class="ln"/>
+<circle cx="140" cy="130" r="68.7" class="thin"/>
+<line x1="196.6" y1="73.4" x2="238" y2="58" class="thin"/>
+<text x="242" y="62" class="tv" text-anchor="start">d = 10 mm</text>
+<text x="242" y="79" class="ts" text-anchor="start">Außendurchmesser</text>
+<line x1="208.7" y1="107.7" x2="238" y2="102" class="thin"/>
+<text x="242" y="106" class="tv" text-anchor="start">d<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = 9,026 mm</tspan></text>
+<text x="242" y="123" class="ts" text-anchor="start">Flankendurchmesser</text>
+<line x1="199.4" y1="142.6" x2="238" y2="146" class="thin"/>
+<text x="242" y="150" class="tv" text-anchor="start">A<tspan dy="4" font-size="74%">S</tspan><tspan dy="-4"> = 58 mm²</tspan></text>
+<text x="242" y="167" class="ts" text-anchor="start">Spannungsquerschnitt</text>
+<line x1="186.2" y1="176.2" x2="238" y2="192" class="thin"/>
+<text x="242" y="196" class="tv" text-anchor="start">d<tspan dy="4" font-size="74%">3</tspan><tspan dy="-4"> = 8,160 mm</tspan></text>
+<text x="242" y="213" class="ts" text-anchor="start">Kerndurchmesser</text>
+<circle cx="140" cy="130" r="2.5" class="dot"/>
+</svg>
+      <figcaption>Bild 9: Querschnitt durch das Gewinde M10. Die blaue Kreisfläche ist der Spannungsquerschnitt \(A_S = 58\,\text{mm}^2\) —
+        deutlich weniger als der volle Kreis mit \(d = 10\,\text{mm}\).</figcaption>
+    </figure>
+  </div>
+  <table>
+    <tr><th>Gewinde</th><th>Steigung \(P\) in mm</th><th>\(d_2\) in mm</th><th>\(d_3\) in mm</th><th>\(A_S\) in \(\text{mm}^2\)</th></tr>
+    <tr><td>M4</td><td>0,7</td><td>3,545</td><td>3,141</td><td><b>8,78</b></td></tr>
+    <tr><td>M5</td><td>0,8</td><td>4,480</td><td>4,019</td><td><b>14,2</b></td></tr>
+    <tr><td>M6</td><td>1</td><td>5,350</td><td>4,773</td><td><b>20,1</b></td></tr>
+    <tr><td>M8</td><td>1,25</td><td>7,188</td><td>6,466</td><td><b>36,6</b></td></tr>
+    <tr><td>M10</td><td>1,5</td><td>9,026</td><td>8,160</td><td><b>58,0</b></td></tr>
+    <tr><td>M12</td><td>1,75</td><td>10,863</td><td>9,853</td><td><b>84,3</b></td></tr>
+    <tr><td>M16</td><td>2</td><td>14,701</td><td>13,546</td><td><b>157</b></td></tr>
+    <tr><td>M20</td><td>2,5</td><td>18,376</td><td>16,933</td><td><b>245</b></td></tr>
+    <tr><td>M24</td><td>3</td><td>22,051</td><td>20,319</td><td><b>353</b></td></tr>
+  </table>
+  <p>Diese Tabelle (ISO-Regelgewinde nach DIN 13) brauchst du für alle Rechnungen auf dieser Seite. Was die Steigung \(P\) bedeutet,
+    lernst du in <a href="#/thema/steigung">Thema 6 · Steigung &amp; Gewinde</a>.</p>
+  <div class="box idee"><div class="lbl">💡 Für Neugierige: Woher kommt die 58?</div>
+    <p>\(A_S\) ist die Fläche eines Kreises, dessen Durchmesser genau in der Mitte zwischen \(d_2\) und \(d_3\) liegt.
+      Für M10 kannst du das nachrechnen:</p>
+    <div class="calc">
+      <div class="r"><div class="e">\[ d_S = \frac{d_2 + d_3}{2} = \frac{9{,}026\,\text{mm} + 8{,}160\,\text{mm}}{2} = \frac{17{,}186\,\text{mm}}{2} = 8{,}593\,\text{mm} \]</div><div class="o">Mittelwert</div>
+        <div class="w">Die Mitte zwischen zwei Zahlen ist ihr Mittelwert: zusammenzählen und durch 2 teilen.</div></div>
+      <div class="r"><div class="e">\[ A_S = \frac{\pi}{4}\cdot d_S^2 = \frac{\pi}{4}\cdot (8{,}593\,\text{mm})^2 \approx 0{,}7854\cdot 73{,}84\,\text{mm}^2 \]</div><div class="o">Kreisfläche</div>
+        <div class="w">Kreisfläche aus dem Durchmesser: \(A = \frac{\pi}{4}\cdot d^2\). Erst quadrieren, dann mal \(\frac{\pi}{4} \approx 0{,}7854\).</div></div>
+      <div class="r res"><div class="e">\[ A_S \approx 58{,}0\,\text{mm}^2 \ \checkmark \]</div><div class="o"></div></div>
+    </div>
+    <p>Das klappt (bis auf kleine Rundungsunterschiede, z. B. M5: \(14{,}18\) statt \(14{,}2\)) für alle Zeilen der Tabelle.
+      In der Prüfung liest du \(A_S\) aber einfach ab.</p>
+  </div>
+
+  <h3 id="fk-formelF">Von der Spannung zur Kraft</h3>
+  <p>Aus <a href="#/thema/spannung">Thema 8</a> kennst du: Spannung ist Kraft geteilt durch Fläche. Wir stellen das nach der Kraft um:</p>
+  <div class="calc">
+    <div class="r"><div class="e">\[ \sigma = \frac{F}{A} \]</div><div class="o">\(\cdot\, A\)</div>
+      <div class="w">Wir wollen \(F\) allein haben. \(F\) wird durch \(A\) geteilt — das Gegenteil von „durch \(A\)“ ist „mal \(A\)“.
+        Also beide Seiten mal \(A\).</div></div>
+    <div class="r"><div class="e">\[ F = \sigma\cdot A \]</div><div class="o">Seiten getauscht</div>
+      <div class="w">Rechts kürzt sich \(A\) weg: \(\frac{F}{A}\cdot A = F\). Wir schreiben \(F\) nach links, das liest sich besser.</div></div>
+  </div>
+  <p>Jetzt setzen wir für die Spannung die Grenzwerte der Schraube ein und für die Fläche den Spannungsquerschnitt \(A_S\):</p>
+  <div class="formel"><div class="lbl">Kräfte, die eine Schraube aushält</div>
+    \[ \cU{F_e} = R_e\cdot A_S \qquad\qquad \cU{F_m} = R_m\cdot A_S \]
+    <p>\(\cU{F_e}\) = Kraft an der <b>Streckgrenze</b>: bis zu dieser Zugkraft verformt sich die Schraube nicht bleibend.<br>
+      \(\cU{F_m}\) = <b>Bruchkraft</b>: bei dieser Zugkraft reißt die Schraube.</p>
+  </div>
+  <p>Am besten stellst du dir das so vor wie in Bild 10: Jeder Quadratmillimeter trägt \(R_e\) Newton. Hat die Schraube \(58\,\text{mm}^2\),
+    dann tragen \(58\) solche Quadratmillimeter zusammen \(58\)-mal so viel.</p>
+  <figure class="fig"><svg viewBox="0 0 560 212" width="560" role="img" aria-label="Jeder Quadratmillimeter trägt 640 N: ein, drei und 58 Quadratmillimeter">
+<rect x="40" y="70" width="36" height="36" class="fillR"/>
+<rect x="40" y="70" width="36" height="36" class="thin"/>
+<text x="58" y="58" class="tv" text-anchor="middle">1 mm²</text>
+<text x="58" y="130" class="ts" text-anchor="middle">trägt 640 N</text>
+<rect x="140" y="70" width="36" height="36" class="fillR"/>
+<rect x="140" y="70" width="36" height="36" class="thin"/>
+<rect x="176" y="70" width="36" height="36" class="fillR"/>
+<rect x="176" y="70" width="36" height="36" class="thin"/>
+<rect x="212" y="70" width="36" height="36" class="fillR"/>
+<rect x="212" y="70" width="36" height="36" class="thin"/>
+<text x="194" y="58" class="tv" text-anchor="middle">3 mm²</text>
+<text x="194" y="130" class="ts" text-anchor="middle">3 · 640 N = 1920 N</text>
+<circle cx="450" cy="100" r="55" class="fillR"/>
+<line x1="402" y1="73.1" x2="402" y2="126.9" class="thin"/>
+<line x1="423.1" y1="52" x2="476.9" y2="52" class="thin"/>
+<line x1="414" y1="58.4" x2="414" y2="141.6" class="thin"/>
+<line x1="408.4" y1="64" x2="491.6" y2="64" class="thin"/>
+<line x1="426" y1="50.5" x2="426" y2="149.5" class="thin"/>
+<line x1="400.5" y1="76" x2="499.5" y2="76" class="thin"/>
+<line x1="438" y1="46.3" x2="438" y2="153.7" class="thin"/>
+<line x1="396.3" y1="88" x2="503.7" y2="88" class="thin"/>
+<line x1="450" y1="45" x2="450" y2="155" class="thin"/>
+<line x1="395" y1="100" x2="505" y2="100" class="thin"/>
+<line x1="462" y1="46.3" x2="462" y2="153.7" class="thin"/>
+<line x1="396.3" y1="112" x2="503.7" y2="112" class="thin"/>
+<line x1="474" y1="50.5" x2="474" y2="149.5" class="thin"/>
+<line x1="400.5" y1="124" x2="499.5" y2="124" class="thin"/>
+<line x1="486" y1="58.4" x2="486" y2="141.6" class="thin"/>
+<line x1="408.4" y1="136" x2="491.6" y2="136" class="thin"/>
+<line x1="498" y1="73.1" x2="498" y2="126.9" class="thin"/>
+<line x1="423.1" y1="148" x2="476.9" y2="148" class="thin"/>
+<circle cx="450" cy="100" r="55" class="ln"/>
+<text x="450" y="32" class="tv" text-anchor="middle">A<tspan dy="4" font-size="74%">S</tspan><tspan dy="-4"> = 58 mm²</tspan></text>
+<text x="450" y="178" class="tv" text-anchor="middle">58 · 640 N = 37 120 N</text>
+<text x="450" y="198" class="ts" text-anchor="middle">≈ 37,1 kN</text>
+<text x="300" y="92" class="tv" text-anchor="middle">…</text>
+<text x="194" y="178" class="tv" text-anchor="middle">Schraube 8.8:</text>
+<text x="194" y="198" class="ts" text-anchor="middle">R<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4"> = 640 N/mm²</tspan></text>
+</svg>
+    <figcaption>Bild 10: Bei einer Schraube 8.8 trägt jeder Quadratmillimeter \(640\,\text{N}\). Drei Quadratmillimeter tragen dreimal so viel.
+      Der Spannungsquerschnitt einer M10 hat \(58\,\text{mm}^2\), trägt also \(58\cdot 640\,\text{N} = 37\,120\,\text{N}\).</figcaption>
+  </figure>
+  <h4>Die Einheiten: Warum kommt Newton heraus?</h4>
+  <p>\(R_e\) hat die Einheit \(\frac{\text{N}}{\text{mm}^2}\), \(A_S\) hat die Einheit \(\text{mm}^2\). Beim Malnehmen kürzt sich \(\text{mm}^2\) heraus:</p>
+  \[ \frac{\text{N}}{\text{mm}^2}\cdot\text{mm}^2 = \frac{\text{N}\cdot\text{mm}^2}{\text{mm}^2} = \text{N} \]
+  <p>Es kommt also eine Kraft in <b>Newton</b> heraus — nicht in Kilonewton! Willst du kN, teilst du am Ende durch 1000.</p>
+  <figure class="fig"><svg viewBox="0 48 480 352" width="480" role="img" aria-label="Eine Schraube hängt in einem Blech, unten zieht die Kraft F: Die Schraube wird auf Zug belastet">
+<rect x="20" y="60" width="20" height="110" class="gnd"/>
+<line x1="40" y1="60" x2="40" y2="170" class="ln"/>
+<rect x="40" y="100" width="125" height="24" class="body"/>
+<rect x="195" y="100" width="65" height="24" class="body"/>
+<rect x="145" y="76" width="70" height="24" class="body"/>
+<line x1="160" y1="76" x2="160" y2="100" class="thin"/>
+<line x1="200" y1="76" x2="200" y2="100" class="thin"/>
+<rect x="166" y="100" width="28" height="232" class="body"/>
+<line x1="170" y1="230" x2="170" y2="330" class="thin"/>
+<line x1="190" y1="230" x2="190" y2="330" class="thin"/>
+<line x1="166" y1="230" x2="194" y2="230" class="ln"/>
+<line x1="180" y1="60" x2="180" y2="340" class="help"/>
+<line x1="118" y1="268" x2="242" y2="268" class="help"/>
+<text x="250" y="264" class="ts" text-anchor="start">Schnitt durch das Gewinde:</text>
+<text x="250" y="282" class="tv" text-anchor="start">hier trägt nur A<tspan dy="4" font-size="74%">S</tspan></text>
+<text x="250" y="302" class="tv" text-anchor="start">σ = F : A<tspan dy="4" font-size="74%">S</tspan></text>
+<line x1="180" y1="336" x2="180" y2="392" class="aF"/>
+<text x="192" y="380" class="tx tF" text-anchor="start">F</text>
+<text x="222" y="92" class="ts" text-anchor="start">Kopf</text>
+<text x="272" y="116" class="ts" text-anchor="start">Blech (fest)</text>
+<text x="156" y="190" class="ts" text-anchor="end">Schaft</text>
+<text x="156" y="210" class="ts" text-anchor="end">wird gezogen</text>
+</svg>
+    <figcaption>Bild 11: Die Schraube hängt mit dem Kopf in einem festen Blech, unten zieht die Kraft \(F\). Die Schraube wird auf <b>Zug</b> belastet.
+      Die schwächste Stelle ist das Gewinde: Dort trägt nur der Spannungsquerschnitt \(A_S\).</figcaption>
+  </figure>
+  <div class="box tr"><div class="lbl">🧮 Taschenrechner</div>
+    <p>Für \(F_e = 640\cdot 58\) tippst du <b>640 × 58 =</b> und bekommst \(37\,120\) (Newton). Für kN danach <b>÷ 1000 =</b> → \(37{,}12\).
+      Die Einheiten tippst du nicht mit — die schreibst du selbst dazu.</p>
+  </div>
+
+  <h3 id="fk-kraftbsp">Vier Schrauben durchgerechnet</h3>
+  <div class="bsp" id="fk-bsp7">
+    <div class="bsp-h">Beispiel 7 · Schraube M10, Klasse 8.8</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Gewinde M10, Festigkeitsklasse 8.8</div>
+        <div><b>Gesucht:</b> Kraft an der Streckgrenze \(\cU{F_e}\), Bruchkraft \(\cU{F_m}\)</div></div>
+      <p><b>Schritt 1 — Werte zusammensuchen:</b></p>
+      <ul>
+        <li>Aus der Gewindetabelle: M10 hat \(A_S = 58{,}0\,\text{mm}^2\).</li>
+        <li>Aus der Klasse 8.8 (wie in <a href="#/thema/festigkeit/fk-bsp1">Beispiel 1</a>): \(R_m = 8\cdot 100 = 800\,\text{N/mm}^2\), \(R_e = 8\cdot 8\cdot 10 = 640\,\text{N/mm}^2\).</li>
+      </ul>
+      <p><b>Schritt 2 — Kräfte ausrechnen:</b></p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{F_e} = R_e\cdot A_S \]</div><div class="o">Formel</div>
+          <div class="w">Die Kraft, bis zu der sich die Schraube nicht bleibend verformt: Streckgrenze mal tragende Fläche.</div></div>
+        <div class="r"><div class="e">\[ \cU{F_e} = 640\,\frac{\text{N}}{\text{mm}^2}\cdot 58{,}0\,\text{mm}^2 \]</div><div class="o">einsetzen</div>
+          <div class="w">Werte mit Einheiten einsetzen. Zahlen und Einheiten werden getrennt malgenommen.</div></div>
+        <div class="r"><div class="e">\[ \cU{F_e} = 37\,120\,\text{N} \]</div><div class="o">\(640\cdot 58 = 37\,120\)</div>
+          <div class="w">Zahlen: \(640\cdot 58 = 37\,120\). Einheiten: \(\frac{\text{N}}{\text{mm}^2}\cdot\text{mm}^2 = \text{N}\) (die \(\text{mm}^2\) kürzen sich).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_e} \approx 37{,}1\,\text{kN}}} \]</div><div class="o">\(:1000\)</div>
+          <div class="w">Von N nach kN: durch 1000 teilen (Komma drei Stellen nach links): \(37\,120\,\text{N} = 37{,}12\,\text{kN}\).</div></div>
+        <div class="r"><div class="e">\[ \cU{F_m} = R_m\cdot A_S = 800\,\frac{\text{N}}{\text{mm}^2}\cdot 58{,}0\,\text{mm}^2 = 46\,400\,\text{N} \]</div><div class="o">einsetzen</div>
+          <div class="w">Dasselbe mit der Zugfestigkeit: \(800\cdot 58 = 46\,400\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_m} = 46{,}4\,\text{kN}}} \]</div><div class="o">\(:1000\)</div></div>
+      </div>
+      <p><b>Bedeutung:</b> Bis etwa \(37{,}1\,\text{kN}\) Zugkraft federt die Schraube nach dem Entlasten wieder zurück. Bei \(46{,}4\,\text{kN}\) reißt sie.
+        \(37{,}1\,\text{kN}\) entsprechen der Gewichtskraft von etwa \(3{,}8\,\text{t}\) (\(37\,120\,\text{N} : 9{,}81\,\tfrac{\text{N}}{\text{kg}} \approx 3784\,\text{kg}\)) —
+        das trägt eine einzige Schraube, die kaum dicker ist als ein Bleistift!</p>
+      <p>Zum Nachrechnen: <a href="#/tool/festigkeit/k88m10">Werkzeug, Beispiel M10 · 8.8</a>.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="fk-bsp8">
+    <div class="bsp-h">Beispiel 8 · Schraube M12, Klasse 10.9</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Gewinde M12, Festigkeitsklasse 10.9</div>
+        <div><b>Gesucht:</b> \(\cU{F_e}\), \(\cU{F_m}\)</div></div>
+      <p><b>Schritt 1 — Werte zusammensuchen:</b> M12 hat \(A_S = 84{,}3\,\text{mm}^2\). Klasse 10.9 (wie in <a href="#/thema/festigkeit/fk-bsp2">Beispiel 2</a>):
+        \(x = 10\), \(y = 9\), also \(R_m = 1000\,\text{N/mm}^2\) und \(R_e = 10\cdot 9\cdot 10 = 900\,\text{N/mm}^2\).</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{F_e} = R_e\cdot A_S = 900\,\frac{\text{N}}{\text{mm}^2}\cdot 84{,}3\,\text{mm}^2 \]</div><div class="o">einsetzen</div>
+          <div class="w">Streckgrenze mal Spannungsquerschnitt.</div></div>
+        <div class="r"><div class="e">\[ \cU{F_e} = 75\,870\,\text{N} \]</div><div class="o">\(900\cdot 84{,}3\)</div>
+          <div class="w">\(900\cdot 84{,}3 = 75\,870\). Die Einheit \(\text{mm}^2\) kürzt sich, übrig bleibt N.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_e} \approx 75{,}87\,\text{kN}}} \]</div><div class="o">\(:1000\)</div></div>
+        <div class="r"><div class="e">\[ \cU{F_m} = R_m\cdot A_S = 1000\,\frac{\text{N}}{\text{mm}^2}\cdot 84{,}3\,\text{mm}^2 = 84\,300\,\text{N} \]</div><div class="o">einsetzen</div>
+          <div class="w">Mal 1000 heißt: Komma drei Stellen nach rechts.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_m} = 84{,}3\,\text{kN}}} \]</div><div class="o">\(:1000\)</div></div>
+      </div>
+      <p>Hier liegen \(F_e\) und \(F_m\) nah beieinander (\(90\,\%\)) — typisch für 10.9.
+        Zum Nachrechnen: <a href="#/tool/festigkeit/k109m12">Werkzeug, Beispiel M12 · 10.9</a>.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="fk-bsp9">
+    <div class="bsp-h">Beispiel 9 · Schraube M8, Klasse 4.6</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Gewinde M8, Festigkeitsklasse 4.6</div>
+        <div><b>Gesucht:</b> \(\cU{F_e}\), \(\cU{F_m}\)</div></div>
+      <p><b>Schritt 1 — Werte zusammensuchen:</b> M8 hat \(A_S = 36{,}6\,\text{mm}^2\). Klasse 4.6 (wie in <a href="#/thema/festigkeit/fk-bsp4">Beispiel 4</a>):
+        \(R_m = 400\,\text{N/mm}^2\), \(R_e = 4\cdot 6\cdot 10 = 240\,\text{N/mm}^2\).</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{F_e} = R_e\cdot A_S = 240\,\frac{\text{N}}{\text{mm}^2}\cdot 36{,}6\,\text{mm}^2 = 8784\,\text{N} \]</div><div class="o">einsetzen</div>
+          <div class="w">\(240\cdot 36{,}6 = 8784\). Einheiten: \(\text{N/mm}^2\cdot\text{mm}^2 = \text{N}\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_e} \approx 8{,}78\,\text{kN}}} \]</div><div class="o">\(:1000\)</div></div>
+        <div class="r"><div class="e">\[ \cU{F_m} = R_m\cdot A_S = 400\,\frac{\text{N}}{\text{mm}^2}\cdot 36{,}6\,\text{mm}^2 = 14\,640\,\text{N} \]</div><div class="o">einsetzen</div>
+          <div class="w">\(400\cdot 36{,}6 = 14\,640\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_m} \approx 14{,}64\,\text{kN}}} \]</div><div class="o">\(:1000\)</div></div>
+      </div>
+      <p>Kleine Schraube, weicher Stahl: Diese Schraube hält nicht einmal ein Viertel von Beispiel 7.
+        Zum Nachrechnen: <a href="#/tool/festigkeit/k46m8">Werkzeug, Beispiel M8 · 4.6</a>.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="fk-bsp10">
+    <div class="bsp-h">Beispiel 10 · Schraube M16, Klasse 12.9</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Gewinde M16, Festigkeitsklasse 12.9</div>
+        <div><b>Gesucht:</b> \(\cU{F_e}\), \(\cU{F_m}\)</div></div>
+      <p><b>Schritt 1 — Werte zusammensuchen:</b> M16 hat \(A_S = 157\,\text{mm}^2\). Klasse 12.9 (wie in <a href="#/thema/festigkeit/fk-bsp3">Beispiel 3</a>):
+        \(R_m = 1200\,\text{N/mm}^2\), \(R_e = 12\cdot 9\cdot 10 = 1080\,\text{N/mm}^2\).</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{F_e} = R_e\cdot A_S = 1080\,\frac{\text{N}}{\text{mm}^2}\cdot 157\,\text{mm}^2 = 169\,560\,\text{N} \]</div><div class="o">einsetzen</div>
+          <div class="w">\(1080\cdot 157 = 169\,560\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_e} \approx 169{,}56\,\text{kN}}} \]</div><div class="o">\(:1000\)</div></div>
+        <div class="r"><div class="e">\[ \cU{F_m} = R_m\cdot A_S = 1200\,\frac{\text{N}}{\text{mm}^2}\cdot 157\,\text{mm}^2 = 188\,400\,\text{N} \]</div><div class="o">einsetzen</div>
+          <div class="w">\(1200\cdot 157 = 188\,400\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_m} = 188{,}4\,\text{kN}}} \]</div><div class="o">\(:1000\)</div></div>
+      </div>
+      <p>Fast \(170\,\text{kN}\) — das ist die Gewichtskraft von gut \(17\,\text{t}\), also etwa einem voll beladenen Lastwagen.
+        Zum Nachrechnen: <a href="#/tool/festigkeit/k129m16">Werkzeug, Beispiel M16 · 12.9</a>.</p>
+    </div>
+  </div>
+  <figure class="fig"><svg viewBox="0 0 660 252" width="660" role="img" aria-label="Balken: Kraft bis zur Streckgrenze und Bruchkraft für M8 4.6, M10 8.8, M12 10.9 und M16 12.9">
+<line x1="130" y1="32" x2="130" y2="222" class="grid"/>
+<text x="130" y="240" class="ts" text-anchor="middle">0 kN</text>
+<line x1="210" y1="32" x2="210" y2="222" class="grid"/>
+<text x="210" y="240" class="ts" text-anchor="middle">50 kN</text>
+<line x1="290" y1="32" x2="290" y2="222" class="grid"/>
+<text x="290" y="240" class="ts" text-anchor="middle">100 kN</text>
+<line x1="370" y1="32" x2="370" y2="222" class="grid"/>
+<text x="370" y="240" class="ts" text-anchor="middle">150 kN</text>
+<line x1="450" y1="32" x2="450" y2="222" class="grid"/>
+<text x="450" y="240" class="ts" text-anchor="middle">200 kN</text>
+<text x="330" y="20" class="ts" text-anchor="middle">blau: F<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4"> (bis hier keine bleibende Verformung) · grau: </tspan>F<tspan dy="4" font-size="74%">m</tspan><tspan dy="-4"> (Bruch)</tspan></text>
+<text x="120" y="55" class="tv" text-anchor="end">M8 · 4.6</text>
+<rect x="130" y="39" width="23.4" height="22" class="body"/>
+<rect x="130" y="39" width="14.1" height="22" class="flowR"/>
+<line x1="144.1" y1="39" x2="144.1" y2="61" class="ln"/>
+<text x="161.4" y="55" class="ts" text-anchor="start">F<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4"> ≈ 8,8 kN · </tspan>F<tspan dy="4" font-size="74%">m</tspan><tspan dy="-4"> ≈ 14,6 kN</tspan></text>
+<text x="120" y="103" class="tv" text-anchor="end">M10 · 8.8</text>
+<rect x="130" y="87" width="74.2" height="22" class="body"/>
+<rect x="130" y="87" width="59.4" height="22" class="flowR"/>
+<line x1="189.4" y1="87" x2="189.4" y2="109" class="ln"/>
+<text x="212.2" y="103" class="ts" text-anchor="start">F<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4"> ≈ 37,1 kN · </tspan>F<tspan dy="4" font-size="74%">m</tspan><tspan dy="-4"> ≈ 46,4 kN</tspan></text>
+<text x="120" y="151" class="tv" text-anchor="end">M12 · 10.9</text>
+<rect x="130" y="135" width="134.9" height="22" class="body"/>
+<rect x="130" y="135" width="121.4" height="22" class="flowR"/>
+<line x1="251.4" y1="135" x2="251.4" y2="157" class="ln"/>
+<text x="272.9" y="151" class="ts" text-anchor="start">F<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4"> ≈ 75,9 kN · </tspan>F<tspan dy="4" font-size="74%">m</tspan><tspan dy="-4"> ≈ 84,3 kN</tspan></text>
+<text x="120" y="199" class="tv" text-anchor="end">M16 · 12.9</text>
+<rect x="130" y="183" width="301.4" height="22" class="body"/>
+<rect x="130" y="183" width="271.3" height="22" class="flowR"/>
+<line x1="401.3" y1="183" x2="401.3" y2="205" class="ln"/>
+<text x="439.4" y="199" class="ts" text-anchor="start">F<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4"> ≈ 169,6 kN · </tspan>F<tspan dy="4" font-size="74%">m</tspan><tspan dy="-4"> ≈ 188,4 kN</tspan></text>
+</svg>
+    <figcaption>Bild 12: Die vier Schrauben aus Beispiel 7 bis 10 im Vergleich. Blau: \(F_e\), grau (ganzer Balken): \(F_m\).
+      Größeres Gewinde <b>und</b> höhere Klasse — beides vergrößert die Kraft.</figcaption>
+  </figure>
+  <div class="box fazit"><div class="lbl">✅ Fazit — das Rezept</div>
+    <ol>
+      <li>\(A_S\) aus der Gewindetabelle ablesen.</li>
+      <li>Aus der Klasse \(x.y\): \(R_e = x\cdot y\cdot 10\) und \(R_m = x\cdot 100\) (in \(\text{N/mm}^2\)).</li>
+      <li>\(F_e = R_e\cdot A_S\) und \(F_m = R_m\cdot A_S\) — das Ergebnis ist in <b>Newton</b>.</li>
+      <li>Für kN durch 1000 teilen.</li>
+    </ol>
+  </div>
+  <details class="probe"><summary>Probier selbst: Schraube M20, Klasse 8.8 — wie groß ist \(F_e\)?</summary>
+    <div class="pb"><p>\(A_S = 245\,\text{mm}^2\), \(R_e = 640\,\text{N/mm}^2\).
+      \(F_e = 640\,\tfrac{\text{N}}{\text{mm}^2}\cdot 245\,\text{mm}^2 = 156\,800\,\text{N} = 156{,}8\,\text{kN}\).</p></div>
+  </details>
+  <details class="probe"><summary>Probier selbst: Schraube M6, Klasse 8.8 — \(F_e\) und \(F_m\)?</summary>
+    <div class="pb"><p>\(A_S = 20{,}1\,\text{mm}^2\).
+      \(F_e = 640\cdot 20{,}1\,\text{N} = 12\,864\,\text{N} \approx 12{,}9\,\text{kN}\),
+      \(F_m = 800\cdot 20{,}1\,\text{N} = 16\,080\,\text{N} \approx 16{,}1\,\text{kN}\).</p></div>
+  </details>
+  <details class="probe"><summary>Probier selbst: Schraube M24, Klasse 5.6 — bei welcher Kraft reißt sie?</summary>
+    <div class="pb"><p>Gefragt ist die Bruchkraft \(F_m\). \(A_S = 353\,\text{mm}^2\), \(R_m = 5\cdot 100 = 500\,\text{N/mm}^2\).
+      \(F_m = 500\cdot 353\,\text{N} = 176\,500\,\text{N} = 176{,}5\,\text{kN}\).
+      (Zum Vergleich \(F_e = 300\cdot 353\,\text{N} = 105\,900\,\text{N} \approx 105{,}9\,\text{kN}\).)</p></div>
+  </details>
+</section>
+
+<!-- ================================================================== 5 -->
+<section class="sec" id="fk-mutter">
+  <h2>5 · Muttern: eine einzige Zahl</h2>
+  <p>Auch Muttern haben eine Festigkeitsklasse. Bei ihnen ist es aber nur <b>eine Zahl</b>, zum Beispiel <b>8</b> oder <b>10</b>.
+    Sie steht auf einer Fläche der Mutter (Bild 13).</p>
+  <figure class="fig"><svg viewBox="0 0 430 240" width="430" role="img" aria-label="Sechskantmutter von oben mit der Kennzahl 8 und dem Innengewinde">
+<path d="M225,120 L177.5,202.3 L82.5,202.3 L35,120 L82.5,37.7 L177.5,37.7 z" class="body"/>
+<circle cx="130" cy="120" r="78" class="thin"/>
+<circle cx="130" cy="120" r="34" class="pin"/>
+<path d="M171,120 A41,41 0 1 1 130,79" class="thin"/>
+<text x="130" y="70" class="tv" text-anchor="middle"><tspan font-size="160%" font-weight="700">8</tspan></text>
+<line x1="142" y1="62" x2="250" y2="62" class="thin"/>
+<text x="256" y="58" class="tv" text-anchor="start">Festigkeitsklasse</text>
+<text x="256" y="76" class="tv" text-anchor="start">der Mutter: 8</text>
+<line x1="159.4" y1="137" x2="250" y2="160" class="thin"/>
+<text x="256" y="164" class="tv" text-anchor="start">Innengewinde</text>
+<text x="256" y="182" class="ts" text-anchor="start">für eine Schraube M10</text>
+</svg>
+    <figcaption>Bild 13: Sechskantmutter M10 von oben. Die Zahl 8 ist ihre Festigkeitsklasse. In der Mitte das Innengewinde
+      (dicker Kreis: Kerndurchmesser, dünner Dreiviertelkreis: Gewinde-Außendurchmesser — so zeichnet man ein Innengewinde in der technischen Zeichnung).</figcaption>
+  </figure>
+  <p>Die Zahl der Mutter passt zur <b>ersten Zahl</b> der Schraube. Mal 100 genommen, gibt sie die Zugfestigkeit \(R_m\) der Schraube an,
+    die man mit dieser Mutter voll belasten darf: Eine Mutter <b>8</b> passt zu einer Schraube <b>8.8</b> (\(R_m = 800\,\text{N/mm}^2\)),
+    eine Mutter <b>10</b> zu einer Schraube <b>10.9</b> (\(R_m = 1000\,\text{N/mm}^2\)).</p>
+  <table>
+    <tr><th>Schraube</th><th>4.6 · 4.8</th><th>5.6 · 5.8</th><th>6.8</th><th>8.8</th><th>9.8</th><th>10.9</th><th>12.9</th></tr>
+    <tr><th>Mutter (mindestens)</th><td>4</td><td>5</td><td>6</td><td>8</td><td>9</td><td>10</td><td>12</td></tr>
+  </table>
+  <div class="formel"><div class="lbl">Regel</div>
+    <p>Die Mutter muss <b>mindestens so fest</b> sein wie die Schraube: <b>Zahl der Mutter ≥ erste Zahl der Schraube</b>.
+      Eine festere Mutter ist immer erlaubt, eine schwächere nie.</p>
+  </div>
+  <div class="box warum"><div class="lbl">❓ Warum muss die Mutter mindestens so fest sein?</div>
+    <p>Wird eine Verbindung zu stark belastet, gibt es zwei Möglichkeiten, wie sie versagt:</p>
+    <ul>
+      <li><b>Die Schraube reißt im Gewinde oder Schaft.</b> Das merkt man meist schon beim Anziehen: Die Schraube „gibt nach“, wird länger, bricht ab.</li>
+      <li><b>Die Gewindegänge der Mutter werden abgeschert</b> („das Gewinde ist ausgerissen“). Das sieht man von außen oft nicht —
+        die Verbindung hält plötzlich nicht mehr, ohne Vorwarnung.</li>
+    </ul>
+    <p>Die erste Möglichkeit ist die „gutmütigere“. Darum macht man die Mutter so fest, dass im Zweifel die <b>Schraube</b> versagt und nicht die Mutter.</p>
+  </div>
+  <div class="bsp" id="fk-bsp11">
+    <div class="bsp-h">Beispiel 11 · Passt die Mutter?</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> vier Paarungen aus Schraube und Mutter</div>
+        <div><b>Gesucht:</b> Ist die Paarung erlaubt?</div></div>
+      <p>Vorgehen: Von der Schraube nur die <b>erste Zahl</b> nehmen und mit der Zahl der Mutter vergleichen. Die Mutterzahl muss gleich groß oder größer sein.</p>
+      <table>
+        <tr><th>Schraube</th><th>erste Zahl</th><th>Mutter</th><th>Vergleich</th><th>Ergebnis</th></tr>
+        <tr><td>M12 · 10.9</td><td>10</td><td>10</td><td>\(10 \ge 10\)</td><td>✅ passt genau</td></tr>
+        <tr><td>M10 · 8.8</td><td>8</td><td>8</td><td>\(8 \ge 8\)</td><td>✅ passt genau</td></tr>
+        <tr><td>M10 · 8.8</td><td>8</td><td>12</td><td>\(12 \ge 8\)</td><td>✅ erlaubt (Mutter fester als nötig)</td></tr>
+        <tr><td>M12 · 10.9</td><td>10</td><td>8</td><td>\(8 \lt 10\)</td><td>❌ Mutter zu schwach</td></tr>
+      </table>
+      <p>Bei der letzten Paarung würde die Mutter versagen, bevor die Schraube ihre volle Kraft erreicht.
+        Die teure Schraube 10.9 wäre umsonst gekauft.</p>
+    </div>
+  </div>
+  <details class="probe"><summary>Probier selbst: Welche Mutter brauchst du für eine Schraube 12.9? Darf auf eine Schraube 5.6 eine Mutter 8?</summary>
+    <div class="pb"><p>Schraube 12.9: erste Zahl 12 → Mutter mindestens <b>12</b>.</p>
+      <p>Schraube 5.6: erste Zahl 5. Mutter 8: \(8 \ge 5\) → <b>ja, erlaubt</b> (die Mutter ist fester als nötig).</p></div>
+  </details>
+</section>
+
+<!-- ================================================================== 6 -->
+<section class="sec" id="fk-auswahl">
+  <h2>6 · Schrauben vergleichen und auswählen</h2>
+  <p>Die Kraft \(F_e = R_e\cdot A_S\) hängt von <b>zwei</b> Dingen ab: von der Festigkeit (\(R_e\), aus der Klasse) und von der Fläche
+    (\(A_S\), aus der Größe). Man kann also eine dicke Schraube aus weichem Stahl nehmen — oder eine dünnere aus festem Stahl.
+    Welche hält mehr? Das muss man <b>ausrechnen</b>, raten geht schief.</p>
+
+  <h3 id="fk-vergleich">Klein und fest gegen groß und weich</h3>
+  <div class="bsp" id="fk-bsp12">
+    <div class="bsp-h">Beispiel 12 · M10 der Klasse 10.9 gegen M12 der Klasse 5.6</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Schraube A: M10, Klasse 10.9 · Schraube B: M12, Klasse 5.6</div>
+        <div><b>Gesucht:</b> \(\cU{F_e}\) beider Schrauben; welche hält mehr?</div></div>
+      <p><b>Schraube A (M10 · 10.9):</b> \(A_S = 58{,}0\,\text{mm}^2\), \(R_e = 10\cdot 9\cdot 10 = 900\,\text{N/mm}^2\).</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{F_{e,A}} = R_e\cdot A_S = 900\,\frac{\text{N}}{\text{mm}^2}\cdot 58{,}0\,\text{mm}^2 = 52\,200\,\text{N} \]</div><div class="o">einsetzen</div>
+          <div class="w">\(900\cdot 58 = 52\,200\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_{e,A}} = 52{,}2\,\text{kN}}} \]</div><div class="o">\(:1000\)</div></div>
+      </div>
+      <p><b>Schraube B (M12 · 5.6):</b> \(A_S = 84{,}3\,\text{mm}^2\), \(R_e = 5\cdot 6\cdot 10 = 300\,\text{N/mm}^2\).</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{F_{e,B}} = R_e\cdot A_S = 300\,\frac{\text{N}}{\text{mm}^2}\cdot 84{,}3\,\text{mm}^2 = 25\,290\,\text{N} \]</div><div class="o">einsetzen</div>
+          <div class="w">\(300\cdot 84{,}3 = 25\,290\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_{e,B}} \approx 25{,}3\,\text{kN}}} \]</div><div class="o">\(:1000\)</div></div>
+      </div>
+      <p><b>Vergleich:</b></p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \frac{F_{e,A}}{F_{e,B}} = \frac{52\,200\,\text{N}}{25\,290\,\text{N}} \approx 2{,}06 \]</div><div class="o">teilen</div>
+          <div class="w">Um zu sehen, „wie viel mal so viel“, teilt man die größere durch die kleinere Kraft. Die Einheit N kürzt sich weg.</div></div>
+      </div>
+      <figure class="fig"><svg viewBox="0 0 560 285" width="560" role="img" aria-label="Vergleich: kleine Schraube M10 der Klasse 10.9 gegen größere Schraube M12 der Klasse 5.6">
+<circle cx="140" cy="95" r="40" class="help"/>
+<circle cx="140" cy="95" r="34.4" class="fillR"/>
+<circle cx="140" cy="95" r="34.4" class="ln"/>
+<text x="140" y="30" class="tv" text-anchor="middle"><tspan font-size="110%" font-weight="700">M10 · 10.9</tspan></text>
+<text x="140" y="168" class="ts" text-anchor="middle">A<tspan dy="4" font-size="74%">S</tspan><tspan dy="-4"> = 58 mm²,  </tspan>R<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4"> = 900 N/mm²</tspan></text>
+<circle cx="420" cy="95" r="48" class="help"/>
+<circle cx="420" cy="95" r="41.4" class="fillR"/>
+<circle cx="420" cy="95" r="41.4" class="ln"/>
+<text x="420" y="30" class="tv" text-anchor="middle"><tspan font-size="110%" font-weight="700">M12 · 5.6</tspan></text>
+<text x="420" y="168" class="ts" text-anchor="middle">A<tspan dy="4" font-size="74%">S</tspan><tspan dy="-4"> = 84,3 mm²,  </tspan>R<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4"> = 300 N/mm²</tspan></text>
+<text x="280" y="197" class="ts" text-anchor="middle">F<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4"> = </tspan>R<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4"> · </tspan>A<tspan dy="4" font-size="74%">S</tspan></text>
+<text x="120" y="223" class="tv" text-anchor="end">M10 · 10.9</text>
+<rect x="130" y="207" width="313.2" height="22" class="flowR"/>
+<rect x="130" y="207" width="313.2" height="22" class="thin"/>
+<text x="450.2" y="223" class="tv" text-anchor="start">52,2 kN</text>
+<text x="120" y="259" class="tv" text-anchor="end">M12 · 5.6</text>
+<rect x="130" y="243" width="151.7" height="22" class="flowR"/>
+<rect x="130" y="243" width="151.7" height="22" class="thin"/>
+<text x="288.7" y="259" class="tv" text-anchor="start">25,3 kN</text>
+</svg>
+        <figcaption>Bild 14: Die M12 (rechts) hat zwar die größere Fläche (\(84{,}3\) statt \(58\,\text{mm}^2\), etwa \(1{,}45\)-mal so viel),
+          aber ihre Streckgrenze ist nur ein Drittel so groß (\(300\) statt \(900\,\text{N/mm}^2\)). Unterm Strich hält die kleinere M10 · 10.9 gut doppelt so viel.</figcaption>
+      </figure>
+      <div class="box fazit"><div class="lbl">✅ Fazit</div>
+        <p>Die <b>kleinere</b> Schraube M10 · 10.9 hält etwa <b>doppelt so viel</b> wie die größere M12 · 5.6.
+          Darum nimmt man im Fahrzeug- und Maschinenbau gern hochfeste Schrauben: Man spart Platz und Gewicht.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 id="fk-groesse">Welche Größe brauche ich?</h3>
+  <p>Oft ist die Kraft vorgegeben, und du sollst die passende Schraubengröße finden. Dann stellst du \(F_e = R_e\cdot A_S\) nach \(A_S\) um,
+    rechnest den <b>erforderlichen</b> Spannungsquerschnitt aus und suchst in der Tabelle die <b>nächstgrößere</b> Schraube.</p>
+  <div class="bsp" id="fk-bsp13">
+    <div class="bsp-h">Beispiel 13 · Eine Schraube soll 30 kN halten</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Zugkraft \(\cF{F} = 30\,\text{kN}\); die Schraube soll sich dabei nicht bleibend verformen</div>
+        <div><b>Gesucht:</b> kleinste passende Größe a) mit Klasse 8.8, b) mit Klasse 10.9</div></div>
+      <p><b>a) Klasse 8.8</b> (\(R_e = 640\,\text{N/mm}^2\)):</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cF{F} = R_e\cdot A_S \]</div><div class="o">\(:R_e\)</div>
+          <div class="w">Die Kraft darf höchstens \(F_e = R_e\cdot A_S\) sein. Wir wollen \(A_S\) wissen. \(A_S\) wird mal \(R_e\) genommen —
+            das Gegenteil ist „durch \(R_e\)“.</div></div>
+        <div class="r"><div class="e">\[ \cU{A_{S,\text{erf}}} = \frac{\cF{F}}{R_e} = \frac{30\,000\,\text{N}}{640\,\frac{\text{N}}{\text{mm}^2}} \]</div><div class="o">\(30\,\text{kN} = 30\,000\,\text{N}\)</div>
+          <div class="w">„erf“ heißt <b>erforderlich</b> (so viel braucht man mindestens). Vorher kN in N umrechnen, weil \(R_e\) in \(\text{N/mm}^2\) angegeben ist!</div></div>
+        <div class="r"><div class="e">\[ \cU{A_{S,\text{erf}}} \approx 46{,}9\,\text{mm}^2 \]</div><div class="o">\(30\,000 : 640\)</div>
+          <div class="w">\(30\,000 : 640 = 46{,}875\). Einheit: \(\text{N} : \frac{\text{N}}{\text{mm}^2} = \text{N}\cdot\frac{\text{mm}^2}{\text{N}} = \text{mm}^2\) — es kommt eine Fläche heraus, gut.</div></div>
+      </div>
+      <p>Jetzt in der Gewindetabelle die erste Schraube suchen, deren \(A_S\) <b>mindestens</b> \(46{,}9\,\text{mm}^2\) ist:
+        M8 hat \(36{,}6\,\text{mm}^2\) — zu wenig. M10 hat \(58{,}0\,\text{mm}^2\) — reicht.</p>
+      \[ \underline{\underline{\text{a) M10 (Klasse 8.8)}}} \]
+      <p><b>b) Klasse 10.9</b> (\(R_e = 900\,\text{N/mm}^2\)):</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{A_{S,\text{erf}}} = \frac{\cF{F}}{R_e} = \frac{30\,000\,\text{N}}{900\,\frac{\text{N}}{\text{mm}^2}} \approx 33{,}3\,\text{mm}^2 \]</div><div class="o">einsetzen</div>
+          <div class="w">Gleiche Formel, nur das größere \(R_e\). Die erforderliche Fläche wird kleiner.</div></div>
+      </div>
+      <p>M6 hat \(20{,}1\,\text{mm}^2\) — zu wenig. M8 hat \(36{,}6\,\text{mm}^2\) — reicht.</p>
+      \[ \underline{\underline{\text{b) M8 (Klasse 10.9)}}} \]
+      <p>Mit der festeren Klasse kommst du eine Größe kleiner aus.</p>
+      <div class="box falle"><div class="lbl">⚠️ Wichtig</div>
+        <p>In diesem Beispiel wird die Schraube <b>bis genau an die Streckgrenze</b> ausgelegt. Das macht man in Wirklichkeit nie —
+          man rechnet immer mit einer Sicherheit. Wie das geht, steht in Abschnitt 7.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 id="fk-klasse">Welche Klasse brauche ich?</h3>
+  <p>Manchmal ist die Größe vorgegeben (zum Beispiel, weil das Loch schon gebohrt ist), und du sollst die Klasse finden.
+    Dann stellst du nach \(R_e\) um.</p>
+  <div class="bsp" id="fk-bsp14">
+    <div class="bsp-h">Beispiel 14 · Eine M12 soll 50 kN halten</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Gewinde M12 (\(A_S = 84{,}3\,\text{mm}^2\)), Zugkraft \(\cF{F} = 50\,\text{kN}\) ohne bleibende Verformung</div>
+        <div><b>Gesucht:</b> niedrigste ausreichende Festigkeitsklasse</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cF{F} = R_e\cdot A_S \]</div><div class="o">\(:A_S\)</div>
+          <div class="w">Wir wollen \(R_e\). \(R_e\) wird mal \(A_S\) genommen — also beide Seiten durch \(A_S\).</div></div>
+        <div class="r"><div class="e">\[ \cU{R_{e,\text{erf}}} = \frac{\cF{F}}{A_S} = \frac{50\,000\,\text{N}}{84{,}3\,\text{mm}^2} \]</div><div class="o">einsetzen</div>
+          <div class="w">\(50\,\text{kN} = 50\,000\,\text{N}\). Kraft durch Fläche — das ist genau die Spannung in der Schraube.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{R_{e,\text{erf}}} \approx 593{,}1\,\frac{\text{N}}{\text{mm}^2}}} \]</div><div class="o">\(50\,000 : 84{,}3\)</div></div>
+      </div>
+      <p>Jetzt in der Klassen-Tabelle (Abschnitt 3) die erste Klasse suchen, deren \(R_e\) mindestens \(593{,}1\,\text{N/mm}^2\) ist:</p>
+      <ul>
+        <li>6.8: \(R_e = 480\,\text{N/mm}^2\) — kleiner als \(593{,}1\) → <b>reicht nicht</b>.</li>
+        <li>8.8: \(R_e = 640\,\text{N/mm}^2\) — größer als \(593{,}1\) → <b>reicht</b>.</li>
+      </ul>
+      \[ \underline{\underline{\text{Klasse 8.8}}} \]
+      <p>Probe: \(F_e = 640\cdot 84{,}3\,\text{N} = 53\,952\,\text{N} \approx 54{,}0\,\text{kN}\) — das ist mehr als \(50\,\text{kN}\) ✓.</p>
+    </div>
+  </div>
+  <details class="probe"><summary>Probier selbst: Welche Größe (Klasse 8.8) brauchst du für \(F = 20\,\text{kN}\) ohne bleibende Verformung?</summary>
+    <div class="pb"><p>\(A_{S,\text{erf}} = \frac{20\,000\,\text{N}}{640\,\text{N/mm}^2} = 31{,}25\,\text{mm}^2\).
+      M6 hat \(20{,}1\) (zu wenig), M8 hat \(36{,}6\,\text{mm}^2\) (reicht) → <b>M8</b>.</p></div>
+  </details>
+  <details class="probe"><summary>Probier selbst: Eine M16 soll \(100\,\text{kN}\) ohne bleibende Verformung halten. Welche Klasse?</summary>
+    <div class="pb"><p>\(R_{e,\text{erf}} = \frac{100\,000\,\text{N}}{157\,\text{mm}^2} \approx 636{,}9\,\text{N/mm}^2\).
+      6.8 hat \(480\) (zu wenig), 8.8 hat \(640\,\text{N/mm}^2\) (reicht, aber nur ganz knapp) → <b>8.8</b>.
+      Weil es so knapp ist, würde man in der Praxis eher 10.9 nehmen (siehe Sicherheit in Abschnitt 7).</p></div>
+  </details>
+</section>
+
+<!-- ================================================================== 7 -->
+<section class="sec" id="fk-sicher">
+  <h2>7 · Verbindung zur Sicherheitszahl</h2>
+  <p>In Abschnitt 6 haben wir Schrauben so ausgelegt, dass sie die Kraft <b>gerade eben</b> ohne bleibende Verformung aushalten.
+    So macht man es in Wirklichkeit <b>nie</b>. Eine Schraube wird nie bis an \(R_e\) belastet. Gründe:</p>
+  <ul>
+    <li>Der Stahl ist nicht überall gleich gut — die Werte in der Tabelle sind Nennwerte, die echten Werte streuen ein wenig.</li>
+    <li>Die Kraft ist nicht immer genau bekannt. Es gibt Stöße, Schwingungen und Überlast.</li>
+    <li>Unsere Rechnung ist vereinfacht (zum Beispiel denken wir hier nicht an die Vorspannung beim Anziehen oder an Rost).</li>
+  </ul>
+  <p>Darum lässt man <b>Reserve</b>. Wie viel Reserve, sagt die <b>Sicherheitszahl</b> \(\nu\) (griechischer Buchstabe „ny“):</p>
+  <div class="formel"><div class="lbl">Sicherheitszahl</div>
+    \[ \nu = \frac{R_e}{\sigma_{\text{vorh}}} \qquad\qquad \sigma_{\text{zul}} = \frac{R_e}{\nu} \]
+    <p>\(\sigma_{\text{vorh}}\) = <b>vorhandene</b> Spannung (die, die wirklich auftritt: \(\sigma_{\text{vorh}} = \frac{F}{A_S}\)).
+      \(\sigma_{\text{zul}}\) = <b>zulässige</b> Spannung (die, die man höchstens erlauben darf).
+      \(\nu = 1{,}5\) heißt: Die Streckgrenze ist \(1{,}5\)-mal so groß wie die Spannung, die man erlaubt.</p>
+  </div>
+  <figure class="fig"><svg viewBox="0 0 620 226" width="620" role="img" aria-label="Spannungsskala einer Schraube 8.8: erlaubter Bereich bis sigma zul, Reserve bis R_e, bleibende Verformung bis R_m, dann Bruch">
+<text x="40" y="30" class="tv" text-anchor="start">Schraube 8.8, Sicherheitszahl ν = 1,5</text>
+<rect x="40" y="90" width="256" height="40" class="fillV"/>
+<rect x="296" y="90" width="128" height="40" class="fillR"/>
+<rect x="424" y="90" width="96" height="40" class="fillF"/>
+<rect x="520" y="90" width="60" height="40" class="gnd"/>
+<text x="168" y="115" class="ts" text-anchor="middle">erlaubt</text>
+<text x="360" y="115" class="ts" text-anchor="middle">Reserve</text>
+<text x="472" y="115" class="ts" text-anchor="middle">verformt</text>
+<text x="550" y="115" class="tv" text-anchor="middle">Bruch</text>
+<line x1="296" y1="80" x2="296" y2="140" class="ln"/>
+<line x1="424" y1="80" x2="424" y2="140" class="ln"/>
+<line x1="520" y1="80" x2="520" y2="140" class="ln"/>
+<text x="296" y="72" class="tv" text-anchor="middle">σ<tspan dy="4" font-size="74%">zul</tspan><tspan dy="-4"> ≈ 427</tspan></text>
+<text x="424" y="72" class="tv" text-anchor="middle">R<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4"> = 640</tspan></text>
+<text x="520" y="72" class="tv" text-anchor="middle">R<tspan dy="4" font-size="74%">m</tspan><tspan dy="-4"> = 800</tspan></text>
+<line x1="40" y1="140" x2="580" y2="140" class="axis"/>
+<line x1="40" y1="140" x2="40" y2="146" class="axis"/>
+<text x="40" y="160" class="ts" text-anchor="middle">0</text>
+<line x1="160" y1="140" x2="160" y2="146" class="axis"/>
+<text x="160" y="160" class="ts" text-anchor="middle">200</text>
+<line x1="280" y1="140" x2="280" y2="146" class="axis"/>
+<text x="280" y="160" class="ts" text-anchor="middle">400</text>
+<line x1="400" y1="140" x2="400" y2="146" class="axis"/>
+<text x="400" y="160" class="ts" text-anchor="middle">600</text>
+<line x1="520" y1="140" x2="520" y2="146" class="axis"/>
+<text x="520" y="160" class="ts" text-anchor="middle">800</text>
+<text x="604" y="182" class="ts" text-anchor="end">σ in N/mm²</text>
+<line x1="40" y1="180" x2="296" y2="180" class="dim"/>
+<text x="168" y="172" class="ts" text-anchor="middle">σ<tspan dy="4" font-size="74%">zul</tspan><tspan dy="-4"> = </tspan>R<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4"> : ν = 640 : 1,5</tspan></text>
+<line x1="40" y1="212" x2="424" y2="212" class="dim"/>
+<text x="232" y="204" class="ts" text-anchor="middle">R<tspan dy="4" font-size="74%">e</tspan><tspan dy="-4"> = 1,5 · </tspan>σ<tspan dy="4" font-size="74%">zul</tspan></text>
+</svg>
+    <figcaption>Bild 15: Spannungsskala einer Schraube 8.8 mit \(\nu = 1{,}5\). Grün: erlaubter Bereich bis \(\sigma_{\text{zul}} \approx 427\,\text{N/mm}^2\).
+      Blau: Reserve bis \(R_e\). Rot: bleibende Verformung bis \(R_m\). Danach Bruch.</figcaption>
+  </figure>
+  <p>Ausführlich mit vielen Beispielen erklärt in <a href="#/thema/sicherheit">Thema 10 · Sicherheitszahl</a>. Hier zwei typische Aufgaben,
+    damit du siehst, wie die Festigkeitsklasse dort hineinspielt.</p>
+
+  <div class="bsp" id="fk-bsp15">
+    <div class="bsp-h">Beispiel 15 · Welche Kraft darf eine M10 · 8.8 mit \(\nu = 1{,}5\) tragen?</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Gewinde M10 (\(A_S = 58{,}0\,\text{mm}^2\)), Klasse 8.8, Sicherheitszahl \(\nu = 1{,}5\)</div>
+        <div><b>Gesucht:</b> zulässige Spannung \(\sigma_{\text{zul}}\), zulässige Kraft \(\cU{F_{\text{zul}}}\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ R_e = 8\cdot 8\cdot 10\,\frac{\text{N}}{\text{mm}^2} = 640\,\frac{\text{N}}{\text{mm}^2} \]</div><div class="o">aus 8.8</div>
+          <div class="w">Zuerst die Streckgrenze aus der Klasse holen (erste mal zweite Zahl mal 10).</div></div>
+        <div class="r"><div class="e">\[ \sigma_{\text{zul}} = \frac{R_e}{\nu} = \frac{640\,\frac{\text{N}}{\text{mm}^2}}{1{,}5} \approx 426{,}7\,\frac{\text{N}}{\text{mm}^2} \]</div><div class="o">einsetzen</div>
+          <div class="w">Die Streckgrenze durch die Sicherheitszahl teilen. So bleibt die Spannung um den Faktor \(1{,}5\) unter \(R_e\).</div></div>
+        <div class="r"><div class="e">\[ \cU{F_{\text{zul}}} = \sigma_{\text{zul}}\cdot A_S = 426{,}67\,\frac{\text{N}}{\text{mm}^2}\cdot 58{,}0\,\text{mm}^2 \]</div><div class="o">einsetzen</div>
+          <div class="w">Wie in Abschnitt 4: Kraft = Spannung mal Fläche. Mit dem ungerundeten Wert weiterrechnen.</div></div>
+        <div class="r"><div class="e">\[ \cU{F_{\text{zul}}} \approx 24\,747\,\text{N} \]</div><div class="o">\(426{,}67\cdot 58\)</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_{\text{zul}}} \approx 24{,}7\,\text{kN}}} \]</div><div class="o">\(:1000\)</div></div>
+      </div>
+      <p><b>Kontrolle:</b> Ohne Sicherheit wären es \(F_e = 37{,}12\,\text{kN}\) (Beispiel 7). Und tatsächlich: \(37{,}12\,\text{kN} : 1{,}5 \approx 24{,}7\,\text{kN}\) ✓.
+        Man darf also auch rechnen: \(F_{\text{zul}} = \frac{F_e}{\nu}\).</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="fk-bsp16">
+    <div class="bsp-h">Beispiel 16 · Wie sicher ist eine M12 · 8.8 bei 30 kN?</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Gewinde M12 (\(A_S = 84{,}3\,\text{mm}^2\)), Klasse 8.8, Zugkraft \(\cF{F} = 30\,\text{kN}\); gefordert ist \(\nu \ge 1{,}5\)</div>
+        <div><b>Gesucht:</b> vorhandene Spannung \(\sigma_{\text{vorh}}\), Sicherheitszahl \(\cU{\nu}\); reicht das?</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \sigma_{\text{vorh}} = \frac{\cF{F}}{A_S} = \frac{30\,000\,\text{N}}{84{,}3\,\text{mm}^2} \approx 355{,}9\,\frac{\text{N}}{\text{mm}^2} \]</div><div class="o">einsetzen</div>
+          <div class="w">Die Spannung, die wirklich in der Schraube herrscht: Kraft (in N!) durch Spannungsquerschnitt.</div></div>
+        <div class="r"><div class="e">\[ \cU{\nu} = \frac{R_e}{\sigma_{\text{vorh}}} = \frac{640\,\frac{\text{N}}{\text{mm}^2}}{355{,}87\,\frac{\text{N}}{\text{mm}^2}} \]</div><div class="o">einsetzen</div>
+          <div class="w">\(R_e = 640\,\text{N/mm}^2\) aus der Klasse 8.8. Die Einheiten kürzen sich: \(\nu\) hat keine Einheit.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{\nu} \approx 1{,}80}} \]</div><div class="o">\(640 : 355{,}87\)</div></div>
+      </div>
+      <p>\(1{,}80 \ge 1{,}5\) → <b>Die Schraube ist ausreichend sicher.</b> Sie hält das \(1{,}8\)-Fache der Kraft, bevor sie sich bleibend verformt.</p>
+    </div>
+  </div>
+  <details class="probe"><summary>Probier selbst: Welche Kraft darf eine M8 · 8.8 mit \(\nu = 2\) tragen?</summary>
+    <div class="pb"><p>\(R_e = 640\,\text{N/mm}^2\), \(\sigma_{\text{zul}} = \frac{640}{2} = 320\,\text{N/mm}^2\), \(A_S = 36{,}6\,\text{mm}^2\).
+      \(F_{\text{zul}} = 320\cdot 36{,}6\,\text{N} = 11\,712\,\text{N} \approx 11{,}7\,\text{kN}\).</p></div>
+  </details>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p>Die Festigkeitsklasse liefert \(R_e\). Mit der Sicherheitszahl wird daraus die zulässige Spannung \(\sigma_{\text{zul}} = \frac{R_e}{\nu}\).
+      Die Schraube wird nur bis \(\sigma_{\text{zul}}\) belastet — nie bis \(R_e\).</p>
+  </div>
+</section>
+
+<!-- ================================================================== 8 -->
+<section class="sec" id="fk-fallen">
+  <h2>8 · Typische Fallen</h2>
+
+  <h3 id="fk-f-punkt">Falle 1: Den Punkt als Komma lesen</h3>
+  <div class="box falle"><div class="lbl">⚠️ Falsch</div>
+    <p>„8.8 ist acht Komma acht, also \(R_m = 8{,}8\cdot 100 = 880\,\text{N/mm}^2\).“</p></div>
+  <div class="box fazit"><div class="lbl">✅ Richtig</div>
+    <p>Der Punkt trennt zwei Zahlen. Die erste Zahl ist 8: \(R_m = 8\cdot 100 = 800\,\text{N/mm}^2\). Die zweite 8 gehört zur Streckgrenze.</p></div>
+
+  <h3 id="fk-f-zehn">Falle 2: Bei 10.9 und 12.9 nur eine Ziffer nehmen</h3>
+  <div class="box falle"><div class="lbl">⚠️ Falsch</div>
+    <p>„10.9: erste Zahl 1, also \(R_m = 100\,\text{N/mm}^2\).“ Oder: „12.9: \(R_e = 2\cdot 9\cdot 10 = 180\).“</p></div>
+  <div class="box fazit"><div class="lbl">✅ Richtig</div>
+    <p>Erste Zahl = alles vor dem Punkt: 10 bzw. 12. Also \(R_m = 1000\) bzw. \(1200\,\text{N/mm}^2\) und \(R_e = 900\) bzw. \(1080\,\text{N/mm}^2\).</p></div>
+
+  <h3 id="fk-f-zehnfach">Falle 3: Das „mal 10“ vergessen</h3>
+  <div class="box falle"><div class="lbl">⚠️ Falsch</div>
+    <p>„8.8: \(R_e = 8\cdot 8 = 64\,\text{N/mm}^2\).“ Das ist zehnmal zu wenig.</p></div>
+  <div class="box fazit"><div class="lbl">✅ Richtig</div>
+    <p>\(R_e = 8\cdot 8\cdot 10 = 640\,\text{N/mm}^2\). <b>Plausibilitäts-Check:</b> Bei den Klassen aus Abschnitt 3 liegt \(R_e\) immer zwischen \(240\) und \(1080\,\text{N/mm}^2\),
+      \(R_m\) zwischen \(400\) und \(1200\,\text{N/mm}^2\). Ein Wert wie 64 oder 6400 kann nicht stimmen.</p></div>
+
+  <h3 id="fk-f-durchmesser">Falle 4: Mit dem Nenndurchmesser statt mit \(A_S\) rechnen</h3>
+  <p>Diese Falle ist gefährlich, weil das Ergebnis „vernünftig“ aussieht — es ist aber zu groß, also auf der <b>unsicheren</b> Seite.</p>
+  <div class="bsp" id="fk-bsp17">
+    <div class="bsp-h">Beispiel 17 · Wie groß ist der Fehler bei M10 · 8.8?</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> M10, Klasse 8.8 (\(R_e = 640\,\text{N/mm}^2\))</div>
+        <div><b>Gesucht:</b> \(F_e\) einmal falsch (mit \(d = 10\,\text{mm}\)) und einmal richtig (mit \(A_S\)); Unterschied</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ A_{\text{falsch}} = \frac{\pi}{4}\cdot d^2 = \frac{\pi}{4}\cdot (10\,\text{mm})^2 \approx 78{,}54\,\text{mm}^2 \]</div><div class="o">Kreisfläche</div>
+          <div class="w">So rechnet man, wenn man das Gewinde vergisst: voller Kreis mit dem Außendurchmesser.</div></div>
+        <div class="r"><div class="e">\[ F_{e,\text{falsch}} = 640\,\frac{\text{N}}{\text{mm}^2}\cdot 78{,}54\,\text{mm}^2 \approx 50\,265\,\text{N} \approx 50{,}3\,\text{kN} \]</div><div class="o">einsetzen</div>
+          <div class="w">Mit der zu großen Fläche kommt eine zu große Kraft heraus.</div></div>
+        <div class="r"><div class="e">\[ F_{e,\text{richtig}} = 640\,\frac{\text{N}}{\text{mm}^2}\cdot 58{,}0\,\text{mm}^2 = 37\,120\,\text{N} \approx 37{,}1\,\text{kN} \]</div><div class="o">einsetzen</div>
+          <div class="w">Richtig: \(A_S\) aus der Tabelle (Beispiel 7).</div></div>
+        <div class="r res"><div class="e">\[ \frac{F_{e,\text{falsch}}}{F_{e,\text{richtig}}} = \frac{50\,265\,\text{N}}{37\,120\,\text{N}} \approx 1{,}35 \]</div><div class="o">teilen</div>
+          <div class="w">Die falsche Rechnung verspricht \(35\,\%\) mehr Kraft, als die Schraube wirklich hält.</div></div>
+      </div>
+      <figure class="fig"><svg viewBox="0 0 480 262" width="480" role="img" aria-label="Falsch gerechnete Fläche mit dem Nenndurchmesser gegen den richtigen Spannungsquerschnitt">
+<path d="M200,130 A70,70 0 1 0 60,130 A70,70 0 1 0 200,130 z M190.2,130 A60.2,60.2 0 1 1 69.8,130 A60.2,60.2 0 1 1 190.2,130 z" fill-rule="evenodd" class="fillF"/>
+<circle cx="130" cy="130" r="60.2" class="fillR"/>
+<circle cx="130" cy="130" r="70" class="help"/>
+<circle cx="130" cy="130" r="60.2" class="ln"/>
+<line x1="183.3" y1="92.7" x2="240" y2="74" class="thin"/>
+<text x="246" y="72" class="tv" text-anchor="start">π/4 · d² ≈ 78,5 mm²</text>
+<text x="246" y="90" class="ts" text-anchor="start">voller Kreis mit d = 10 mm: falsch</text>
+<line x1="167.6" y1="143.7" x2="240" y2="166" class="thin"/>
+<text x="246" y="164" class="tv" text-anchor="start">A<tspan dy="4" font-size="74%">S</tspan><tspan dy="-4"> = 58 mm²</tspan></text>
+<text x="246" y="182" class="ts" text-anchor="start">Spannungsquerschnitt: richtig</text>
+<text x="24" y="250" class="ts" text-anchor="start">Ring (rot): Gewindegänge, tragen nicht voll mit</text>
+</svg>
+        <figcaption>Bild 16: Der volle Kreis mit \(d = 10\,\text{mm}\) (gestrichelt) ist viel größer als der Spannungsquerschnitt \(A_S\) (blau).
+          Der rote Ring sind die Gewindegänge — sie tragen nicht voll mit.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <h3 id="fk-f-einheit">Falle 5: N und kN durcheinanderbringen</h3>
+  <div class="box falle"><div class="lbl">⚠️ Falsch</div>
+    <ul>
+      <li>„\(640\cdot 58 = 37\,120\,\text{kN}\).“ — Das wären 37 Millionen Newton, tausendmal zu viel.</li>
+      <li>„\(A_{S,\text{erf}} = \frac{30}{640} \approx 0{,}047\,\text{mm}^2\).“ — Hier wurde die Kraft in kN eingesetzt, \(R_e\) aber in \(\text{N/mm}^2\).</li>
+    </ul></div>
+  <div class="box fazit"><div class="lbl">✅ Richtig</div>
+    <p>\(\text{N/mm}^2\cdot\text{mm}^2 = \text{N}\). Das Ergebnis von \(R_e\cdot A_S\) ist immer in <b>Newton</b>; für kN durch 1000 teilen.
+      Und umgekehrt: Eine Kraft in kN erst in N umrechnen (\(30\,\text{kN} = 30\,000\,\text{N}\)), bevor du durch \(R_e\) teilst.</p></div>
+
+  <h3 id="fk-f-rerm">Falle 6: \(R_e\) und \(R_m\) verwechseln</h3>
+  <div class="box falle"><div class="lbl">⚠️ Falsch</div>
+    <p>„Die Schraube M10 · 8.8 soll sich nicht bleibend verformen. Also \(F = 800\cdot 58 = 46\,400\,\text{N}\).“ — Das ist die <b>Bruchkraft</b>!</p></div>
+  <div class="box fazit"><div class="lbl">✅ Richtig</div>
+    <p>„Nicht bleibend verformen“ → <b>Streckgrenze \(R_e\)</b>: \(F_e = 640\cdot 58 = 37\,120\,\text{N}\).
+      Nur wenn nach dem <b>Bruch</b> gefragt ist, nimmt man \(R_m\). Wer bei 8.8 mit \(R_m\) statt \(R_e\) rechnet, hält die Schraube für \(25\,\%\) stärker, als sie ist
+      (\(800 : 640 = 1{,}25\)).</p></div>
+
+  <h3 id="fk-f-mutter">Falle 7: Eine zu schwache Mutter</h3>
+  <div class="box falle"><div class="lbl">⚠️ Falsch</div>
+    <p>Schraube 10.9 mit Mutter 8. Die Mutter versagt zuerst, die hochfeste Schraube nützt nichts.</p></div>
+  <div class="box fazit"><div class="lbl">✅ Richtig</div>
+    <p>Zahl der Mutter ≥ erste Zahl der Schraube: zu 10.9 gehört mindestens eine Mutter 10.</p></div>
+
+  <div class="box idee"><div class="lbl">💡 Gut zu wissen: Edelstahlschrauben</div>
+    <p>Auf Schrauben aus nichtrostendem Stahl (Edelstahl) steht zum Beispiel <b>A2-70</b> oder <b>A4-80</b>. Das ist ein <b>anderes System</b>:
+      A2 bzw. A4 ist die Stahlsorte, und die Zahl nach dem Strich mal 10 ist die Zugfestigkeit (\(70\cdot 10 = 700\,\text{N/mm}^2\)).
+      Die Regel „\(x\cdot y\cdot 10\)“ darfst du darauf <b>nicht</b> anwenden.</p>
+  </div>
+</section>
+
+<!-- ================================================================== 9 -->
+<section class="sec" id="fk-blick">
+  <h2>9 · Alles auf einen Blick</h2>
+  <table>
+    <tr><th>Was</th><th>Formel / Regel</th><th>Einheit</th><th>erklärt in</th></tr>
+    <tr><td>Zugfestigkeit aus Klasse \(x.y\)</td><td>\(R_m = x\cdot 100\)</td><td>\(\text{N/mm}^2\)</td><td><a href="#/thema/festigkeit/fk-erste">Abschnitt 2</a></td></tr>
+    <tr><td>Streckgrenzenverhältnis</td><td>\(\frac{R_e}{R_m} = \frac{y}{10}\)</td><td>keine</td><td><a href="#/thema/festigkeit/fk-zweite">Abschnitt 2</a></td></tr>
+    <tr><td>Streckgrenze aus Klasse \(x.y\)</td><td>\(R_e = x\cdot y\cdot 10\) (ab 8.8 genau: \(R_{p0{,}2}\))</td><td>\(\text{N/mm}^2\)</td><td><a href="#/thema/festigkeit/fk-re">Abschnitt 2</a></td></tr>
+    <tr><td>Spannungsquerschnitt</td><td>\(A_S\) aus der Gewindetabelle (nicht \(\frac{\pi}{4}d^2\)!)</td><td>\(\text{mm}^2\)</td><td><a href="#/thema/festigkeit/fk-as">Abschnitt 4</a></td></tr>
+    <tr><td>Kraft bis zur Streckgrenze</td><td>\(F_e = R_e\cdot A_S\)</td><td>N</td><td><a href="#/thema/festigkeit/fk-formelF">Abschnitt 4</a></td></tr>
+    <tr><td>Bruchkraft</td><td>\(F_m = R_m\cdot A_S\)</td><td>N</td><td><a href="#/thema/festigkeit/fk-formelF">Abschnitt 4</a></td></tr>
+    <tr><td>Mutter</td><td>Zahl der Mutter ≥ erste Zahl der Schraube</td><td>–</td><td><a href="#/thema/festigkeit/fk-mutter">Abschnitt 5</a></td></tr>
+    <tr><td>erforderliche Größe</td><td>\(A_{S,\text{erf}} = \frac{F}{R_e}\), dann nächstgrößere aus der Tabelle</td><td>\(\text{mm}^2\)</td><td><a href="#/thema/festigkeit/fk-groesse">Abschnitt 6</a></td></tr>
+    <tr><td>erforderliche Klasse</td><td>\(R_{e,\text{erf}} = \frac{F}{A_S}\), dann nächsthöhere Klasse</td><td>\(\text{N/mm}^2\)</td><td><a href="#/thema/festigkeit/fk-klasse">Abschnitt 6</a></td></tr>
+    <tr><td>Sicherheit</td><td>\(\nu = \frac{R_e}{\sigma_{\text{vorh}}}\), \(\;\sigma_{\text{zul}} = \frac{R_e}{\nu}\)</td><td>keine bzw. \(\text{N/mm}^2\)</td><td><a href="#/thema/festigkeit/fk-sicher">Abschnitt 7</a></td></tr>
+  </table>
+  <div class="box kern"><div class="lbl">🎯 Kernidee</div>
+    <p>Die Festigkeitsklasse \(x.y\) sagt, wie fest der <b>Stahl</b> ist: \(R_m = x\cdot 100\), \(R_e = x\cdot y\cdot 10\) (in \(\text{N/mm}^2\)).
+      Die Gewindegröße liefert die tragende <b>Fläche</b> \(A_S\). Festigkeit mal Fläche ergibt die <b>Kraft</b>: \(F_e = R_e\cdot A_S\).
+      Und weil man nie bis an die Grenze geht, teilt man noch durch die Sicherheitszahl.</p>
+  </div>
+  <p>Jetzt selbst ausprobieren — im Werkzeug läuft die Rechnung neben der Grafik mit:
+    <a href="#/tool/festigkeit/k88m10">M10 · 8.8</a> · <a href="#/tool/festigkeit/k109m12">M12 · 10.9</a> ·
+    <a href="#/tool/festigkeit/k46m8">M8 · 4.6</a> · <a href="#/tool/festigkeit/k129m16">M16 · 12.9</a>.</p>
+  <p>Weiter geht es mit <a href="#/thema/sicherheit">Thema 10 · Sicherheitszahl</a>. Zurück zu den Grundlagen der Spannung:
+    <a href="#/thema/spannung">Thema 8 · Spannung</a>.</p>
+</section>

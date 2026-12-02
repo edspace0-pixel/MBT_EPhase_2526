@@ -329,6 +329,34 @@ ol.steps>li.st:first-child{border-top:0}
   .spacer{display:none} .brand{flex:1 1 0; min-width:0} .hero h1{font-size:24px} .sech h2{font-size:19px}
   .titlebar h1{font-size:23px} .titlebar .ic{width:44px; height:44px; font-size:20px} .hide-s{display:none} }
 @media print{ body>header,.disc,.totop,.actions,.tctl2,footer{display:none} details.task{break-inside:avoid} }
+
+/* ===================== KORREKTUREN v2 (2026-12-02, Wünsche der Autoren-Agenten) ===================== */
+:root{ --cK:var(--ink); --cG:var(--muted) }
+/* Schritt-Überschrift: kein Flex mehr (Text + Formeln wurden sonst zerrissen); Nummer absolut links */
+.st>.sh{display:block; position:relative; padding-left:36px; min-height:26px}
+.st>.sh::before{position:absolute; left:0; top:0}
+/* Tabellen auch in Aufgaben */
+.taskb table{border-collapse:collapse; margin:12px 0; font-size:15.5px; display:block; overflow-x:auto; max-width:100%}
+.taskb th,.taskb td{border:1px solid var(--line); padding:5px 10px; text-align:left; vertical-align:top}
+.taskb th{background:var(--soft)}
+/* Rechnungs-Zeilen: Rechenschritt-Spalte bleibt dicht an der Gleichung, lange Begründungen blähen nichts auf */
+.calc .r{grid-template-columns:minmax(0,max-content) minmax(100px,1fr)}
+.calc .o{justify-self:start}
+/* Großbuchstaben-Umwandlung macht aus α ein Α — Formeln und Schritt-Titel ausnehmen */
+.fsh{text-transform:none; letter-spacing:.3px; font-size:12.5px}
+.lbl .katex,.fsh .katex{text-transform:none}
+/* Dunkelmodus: Themenfarbe als Textfarbe aufhellen (sonst zu dunkel auf dunklem Grund) */
+[data-theme="dark"] .chip,[data-theme="dark"] .btn.c:not(.on),[data-theme="dark"] .tnum,[data-theme="dark"] .arow .an,
+[data-theme="dark"] .ttile .tn,[data-theme="dark"] .toc a:hover{color:color-mix(in srgb,var(--c,var(--ink)) 50%,#fff)}
+[data-theme="dark"] .chip,[data-theme="dark"] .btn.c:not(.on){border-color:color-mix(in srgb,var(--c,var(--ink)) 55%,#fff)}
+/* Gruppen-Überschrift über den Themen-Kacheln */
+.tgrp{font-family:var(--sans); font-size:12px; letter-spacing:1.4px; color:var(--muted); font-weight:700; margin:18px 0 8px}
+.tgrp:first-of-type{margin-top:4px}
+/* Energiefluss-Flächen (Sankey) für statische Grafiken */
+svg .flowF{fill:color-mix(in srgb,var(--cF) 28%,transparent)} svg .flowR{fill:color-mix(in srgb,var(--cR) 28%,transparent)}
+svg .flowU{fill:color-mix(in srgb,var(--cU) 30%,transparent)} svg .flowM{fill:color-mix(in srgb,var(--cM) 26%,transparent)}
+/* Einzelansicht für Bildschirmfotos (?solo=<id>) */
+body.solo main{padding-top:12px}
 </style>
 <link rel="stylesheet" href="@@ASSET@@katex/katex.min.css">
 <script src="@@ASSET@@katex/katex.min.js"></script>
@@ -353,7 +381,7 @@ ol.steps>li.st:first-child{border-top:0}
     <a class="brand" href="#/">
       <div class="logo">F</div>
       <div>Maschinenbautechnik · Klasse 11
-        <small>Kräfte · Momente · Lager · Seile · Wirkungsgrad — Schritt für Schritt</small>
+        <small>Kräfte · Momente · Seile · Arbeit · Gewinde · Spannung · Schrauben — Schritt für Schritt</small>
       </div>
     </a>
     <div class="spacer"></div>
@@ -679,12 +707,18 @@ function renderHome() {
       '<div class="tf">' + (st ? "<span>" + st.sec + " Abschnitte</span><span>" + st.bsp + " Beispiele</span><span>" + st.fig + " Grafiken</span>" : "<span>wird geschrieben</span>") +
       (aufgabenOf(t.key).length ? "<span>" + aufgabenOf(t.key).length + (aufgabenOf(t.key).length === 1 ? " Aufgabe" : " Aufgaben") + "</span>" : "") + "</div></a>";
   };
-  const toolTiles = THEMEN.flatMap(t => toolsOf(t.key).map(k => {
+  /* Themen nach Gruppen (daten.js: THEMEN[].g und TGRUPPEN) */
+  const groups = (typeof TGRUPPEN !== "undefined" ? TGRUPPEN : [{ key: null, t: "" }]);
+  const byGroup = (fn) => groups.map(gr => {
+    const items = THEMEN.filter(t => !gr.key || t.g === gr.key);
+    return items.length ? (gr.t ? '<div class="tgrp">' + gr.t + "</div>" : "") + '<div class="tiles">' + items.map(fn).join("") + "</div>" : "";
+  }).join("");
+  const toolTile = t => toolsOf(t.key).map(k => {
     const T = TOOL[k];
     if (!T) return '<div class="ttile off" style="--c:' + t.c + '"><div class="tn">ZU THEMA ' + t.nr + '</div><div class="tt">Werkzeug kommt noch</div></div>';
     return '<a class="ttile" href="#/tool/' + k + '" style="--c:' + t.c + '"><div class="tn">🛠 ZU THEMA ' + t.nr + " · " + t.t.toUpperCase() + "</div>" +
       '<div class="tt">' + T.title + '</div><div class="tu">' + (T.teaser || "") + "</div></a>";
-  })).join("");
+  }).join("");
   const rows = AUFGABEN.map(a => {
     const t = TH[a.thema] || THEMEN[0];
     return '<div class="arow" style="--c:' + t.c + '"><div class="an">' + a.nr + '</div><div><div class="at">' + a.t + '</div><div class="ak">' + (a.kurz || "") + "</div></div>" +
@@ -692,13 +726,13 @@ function renderHome() {
       (MA[a.mat] ? '<a class="btn" href="' + pdfHref(MA[a.mat].pdf) + '" target="_blank" rel="noopener">📄 PDF</a>' : "") + "</div></div>";
   }).join("");
   app.innerHTML =
-    '<div class="hero"><h1>Maschinenbautechnik — Statik &amp; Wirkungsgrad</h1>' +
+    '<div class="hero"><h1>Maschinenbautechnik — Statik, Arbeit &amp; Festigkeit</h1>' +
     "<p>Klasse 11. Jede Umformung, jeder Winkel, jedes Vorzeichen wird Schritt für Schritt erklärt. Zu jedem Thema gibt es ein Werkzeug, " +
     "bei dem die Rechnung rechts daneben live mitläuft.</p></div>" +
     '<div class="sech"><h2>📚 Themen</h2><span>am besten der Reihe nach — Thema 0 ist der Mathe-Werkzeugkasten (sin, cos, tan, Umformen)</span></div>' +
-    '<div class="tiles">' + THEMEN.map(themaTile).join("") + "</div>" +
+    byGroup(themaTile) +
     '<div class="sech"><h2>🛠 Interaktive Werkzeuge</h2><span>Werte ändern oder Pfeile ziehen — die Formeln rechnen sofort mit</span></div>' +
-    '<div class="tiles">' + toolTiles + "</div>" +
+    byGroup(toolTile) +
     '<div class="sech"><h2>📋 Aufgaben aus dem Unterricht</h2><span>mit ausführlicher Lösung, zum Nachrechnen im Werkzeug</span></div>' +
     '<div class="alist">' + rows + "</div>" +
     '<div class="sech"><h2>📎 Zum Nachschlagen</h2></div>' +
@@ -811,8 +845,13 @@ function renderAufgaben(anchor) {
           vbadge("aufgabe_" + a.id) + '</span><span class="chip" style="--c:' + t.c + '">' + t.t + "</span></summary><div class=\"taskb\"></div></details>";
       }).join("")).join("");
   $$("details.task", app).forEach(d => d.addEventListener("toggle", () => { if (d.open) fillTask(d); }));
-  if (anchor && anchor.startsWith("a-")) {
-    const d = document.getElementById(anchor);
+  if (anchor) {
+    /* a-<id> = die Aufgabe selbst; jede andere ID (z. B. a55-l3) = Stelle in einer Lösung → passende Aufgabe öffnen */
+    let d = anchor.startsWith("a-") ? document.getElementById(anchor) : null;
+    if (!d) {
+      const a = AUFGABEN.find(x => { const t = tplEl("aufgabe-" + x.id); return t && t.content.querySelector("#" + CSS.escape(anchor)); });
+      if (a) d = document.getElementById("a-" + a.id);
+    }
     if (d) { d.open = true; fillTask(d); }
   }
   typeset(app);
@@ -983,9 +1022,24 @@ function selftestAll() {
 
 /* ---------- Start ---------- */
 function boot() {
+  const qs = new URLSearchParams(location.search);
+  /* ?r=/thema/x/anker  → Route ohne #-Zeichen übergeben (für Headless-Bildschirmfotos) */
+  if (qs.get("r") && !location.hash) history.replaceState(null, "", location.pathname + location.search + "#" + qs.get("r"));
   renderFoot();
   window.addEventListener("hashchange", onRoute);
   onRoute();
+  /* ?solo=<id> → nur dieses Element zeigen (Bildschirmfoto einer einzelnen Stelle) */
+  const solo = qs.get("solo");
+  if (solo) {
+    const el = document.getElementById(solo);
+    if (el) {
+      const det = el.closest("details"); if (det) { det.open = true; if (det.classList.contains("task")) fillTask(det); }
+      const c = getComputedStyle(el).getPropertyValue("--c").trim();
+      const w = U.el("div", { class: el.closest(".doc") ? "doc" : el.closest(".taskb") ? "taskb" : "" }); if (c) w.style.setProperty("--c", c);
+      w.appendChild(el); const keep = w;
+      U.clear(app); app.appendChild(keep); document.body.classList.add("solo"); window.scrollTo(0, 0);
+    }
+  }
   if (/[?&]selftest/.test(location.search)) selftestAll();
 }
 </script>

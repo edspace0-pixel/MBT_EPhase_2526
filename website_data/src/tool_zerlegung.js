@@ -54,6 +54,17 @@ TOOL.zerlegung = {
     const svg = U.s("svg", { viewBox: "0 0 " + W + " " + Hh, role: "img", "aria-label": "Zeichnung der Kraft und ihrer Anteile" }, ctx.viz);
     const hint = U.el("div", { class: "vhint" }); ctx.viz.appendChild(hint);
     let g = U.s("g", {}, svg);
+    /* bleibende Gruppe für den Zieh-Griff (wird nie neu angelegt) */
+    const hg = U.s("g", { class: "gF" }, svg);
+    const hHit = U.s("circle", { r: 22, class: "hit" }, hg), hDot = U.s("circle", { r: 8, class: "handle" }, hg);
+    let geo = { cx: 0, cy: 0, s: 1 };
+    U.drag(svg, hg, (x, y) => {
+      if (v.mode === "ebene") return;
+      dragging = true;
+      const F = Math.min(100, Math.hypot(x - geo.cx, y - geo.cy) / geo.s), phi = Math.round(U.atan2(geo.cy - y, x - geo.cx)) % 360;
+      v.F = Math.round(F * 10) / 10; v.phi = phi;
+      ctl.F.set(v.F); ctl.phi.set(v.phi); upd();
+    }, () => { dragging = false; upd(); });
 
     /* ---------- Regler ---------- */
     const mode = U.seg(ctx.ctl, { label: "Art", value: v.mode, options: [["frei", "Kraft zerlegen"], ["ebene", "Schiefe Ebene"]], on: m => { v.mode = m; build(); } });
@@ -105,7 +116,7 @@ TOOL.zerlegung = {
       if (Math.abs(r.H) * s > 3 && Math.abs(r.V) * s > 3) {
         U.s("path", { d: "M" + cx + "," + cy + " L" + tx + "," + cy + " L" + tx + "," + ty + "z", class: "fillF" }, g);
         U.s("line", { x1: cx, y1: ty, x2: tx, y2: ty, class: "help" }, g);
-        U.rightAngle(g, tx, cy, r.H >= 0 ? 90 : 0, 13);
+        U.rightAngle(g, tx, cy, r.H > 0 ? (r.V > 0 ? 90 : 180) : (r.V > 0 ? 0 : 270), 13);   /* Schenkel: zurück zum Ursprung und hoch/runter zur Spitze */
       }
       /* Anteile */
       U.arrow(g, cx, cy, tx, cy, { c: "H", w: 3, dash: true });
@@ -127,16 +138,10 @@ TOOL.zerlegung = {
       U.label(g, cx + 0.7 * (tx - cx) + nx * 24, cy + 0.7 * (ty - cy) + ny * 24, "F = " + U.fs(v.F, 2) + " kN", { c: "F", anchor: nx > 0.3 ? "start" : nx < -0.3 ? "end" : "middle" });
       if (Math.abs(r.H) * s > 2) U.label(g, (cx + tx) / 2, cy + (r.V >= 0 ? 20 : -16), "F_H = " + U.fs(r.H, 2) + " kN", { c: "H" });
       if (Math.abs(r.V) * s > 2) U.label(g, tx + (r.H >= 0 ? 12 : -12), (cy + ty) / 2, "F_V = " + U.fs(r.V, 2) + " kN", { c: "V", anchor: r.H >= 0 ? "start" : "end" });
-      /* Griff */
-      const hdl = U.s("g", { class: "gF" }, g);
-      U.s("circle", { cx: tx, cy: ty, r: 20, class: "hit" }, hdl);
-      U.s("circle", { cx: tx, cy: ty, r: 8, class: "handle" }, hdl);
-      U.drag(svg, hdl, (x, y) => {
-        dragging = true;
-        const F = Math.min(100, Math.hypot(x - cx, y - cy) / s), phi = Math.round(U.atan2(cy - y, x - cx)) % 360;
-        v.F = Math.round(F * 10) / 10; v.phi = phi;
-        ctl.F.set(v.F); ctl.phi.set(v.phi); upd();
-      }, () => { dragging = false; upd(); });
+      /* Griff: liegt in der BLEIBENDEN Gruppe hg (sonst geht beim Neuzeichnen das Festhalten der Maus verloren) */
+      hg.style.display = "";
+      hHit.setAttribute("cx", tx); hHit.setAttribute("cy", ty); hDot.setAttribute("cx", tx); hDot.setAttribute("cy", ty);
+      geo = { cx, cy, s };
       hint.textContent = "Tipp: Ziehe an der Pfeilspitze.";
     }
 
@@ -253,8 +258,9 @@ TOOL.zerlegung = {
 
     function upd() {
       const r = T.compute(v);
-      svg.removeChild(g); g = U.s("g", {}, svg);
+      svg.removeChild(g); g = U.s("g", {}); svg.insertBefore(g, hg);   /* Zeichnung immer UNTER den Griff */
       if (v.mode === "ebene") {
+        hg.style.display = "none";
         drawEbene(r);
         ctx.showOut([{ l: String.raw`Hangabtrieb \(\cH{F_{HA}}\)`, v: U.f(r.FHA) + " kN", c: "H" }, { l: String.raw`Normalkraft \(\cV{F_N}\)`, v: U.f(r.FN) + " kN", c: "V" }]);
         U.steps(ctx.form, stepsEbene(r));

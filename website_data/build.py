@@ -35,6 +35,7 @@ manuell manuelle eventuell eventuelle individuell individuelle steuer steuern st
 dauer dauert bauer sauer genauer genaueren genauere ungenauer schlauer blaue blauen blauer grauer graue grauen
 statue poet israel michael aerodynamik boeing linear lineare linearen
 reue treue trauer zuende hinzuerst dazuerfinden mitzuerst
+true seilkraefte rueck rueckwaerts
 """.split())
 
 MATH_RE = re.compile(r"\\\((.*?)\\\)|\\\[(.*?)\\\]", re.S)

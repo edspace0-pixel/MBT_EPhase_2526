@@ -65,6 +65,17 @@ Jannick_MBT/
 | 3 | `seilkraefte` | `s-` | Seilkräfte & Gleichgewicht | `knoten` |
 | 4 | `auflager` | `l-` | Momente & Auflagerkräfte | `auflager` |
 | 5 | `wirkungsgrad` | `w-` | Wirkungsgrad | `wirkungsgrad` |
+| 6 | `steigung` | `st-` | Steigung & Gewinde | `steigung` |
+| 7 | `kraftweg` | `kw-` | Kraft × Weg (Arbeit, goldene Regel, Schraube) | `kraftweg` |
+| 8 | `spannung` | `sp-` | Spannung | `spannung` |
+| 9 | `festigkeit` | `fk-` | Schrauben-Festigkeitsklassen | `festigkeit` |
+| 10 | `sicherheit` | `si-` | Sicherheitszahl | `sicherheit` |
+
+Gruppen auf der Startseite: `statik` (0–4) und `arbeit` (5–10), siehe `TGRUPPEN` in `daten.js`. Die Nummern 0–5 sind fest (Texte verweisen darauf).
+
+**Bildschirmfotos:** `check.py <einheit> --shot "thema/zerlegung/z-bsp3" <png>` — Route ohne `#` schreiben (Git-Bash verbiegt sonst den Pfad);
+ein Anker wird automatisch als Einzelansicht (`?solo=<id>`) fotografiert. Standard hell, `--dark` für dunkel.
+Hilfsskripte im Scratchpad immer in einem eigenen Unterordner `<einheit>/` ablegen (der Scratchpad wird geteilt).
 | – | Formelsammlung | `f-` | `seite_formeln.html` | – |
 | – | Aufgaben | `a<id>-` | `aufgabe_<id>.html` | Beispiel im Werkzeug |
 
@@ -136,6 +147,13 @@ TeX in JS immer als `String.raw\`…${U.t(x)}…\``.
 - **B 49 im Aufschrieb:** Beim Einsetzen ging einmal das Minus vor \(F_{2V}\) verloren (\(0=-F_{1V}+17+F_{2V}\)) → falsches, negatives Ergebnis.
   Richtig: \(F_{1H} = \tfrac{17}{\tan 30^\circ+\tan 60^\circ} = \tfrac{17\sqrt3}{4} \approx 7{,}36\) kN, \(F_1 = 8{,}5\) kN, \(F_2 \approx 14{,}72\) kN.
   Auf der Seite als „Typische Falle“ bei B 49 erklärt.
+
+- **Schrauben-Daten (verbindlich für alle Einheiten):** ISO-Regelgewinde (DIN 13), Maße in mm, A_S in mm²:
+  M4 P 0,7 d₂ 3,545 d₃ 3,141 A_S 8,78 · M5 0,8 4,480 4,019 14,2 · M6 1 5,350 4,773 20,1 · M8 1,25 7,188 6,466 36,6 ·
+  M10 1,5 9,026 8,160 58,0 · M12 1,75 10,863 9,853 84,3 · M16 2 14,701 13,546 157 · M20 2,5 18,376 16,933 245 · M24 3 22,051 20,319 353.
+  Festigkeitsklasse x.y: \(R_m = x\cdot 100\) N/mm², \(R_e = x\cdot y\cdot 10\) N/mm² (Nennwerte; Schulregel). Klassen 4.6, 4.8, 5.6, 5.8, 6.8, 8.8, 9.8, 10.9, 12.9.
+  Steigungswinkel \(\tan\varphi = P/(\pi d_2)\); mehrgängig \(P_h = n\cdot P\). Sicherheitszahl \(\nu = R_e/\sigma_{vorh}\), \(\sigma_{zul} = R_e/\nu\).
+  Stähle (Beispiele): S235 R_e 235 / R_m 360 · E295 295 / 490 · S355 355 / 470 N/mm².
 
 ## 6. Verifikation (Stand)
 siehe Änderungsprotokoll.

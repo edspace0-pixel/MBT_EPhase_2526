@@ -1,0 +1,1531 @@
+<!-- Thema 6 · Steigung & Gewinde (Präfix st-). Grafiken: Koordinaten mit Python berechnet. -->
+<p class="kurz">Eine Straße, eine Rampe und ein Gewinde haben etwas gemeinsam: Es geht <b>schräg nach oben</b>.
+  Wie steil, sagt die <b>Steigung</b> — als Prozentzahl oder als Winkel. Und ein Gewinde ist nichts anderes als eine Rampe,
+  die um einen Zylinder gewickelt ist. Hier lernst du beides Schritt für Schritt.</p>
+
+<div class="box idee"><div class="lbl">💡 So arbeitest du mit dieser Seite</div>
+  <p>Lies die Abschnitte der Reihe nach — jeder baut auf dem vorigen auf. Rechne jedes Beispiel mit dem Taschenrechner <b>mit</b>,
+    statt nur zu lesen. Bei „Probier selbst“ erst selbst rechnen, dann die Lösung aufklappen.</p>
+  <p>Du brauchst hier vor allem den <b>Tangens</b> \(\tan\) und seine Umkehrung \(\tan^{-1}\). Wenn dir das noch unsicher vorkommt, schau zuerst in
+    <a href="#/thema/grundlagen/g-trig">Thema 0 · sin, cos, tan</a> und <a href="#/thema/grundlagen/g-umkehr">Thema 0 · Winkel ausrechnen</a>.
+    Zum Ausprobieren gibt es das <a href="#/tool/steigung/strasse10">Werkzeug „Steigung &amp; Gewinde“</a> — dort läuft die Rechnung neben der Grafik mit.</p>
+</div>
+
+<!-- ================================================================== 1 -->
+<section class="sec" id="st-steigung">
+  <h2>1 · Was ist Steigung?</h2>
+  <p>Wenn du mit dem Fahrrad bergauf fährst, merkst du sofort: Manche Straßen sind flach, andere sind richtig steil.
+    Die <b>Steigung</b> ist eine Zahl, die genau das beschreibt: <b>Wie steil geht es nach oben?</b></p>
+  <p>Um das auszurechnen, braucht man zwei Strecken:</p>
+  <ul>
+    <li>den <b>Höhenunterschied</b> \(\cV{h}\) — um wie viel es nach oben geht. Er wird immer <b>senkrecht</b> gemessen (wie mit einem Lot),</li>
+    <li>die <b>waagerechte Länge</b> \(\cH{l}\) — wie weit man dabei nach vorne kommt. Sie wird <b>waagerecht</b> gemessen (wie auf einer Landkarte).</li>
+  </ul>
+  <figure class="fig"><svg viewBox="0 0 480 228" width="552" role="img" aria-label="Straße steigt an: Höhenunterschied h senkrecht, waagerechte Länge l, dazwischen das Steigungsdreieck">
+  <path d="M60,170 L400,50 L470,50 L470,170 z" class="body"/>
+  <path d="M60,170 L400,170 L400,50 z" class="fillR"/>
+  <path d="M15,170 L470,170 L470,180 L15,180 z" class="gnd"/>
+  <line x1="15" y1="170" x2="470" y2="170" class="ln"/>
+  <line x1="15" y1="170" x2="60" y2="170" class="ln3"/>
+  <line x1="60" y1="170" x2="400" y2="50" class="ln3"/>
+  <line x1="400" y1="50" x2="470" y2="50" class="ln3"/>
+  <g class="ar gV"><line x1="400" y1="170" x2="400" y2="50" class="arl" stroke-width="3"/></g>
+  <path d="M389,170 L389,159 L400,159" class="thin"/>
+  <circle cx="394.5" cy="164.5" r="1.6" class="dot"/>
+  <path d="M169.5,125 L218.5,107.7 L214.5,96.4 L203.2,100.4 L194.2,92.9 L171.6,100.9 L169.3,112.3 L165.5,113.7 z" class="body"/>
+  <circle cx="179.9" cy="121.3" r="5.5" class="pin"/>
+  <circle cx="208.1" cy="111.3" r="5.5" class="pin"/>
+  <line x1="60" y1="182" x2="60" y2="202" class="thin"/>
+  <line x1="400" y1="182" x2="400" y2="202" class="thin"/>
+  <line x1="60" y1="196" x2="400" y2="196" class="dim"/>
+  <text x="230" y="218" class="tx tH" text-anchor="middle">l<tspan font-style="normal"> = waagerechte Länge</tspan></text>
+  <text x="392" y="116" class="tx tV" text-anchor="end">h<tspan font-style="normal"> = Höhe</tspan></text>
+  <text x="38" y="160" class="ts" text-anchor="middle">Start</text>
+  <text x="435" y="42" class="ts" text-anchor="middle">Ziel</text>
+  <text x="301.1" y="73.2" class="ts" text-anchor="middle" transform="rotate(-19.4 301.1 73.2)">Straße</text>
+</svg>
+    <figcaption>Bild 1: Eine Straße steigt an. Die Höhe \(\cV{h}\) wird senkrecht gemessen, die Länge \(\cH{l}\) waagerecht.
+      Zusammen mit der Straße bilden sie ein rechtwinkliges Dreieck — das <b>Steigungsdreieck</b> (blau getönt).</figcaption>
+  </figure>
+
+  <h3 id="st-hl">Steigung = Höhe pro waagerechter Länge</h3>
+  <p>Die Steigung sagt: <b>Wie viel geht es nach oben, wenn man ein Stück waagerecht vorankommt?</b> Das Wort „pro“ bedeutet in der Mathematik
+    immer „geteilt durch“. Also:</p>
+  <div class="formel"><div class="lbl">Formel · Steigung</div>
+    \[ \text{Steigung} = \frac{\text{Höhe}}{\text{waagerechte Länge}} = \frac{\cV{h}}{\cH{l}} \]
+    <p>\(\cV{h}\) und \(\cH{l}\) müssen in <b>derselben Einheit</b> stehen (zum Beispiel beide in Metern). Dann kürzt sich die Einheit weg,
+      und die Steigung ist eine reine Zahl ohne Einheit.</p>
+  </div>
+  <p>Ein kleines Beispiel: Eine Straße steigt auf \(\cH{l} = 10\,\text{m}\) waagerechter Strecke um \(\cV{h} = 2\,\text{m}\) an.</p>
+  \[ \text{Steigung} = \frac{\cV{h}}{\cH{l}} = \frac{2\,\text{m}}{10\,\text{m}} = 0{,}2 \]
+  <p>Das heißt: Für jeden Meter, den du waagerecht vorankommst, geht es \(0{,}2\,\text{m}\) (also \(20\,\text{cm}\)) nach oben.</p>
+  <div class="box alltag"><div class="lbl">🌍 Kennst du schon aus Mathe</div>
+    <p>Bei einer Geraden \(y = m\cdot x + b\) heißt \(m\) ebenfalls <b>Steigung</b>. Dort rechnet man \(m = \frac{\Delta y}{\Delta x}\):
+      „wie viel nach oben“ geteilt durch „wie viel nach rechts“. Das ist genau dasselbe wie \(\frac{h}{l}\) — nur mit anderen Buchstaben.</p>
+  </div>
+  <div class="box warum"><div class="lbl">❓ Warum die waagerechte Länge und nicht die schräge Strecke?</div>
+    <p>So ist die Steigung festgelegt (definiert). Der Grund: Auf einer Landkarte misst man Entfernungen immer waagerecht.
+      Außerdem ergibt nur \(\frac{h}{l}\) genau den Tangens des Winkels — das siehst du gleich. Bei flachen Straßen sind waagerechte und schräge Länge
+      fast gleich lang. Bei steilen Rampen ist der Unterschied aber groß — dann musst du aufpassen, welche Länge gegeben ist.</p>
+  </div>
+
+  <h3 id="st-prozent">Steigung in Prozent</h3>
+  <p>Im Alltag gibt man die Steigung meistens in <b>Prozent</b> an. „Prozent“ heißt „von hundert“ (\(\%\) bedeutet \(\tfrac{1}{100}\)).
+    Aus der Dezimalzahl wird eine Prozentzahl, indem man sie <b>mal \(100\,\%\)</b> nimmt:</p>
+  <div class="formel"><div class="lbl">Formel · Steigung in Prozent</div>
+    \[ p = \frac{\cV{h}}{\cH{l}}\cdot 100\,\% \]
+    <p>Umgekehrt: Prozentzahl <b>durch 100</b> teilen, dann hast du wieder die Dezimalzahl: \(10\,\% = \tfrac{10}{100} = 0{,}1\).</p>
+  </div>
+  <p>Unser kleines Beispiel von oben: \(0{,}2\cdot 100\,\% = 20\,\%\). Die Straße hat also eine Steigung von \(20\,\%\).</p>
+  <p>Auf Verkehrsschildern steht die Steigung genau so. Das Schild „10 %“ bedeutet: <b>Auf \(100\,\text{m}\) waagerechter Strecke geht es \(10\,\text{m}\) nach oben</b>
+    (oder: auf \(1\,\text{km}\) geht es \(100\,\text{m}\) hoch).</p>
+  <figure class="fig"><svg viewBox="0 0 480 215" width="552" role="img" aria-label="Verkehrszeichen Steigung 10 Prozent und daneben maßstäblich: 100 m waagerecht, 10 m hoch">
+  <path d="M110,22 L25,169.2 L195,169.2 z" class="flowF"/>
+  <path d="M110,22 L25,169.2 L195,169.2 z" class="flowF"/>
+  <path d="M110,22 L25,169.2 L195,169.2 z" class="ln"/>
+  <path d="M110,54 L52.7,153.2 L167.3,153.2 z" class="pin"/>
+  <path d="M66,145 L148,145 L148,127 z" class="dot"/>
+  <text x="104" y="125" class="tv" text-anchor="middle"><tspan font-size="150%">10%</tspan></text>
+  <text x="110" y="195" class="ts" text-anchor="middle">Verkehrszeichen „Steigung“</text>
+  <path d="M240,160 L430,160 L430,141 z" class="fillR"/>
+  <g class="ar gH"><line x1="240" y1="160" x2="430" y2="160" class="arl" stroke-width="3"/></g>
+  <g class="ar gV"><line x1="430" y1="160" x2="430" y2="141" class="arl" stroke-width="3"/></g>
+  <line x1="240" y1="160" x2="430" y2="141" class="ln3"/>
+  <text x="335" y="182" class="tv tH" text-anchor="middle">100 m waagerecht</text>
+  <text x="437" y="155" class="tv tV" text-anchor="start">10 m</text>
+  <text x="335" y="112" class="ts" text-anchor="middle">So flach sehen 10 % wirklich aus</text>
+  <text x="335" y="128" class="ts" text-anchor="middle">(maßstäblich gezeichnet)</text>
+</svg>
+    <figcaption>Bild 2: Links das Verkehrszeichen für eine Steigung von \(10\,\%\). Rechts maßstäblich gezeichnet, was das heißt:
+      \(100\,\text{m}\) waagerecht, \(10\,\text{m}\) hoch. Eine \(10\,\%\)-Straße ist für Autofahrer schon steil — sieht im Bild aber ziemlich flach aus.</figcaption>
+  </figure>
+
+  <div class="bsp" id="st-bsp1">
+    <div class="bsp-h">Beispiel 1 · Steigung in Prozent — und zurück</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> a) Eine Straße steigt auf \(\cH{l} = 400\,\text{m}\) waagerechter Strecke um \(\cV{h} = 32\,\text{m}\).
+          b) Eine andere Straße hat \(p = 10\,\%\) Steigung und ist waagerecht gemessen \(\cH{l} = 2{,}5\,\text{km}\) lang.</div>
+        <div><b>Gesucht:</b> a) die Steigung \(p\) in Prozent; b) der Höhenunterschied \(\cV{h}\)</div></div>
+      <p><b>a) Steigung ausrechnen</b></p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ p = \frac{\cV{h}}{\cH{l}}\cdot 100\,\% = \frac{32\,\text{m}}{400\,\text{m}}\cdot 100\,\% \]</div><div class="o">einsetzen</div>
+          <div class="w">Formel von oben, Zahlen einsetzen. Beide Längen sind in Metern — gut so, die Einheit m kürzt sich weg.</div></div>
+        <div class="r"><div class="e">\[ p = 0{,}08\cdot 100\,\% \]</div><div class="o">\(32 : 400\)</div>
+          <div class="w">\(32 : 400 = 0{,}08\). Das ist die Steigung als Dezimalzahl: pro Meter waagerecht geht es \(0{,}08\,\text{m} = 8\,\text{cm}\) hoch.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{p = 8\,\%}} \]</div><div class="o"></div></div>
+      </div>
+      <p><b>b) Höhe ausrechnen</b> — jetzt ist die Steigung gegeben und die Höhe gesucht. Wir stellen die Formel nach \(\cV{h}\) um.</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \frac{\cV{h}}{\cH{l}} = \frac{p}{100\,\%} = \frac{10\,\%}{100\,\%} = 0{,}1 \]</div><div class="o">Prozent → Dezimalzahl</div>
+          <div class="w">Teilt man die Formel \(p = \frac{h}{l}\cdot 100\,\%\) auf beiden Seiten durch \(100\,\%\), steht auf der einen Seite \(\frac{p}{100\,\%}\)
+            und auf der anderen \(\frac{h}{l}\) — die Steigung als Dezimalzahl. \(10\,\% : 100\,\% = 0{,}1\).</div></div>
+        <div class="r"><div class="e">\[ \cV{h} = 0{,}1\cdot \cH{l} \]</div><div class="o">\(\cdot\,\cH{l}\)</div>
+          <div class="w">\(\cV{h}\) steht im Bruch oben, geteilt durch \(\cH{l}\). Damit \(\cV{h}\) allein steht, nehmen wir beide Seiten mal \(\cH{l}\) —
+            „mal \(l\)“ hebt „geteilt durch \(l\)“ auf.</div></div>
+        <div class="r"><div class="e">\[ \cV{h} = 0{,}1\cdot 2500\,\text{m} \]</div><div class="o">\(2{,}5\,\text{km} = 2500\,\text{m}\)</div>
+          <div class="w">Einsetzen. Vorher in Meter umrechnen: \(1\,\text{km} = 1000\,\text{m}\), also \(2{,}5\,\text{km} = 2{,}5\cdot 1000\,\text{m} = 2500\,\text{m}\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cV{h} = 250\,\text{m}}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Auf \(2{,}5\,\text{km}\) geht es also \(250\,\text{m}\) nach oben — das ist so hoch wie ein Hochhaus mit etwa 80 Stockwerken.</p>
+    </div>
+  </div>
+  <details class="probe"><summary>Probier selbst: a) Eine Tiefgaragen-Einfahrt fällt auf \(20\,\text{m}\) waagerecht um \(3\,\text{m}\). Steigung in Prozent?
+      b) Eine Rollstuhlrampe darf höchstens \(6\,\%\) Steigung haben. Wie lang (waagerecht) muss sie für \(45\,\text{cm}\) Höhe mindestens sein?</summary>
+    <div class="pb">
+      <p>a) \(p = \frac{3\,\text{m}}{20\,\text{m}}\cdot 100\,\% = 0{,}15\cdot 100\,\% = \underline{\underline{15\,\%}}\) (bergab spricht man vom „Gefälle“ — gerechnet wird genauso).</p>
+      <p>b) \(6\,\% = 0{,}06\). Aus \(\frac{h}{l} = 0{,}06\) wird durch „mal \(l\)“ und dann „durch \(0{,}06\)“:</p>
+      \[ \cH{l} = \frac{\cV{h}}{0{,}06} = \frac{0{,}45\,\text{m}}{0{,}06} = \underline{\underline{7{,}5\,\text{m}}} \]
+      <p>Für knapp einen halben Meter Höhe braucht man also eine \(7{,}5\,\text{m}\) lange Rampe!</p>
+    </div>
+  </details>
+
+  <h3 id="st-winkel">Das Steigungsdreieck und der Winkel \(\alpha\)</h3>
+  <p>Statt in Prozent kann man die Steilheit auch als <b>Winkel</b> angeben: Wie stark ist die Straße gegen die Waagerechte geneigt?
+    Diesen Winkel nennen wir \(\alpha\) (Alpha). Um ihn auszurechnen, schauen wir uns das Steigungsdreieck genau an.</p>
+  <figure class="fig"><svg viewBox="0 0 540 190" width="621" role="img" aria-label="Steigungsdreieck: waagerechte Länge l ist die Ankathete, Höhe h die Gegenkathete, die schräge Strecke die Hypotenuse, Winkel alpha unten links">
+  <path d="M50,145 L380,145 L380,35 z" class="fillR"/>
+  <line x1="50" y1="145" x2="380" y2="35" class="ln3"/>
+  <g class="ar gH"><line x1="50" y1="145" x2="380" y2="145" class="arl" stroke-width="3"/></g>
+  <g class="ar gV"><line x1="380" y1="145" x2="380" y2="35" class="arl" stroke-width="3"/></g>
+  <path d="M367,145 L367,132 L380,132" class="thin"/>
+  <circle cx="373.5" cy="138.5" r="1.6" class="dot"/>
+  <path d="M108,145 A58,58 0 0 0 105,126.7" class="arc"/>
+  <text x="125" y="137.8" class="tx" text-anchor="middle">α</text>
+  <text x="215" y="169" class="tx tH" text-anchor="middle">l<tspan font-style="normal"> = waagerechte Länge = Ankathete von α</tspan></text>
+  <text x="390" y="87" class="tx tV" text-anchor="start">h<tspan font-style="normal"> = Höhe</tspan></text>
+  <text x="390" y="105" class="tv tV" text-anchor="start">= Gegenkathete von α</text>
+  <text x="211.2" y="78.6" class="tv" text-anchor="middle" transform="rotate(-18.4 211.2 78.6)">schräge Strecke = Hypotenuse</text>
+  <circle cx="50" cy="145" r="3.5" class="dot"/>
+</svg>
+    <figcaption>Bild 3: Das Steigungsdreieck. Der rechte Winkel liegt unten rechts. Vom Winkel \(\alpha\) aus gesehen ist \(\cV{h}\) die Gegenkathete
+      und \(\cH{l}\) die Ankathete.</figcaption>
+  </figure>
+  <p>Wir gehen genauso vor wie immer bei Trigonometrie:</p>
+  <ol>
+    <li><b>Welches rechtwinklige Dreieck?</b> Das Steigungsdreieck aus Bild 3. Es ist rechtwinklig, weil die Höhe \(\cV{h}\) <b>senkrecht</b> gemessen wird
+      und die Länge \(\cH{l}\) <b>waagerecht</b> — senkrecht und waagerecht stehen im rechten Winkel (\(90^\circ\)) aufeinander.</li>
+    <li><b>Welcher Winkel?</b> Der Winkel \(\alpha\) zwischen der Waagerechten und der Straße (unten links).</li>
+    <li><b>Welche Seiten?</b> Vom Winkel \(\alpha\) aus gesehen:
+      <ul>
+        <li>\(\cV{h}\) liegt dem Winkel \(\alpha\) <b>gegenüber</b> → <b>Gegenkathete</b>,</li>
+        <li>\(\cH{l}\) liegt am Winkel \(\alpha\) <b>an</b> (sie ist ein Schenkel des Winkels) → <b>Ankathete</b>,</li>
+        <li>die schräge Strecke liegt dem rechten Winkel gegenüber und ist die längste Seite → <b>Hypotenuse</b>.</li>
+      </ul></li>
+    <li><b>Welche Funktion?</b> Gegeben sind \(\cV{h}\) und \(\cH{l}\), also Gegenkathete und Ankathete. Die Funktion, die genau diese beiden verbindet,
+      ist der <b>Tangens</b>: \(\tan\alpha = \frac{\text{Gegenkathete}}{\text{Ankathete}}\).</li>
+  </ol>
+  <div class="formel"><div class="lbl">Formel · Steigungswinkel</div>
+    \[ \tan\alpha = \frac{\text{Gegenkathete}}{\text{Ankathete}} = \frac{\cV{h}}{\cH{l}} \qquad\Longrightarrow\qquad \alpha = \tan^{-1}\!\left(\frac{\cV{h}}{\cH{l}}\right) \]
+  </div>
+  <div class="box warum"><div class="lbl">❓ Warum nicht sin oder cos?</div>
+    <p>\(\sin\alpha = \frac{\text{Gegenkathete}}{\text{Hypotenuse}}\) und \(\cos\alpha = \frac{\text{Ankathete}}{\text{Hypotenuse}}\) brauchen beide die
+      <b>Hypotenuse</b> — also die schräge Strecke. Die ist bei der Steigung aber meistens gar nicht gegeben. Gegeben sind Höhe und waagerechte Länge.
+      Darum ist der Tangens hier genau richtig.</p>
+  </div>
+  <div class="box kern"><div class="lbl">🎯 Der wichtigste Gedanke</div>
+    <p>Schau genau hin: \(\tan\alpha = \frac{h}{l}\) — und \(\frac{h}{l}\) war ja die Steigung als Dezimalzahl! Also gilt:
+      <b>Die Steigung (als Dezimalzahl) ist der Tangens des Steigungswinkels.</b></p>
+    \[ \frac{p}{100\,\%} = \tan\alpha \]
+  </div>
+
+  <h3 id="st-umrechnen">Umrechnen: Prozent ↔ Winkel</h3>
+  <p>Aus dem wichtigsten Gedanken bekommst du zwei Formeln — je nachdem, was gegeben ist:</p>
+  <div class="formel"><div class="lbl">Formel · Umrechnen</div>
+    \[ \text{Prozent} \to \text{Winkel:}\quad \alpha = \tan^{-1}\!\left(\frac{p}{100\,\%}\right) \qquad\qquad \text{Winkel} \to \text{Prozent:}\quad p = \tan\alpha\cdot 100\,\% \]
+  </div>
+  <div class="box tr"><div class="lbl">🧮 Taschenrechner</div>
+    <p>Erst prüfen: Steht oben im Display <b>D</b> (bzw. DEG)? Nur dann rechnet der Taschenrechner in Grad. Bei <b>R</b> (RAD) oder <b>G</b> (GRAD) kommt Unsinn heraus.</p>
+    <p>\(\tan^{-1}\) findest du meistens über <b>SHIFT</b> und dann <b>tan</b>. Für \(\alpha = \tan^{-1}(0{,}1)\) tippst du:
+      <b>SHIFT</b> <b>tan</b> <b>0,1</b> <b>)</b> <b>=</b> → Anzeige \(5{,}710593…\)</p>
+    <p>\(\tan^{-1}\) heißt „Umkehrfunktion des Tangens“ (auch <b>arctan</b> genannt). Sie beantwortet die Frage: <b>Welcher Winkel hat diesen Tangens?</b>
+      Achtung: \(\tan^{-1}(0{,}1)\) ist <b>nicht</b> \(\frac{1}{\tan(0{,}1)}\) — die „hoch minus 1“ bedeutet hier „umgekehrt“, nicht „Kehrwert“.</p>
+  </div>
+
+  <div class="bsp" id="st-bsp2">
+    <div class="bsp-h">Beispiel 2 · Straße mit 10 % — welcher Winkel ist das?</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Steigung \(p = 10\,\%\) (Verkehrsschild aus Bild 2)</div>
+        <div><b>Gesucht:</b> Steigungswinkel \(\alpha\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \tan\alpha = \frac{\cV{h}}{\cH{l}} = \frac{p}{100\,\%} = \frac{10\,\%}{100\,\%} \]</div><div class="o">Tangens aufstellen</div>
+          <div class="w">Im Steigungsdreieck ist \(\cV{h}\) die Gegenkathete und \(\cH{l}\) die Ankathete von \(\alpha\) → Tangens.
+            \(\frac{h}{l}\) ist die Steigung als Dezimalzahl, also die Prozentzahl geteilt durch \(100\,\%\).</div></div>
+        <div class="r"><div class="e">\[ \tan\alpha = 0{,}1 \]</div><div class="o">ausrechnen</div>
+          <div class="w">\(10 : 100 = 0{,}1\). Die Prozentzeichen kürzen sich weg.</div></div>
+        <div class="r"><div class="e">\[ \alpha = \tan^{-1}(0{,}1) \]</div><div class="o">\(\tan^{-1}\)</div>
+          <div class="w">Wir wollen \(\alpha\) allein haben. Den Tangens „rückgängig machen“ geht mit der Umkehrfunktion \(\tan^{-1}\) — sie wird auf <b>beide</b> Seiten angewendet.
+            Links hebt sie den Tangens auf, rechts steht dann die Rechnung für den Taschenrechner.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\alpha \approx 5{,}71^\circ}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Eine \(10\,\%\)-Straße ist also nur knapp \(6^\circ\) steil — <b>nicht</b> \(10^\circ\)! Prozent und Grad sind verschiedene Dinge.
+        Probe: \(\tan 5{,}71^\circ \approx 0{,}1\) ✓. Im <a href="#/tool/steigung/strasse10">Werkzeug (Beispiel „Straße 10 %“)</a> kannst du die Prozentzahl verändern.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="st-bsp3">
+    <div class="bsp-h">Beispiel 3 · Rampe: 1 m hoch, 6 m lang</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Eine Rampe für eine Sackkarre: Höhe \(\cV{h} = 1\,\text{m}\), waagerechte Länge \(\cH{l} = 6\,\text{m}\)</div>
+        <div><b>Gesucht:</b> Steigung \(p\) in Prozent, Steigungswinkel \(\alpha\), Länge des schrägen Bretts</div></div>
+      <figure class="fig"><svg viewBox="0 0 490 140" width="564" role="img" aria-label="Rampe maßstäblich: 6 m lang, 1 m hoch, Winkel alpha unten links">
+  <path d="M40,90 L400,90 L400,30 z" class="body"/>
+  <path d="M20,90 L440,90 L440,98 L20,98 z" class="gnd"/>
+  <line x1="20" y1="90" x2="440" y2="90" class="ln"/>
+  <path d="M389,90 L389,79 L400,79" class="thin"/>
+  <circle cx="394.5" cy="84.5" r="1.6" class="dot"/>
+  <path d="M115,90 A75,75 0 0 0 114,77.7" class="arc"/>
+  <text x="129.7" y="87.6" class="tx" text-anchor="middle">α</text>
+  <line x1="40" y1="100" x2="40" y2="126" class="thin"/>
+  <line x1="400" y1="100" x2="400" y2="126" class="thin"/>
+  <line x1="40" y1="122" x2="400" y2="122" class="dim"/>
+  <text x="220" y="116" class="tx tH" text-anchor="middle">l<tspan font-style="normal"> = 6 m</tspan></text>
+  <line x1="404" y1="30" x2="428" y2="30" class="thin"/>
+  <line x1="422" y1="90" x2="422" y2="30" class="dim"/>
+  <text x="430" y="65" class="tx tV" text-anchor="start">h<tspan font-style="normal"> = 1 m</tspan></text>
+  <text x="230" y="48" class="ts" text-anchor="middle" transform="rotate(-9.5 230 48)">Rampe</text>
+</svg>
+        <figcaption>Bild 4: Die Rampe maßstäblich: \(6\,\text{m}\) waagerecht, \(1\,\text{m}\) hoch. Der rechte Winkel liegt unten rechts.</figcaption>
+      </figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ p = \frac{\cV{h}}{\cH{l}}\cdot 100\,\% = \frac{1\,\text{m}}{6\,\text{m}}\cdot 100\,\% \]</div><div class="o">einsetzen</div>
+          <div class="w">Höhe durch waagerechte Länge, dann mal \(100\,\%\). Die Einheit m kürzt sich weg.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{p \approx 16{,}67\,\%}} \]</div><div class="o">\(1 : 6 \approx 0{,}1667\)</div></div>
+        <div class="r"><div class="e">\[ \tan\alpha = \frac{\cV{h}}{\cH{l}} = \frac{1\,\text{m}}{6\,\text{m}} = \frac{1}{6} \]</div><div class="o">Tangens aufstellen</div>
+          <div class="w">In Bild 4: Der rechte Winkel liegt unten rechts. Vom Winkel \(\alpha\) aus ist die Höhe \(\cV{h}\) die Gegenkathete und die Länge \(\cH{l}\)
+            die Ankathete → Tangens = Gegenkathete durch Ankathete.</div></div>
+        <div class="r"><div class="e">\[ \alpha = \tan^{-1}\!\left(\frac{1}{6}\right) \]</div><div class="o">\(\tan^{-1}\)</div>
+          <div class="w">Umkehrfunktion auf beide Seiten. Tipp: Den Bruch \(\frac{1}{6}\) direkt eingeben (nicht vorher auf \(0{,}17\) runden), dann wird das Ergebnis genauer.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\alpha \approx 9{,}46^\circ}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ s = \sqrt{\cH{l}^2 + \cV{h}^2} = \sqrt{(6\,\text{m})^2 + (1\,\text{m})^2} = \sqrt{37\,\text{m}^2} \]</div><div class="o">Pythagoras</div>
+          <div class="w">Das Brett ist die schräge Strecke \(s\), also die Hypotenuse. Im rechtwinkligen Dreieck gilt der Satz des Pythagoras:
+            Hypotenuse² = Kathete² + Kathete². Wurzel ziehen, dann steht \(s\) allein.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{s \approx 6{,}08\,\text{m}}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Das schräge Brett ist nur \(8\,\text{cm}\) länger als die waagerechte Strecke — bei flachen Rampen sind beide fast gleich.
+        Nachspielen: <a href="#/tool/steigung/rampe">Werkzeug, Beispiel „Rampe“</a>.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="st-bsp4">
+    <div class="bsp-h">Beispiel 4 · 100 % Steigung sind 45° — nicht 90°!</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Ein Hang steigt auf \(\cH{l} = 5\,\text{m}\) waagerecht um \(\cV{h} = 5\,\text{m}\) an.</div>
+        <div><b>Gesucht:</b> Steigung in Prozent und Winkel \(\alpha\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ p = \frac{5\,\text{m}}{5\,\text{m}}\cdot 100\,\% = 1\cdot 100\,\% = 100\,\% \]</div><div class="o">einsetzen</div>
+          <div class="w">Höhe und Länge sind gleich groß, also ist \(\frac{h}{l} = 1\). Das sind \(100\,\%\).</div></div>
+        <div class="r"><div class="e">\[ \tan\alpha = \frac{\cV{h}}{\cH{l}} = 1 \]</div><div class="o">Tangens</div>
+          <div class="w">Gegenkathete \(\cV{h}\) durch Ankathete \(\cH{l}\) — beide \(5\,\text{m}\).</div></div>
+        <div class="r res"><div class="e">\[ \alpha = \tan^{-1}(1) = \underline{\underline{45^\circ}} \]</div><div class="o">\(\tan^{-1}\)</div>
+          <div class="w">Das kannst du auch ohne Taschenrechner sehen: Sind beide Katheten gleich lang, ist das Dreieck <b>gleichschenklig</b>.
+            Dann sind auch die beiden spitzen Winkel gleich groß. Zusammen müssen sie \(180^\circ - 90^\circ = 90^\circ\) ergeben — also ist jeder \(45^\circ\).</div></div>
+      </div>
+      <figure class="fig"><svg viewBox="0 0 440 270" width="506" role="img" aria-label="Vergleich: 10 Prozent sind 5,7 Grad, 50 Prozent 26,6 Grad, 100 Prozent 45 Grad, 200 Prozent 63,4 Grad, senkrecht 90 Grad">
+  <line x1="90" y1="220" x2="300" y2="220" class="axis"/>
+  <line x1="300" y1="220" x2="300" y2="30" class="help"/>
+  <path d="M110,220 L300,220 L300,30 z" class="fillR"/>
+  <line x1="110" y1="220" x2="300" y2="201" class="ln"/>
+  <circle cx="300" cy="201" r="3" class="dot"/>
+  <text x="308" y="206" class="tv" text-anchor="start">10 % ≙ 5,7°</text>
+  <line x1="110" y1="220" x2="300" y2="125" class="ln"/>
+  <circle cx="300" cy="125" r="3" class="dot"/>
+  <text x="308" y="130" class="tv" text-anchor="start">50 % ≙ 26,6°</text>
+  <line x1="110" y1="220" x2="300" y2="30" class="ln"/>
+  <circle cx="300" cy="30" r="3" class="dot"/>
+  <text x="308" y="36" class="tv" text-anchor="start">100 % ≙ 45°</text>
+  <line x1="110" y1="220" x2="205" y2="30" class="ln"/>
+  <text x="205" y="22" class="tv" text-anchor="middle">200 % ≙ 63,4°</text>
+  <line x1="110" y1="220" x2="110" y2="30" class="ln"/>
+  <text x="104" y="40" class="tv" text-anchor="end">senkrecht: 90°</text>
+  <text x="104" y="58" class="ts" text-anchor="end">(unendlich viel %)</text>
+  <path d="M289,220 L289,209 L300,209" class="thin"/>
+  <circle cx="294.5" cy="214.5" r="1.6" class="dot"/>
+  <line x1="110" y1="226" x2="110" y2="248" class="thin"/>
+  <line x1="300" y1="226" x2="300" y2="248" class="thin"/>
+  <line x1="110" y1="242" x2="300" y2="242" class="dim"/>
+  <text x="205" y="262" class="ts" text-anchor="middle">gleiche waagerechte Länge l</text>
+  <text x="312" y="222" class="ts" text-anchor="start">h = 0,1 · l</text>
+  <text x="312" y="146" class="ts" text-anchor="start">h = 0,5 · l</text>
+  <text x="312" y="52" class="ts" text-anchor="start">h = l</text>
+  <circle cx="110" cy="220" r="3.5" class="dot"/>
+</svg>
+        <figcaption>Bild 5: Gleiche waagerechte Länge, verschiedene Steigungen. \(100\,\%\) bedeutet „so hoch wie lang“ — das sind \(45^\circ\).
+          Eine senkrechte Wand (\(90^\circ\)) hätte unendlich viel Prozent, weil die waagerechte Länge null wäre.</figcaption>
+      </figure>
+      <div class="box warum"><div class="lbl">❓ Warum sind 90° nicht 100 %?</div>
+        <p>Für \(90^\circ\) müsste die Straße senkrecht nach oben gehen. Dann kommt man waagerecht gar nicht voran: \(\cH{l} = 0\).
+          Die Steigung wäre \(\frac{h}{0}\) — und durch null kann man nicht teilen. Je näher der Winkel an \(90^\circ\) kommt, desto größer wird die Prozentzahl,
+          ohne Ende: \(200\,\% \approx 63{,}4^\circ\), \(1000\,\% \approx 84{,}3^\circ\) …</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bsp" id="st-bsp5">
+    <div class="bsp-h">Beispiel 5 · Vom Winkel zur Prozentzahl</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> a) eine Laderampe mit \(\alpha = 30^\circ\); b) eine Bergstraße mit \(\alpha = 12^\circ\)</div>
+        <div><b>Gesucht:</b> jeweils die Steigung \(p\) in Prozent</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \frac{p}{100\,\%} = \tan\alpha \]</div><div class="o">\(\cdot\,100\,\%\)</div>
+          <div class="w">Das ist der wichtigste Gedanke von oben: Steigung als Dezimalzahl = Tangens des Winkels. Wir wollen \(p\) allein → beide Seiten mal \(100\,\%\).</div></div>
+        <div class="r"><div class="e">\[ p = \tan\alpha\cdot 100\,\% \]</div><div class="o">Formel</div>
+          <div class="w">Jetzt nur noch einsetzen. Taschenrechner auf DEG!</div></div>
+        <div class="r"><div class="e">\[ \text{a)}\quad p = \tan 30^\circ\cdot 100\,\% \approx 0{,}5774\cdot 100\,\% \]</div><div class="o">einsetzen</div>
+          <div class="w">\(\tan 30^\circ \approx 0{,}5774\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{p \approx 57{,}7\,\%}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \text{b)}\quad p = \tan 12^\circ\cdot 100\,\% \approx 0{,}2126\cdot 100\,\% \]</div><div class="o">einsetzen</div>
+          <div class="w">\(\tan 12^\circ \approx 0{,}2126\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{p \approx 21{,}3\,\%}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Schon \(12^\circ\) sind über \(21\,\%\) — so steile Straßen sind selten, man findet sie vor allem in den Bergen. Bei Steigungen unter etwa \(20\,\%\) ist die Prozentzahl
+        ungefähr <b>1,75-mal</b> so groß wie der Winkel in Grad (\(5^\circ \approx 8{,}7\,\%\), \(10^\circ \approx 17{,}6\,\%\)). Bei großen Winkeln stimmt das nicht mehr.</p>
+    </div>
+  </div>
+
+  <h3 id="st-tabelle">Tabelle und Kurve: Prozent und Grad</h3>
+  <table>
+    <tr><th>Steigung \(p\)</th><th>\(2\,\%\)</th><th>\(5\,\%\)</th><th>\(10\,\%\)</th><th>\(12\,\%\)</th><th>\(20\,\%\)</th><th>\(25\,\%\)</th><th>\(50\,\%\)</th><th>\(100\,\%\)</th><th>\(200\,\%\)</th><th>senkrecht</th></tr>
+    <tr><td>\(\tan\alpha\)</td><td>\(0{,}02\)</td><td>\(0{,}05\)</td><td>\(0{,}1\)</td><td>\(0{,}12\)</td><td>\(0{,}2\)</td><td>\(0{,}25\)</td><td>\(0{,}5\)</td><td>\(1\)</td><td>\(2\)</td><td>unendlich</td></tr>
+    <tr><td>Winkel \(\alpha\)</td><td>\(1{,}15^\circ\)</td><td>\(2{,}86^\circ\)</td><td>\(5{,}71^\circ\)</td><td>\(6{,}84^\circ\)</td><td>\(11{,}31^\circ\)</td><td>\(14{,}04^\circ\)</td><td>\(26{,}57^\circ\)</td><td>\(45^\circ\)</td><td>\(63{,}43^\circ\)</td><td>\(90^\circ\)</td></tr>
+  </table>
+  <figure class="fig"><svg viewBox="0 0 500 290" width="575" role="img" aria-label="Kurve: Steigungswinkel in Grad über der Steigung in Prozent; 100 Prozent sind 45 Grad, die Kurve kommt an 90 Grad nie heran">
+  <line x1="70" y1="245" x2="70" y2="45" class="grid"/>
+  <text x="70" y="263" class="ts" text-anchor="middle">0 %</text>
+  <line x1="136.7" y1="245" x2="136.7" y2="45" class="grid"/>
+  <text x="136.7" y="263" class="ts" text-anchor="middle">50 %</text>
+  <line x1="203.3" y1="245" x2="203.3" y2="45" class="grid"/>
+  <text x="203.3" y="263" class="ts" text-anchor="middle">100 %</text>
+  <line x1="270" y1="245" x2="270" y2="45" class="grid"/>
+  <text x="270" y="263" class="ts" text-anchor="middle">150 %</text>
+  <line x1="336.7" y1="245" x2="336.7" y2="45" class="grid"/>
+  <text x="336.7" y="263" class="ts" text-anchor="middle">200 %</text>
+  <line x1="403.3" y1="245" x2="403.3" y2="45" class="grid"/>
+  <text x="403.3" y="263" class="ts" text-anchor="middle">250 %</text>
+  <line x1="470" y1="245" x2="470" y2="45" class="grid"/>
+  <text x="470" y="263" class="ts" text-anchor="middle">300 %</text>
+  <line x1="70" y1="245" x2="470" y2="245" class="grid"/>
+  <text x="62" y="249" class="ts" text-anchor="end">0°</text>
+  <line x1="70" y1="211.7" x2="470" y2="211.7" class="grid"/>
+  <text x="62" y="215.7" class="ts" text-anchor="end">15°</text>
+  <line x1="70" y1="178.3" x2="470" y2="178.3" class="grid"/>
+  <text x="62" y="182.3" class="ts" text-anchor="end">30°</text>
+  <line x1="70" y1="145" x2="470" y2="145" class="grid"/>
+  <text x="62" y="149" class="ts" text-anchor="end">45°</text>
+  <line x1="70" y1="111.7" x2="470" y2="111.7" class="grid"/>
+  <text x="62" y="115.7" class="ts" text-anchor="end">60°</text>
+  <line x1="70" y1="78.3" x2="470" y2="78.3" class="grid"/>
+  <text x="62" y="82.3" class="ts" text-anchor="end">75°</text>
+  <line x1="70" y1="45" x2="470" y2="45" class="grid"/>
+  <text x="62" y="49" class="ts" text-anchor="end">90°</text>
+  <line x1="70" y1="245" x2="470" y2="245" class="axis"/>
+  <line x1="70" y1="245" x2="70" y2="45" class="axis"/>
+  <line x1="70" y1="245" x2="203.3" y2="45" class="help"/>
+  <text x="209.3" y="59" class="ts" text-anchor="start">falsch gedacht: 100 % = 90°</text>
+  <g class="ar gR"><path d="M70,245 L76.7,238.6 L83.3,232.3 L90,226 L96.7,219.9 L103.3,213.8 L110,207.9 L116.7,202.1 L123.3,196.6 L130,191.2 L136.7,186 L143.3,181 L150,176.2 L156.7,171.6 L163.3,167.2 L170,163.1 L176.7,159.1 L183.3,155.3 L190,151.7 L196.7,148.3 L203.3,145 L210,141.9 L216.7,138.9 L223.3,136.1 L230,133.5 L236.7,130.9 L243.3,128.5 L250,126.2 L256.7,124 L263.3,121.9 L270,119.9 L276.7,118 L283.3,116.1 L290,114.4 L296.7,112.7 L303.3,111.1 L310,109.6 L316.7,108.1 L323.3,106.7 L330,105.3 L336.7,104 L343.3,102.8 L350,101.6 L356.7,100.4 L363.3,99.3 L370,98.2 L376.7,97.2 L383.3,96.2 L390,95.3 L396.7,94.3 L403.3,93.4 L410,92.6 L416.7,91.8 L423.3,90.9 L430,90.2 L436.7,89.4 L443.3,88.7 L450,88 L456.7,87.3 L463.3,86.6 L470,86" class="arl" stroke-width="3"/></g>
+  <line x1="87.3" y1="234.3" x2="147.3" y2="224.3" class="thin"/>
+  <circle cx="83.3" cy="232.3" r="4" class="dot"/>
+  <text x="150" y="228.3" class="tv" text-anchor="start">10 % → 5,7°</text>
+  <circle cx="203.3" cy="145" r="4" class="dot"/>
+  <text x="211.3" y="163" class="tv" text-anchor="start">100 % → 45°</text>
+  <circle cx="336.7" cy="104" r="4" class="dot"/>
+  <text x="342.7" y="122" class="tv" text-anchor="start">200 % → 63,4°</text>
+  <text x="270" y="283" class="ts" text-anchor="middle">Steigung in Prozent</text>
+  <text x="18" y="145" class="ts" text-anchor="middle" transform="rotate(-90 18 145)">Winkel</text>
+</svg>
+    <figcaption>Bild 6: Der Winkel wächst nicht gleichmäßig mit der Prozentzahl. Am Anfang steigt die Kurve steil, später immer flacher —
+      die \(90^\circ\) erreicht sie nie. Gestrichelt die falsche Vorstellung „\(100\,\% = 90^\circ\)“.</figcaption>
+  </figure>
+  <details class="probe"><summary>Probier selbst: Eine Passstraße hat \(8\,\%\) Steigung. Welcher Winkel ist das? Wie viele Höhenmeter schaffst du auf \(2{,}5\,\text{km}\) (waagerecht gemessen)?</summary>
+    <div class="pb">
+      \[ \alpha = \tan^{-1}\!\left(\frac{8\,\%}{100\,\%}\right) = \tan^{-1}(0{,}08) \approx \underline{\underline{4{,}57^\circ}} \qquad\qquad
+         \cV{h} = 0{,}08\cdot 2500\,\text{m} = \underline{\underline{200\,\text{m}}} \]
+    </div>
+  </details>
+  <details class="probe"><summary>Probier selbst: Ein Dach ist \(20^\circ\) geneigt, ein anderes \(45^\circ\). Wie viel Prozent Steigung sind das?</summary>
+    <div class="pb">
+      \[ p = \tan 20^\circ\cdot 100\,\% \approx 0{,}3640\cdot 100\,\% \approx \underline{\underline{36{,}4\,\%}} \qquad\qquad
+         p = \tan 45^\circ\cdot 100\,\% = 1\cdot 100\,\% = \underline{\underline{100\,\%}} \]
+    </div>
+  </details>
+
+  <h3 id="st-ebene">Verbindung zur schiefen Ebene</h3>
+  <p>Eine Straße mit Steigung ist genau das, was du in <a href="#/thema/zerlegung/z-ebene">Thema 1 · Die schiefe Ebene</a> kennengelernt hast.
+    Der Steigungswinkel \(\alpha\) ist dort der <b>Neigungswinkel</b>. Die Gewichtskraft eines Autos wird in die Hangabtriebskraft
+    \(\cH{F_{HA}} = \cF{F_G}\cdot\sin\alpha\) und die Normalkraft \(\cV{F_N} = \cF{F_G}\cdot\cos\alpha\) zerlegt.</p>
+  <div class="box alltag"><div class="lbl">🌍 Auto auf der 10-%-Straße</div>
+    <p>Ein Auto mit \(1200\,\text{kg}\) hat die Gewichtskraft \(\cF{F_G} = 1200\,\text{kg}\cdot 9{,}81\,\tfrac{\text{N}}{\text{kg}} = 11\,772\,\text{N}\).
+      Auf einer \(10\,\%\)-Straße ist \(\alpha \approx 5{,}71^\circ\) (Beispiel 2). Die Handbremse muss die Hangabtriebskraft halten:</p>
+    \[ \cH{F_{HA}} = \cF{F_G}\cdot\sin\alpha = 11\,772\,\text{N}\cdot\sin 5{,}71^\circ \approx 11\,772\,\text{N}\cdot 0{,}0995 \approx 1171\,\text{N} \]
+    <p>Das ist ungefähr ein Zehntel der Gewichtskraft — passend zu \(10\,\%\). (Bei flachen Steigungen sind \(\sin\alpha\) und \(\tan\alpha\) fast gleich groß.)</p>
+  </div>
+  <div class="box idee"><div class="lbl">💡 Und jetzt der Trick</div>
+    <p>Was passiert, wenn man eine schiefe Ebene nicht gerade baut, sondern <b>um einen Zylinder herumwickelt</b>? Dann entsteht ein <b>Gewinde</b>.
+      Genau das schauen wir uns im nächsten Abschnitt an.</p>
+  </div>
+</section>
+
+<!-- ================================================================== 2 -->
+<section class="sec" id="st-schraubenlinie">
+  <h2>2 · Die Schraubenlinie — eine aufgewickelte Rampe</h2>
+  <p>Mach einen kleinen Versuch (du brauchst nur Papier, Schere und einen Bleistift):</p>
+  <ol>
+    <li>Schneide aus Papier ein <b>rechtwinkliges Dreieck</b> aus, zum Beispiel \(15\,\text{cm}\) lang und \(5\,\text{cm}\) hoch. Male die schräge Seite
+      (die Hypotenuse) mit einem dicken Stift nach.</li>
+    <li>Lege den Bleistift an die kurze, senkrechte Kante (die \(5\,\text{cm}\)) und <b>wickle</b> das Dreieck um den Stift — so, dass die lange waagerechte Kante
+      immer im Kreis um den Stift läuft.</li>
+    <li>Schau dir die dicke Linie an: Sie läuft jetzt <b>schräg um den Stift herum</b> und steigt bei jeder Runde ein Stück an.</li>
+  </ol>
+  <p>Diese Linie heißt <b>Schraubenlinie</b> (Fachwort auch <b>Helix</b>). Genau so verlaufen die Gänge jedes Gewindes.
+    Umgekehrt gilt auch: Schneidest du den Mantel (die Außenhaut) eines Zylinders mit Schraubenlinie auf und legst ihn flach hin, erhältst du ein Rechteck
+    mit <b>geraden, schrägen, parallelen Linien</b>. Dieses flach ausgebreitete Bild heißt <b>Abwicklung</b>.</p>
+  <figure class="fig"><svg viewBox="0 0 540 305" width="621" role="img" aria-label="Links ein Blatt Papier mit schrägen Linien, rechts dasselbe Blatt um einen Zylinder gewickelt: die schrägen Linien werden zur Schraubenlinie">
+  <path d="M40,60 L220,60 L220,260 L40,260 z" class="body"/>
+  <path d="M40,260 L220,260 L220,210 z" class="fillR"/>
+  <g class="ar gR"><line x1="40" y1="260" x2="220" y2="210" class="arl" stroke-width="3"/></g>
+  <g class="ar gR"><line x1="40" y1="210" x2="220" y2="160" class="arl" stroke-width="3"/></g>
+  <g class="ar gR"><line x1="40" y1="160" x2="220" y2="110" class="arl" stroke-width="3"/></g>
+  <g class="ar gR"><line x1="40" y1="110" x2="220" y2="60" class="arl" stroke-width="3"/></g>
+  <line x1="40" y1="266" x2="40" y2="284" class="thin"/>
+  <line x1="220" y1="266" x2="220" y2="284" class="thin"/>
+  <line x1="40" y1="279" x2="220" y2="279" class="dim"/>
+  <text x="130" y="298" class="tx" text-anchor="middle">U<tspan font-style="normal"> = π · </tspan>d<tspan font-style="normal">  (Umfang)</tspan></text>
+  <line x1="224" y1="210" x2="242" y2="210" class="thin"/>
+  <line x1="236" y1="260" x2="236" y2="210" class="dim"/>
+  <text x="244" y="240" class="tx" text-anchor="start">P</text>
+  <text x="130" y="48" class="ts" text-anchor="middle">Papier, flach (Abwicklung)</text>
+  <line x1="268" y1="160" x2="327" y2="160" class="aK"/>
+  <text x="299" y="148" class="ts" text-anchor="middle">aufwickeln</text>
+  <path d="M365,60 A55,14 0 0 1 475,60 L475,260 A55,14 0 0 1 365,260 z" class="body"/>
+  <path d="M365,60 A55,14 0 0 0 475,60" class="ln"/>
+  <path d="M365,260 A55,14 0 0 1 475,260" class="help"/>
+  <g class="ar gR"><path d="M365,260 L365.8,261 L368.3,262 L372.4,262.8 L377.9,263.4 L384.6,263.8 L392.5,263.8 L401.2,263.4 L410.4,262.7 L420,261.5 L429.6,259.9 L438.8,257.9 L447.5,255.5 L455.4,252.7 L462.1,249.6 L467.6,246.2 L471.7,242.6 L474.2,238.8 L475,235" class="arl" stroke-width="3"/></g>
+  <g class="ar gR dash"><path d="M475,235 L474.2,231.2 L471.7,227.4 L467.6,223.8 L462.1,220.4 L455.4,217.3 L447.5,214.5 L438.8,212.1 L429.6,210.1 L420,208.5 L410.4,207.3 L401.2,206.6 L392.5,206.2 L384.6,206.2 L377.9,206.6 L372.4,207.2 L368.3,208 L365.8,209 L365,210" class="arl" stroke-width="2"/></g>
+  <g class="ar gR"><path d="M365,210 L365.8,211 L368.3,212 L372.4,212.8 L377.9,213.4 L384.6,213.8 L392.5,213.8 L401.2,213.4 L410.4,212.7 L420,211.5 L429.6,209.9 L438.8,207.9 L447.5,205.5 L455.4,202.7 L462.1,199.6 L467.6,196.2 L471.7,192.6 L474.2,188.8 L475,185" class="arl" stroke-width="3"/></g>
+  <g class="ar gR dash"><path d="M475,185 L474.2,181.2 L471.7,177.4 L467.6,173.8 L462.1,170.4 L455.4,167.3 L447.5,164.5 L438.8,162.1 L429.6,160.1 L420,158.5 L410.4,157.3 L401.2,156.6 L392.5,156.2 L384.6,156.2 L377.9,156.6 L372.4,157.2 L368.3,158 L365.8,159 L365,160" class="arl" stroke-width="2"/></g>
+  <g class="ar gR"><path d="M365,160 L365.8,161 L368.3,162 L372.4,162.8 L377.9,163.4 L384.6,163.8 L392.5,163.8 L401.2,163.4 L410.4,162.7 L420,161.5 L429.6,159.9 L438.8,157.9 L447.5,155.5 L455.4,152.7 L462.1,149.6 L467.6,146.2 L471.7,142.6 L474.2,138.8 L475,135" class="arl" stroke-width="3"/></g>
+  <g class="ar gR dash"><path d="M475,135 L474.2,131.2 L471.7,127.4 L467.6,123.8 L462.1,120.4 L455.4,117.3 L447.5,114.5 L438.8,112.1 L429.6,110.1 L420,108.5 L410.4,107.3 L401.2,106.6 L392.5,106.2 L384.6,106.2 L377.9,106.6 L372.4,107.2 L368.3,108 L365.8,109 L365,110" class="arl" stroke-width="2"/></g>
+  <g class="ar gR"><path d="M365,110 L365.8,111 L368.3,112 L372.4,112.8 L377.9,113.4 L384.6,113.8 L392.5,113.8 L401.2,113.4 L410.4,112.7 L420,111.5 L429.6,109.9 L438.8,107.9 L447.5,105.5 L455.4,102.7 L462.1,99.6 L467.6,96.2 L471.7,92.6 L474.2,88.8 L475,85" class="arl" stroke-width="3"/></g>
+  <g class="ar gR dash"><path d="M475,85 L474.2,81.2 L471.7,77.4 L467.6,73.8 L462.1,70.4 L455.4,67.3 L447.5,64.5 L438.8,62.1 L429.6,60.1 L420,58.5 L410.4,57.3 L401.2,56.6 L392.5,56.2 L384.6,56.2 L377.9,56.6 L372.4,57.2 L368.3,58 L365.8,59 L365,60" class="arl" stroke-width="2"/></g>
+  <line x1="347" y1="260" x2="362" y2="260" class="thin"/>
+  <line x1="347" y1="210" x2="362" y2="210" class="thin"/>
+  <line x1="353" y1="260" x2="353" y2="210" class="dim"/>
+  <text x="345" y="240" class="tx" text-anchor="end">P</text>
+  <text x="420" y="296" class="ts" text-anchor="middle">Zylinder mit Schraubenlinie</text>
+  <text x="420" y="36" class="ts" text-anchor="middle">hinten: gestrichelt</text>
+</svg>
+    <figcaption>Bild 7: Links die Abwicklung: Ein Blatt Papier, so breit wie der Umfang \(U\) des Zylinders, mit schrägen Linien. Rechts dasselbe Blatt
+      um den Zylinder gewickelt: Aus den schrägen Linien wird eine durchgehende Schraubenlinie. Pro Runde steigt sie um \(P\).
+      Hinten (verdeckt) ist sie gestrichelt.</figcaption>
+  </figure>
+  <p>Schau dir in Bild 7 links das blau getönte Dreieck an. Es ist ein <b>Steigungsdreieck</b> wie in Abschnitt 1:</p>
+  <ul>
+    <li>Die waagerechte Seite ist so lang wie <b>einmal rundherum</b> — der <b>Umfang</b> \(U\) des Zylinders.</li>
+    <li>Die senkrechte Seite ist die Höhe, um die die Linie bei einer Runde steigt. Beim Gewinde heißt sie <b>Steigung</b> \(P\).</li>
+    <li>Die schräge Seite ist der Weg entlang der Schraubenlinie für eine Runde.</li>
+  </ul>
+  <div class="box kern"><div class="lbl">🎯 Kernidee</div>
+    <p><b>Ein Gewinde ist eine schiefe Ebene (Rampe), die um einen Zylinder gewickelt ist.</b> Alles, was du über Steigungen weißt, gilt auch für Gewinde.
+      Der Unterschied: Die „waagerechte Länge“ ist beim Gewinde der Umfang, und die „Höhe“ ist die Steigung \(P\).</p>
+  </div>
+  <div class="box alltag"><div class="lbl">🌍 Schraubenlinien im Alltag</div>
+    <ul>
+      <li><b>Wendeltreppe:</b> Du läufst im Kreis und kommst dabei pro Runde ein Stockwerk höher.</li>
+      <li><b>Spiralrampe im Parkhaus:</b> Das Auto fährt im Kreis nach oben — eine riesige, aufgewickelte Straße.</li>
+      <li><b>Korkenzieher</b> und <b>Spiralbohrer:</b> Die Wendel ist eine Schraubenlinie.</li>
+      <li><b>Spiralfeder</b> (Schraubenfeder) im Kugelschreiber: ein Draht, der als Schraubenlinie gewickelt ist.</li>
+    </ul>
+  </div>
+
+  <div class="bsp" id="st-bsp6">
+    <div class="bsp-h">Beispiel 6 · Die Spiralrampe im Parkhaus</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Die Fahrspur einer Spiralrampe läuft auf einem Kreis mit Durchmesser \(d = 30\,\text{m}\).
+          Pro Runde kommt man ein Stockwerk höher: \(\cV{h} = 3\,\text{m}\).</div>
+        <div><b>Gesucht:</b> Steigung in Prozent und Steigungswinkel</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cH{l} = U = \pi\cdot d = \pi\cdot 30\,\text{m} \approx 94{,}25\,\text{m} \]</div><div class="o">Umfang</div>
+          <div class="w">Wickelt man die Rampe ab, ist die waagerechte Länge für eine Runde genau der Umfang des Kreises.
+            Der Umfang eines Kreises ist \(\pi\cdot d\) (\(\pi \approx 3{,}14\), mehr dazu in Abschnitt 4).</div></div>
+        <div class="r"><div class="e">\[ p = \frac{\cV{h}}{\cH{l}}\cdot 100\,\% = \frac{3\,\text{m}}{94{,}25\,\text{m}}\cdot 100\,\% \]</div><div class="o">einsetzen</div>
+          <div class="w">Ganz normale Steigung: Höhe durch waagerechte Länge, mal \(100\,\%\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{p \approx 3{,}18\,\%}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \alpha = \tan^{-1}\!\left(\frac{\cV{h}}{\cH{l}}\right) = \tan^{-1}\!\left(\frac{3\,\text{m}}{94{,}25\,\text{m}}\right) \]</div><div class="o">\(\tan^{-1}\)</div>
+          <div class="w">Im abgewickelten Steigungsdreieck ist die Höhe die Gegenkathete und der Umfang die Ankathete von \(\alpha\) → Tangens, dann Umkehrfunktion.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\alpha \approx 1{,}82^\circ}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Die Spiralrampe ist also ziemlich flach — weil eine Runde sehr lang ist. Genau dieselbe Rechnung machen wir gleich beim Gewinde, nur in Millimetern.</p>
+    </div>
+  </div>
+  <details class="probe"><summary>Probier selbst: Dein Papierdreieck ist \(15\,\text{cm}\) lang und \(5\,\text{cm}\) hoch, der Bleistift hat einen Umfang von \(2{,}5\,\text{cm}\).
+      Wie viele Runden macht die Linie um den Stift? Um wie viel steigt sie pro Runde?</summary>
+    <div class="pb">
+      <p>Runden: \(\frac{15\,\text{cm}}{2{,}5\,\text{cm}} = \underline{\underline{6}}\). Die \(5\,\text{cm}\) Höhe verteilen sich gleichmäßig auf 6 Runden:
+        pro Runde \(\frac{5\,\text{cm}}{6} \approx \underline{\underline{0{,}83\,\text{cm}}}\). Das ist die „Steigung \(P\)“ deiner Papier-Schraube.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 3 -->
+<section class="sec" id="st-begriffe">
+  <h2>3 · Gewinde-Begriffe</h2>
+  <p>Ein <b>Gewinde</b> besteht aus einem oder mehreren Wülsten, die als Schraubenlinie um einen Zylinder laufen. Diese Wülste heißen <b>Gewindegänge</b>.
+    Die Schraube (der <b>Bolzen</b>) hat ein <b>Außengewinde</b>, die Mutter oder die Gewindebohrung hat ein <b>Innengewinde</b>. Beide passen genau ineinander.</p>
+  <p>Schneidet man eine Schraube längs durch (in Gedanken), sieht man das <b>Gewindeprofil</b>: eine Zickzack-Kante mit Zähnen.
+    Die schrägen Seiten der Zähne heißen <b>Flanken</b>.</p>
+
+  <h3 id="st-durchmesser">Drei Durchmesser: \(d\), \(d_2\), \(d_3\)</h3>
+  <figure class="fig"><svg viewBox="0 0 540 300" width="621" role="img" aria-label="Schnitt durch einen Gewindebolzen: Außendurchmesser d an den Spitzen, Kerndurchmesser d3 im Grund, Flankendurchmesser d2 dazwischen, Steigung P von Spitze zu Spitze, Flankenwinkel 60 Grad">
+  <path d="M50,84.4 L67,55 L73,55 L90,84.4 L98,84.4 L115,55 L121,55 L138,84.4 L146,84.4 L163,55 L169,55 L186,84.4 L194,84.4 L211,55 L217,55 L234,84.4 L242,84.4 L259,55 L265,55 L282,84.4 L290,84.4 L307,55 L313,55 L330,84.4 L338,84.4 L355,55 L361,55 L378,84.4 L386,84.4 L386,84.4 L386,253.3 L386,253.3 L385,255 L379,255 L362,225.6 L354,225.6 L337,255 L331,255 L314,225.6 L306,225.6 L289,255 L283,255 L266,225.6 L258,225.6 L241,255 L235,255 L218,225.6 L210,225.6 L193,255 L187,255 L170,225.6 L162,225.6 L145,255 L139,255 L122,225.6 L114,225.6 L97,255 L91,255 L74,225.6 L66,225.6 L50,253.3 z" class="body"/>
+  <line x1="30" y1="155" x2="410" y2="155" class="help"/>
+  <text x="60" y="150" class="ts" text-anchor="start">Achse</text>
+  <line x1="50" y1="70.6" x2="386" y2="70.6" class="help"/>
+  <line x1="50" y1="239.4" x2="386" y2="239.4" class="help"/>
+  <line x1="392" y1="55" x2="498" y2="55" class="thin"/>
+  <line x1="392" y1="70.6" x2="498" y2="70.6" class="thin"/>
+  <line x1="392" y1="84.4" x2="498" y2="84.4" class="thin"/>
+  <line x1="392" y1="255" x2="498" y2="255" class="thin"/>
+  <line x1="392" y1="239.4" x2="498" y2="239.4" class="thin"/>
+  <line x1="392" y1="225.6" x2="498" y2="225.6" class="thin"/>
+  <line x1="430" y1="84.4" x2="430" y2="225.6" class="dim"/>
+  <line x1="462" y1="70.6" x2="462" y2="239.4" class="dim"/>
+  <line x1="494" y1="55" x2="494" y2="255" class="dim"/>
+  <text x="437" y="160" class="tx" text-anchor="start">d<tspan dy="4" font-size="74%">3</tspan></text>
+  <text x="469" y="140" class="tx tR" text-anchor="start">d<tspan dy="4" font-size="74%">2</tspan></text>
+  <text x="501" y="120" class="tx" text-anchor="start">d</text>
+  <line x1="262" y1="50" x2="262" y2="24" class="thin"/>
+  <line x1="310" y1="50" x2="310" y2="24" class="thin"/>
+  <line x1="262" y1="30" x2="310" y2="30" class="dim"/>
+  <text x="286" y="22" class="tx" text-anchor="middle">P</text>
+  <line x1="190" y1="91.4" x2="160.3" y2="40" class="help"/>
+  <line x1="190" y1="91.4" x2="219.7" y2="40" class="help"/>
+  <path d="M203.5,68 A27,27 0 0 0 176.5,68" class="arc"/>
+  <text x="190" y="58.4" class="tv" text-anchor="middle">60°</text>
+  <text x="140" y="290" class="ts" text-anchor="start">Gewindespitzen außen → d,  Gewindegrund → d₃</text>
+</svg>
+    <figcaption>Bild 8: Längsschnitt durch eine Schraube mit metrischem Gewinde (nicht maßstäblich). Rechts die drei Durchmesser,
+      oben die Steigung \(P\) (von Spitze zu Spitze) und der Flankenwinkel \(60^\circ\). Gestrichelt: die Linie des Flankendurchmessers \(d_2\).</figcaption>
+  </figure>
+  <p>Weil das Gewinde Zähne hat, hat die Schraube nicht nur <b>einen</b> Durchmesser. Man unterscheidet drei:</p>
+  <table>
+    <tr><th>Zeichen</th><th>Name</th><th>wo gemessen?</th><th>wofür wichtig?</th></tr>
+    <tr><td>\(d\)</td><td><b>Nenndurchmesser</b> (Außendurchmesser)</td><td>außen über die Gewindespitzen</td><td>steht im Namen: M10 → \(d = 10\,\text{mm}\)</td></tr>
+    <tr><td>\(d_2\)</td><td><b>Flankendurchmesser</b></td><td>in der Mitte der Flanken — dort, wo Zahn und Lücke <b>gleich breit</b> sind</td><td>hier liegen Schraube und Mutter aneinander und übertragen die Kraft → <b>Steigungswinkel</b></td></tr>
+    <tr><td>\(d_3\)</td><td><b>Kerndurchmesser</b></td><td>innen im Gewindegrund — die dünnste Stelle</td><td>Festigkeit: hier reißt eine überlastete Schraube (siehe <a href="#/thema/spannung">Thema 8 · Spannung</a>)</td></tr>
+  </table>
+  <p>Es gilt immer: \(d_3 < d_2 < d\). Der Flankendurchmesser liegt also zwischen dem dünnsten und dem dicksten Maß.</p>
+
+  <h3 id="st-p">Die Steigung \(P\)</h3>
+  <p>Die <b>Steigung</b> \(P\) (vom englischen <i>pitch</i>) ist der Abstand von einer Gewindespitze zur nächsten, gemessen <b>in Richtung der Achse</b>
+    (also längs der Schraube). Sie wird in Millimetern angegeben.</p>
+  <div class="box merke"><div class="lbl">🧠 Merke · Steigung P</div>
+    <p>\(P\) ist der Weg, um den sich die Schraube bei <b>einer vollen Umdrehung</b> in Achsrichtung weiterbewegt (bei einem normalen, eingängigen Gewinde).
+      Das ist genau die „Höhe“ im aufgewickelten Steigungsdreieck aus Bild 7.</p>
+  </div>
+  <div class="box tr"><div class="lbl">🧮 Praxistipp: P messen</div>
+    <p>Ein einzelner Gang ist zu klein zum genauen Messen. Miss mit dem Messschieber über <b>10 Gänge</b> (von Spitze 1 bis Spitze 11) und teile durch 10.
+      Misst du bei einer Schraube \(15\,\text{mm}\) über 10 Gänge, ist \(P = \frac{15\,\text{mm}}{10} = 1{,}5\,\text{mm}\) — eine M10.
+      In der Werkstatt gibt es dafür auch eine <b>Gewindelehre</b> (Kamm mit Zähnen).</p>
+  </div>
+
+  <h3 id="st-flankenwinkel">Der Flankenwinkel</h3>
+  <p>Die beiden Flanken einer Gewindelücke schließen einen Winkel ein, den <b>Flankenwinkel</b>. Beim <b>metrischen Gewinde</b> (Buchstabe M) beträgt er
+    <b>\(60^\circ\)</b> (Bild 8). Ein metrisches Profil ist also aus gleichseitigen Dreiecken entstanden — deren Winkel sind alle \(60^\circ\).
+    Beim <b>Trapezgewinde</b> (Tr) ist der Flankenwinkel <b>\(30^\circ\)</b>; die Zähne sind breiter und oben abgeflacht, wie ein Trapez.</p>
+
+  <h3 id="st-rechtslinks">Rechtsgewinde und Linksgewinde</h3>
+  <figure class="fig"><svg viewBox="0 0 480 315" width="552" role="img" aria-label="Zwei Schrauben: links ein Rechtsgewinde, die Gänge steigen nach rechts an, rechts ein Linksgewinde, die Gänge steigen nach links an">
+  <path d="M100,75 L160,75 L160,240 L100,240 z" class="body"/>
+  <path d="M100,240 L106,250 L154,250 L160,240 z" class="body"/>
+  <path d="M85,42 L175,42 L175,75 L85,75 z" class="body"/>
+  <line x1="115" y1="42" x2="115" y2="75" class="thin"/>
+  <line x1="145" y1="42" x2="145" y2="75" class="thin"/>
+  <line x1="100" y1="100" x2="160" y2="91" class="arc"/>
+  <line x1="100" y1="118" x2="160" y2="109" class="arc"/>
+  <line x1="100" y1="136" x2="160" y2="127" class="arc"/>
+  <g class="ar gR"><line x1="100" y1="154" x2="160" y2="145" class="arl" stroke-width="3"/></g>
+  <line x1="100" y1="172" x2="160" y2="163" class="arc"/>
+  <line x1="100" y1="190" x2="160" y2="181" class="arc"/>
+  <line x1="100" y1="208" x2="160" y2="199" class="arc"/>
+  <line x1="100" y1="226" x2="160" y2="217" class="arc"/>
+  <path d="M192,58 A62,13 0 0 1 70.1,61.4" class="arcM"/>
+  <text x="130" y="272" class="tv" text-anchor="middle">Rechtsgewinde</text>
+  <text x="130" y="289" class="ts" text-anchor="middle">Gänge steigen nach rechts an</text>
+  <text x="130" y="305" class="ts" text-anchor="middle">fest: im Uhrzeigersinn</text>
+  <path d="M320,75 L380,75 L380,240 L320,240 z" class="body"/>
+  <path d="M320,240 L326,250 L374,250 L380,240 z" class="body"/>
+  <path d="M305,42 L395,42 L395,75 L305,75 z" class="body"/>
+  <line x1="335" y1="42" x2="335" y2="75" class="thin"/>
+  <line x1="365" y1="42" x2="365" y2="75" class="thin"/>
+  <line x1="320" y1="91" x2="380" y2="100" class="arc"/>
+  <line x1="320" y1="109" x2="380" y2="118" class="arc"/>
+  <line x1="320" y1="127" x2="380" y2="136" class="arc"/>
+  <g class="ar gR"><line x1="320" y1="145" x2="380" y2="154" class="arl" stroke-width="3"/></g>
+  <line x1="320" y1="163" x2="380" y2="172" class="arc"/>
+  <line x1="320" y1="181" x2="380" y2="190" class="arc"/>
+  <line x1="320" y1="199" x2="380" y2="208" class="arc"/>
+  <line x1="320" y1="217" x2="380" y2="226" class="arc"/>
+  <path d="M288,58 A62,13 0 0 0 409.9,61.4" class="arcM"/>
+  <text x="350" y="272" class="tv" text-anchor="middle">Linksgewinde</text>
+  <text x="350" y="289" class="ts" text-anchor="middle">Gänge steigen nach links an</text>
+  <text x="350" y="305" class="ts" text-anchor="middle">fest: gegen den Uhrzeigersinn</text>
+  <text x="130" y="26" class="ts" text-anchor="middle">von oben gesehen: ↻</text>
+  <text x="350" y="26" class="ts" text-anchor="middle">von oben gesehen: ↺</text>
+</svg>
+    <figcaption>Bild 9: Links ein Rechtsgewinde: Hält man die Schraube senkrecht, steigen die vorderen Gänge nach <b>rechts</b> an (blau hervorgehoben).
+      Rechts ein Linksgewinde: Die Gänge steigen nach <b>links</b> an. Der lila Pfeil zeigt, wie man zum Festziehen dreht (von oben auf den Kopf gesehen).</figcaption>
+  </figure>
+  <ul>
+    <li><b>Rechtsgewinde</b> (der Normalfall, fast alle Schrauben): Im <b>Uhrzeigersinn</b> drehen = fest, gegen den Uhrzeigersinn = los.
+      Merksatz: <b>„Rechts rum fest, links rum los.“</b></li>
+    <li><b>Linksgewinde</b> (Zusatz <b>LH</b>, zum Beispiel M10-LH): genau umgekehrt. Man nimmt es dort, wo sich ein Rechtsgewinde durch die Bewegung
+      von selbst lösen würde oder wo nichts verwechselt werden darf: am <b>linken Fahrradpedal</b>, an <b>Gasflaschen für brennbare Gase</b>,
+      an manchen Spannmuttern von Schleifscheiben.</li>
+  </ul>
+
+  <h3 id="st-bezeichnung">Bezeichnungen: M10, M10×1, Tr 24×5</h3>
+  <table>
+    <tr><th>Bezeichnung</th><th>bedeutet</th><th>Nenndurchmesser \(d\)</th><th>Steigung \(P\)</th></tr>
+    <tr><td><b>M10</b></td><td>metrisches ISO-<b>Regelgewinde</b> (Flankenwinkel \(60^\circ\)); \(P\) steht nicht dabei → aus der Tabelle</td><td>\(10\,\text{mm}\)</td><td>\(1{,}5\,\text{mm}\) (Tabelle)</td></tr>
+    <tr><td><b>M10×1</b></td><td>metrisches <b>Feingewinde</b>: \(P\) wird dazugeschrieben, weil es kleiner ist als beim Regelgewinde</td><td>\(10\,\text{mm}\)</td><td>\(1\,\text{mm}\)</td></tr>
+    <tr><td><b>Tr 24×5</b></td><td><b>Trapezgewinde</b> (Flankenwinkel \(30^\circ\)) für Bewegungen, z. B. Schraubstock</td><td>\(24\,\text{mm}\)</td><td>\(5\,\text{mm}\)</td></tr>
+    <tr><td><b>Tr 24×10 P5</b></td><td>Trapezgewinde, <b>zweigängig</b> (Abschnitt 6): Steigung \(10\,\text{mm}\), Teilung \(5\,\text{mm}\)</td><td>\(24\,\text{mm}\)</td><td>\(P_h = 10\,\text{mm}\), \(P = 5\,\text{mm}\)</td></tr>
+  </table>
+  <p>Das „×“ liest man „mal“, gemeint ist aber kein Malnehmen: Es trennt nur den Durchmesser von der Steigung.</p>
+
+  <h3 id="st-tabelle-gewinde">Gewindetabelle: metrisches ISO-Regelgewinde (DIN 13)</h3>
+  <p>Diese Werte stehen im Tabellenbuch. Du musst sie nicht auswendig können — aber du musst sie ablesen können.
+    Die letzte Spalte haben wir mit der Formel aus Abschnitt 4 ausgerechnet.</p>
+  <table>
+    <tr><th>Gewinde</th><th>Steigung \(P\) in mm</th><th>Flanken-Ø \(d_2\) in mm</th><th>Kern-Ø \(d_3\) in mm</th><th>Spannungsquerschnitt \(A_S\) in mm²</th><th>Steigungswinkel \(\varphi\)</th></tr>
+    <tr><td>M4</td><td>\(0{,}7\)</td><td>\(3{,}545\)</td><td>\(3{,}141\)</td><td>\(8{,}78\)</td><td>\(3{,}60^\circ\)</td></tr>
+    <tr><td>M5</td><td>\(0{,}8\)</td><td>\(4{,}480\)</td><td>\(4{,}019\)</td><td>\(14{,}2\)</td><td>\(3{,}25^\circ\)</td></tr>
+    <tr><td>M6</td><td>\(1\)</td><td>\(5{,}350\)</td><td>\(4{,}773\)</td><td>\(20{,}1\)</td><td>\(3{,}40^\circ\)</td></tr>
+    <tr><td>M8</td><td>\(1{,}25\)</td><td>\(7{,}188\)</td><td>\(6{,}466\)</td><td>\(36{,}6\)</td><td>\(3{,}17^\circ\)</td></tr>
+    <tr><td>M10</td><td>\(1{,}5\)</td><td>\(9{,}026\)</td><td>\(8{,}160\)</td><td>\(58{,}0\)</td><td>\(3{,}03^\circ\)</td></tr>
+    <tr><td>M12</td><td>\(1{,}75\)</td><td>\(10{,}863\)</td><td>\(9{,}853\)</td><td>\(84{,}3\)</td><td>\(2{,}94^\circ\)</td></tr>
+    <tr><td>M16</td><td>\(2\)</td><td>\(14{,}701\)</td><td>\(13{,}546\)</td><td>\(157\)</td><td>\(2{,}48^\circ\)</td></tr>
+    <tr><td>M20</td><td>\(2{,}5\)</td><td>\(18{,}376\)</td><td>\(16{,}933\)</td><td>\(245\)</td><td>\(2{,}48^\circ\)</td></tr>
+    <tr><td>M24</td><td>\(3\)</td><td>\(22{,}051\)</td><td>\(20{,}319\)</td><td>\(353\)</td><td>\(2{,}48^\circ\)</td></tr>
+    <tr><td>Tr 24×5</td><td>\(5\)</td><td>\(21{,}5\)</td><td>–</td><td>–</td><td>\(4{,}23^\circ\)</td></tr>
+  </table>
+  <p>Den <b>Spannungsquerschnitt</b> \(A_S\) brauchst du später, wenn du ausrechnest, wie stark eine Schraube belastet wird
+    (<a href="#/thema/spannung">Thema 8 · Spannung</a>, <a href="#/thema/festigkeit">Thema 9 · Festigkeitsklassen</a>).</p>
+  <div class="box idee"><div class="lbl">💡 Zusatzwissen: \(d_2\) und \(d_3\) selbst ausrechnen</div>
+    <p>Beim metrischen Gewinde hängen die Durchmesser fest mit \(P\) zusammen (wegen der \(60^\circ\)-Dreiecke):</p>
+    \[ d_2 = d - 0{,}6495\cdot P \qquad\qquad d_3 = d - 1{,}2269\cdot P \]
+    <p>Probe mit M10: \(d_2 = 10\,\text{mm} - 0{,}6495\cdot 1{,}5\,\text{mm} \approx 9{,}026\,\text{mm}\) ✓. Beim Trapezgewinde gilt \(d_2 = d - 0{,}5\cdot P\):
+      Tr 24×5 → \(d_2 = 24\,\text{mm} - 2{,}5\,\text{mm} = 21{,}5\,\text{mm}\) ✓. Praktisch für Feingewinde, die nicht in unserer Tabelle stehen.</p>
+  </div>
+
+  <div class="bsp" id="st-bsp7">
+    <div class="bsp-h">Beispiel 7 · Gewinde-Bezeichnungen lesen</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> a) M12 &nbsp; b) M10×1 &nbsp; c) Tr 24×5</div>
+        <div><b>Gesucht:</b> jeweils Art des Gewindes, \(d\), \(P\) und \(d_2\)</div></div>
+      <p><b>a) M12:</b> „M“ = metrisch, keine Steigung angegeben → <b>Regelgewinde</b>. \(d = 12\,\text{mm}\). Aus der Tabelle (Zeile M12):
+        \(P = 1{,}75\,\text{mm}\), \(d_2 = 10{,}863\,\text{mm}\) (und \(d_3 = 9{,}853\,\text{mm}\)).</p>
+      <p><b>b) M10×1:</b> metrisch, Steigung dazugeschrieben → <b>Feingewinde</b>. \(d = 10\,\text{mm}\), \(P = 1\,\text{mm}\).
+        Der Flankendurchmesser steht nicht in unserer Tabelle (dort steht nur M10 mit \(P = 1{,}5\,\text{mm}\)!). Wir rechnen ihn aus:</p>
+      <div class="calc">
+        <div class="r"><div class="e">\[ d_2 = d - 0{,}6495\cdot P = 10\,\text{mm} - 0{,}6495\cdot 1\,\text{mm} \]</div><div class="o">einsetzen</div>
+          <div class="w">Formel aus dem Zusatzwissen. Punkt vor Strich: erst \(0{,}6495\cdot 1\,\text{mm} = 0{,}6495\,\text{mm}\), dann abziehen.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{d_2 \approx 9{,}350\,\text{mm}}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Der Flankendurchmesser des Feingewindes ist größer als beim Regelgewinde (\(9{,}026\,\text{mm}\)), weil die Zähne kleiner sind — sie greifen
+        nicht so tief in den Bolzen hinein.</p>
+      <p><b>c) Tr 24×5:</b> <b>Trapezgewinde</b>, \(d = 24\,\text{mm}\), \(P = 5\,\text{mm}\), \(d_2 = 21{,}5\,\text{mm}\) (vorgegeben bzw. \(24 - 0{,}5\cdot 5\)).</p>
+    </div>
+  </div>
+  <details class="probe"><summary>Probier selbst: Lies für M16 \(P\), \(d_2\) und \(d_3\) ab. Was bedeutet M16×1,5, und wie groß ist dort \(d_2\)?</summary>
+    <div class="pb">
+      <p>M16 (Regelgewinde): \(P = 2\,\text{mm}\), \(d_2 = 14{,}701\,\text{mm}\), \(d_3 = 13{,}546\,\text{mm}\).</p>
+      <p>M16×1,5 ist ein <b>Feingewinde</b> mit \(d = 16\,\text{mm}\) und \(P = 1{,}5\,\text{mm}\):</p>
+      \[ d_2 = 16\,\text{mm} - 0{,}6495\cdot 1{,}5\,\text{mm} \approx \underline{\underline{15{,}026\,\text{mm}}} \]
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 4 -->
+<section class="sec" id="st-phi">
+  <h2>4 · Der Steigungswinkel \(\varphi\)</h2>
+  <p>Jetzt kommt die wichtigste Rechnung dieses Themas: <b>Wie steil ist die „aufgewickelte Rampe“ eines Gewindes?</b>
+    Diesen Winkel nennt man den <b>Steigungswinkel</b> \(\varphi\) (griechischer Buchstabe Phi). Um ihn auszurechnen, brauchen wir zuerst den Umfang.</p>
+
+  <h3 id="st-umfang">Wie lang ist eine Runde? Der Umfang \(U = \pi\cdot d\)</h3>
+  <p>Der <b>Umfang</b> \(U\) eines Kreises ist die Länge einmal ringsherum. Stell dir ein Rad vor, das genau eine Umdrehung auf dem Boden abrollt:
+    Der Weg, den es dabei zurücklegt, ist sein Umfang (Bild 10).</p>
+  <figure class="fig"><svg viewBox="0 0 480 205" width="552" role="img" aria-label="Ein Rad mit Durchmesser d rollt eine Umdrehung ab, der zurückgelegte Weg ist der Umfang U gleich pi mal d">
+  <line x1="20" y1="150" x2="460" y2="150" class="ln"/>
+  <g class="ar gR"><line x1="70" y1="150" x2="321.3" y2="150" class="arl" stroke-width="4"/></g>
+  <circle cx="70" cy="110" r="40" class="body"/>
+  <line x1="31" y1="110" x2="109" y2="110" class="dim"/>
+  <text x="70" y="102" class="tx" text-anchor="middle">d</text>
+  <circle cx="321.3" cy="110" r="40" class="help"/>
+  <circle cx="70" cy="150" r="3.5" class="dot"/>
+  <circle cx="321.3" cy="150" r="3.5" class="dot"/>
+  <path d="M40.2,67.4 A52,52 0 0 1 103.4,70.2" class="arcM"/>
+  <line x1="130" y1="62" x2="227" y2="62" class="aK"/>
+  <text x="180" y="52" class="ts" text-anchor="middle">rollt nach rechts</text>
+  <text x="321.3" y="60" class="ts" text-anchor="middle">nach 1 Umdrehung</text>
+  <line x1="70" y1="156" x2="70" y2="176" class="thin"/>
+  <line x1="321.3" y1="156" x2="321.3" y2="176" class="thin"/>
+  <line x1="70" y1="171" x2="321.3" y2="171" class="dim"/>
+  <text x="195.7" y="194" class="tx tR" text-anchor="middle">U<tspan font-style="normal"> = π · </tspan>d<tspan font-style="normal"> ≈ 3,14 · </tspan>d</text>
+</svg>
+    <figcaption>Bild 10: Ein Rad mit Durchmesser \(d\) rollt genau eine Umdrehung ab. Der zurückgelegte Weg (blau) ist der Umfang \(U = \pi\cdot d\) —
+      gut dreimal so lang wie der Durchmesser.</figcaption>
+  </figure>
+  <p>Für <b>jeden</b> Kreis, egal wie groß, ist der Umfang ungefähr <b>3,14-mal so lang wie der Durchmesser</b>. Diese besondere Zahl heißt
+    <b>\(\pi\)</b> (Pi): \(\pi = 3{,}14159…\) — sie hat unendlich viele Nachkommastellen. Im Taschenrechner gibt es eine eigene Taste dafür; benutze sie,
+    statt \(3{,}14\) zu tippen.</p>
+  <div class="formel"><div class="lbl">Formel · Kreisumfang</div>
+    \[ U = \pi\cdot d = 2\cdot\pi\cdot r \]
+    <p>\(d\) = Durchmesser (ganz durch den Kreis), \(r\) = Radius (vom Mittelpunkt zum Rand), also \(d = 2\cdot r\).
+      Beide Formeln ergeben dasselbe.</p>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Typische Falle</div>
+    <p>\(\pi\cdot r\) ist nur der <b>halbe</b> Umfang! Entweder \(\pi\cdot d\) oder \(2\cdot\pi\cdot r\). Beim Gewinde ist der Durchmesser gegeben — also \(\pi\cdot d\).</p>
+  </div>
+
+  <h3 id="st-abwicklung">Eine Umdrehung abgewickelt: das Steigungsdreieck des Gewindes</h3>
+  <p>Wir folgen in Gedanken einem Gewindegang für genau <b>eine Umdrehung</b> und wickeln diesen Weg ab, wie in Bild 7:</p>
+  <ul>
+    <li><b>Rundherum</b> legt der Gang den Umfang zurück: \(\cH{\pi\cdot d_2}\) (warum \(d_2\), kommt gleich).</li>
+    <li><b>In Achsrichtung</b> kommt er dabei um die Steigung \(\cV{P}\) voran.</li>
+    <li>Die Richtung „rundherum“ und die Achsrichtung stehen <b>senkrecht</b> aufeinander (wie die Waagerechte und die Senkrechte bei der Straße).
+      Darum entsteht ein <b>rechtwinkliges Dreieck</b>.</li>
+  </ul>
+  <figure class="fig"><svg viewBox="0 0 560 205" width="644" role="img" aria-label="Eine Umdrehung des Gewindes abgewickelt: rechtwinkliges Dreieck mit Ankathete pi mal d2, Gegenkathete P und dem Steigungswinkel phi">
+  <path d="M50,160 L420,160 L420,70 z" class="fillR"/>
+  <g class="ar gH"><line x1="50" y1="160" x2="420" y2="160" class="arl" stroke-width="3"/></g>
+  <g class="ar gV"><line x1="420" y1="160" x2="420" y2="70" class="arl" stroke-width="3"/></g>
+  <g class="ar gR"><line x1="50" y1="160" x2="420" y2="70" class="arl" stroke-width="3"/></g>
+  <path d="M407,160 L407,147 L420,147" class="thin"/>
+  <circle cx="413.5" cy="153.5" r="1.6" class="dot"/>
+  <path d="M112,160 A62,62 0 0 0 110.2,145.3" class="arc"/>
+  <text x="129.4" y="155.5" class="tx" text-anchor="middle">φ</text>
+  <text x="235" y="184" class="tv tH" text-anchor="middle">π · d<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = Umfang am Flankendurchmesser = Ankathete</tspan></text>
+  <text x="430" y="112" class="tx tV" text-anchor="start">P</text>
+  <text x="430" y="130" class="tv tV" text-anchor="start">= Steigung</text>
+  <text x="430" y="147" class="tv tV" text-anchor="start">= Gegenkathete</text>
+  <text x="232.2" y="103.3" class="tv tR" text-anchor="middle" transform="rotate(-13.7 232.2 103.3)">ein Gewindegang (eine Umdrehung) = Hypotenuse</text>
+  <circle cx="50" cy="160" r="3.5" class="dot"/>
+  <text x="280" y="22" class="ts" text-anchor="middle">senkrecht stark überhöht gezeichnet</text>
+</svg>
+    <figcaption>Bild 11: Eine Umdrehung abgewickelt. Die Ankathete ist der Umfang am Flankendurchmesser \(\pi\cdot d_2\), die Gegenkathete die Steigung \(P\),
+      die Hypotenuse der Gewindegang. Der Winkel \(\varphi\) unten links ist der Steigungswinkel. (Senkrecht stark überhöht — in Wirklichkeit ist das Dreieck viel flacher.)</figcaption>
+  </figure>
+  <p>Jetzt wieder Schritt für Schritt wie bei jeder Trigonometrie-Aufgabe:</p>
+  <ol>
+    <li><b>Dreieck:</b> das abgewickelte Steigungsdreieck aus Bild 11, rechter Winkel unten rechts.</li>
+    <li><b>Winkel:</b> der Steigungswinkel \(\varphi\) unten links.</li>
+    <li><b>Seiten von \(\varphi\) aus:</b> \(\cV{P}\) liegt gegenüber → <b>Gegenkathete</b>; \(\cH{\pi\cdot d_2}\) liegt an → <b>Ankathete</b>;
+      der Gewindegang liegt dem rechten Winkel gegenüber → <b>Hypotenuse</b>.</li>
+    <li><b>Funktion:</b> Bekannt sind Gegenkathete und Ankathete → <b>Tangens</b>.</li>
+  </ol>
+  <div class="formel"><div class="lbl">Formel · Steigungswinkel des Gewindes</div>
+    \[ \tan\varphi = \frac{\text{Gegenkathete}}{\text{Ankathete}} = \frac{\cV{P}}{\cH{\pi\cdot d_2}} \qquad\Longrightarrow\qquad \varphi = \tan^{-1}\!\left(\frac{\cV{P}}{\cH{\pi\cdot d_2}}\right) \]
+    <p>\(P\) und \(d_2\) in <b>derselben Einheit</b> einsetzen (beide in mm). Der Bruch hat dann keine Einheit mehr.</p>
+  </div>
+  <p>Vergleiche mit der Straße: \(\tan\alpha = \frac{h}{l}\). Beim Gewinde ist die „Höhe“ die Steigung \(P\) und die „waagerechte Länge“ der Umfang \(\pi\cdot d_2\).
+    Es ist wirklich dieselbe Rechnung.</p>
+
+  <h3 id="st-warumd2">Warum ausgerechnet \(d_2\)?</h3>
+  <p>Ein Gewinde hat drei Durchmesser (Abschnitt 3). Für jeden ist der Umfang anders lang — aber die Steigung \(P\) ist überall gleich.
+    Darum ist der Gang außen an den Spitzen flacher und innen im Grund steiler. Bild 12 zeigt das für eine M10-Schraube:</p>
+  <figure class="fig"><svg viewBox="0 0 560 265" width="644" role="img" aria-label="Drei Steigungsdreiecke des M10-Gewindes mit gleicher Höhe P, aber Umfang am Außen-, Flanken- und Kerndurchmesser: drei verschiedene Winkel">
+  <line x1="40" y1="82" x2="291.3" y2="22" class="ln"/>
+  <line x1="40" y1="82" x2="291.3" y2="82" class="ln"/>
+  <line x1="291.3" y1="82" x2="291.3" y2="22" class="ln"/>
+  <path d="M86,82 A46,46 0 0 0 84.7,71.3" class="arc"/>
+  <text x="121.4" y="76.4" class="tx" text-anchor="middle">φ</text>
+  <text x="303.3" y="48" class="tv" text-anchor="start">am Außendurchmesser d</text>
+  <text x="303.3" y="67" class="ts" text-anchor="start">π · d = 31,42 mm  →  φ ≈ 2,73°</text>
+  <text x="285.3" y="56" class="tx" text-anchor="end">P</text>
+  <path d="M40,160 L266.8,160 L266.8,100 z" class="fillR"/>
+  <g class="ar gR"><line x1="40" y1="160" x2="266.8" y2="100" class="arl" stroke-width="3"/></g>
+  <line x1="40" y1="160" x2="266.8" y2="160" class="ln"/>
+  <line x1="266.8" y1="160" x2="266.8" y2="100" class="ln"/>
+  <path d="M86,160 A46,46 0 0 0 84.5,148.2" class="arc"/>
+  <text x="121.3" y="153.4" class="tx" text-anchor="middle">φ</text>
+  <text x="278.8" y="126" class="tv tR" text-anchor="start">am Flankendurchmesser d₂ ✓</text>
+  <text x="278.8" y="145" class="ts" text-anchor="start">π · d₂ = 28,36 mm  →  φ ≈ 3,03°</text>
+  <text x="260.8" y="134" class="tx" text-anchor="end">P</text>
+  <line x1="40" y1="238" x2="245.1" y2="178" class="ln"/>
+  <line x1="40" y1="238" x2="245.1" y2="238" class="ln"/>
+  <line x1="245.1" y1="238" x2="245.1" y2="178" class="ln"/>
+  <path d="M86,238 A46,46 0 0 0 84.1,225.1" class="arc"/>
+  <text x="121.2" y="230.4" class="tx" text-anchor="middle">φ</text>
+  <text x="257.1" y="204" class="tv" text-anchor="start">am Kerndurchmesser d₃</text>
+  <text x="257.1" y="223" class="ts" text-anchor="start">π · d₃ = 25,64 mm  →  φ ≈ 3,35°</text>
+  <text x="239.1" y="212" class="tx" text-anchor="end">P</text>
+  <text x="280" y="258" class="ts" text-anchor="middle">gleiche Höhe P = 1,5 mm; senkrecht 5-fach überhöht</text>
+</svg>
+    <figcaption>Bild 12: Drei Steigungsdreiecke der M10-Schraube mit derselben Höhe \(P = 1{,}5\,\text{mm}\). Je kleiner der Durchmesser, desto kürzer die Runde
+      und desto steiler der Gang. Mit \(d_2\) (blau) liegt man genau dazwischen.</figcaption>
+  </figure>
+  <p>Welcher Winkel ist nun „der richtige“? Die Kraft zwischen Schraube und Mutter wird über die <b>Flanken</b> übertragen. Die Flanken liegen
+    zwischen Spitze und Grund — und ihre Mitte liegt genau beim <b>Flankendurchmesser</b> \(d_2\). Deshalb rechnet man den Steigungswinkel immer mit \(d_2\).
+    Er ist sozusagen der „mittlere“ Steigungswinkel an der Stelle, an der die Schraube wirklich arbeitet.</p>
+  <div class="box merke"><div class="lbl">🧠 Merke</div>
+    <p>Steigungswinkel immer mit dem <b>Flankendurchmesser</b> \(d_2\) aus der Tabelle — nicht mit dem Nenndurchmesser \(d\) (der Zahl im Namen).</p>
+  </div>
+
+  <div class="bsp" id="st-bsp8">
+    <div class="bsp-h">Beispiel 8 · Steigungswinkel einer M10-Schraube</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Schraube M10 (Regelgewinde)</div>
+        <div><b>Gesucht:</b> Steigungswinkel \(\varphi\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cV{P} = 1{,}5\,\text{mm} \qquad d_2 = 9{,}026\,\text{mm} \]</div><div class="o">Tabelle</div>
+          <div class="w">In der Bezeichnung „M10“ steht keine Steigung → Regelgewinde. Beide Werte stehen in der Gewindetabelle in der Zeile M10.
+            Nicht \(d = 10\,\text{mm}\) nehmen!</div></div>
+        <div class="r"><div class="e">\[ \cH{\pi\cdot d_2} = \pi\cdot 9{,}026\,\text{mm} \approx 28{,}356\,\text{mm} \]</div><div class="o">Umfang</div>
+          <div class="w">Das ist die Länge einer Runde am Flankendurchmesser — die Ankathete des Steigungsdreiecks. Mit der \(\pi\)-Taste rechnen.</div></div>
+        <div class="r"><div class="e">\[ \tan\varphi = \frac{\cV{P}}{\cH{\pi\cdot d_2}} = \frac{1{,}5\,\text{mm}}{28{,}356\,\text{mm}} \]</div><div class="o">Tangens aufstellen</div>
+          <div class="w">Im abgewickelten Dreieck ist \(P\) die Gegenkathete von \(\varphi\), der Umfang die Ankathete → Tangens. Die Einheit mm kürzt sich weg.</div></div>
+        <div class="r"><div class="e">\[ \tan\varphi \approx 0{,}05290 \]</div><div class="o">teilen</div>
+          <div class="w">\(1{,}5 : 28{,}356 \approx 0{,}05290\). Als Steigung ausgedrückt wären das etwa \(5{,}3\,\%\) — eine eher flache Rampe.</div></div>
+        <div class="r"><div class="e">\[ \varphi = \tan^{-1}(0{,}05290) \]</div><div class="o">\(\tan^{-1}\)</div>
+          <div class="w">Umkehrfunktion auf beide Seiten, damit \(\varphi\) allein steht. Am besten gleich alles in einem Zug eintippen:
+            <b>SHIFT tan ( 1,5 ÷ ( π × 9,026 ) ) =</b> — die Klammer um \(\pi\cdot d_2\) nicht vergessen!</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\varphi \approx 3{,}03^\circ}} \]</div><div class="o"></div></div>
+      </div>
+      <figure class="fig"><svg viewBox="0 0 470 120" width="540" role="img" aria-label="Steigungsdreieck M10 maßstäblich: 28,36 mm lang, 1,5 mm hoch, Winkel phi etwa 3 Grad">
+  <path d="M40,80 L380.3,80 L380.3,62 z" class="fillR"/>
+  <g class="ar gH"><line x1="40" y1="80" x2="380.3" y2="80" class="arl" stroke-width="3"/></g>
+  <g class="ar gV"><line x1="380.3" y1="80" x2="380.3" y2="62" class="arl" stroke-width="3"/></g>
+  <g class="ar gR"><line x1="40" y1="80" x2="380.3" y2="62" class="arl" stroke-width="3"/></g>
+  <path d="M135,80 A95,95 0 0 0 134.9,75" class="arc"/>
+  <text x="40" y="104" class="tv" text-anchor="start">φ ≈ 3,03°</text>
+  <text x="210" y="102" class="tv tH" text-anchor="middle">π · d<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = 28,36 mm</tspan></text>
+  <text x="388.3" y="77" class="tv tV" text-anchor="start">P = 1,5 mm</text>
+  <text x="230" y="40" class="tv tR" text-anchor="middle">Gewindegang ≈ 28,40 mm</text>
+  <circle cx="40" cy="80" r="3" class="dot"/>
+</svg>
+        <figcaption>Bild 13: Das Steigungsdreieck der M10 <b>maßstäblich</b> (waagerecht und senkrecht gleicher Maßstab): \(28{,}36\,\text{mm}\) lang,
+          nur \(1{,}5\,\text{mm}\) hoch. So flach ist das Gewinde wirklich.</figcaption>
+      </figure>
+      <p>Probe: \(\tan 3{,}03^\circ \approx 0{,}0529\) ✓. Im <a href="#/tool/steigung/m10">Werkzeug (Beispiel „M10“)</a> siehst du das Dreieck und die Rechnung nebeneinander.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="st-bsp9">
+    <div class="bsp-h">Beispiel 9 · Wie lang ist ein Gewindegang?</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> M10: \(\cV{P} = 1{,}5\,\text{mm}\), \(\cH{\pi\cdot d_2} \approx 28{,}356\,\text{mm}\) (aus Beispiel 8)</div>
+        <div><b>Gesucht:</b> die Länge \(L\) des Gewindegangs für eine Umdrehung (die Hypotenuse)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ L^2 = (\cH{\pi\cdot d_2})^2 + \cV{P}^2 \]</div><div class="o">Pythagoras</div>
+          <div class="w">Das abgewickelte Steigungsdreieck ist rechtwinklig. Der Gewindegang ist die Hypotenuse, Umfang und Steigung sind die Katheten.
+            Satz des Pythagoras: Hypotenuse² = Kathete² + Kathete².</div></div>
+        <div class="r"><div class="e">\[ L = \sqrt{(28{,}356\,\text{mm})^2 + (1{,}5\,\text{mm})^2} = \sqrt{804{,}06\,\text{mm}^2 + 2{,}25\,\text{mm}^2} \]</div><div class="o">\(\sqrt{\phantom{x}}\)</div>
+          <div class="w">Auf beiden Seiten die Wurzel ziehen, damit \(L\) allein steht. Dann die Quadrate ausrechnen.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{L \approx 28{,}40\,\text{mm}}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Der Gang ist nur \(0{,}04\,\text{mm}\) länger als der Umfang — so flach ist er. Eine M10-Schraube mit \(30\,\text{mm}\) Gewindelänge hat
+        \(\frac{30}{1{,}5} = 20\) Umdrehungen, also einen Gewindegang von etwa \(20\cdot 28{,}4\,\text{mm} \approx 568\,\text{mm}\) — über einen halben Meter, aufgewickelt auf 3 cm!</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="st-bsp10">
+    <div class="bsp-h">Beispiel 10 · Steigungswinkel einer M24-Schraube</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Schraube M24 (Regelgewinde)</div>
+        <div><b>Gesucht:</b> Steigungswinkel \(\varphi\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cV{P} = 3\,\text{mm} \qquad d_2 = 22{,}051\,\text{mm} \]</div><div class="o">Tabelle</div>
+          <div class="w">Zeile M24 der Gewindetabelle.</div></div>
+        <div class="r"><div class="e">\[ \tan\varphi = \frac{\cV{P}}{\cH{\pi\cdot d_2}} = \frac{3\,\text{mm}}{\pi\cdot 22{,}051\,\text{mm}} = \frac{3\,\text{mm}}{69{,}275\,\text{mm}} \approx 0{,}04331 \]</div><div class="o">einsetzen</div>
+          <div class="w">Gleiches Dreieck wie bei M10: \(P\) Gegenkathete, Umfang \(\pi\cdot d_2\) Ankathete → Tangens.</div></div>
+        <div class="r"><div class="e">\[ \varphi = \tan^{-1}(0{,}04331) \]</div><div class="o">\(\tan^{-1}\)</div>
+          <div class="w">Umkehrfunktion, damit \(\varphi\) allein steht.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\varphi \approx 2{,}48^\circ}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Die große M24 hat zwar eine doppelt so große Steigung wie die M10 (\(3\,\text{mm}\) statt \(1{,}5\,\text{mm}\)), aber der Umfang ist mehr als doppelt so lang.
+        Darum ist ihr Gang sogar etwas <b>flacher</b>. <a href="#/tool/steigung/m24">Werkzeug, Beispiel „M24“</a>.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="st-bsp11">
+    <div class="bsp-h">Beispiel 11 · Steigungswinkel einer M6-Schraube</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Schraube M6: \(\cV{P} = 1\,\text{mm}\), \(d_2 = 5{,}350\,\text{mm}\) (Tabelle)</div>
+        <div><b>Gesucht:</b> Steigungswinkel \(\varphi\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \tan\varphi = \frac{\cV{P}}{\cH{\pi\cdot d_2}} = \frac{1\,\text{mm}}{\pi\cdot 5{,}350\,\text{mm}} = \frac{1\,\text{mm}}{16{,}808\,\text{mm}} \approx 0{,}05950 \]</div><div class="o">einsetzen</div>
+          <div class="w">Formel für den Steigungswinkel, Werte aus der Tabelle. Umfang zuerst: \(\pi\cdot 5{,}350 \approx 16{,}808\).</div></div>
+        <div class="r res"><div class="e">\[ \varphi = \tan^{-1}(0{,}05950) \approx \underline{\underline{3{,}40^\circ}} \]</div><div class="o">\(\tan^{-1}\)</div></div>
+      </div>
+      <p>Kleine Schrauben haben im Verhältnis zu ihrer Dicke eine größere Steigung — ihr Gang ist <b>steiler</b> als bei großen Schrauben.
+        Alle Regelgewinde unserer Tabelle (M4 bis M24) liegen aber zwischen etwa \(2{,}5^\circ\) und \(3{,}6^\circ\) (letzte Spalte der Gewindetabelle).</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="st-bsp12">
+    <div class="bsp-h">Beispiel 12 · Steigungswinkel des Trapezgewindes Tr 24×5</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Tr 24×5: \(\cV{P} = 5\,\text{mm}\), \(d_2 = 21{,}5\,\text{mm}\)</div>
+        <div><b>Gesucht:</b> Steigungswinkel \(\varphi\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cH{\pi\cdot d_2} = \pi\cdot 21{,}5\,\text{mm} \approx 67{,}544\,\text{mm} \]</div><div class="o">Umfang</div>
+          <div class="w">Ankathete des abgewickelten Steigungsdreiecks.</div></div>
+        <div class="r"><div class="e">\[ \tan\varphi = \frac{\cV{P}}{\cH{\pi\cdot d_2}} = \frac{5\,\text{mm}}{67{,}544\,\text{mm}} \approx 0{,}07403 \]</div><div class="o">Tangens</div>
+          <div class="w">Gegenkathete \(P\) durch Ankathete \(\pi\cdot d_2\).</div></div>
+        <div class="r res"><div class="e">\[ \varphi = \tan^{-1}(0{,}07403) \approx \underline{\underline{4{,}23^\circ}} \]</div><div class="o">\(\tan^{-1}\)</div></div>
+      </div>
+      <p>Das Trapezgewinde ist <b>steiler</b> als die Befestigungsschrauben (\(4{,}23^\circ\) statt etwa \(3^\circ\)). Es ist zum <b>Bewegen</b> gebaut:
+        Pro Umdrehung soll sich möglichst viel bewegen (Abschnitt 5). <a href="#/tool/steigung/tr24">Werkzeug, Beispiel „Tr 24×5“</a>.</p>
+    </div>
+  </div>
+  <details class="probe"><summary>Probier selbst: Steigungswinkel des Feingewindes M10×1 (\(d_2 = 9{,}350\,\text{mm}\)). Vergleiche mit M10 (Regelgewinde).</summary>
+    <div class="pb">
+      \[ \tan\varphi = \frac{1\,\text{mm}}{\pi\cdot 9{,}350\,\text{mm}} = \frac{1\,\text{mm}}{29{,}374\,\text{mm}} \approx 0{,}03404 \qquad
+         \varphi = \tan^{-1}(0{,}03404) \approx \underline{\underline{1{,}95^\circ}} \]
+      <p>Das Feingewinde ist mit \(1{,}95^\circ\) deutlich <b>flacher</b> als das Regelgewinde M10 (\(3{,}03^\circ\)): kleinere Steigung, aber fast gleicher Umfang.</p>
+    </div>
+  </details>
+  <details class="probe"><summary>Probier selbst: Steigungswinkel von M12 und M8</summary>
+    <div class="pb">
+      \[ \text{M12:}\quad \varphi = \tan^{-1}\!\left(\frac{1{,}75\,\text{mm}}{\pi\cdot 10{,}863\,\text{mm}}\right) = \tan^{-1}(0{,}05128) \approx \underline{\underline{2{,}94^\circ}} \]
+      \[ \text{M8:}\quad \varphi = \tan^{-1}\!\left(\frac{1{,}25\,\text{mm}}{\pi\cdot 7{,}188\,\text{mm}}\right) = \tan^{-1}(0{,}05535) \approx \underline{\underline{3{,}17^\circ}} \]
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 5 -->
+<section class="sec" id="st-weg">
+  <h2>5 · Weg und Umdrehungen</h2>
+  <p>Wenn du eine Schraube in eine Mutter drehst, bewegt sie sich bei <b>jeder vollen Umdrehung</b> um genau die Steigung \(P\) weiter
+    (beim normalen, eingängigen Gewinde). Das ist wie beim Hochgehen auf einer Wendeltreppe: Jede Runde bringt dich genau ein Stockwerk höher.</p>
+  <figure class="fig"><svg viewBox="0 0 500 215" width="575" role="img" aria-label="Schraube in einer Mutterplatte: nach jeder Umdrehung wandert die Spitze um P weiter">
+  <path d="M170,40 L250,40 L250,160 L170,160 z" class="body"/>
+  <path d="M170,78 L250,78 L250,122 L170,122 z" class="pin"/>
+  <text x="210" y="34" class="ts" text-anchor="middle">Mutter (fest)</text>
+  <path d="M50,60 L80,60 L80,140 L50,140 z" class="body"/>
+  <path d="M80,78 L320,78 L320,122 L80,122 z" class="body"/>
+  <line x1="84" y1="78" x2="94" y2="122" class="arc"/>
+  <line x1="104" y1="78" x2="114" y2="122" class="arc"/>
+  <line x1="124" y1="78" x2="134" y2="122" class="arc"/>
+  <line x1="144" y1="78" x2="154" y2="122" class="arc"/>
+  <line x1="164" y1="78" x2="174" y2="122" class="arc"/>
+  <line x1="244" y1="78" x2="254" y2="122" class="arc"/>
+  <line x1="264" y1="78" x2="274" y2="122" class="arc"/>
+  <line x1="284" y1="78" x2="294" y2="122" class="arc"/>
+  <line x1="304" y1="78" x2="314" y2="122" class="arc"/>
+  <path d="M65,48 A14,52 0 0 1 72,150" class="arcM"/>
+  <text x="65" y="172" class="ts" text-anchor="middle">drehen</text>
+  <line x1="340" y1="68" x2="340" y2="132" class="help"/>
+  <line x1="360" y1="68" x2="360" y2="132" class="help"/>
+  <line x1="380" y1="68" x2="380" y2="132" class="help"/>
+  <text x="320" y="148" class="ts" text-anchor="middle">0</text>
+  <text x="340" y="148" class="ts" text-anchor="middle">1</text>
+  <text x="360" y="148" class="ts" text-anchor="middle">2</text>
+  <text x="380" y="148" class="ts" text-anchor="middle">3</text>
+  <text x="400" y="148" class="ts" text-anchor="start">Umdrehungen</text>
+  <line x1="320" y1="52" x2="377" y2="52" class="aU"/>
+  <text x="350" y="44" class="tx tU" text-anchor="middle">s<tspan font-style="normal"> = 3 · </tspan>P</text>
+  <line x1="320" y1="152" x2="320" y2="182" class="thin"/>
+  <line x1="340" y1="152" x2="340" y2="182" class="thin"/>
+  <line x1="320" y1="176" x2="340" y2="176" class="dim"/>
+  <text x="348" y="181" class="tx" text-anchor="start">P</text>
+  <text x="250" y="205" class="ts" text-anchor="middle">Spitze jetzt bei 0 — gestrichelt: wo sie nach 1, 2, 3 Umdrehungen ist</text>
+</svg>
+    <figcaption>Bild 14: Eine Schraube wird durch eine feste Mutter gedreht. Nach 1 Umdrehung ist die Spitze um \(P\) weiter, nach 2 Umdrehungen um \(2\cdot P\),
+      nach 3 Umdrehungen um \(3\cdot P\).</figcaption>
+  </figure>
+  <div class="formel"><div class="lbl">Formel · Weg beim Schrauben</div>
+    \[ \cU{s} = n\cdot \cV{P} \qquad\qquad n = \frac{\cU{s}}{\cV{P}} \]
+    <p>\(s\) = Weg in Achsrichtung (in mm), \(n\) = Anzahl der Umdrehungen (eine reine Zahl, darf auch eine Kommazahl sein), \(P\) = Steigung (in mm).
+      Die zweite Formel entsteht aus der ersten, indem man beide Seiten durch \(P\) teilt.</p>
+  </div>
+  <div class="box warum"><div class="lbl">❓ Und bei einer halben Umdrehung?</div>
+    <p>Dann ist \(n = 0{,}5\) und \(s = 0{,}5\cdot P\). Bei einer Vierteldrehung (\(90^\circ\)) ist \(n = 0{,}25\). Allgemein:
+      \(n = \frac{\text{Drehwinkel}}{360^\circ}\), weil eine volle Umdrehung \(360^\circ\) hat. Eine M10 bewegt sich bei einer Vierteldrehung also um
+      \(0{,}25\cdot 1{,}5\,\text{mm} = 0{,}375\,\text{mm}\).</p>
+  </div>
+
+  <div class="bsp" id="st-bsp13">
+    <div class="bsp-h">Beispiel 13 · Schraubstock: 10 Umdrehungen an der Kurbel</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Schraubstock mit Spindel Tr 24×5 (eingängig), \(n = 10\) Umdrehungen</div>
+        <div><b>Gesucht:</b> Weg \(\cU{s}\) der beweglichen Backe</div></div>
+      <figure class="fig"><svg viewBox="0 0 540 245" width="621" role="img" aria-label="Schraubstock: Kurbel dreht die Spindel Tr 24 mal 5, die bewegliche Backe wandert pro Umdrehung um 5 mm">
+  <path d="M20,205 L520,205 L520,215 L20,215 z" class="gnd"/>
+  <line x1="20" y1="205" x2="520" y2="205" class="ln"/>
+  <path d="M180,175 L470,175 L470,205 L180,205 z" class="body"/>
+  <path d="M390,70 L460,70 L460,175 L390,175 z" class="body"/>
+  <path d="M250,70 L300,70 L300,175 L250,175 z" class="body"/>
+  <path d="M300,95 L390,95 L390,150 L300,150 z" class="fillR"/>
+  <path d="M300,95 L390,95 L390,150 L300,150 z" class="thin"/>
+  <text x="345" y="128" class="ts" text-anchor="middle">Werkstück</text>
+  <path d="M195,104 L225,104 L225,175 L195,175 z" class="body"/>
+  <text x="203" y="97" class="ts" text-anchor="middle">Mutter (fest)</text>
+  <path d="M70,113 L250,113 L250,127 L70,127 z" class="body"/>
+  <line x1="112" y1="113" x2="117" y2="127" class="thin"/>
+  <line x1="122" y1="113" x2="127" y2="127" class="thin"/>
+  <line x1="132" y1="113" x2="137" y2="127" class="thin"/>
+  <line x1="142" y1="113" x2="147" y2="127" class="thin"/>
+  <line x1="152" y1="113" x2="157" y2="127" class="thin"/>
+  <line x1="162" y1="113" x2="167" y2="127" class="thin"/>
+  <line x1="172" y1="113" x2="177" y2="127" class="thin"/>
+  <line x1="182" y1="113" x2="187" y2="127" class="thin"/>
+  <line x1="192" y1="113" x2="197" y2="127" class="thin"/>
+  <line x1="202" y1="113" x2="207" y2="127" class="thin"/>
+  <line x1="212" y1="113" x2="217" y2="127" class="thin"/>
+  <line x1="222" y1="113" x2="227" y2="127" class="thin"/>
+  <line x1="232" y1="113" x2="237" y2="127" class="thin"/>
+  <line x1="242" y1="113" x2="247" y2="127" class="thin"/>
+  <line x1="70" y1="45" x2="70" y2="195" class="ln3"/>
+  <circle cx="70" cy="45" r="7" class="pin"/>
+  <circle cx="70" cy="195" r="7" class="pin"/>
+  <path d="M96,82 A11,40 0 0 1 98,160" class="arcM"/>
+  <line x1="262" y1="52" x2="319" y2="52" class="aU"/>
+  <text x="292" y="40" class="tx tU" text-anchor="middle"><tspan font-style="normal">pro Umdrehung </tspan>s<tspan font-style="normal"> = </tspan>P<tspan font-style="normal"> = 5 mm</tspan></text>
+  <text x="70" y="30" class="ts" text-anchor="middle">Kurbel</text>
+  <text x="150" y="147" class="ts" text-anchor="middle">Spindel</text>
+  <text x="150" y="162" class="ts" text-anchor="middle">Tr 24×5</text>
+  <text x="275" y="233" class="ts" text-anchor="middle">bewegliche Backe</text>
+  <text x="425" y="233" class="ts" text-anchor="middle">feste Backe</text>
+</svg>
+        <figcaption>Bild 15: Schraubstock. Dreht man die Kurbel, dreht sich die Spindel in einer festen Mutter und schiebt die bewegliche Backe
+          pro Umdrehung um \(P = 5\,\text{mm}\) weiter.</figcaption>
+      </figure>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cV{P} = 5\,\text{mm} \]</div><div class="o">aus „Tr 24×5“</div>
+          <div class="w">Die zweite Zahl in der Bezeichnung ist die Steigung.</div></div>
+        <div class="r"><div class="e">\[ \cU{s} = n\cdot \cV{P} = 10\cdot 5\,\text{mm} \]</div><div class="o">einsetzen</div>
+          <div class="w">Jede Umdrehung bringt \(5\,\text{mm}\), zehn Umdrehungen also zehnmal so viel.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{s} = 50\,\text{mm}}} \]</div><div class="o"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bsp" id="st-bsp14">
+    <div class="bsp-h">Beispiel 14 · Wie oft drehen, bis die Schraube 20 mm tief sitzt?</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Schraube M10 (Regelgewinde), Einschraubtiefe \(\cU{s} = 20\,\text{mm}\)</div>
+        <div><b>Gesucht:</b> Anzahl der Umdrehungen \(n\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cV{P} = 1{,}5\,\text{mm} \]</div><div class="o">Tabelle</div>
+          <div class="w">M10 ohne Zusatz = Regelgewinde → Steigung aus der Gewindetabelle.</div></div>
+        <div class="r"><div class="e">\[ \cU{s} = n\cdot \cV{P} \]</div><div class="o">\(:\,\cV{P}\)</div>
+          <div class="w">Gesucht ist \(n\). In der Formel wird \(n\) mit \(P\) malgenommen. Das Gegenteil von „mal \(P\)“ ist „geteilt durch \(P\)“ —
+            also beide Seiten durch \(P\) teilen.</div></div>
+        <div class="r"><div class="e">\[ n = \frac{\cU{s}}{\cV{P}} = \frac{20\,\text{mm}}{1{,}5\,\text{mm}} \]</div><div class="o">einsetzen</div>
+          <div class="w">Die Einheit mm kürzt sich weg — eine Anzahl von Umdrehungen hat keine Einheit.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{n \approx 13{,}33\ \text{Umdrehungen}}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Das sind 13 volle Umdrehungen und noch ein Drittel (\(0{,}33\cdot 360^\circ \approx 120^\circ\)). Probe: \(13{,}33\cdot 1{,}5\,\text{mm} \approx 20\,\text{mm}\) ✓.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="st-bsp15">
+    <div class="bsp-h">Beispiel 15 · Schraubstock öffnen</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Schraubstock Tr 24×5; die Backen stehen \(20\,\text{mm}\) auseinander und sollen auf \(120\,\text{mm}\) geöffnet werden.</div>
+        <div><b>Gesucht:</b> a) Umdrehungen \(n\); b) Weg bei einer Vierteldrehung</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{s} = 120\,\text{mm} - 20\,\text{mm} = 100\,\text{mm} \]</div><div class="o">Differenz</div>
+          <div class="w">Die Backe muss nicht \(120\,\text{mm}\) wandern, sondern nur den Unterschied zwischen vorher und nachher.</div></div>
+        <div class="r"><div class="e">\[ n = \frac{\cU{s}}{\cV{P}} = \frac{100\,\text{mm}}{5\,\text{mm}} \]</div><div class="o">einsetzen</div>
+          <div class="w">Formel nach \(n\) umgestellt (wie in Beispiel 14).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{n = 20\ \text{Umdrehungen}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \cU{s} = n\cdot\cV{P} = 0{,}25\cdot 5\,\text{mm} \]</div><div class="o">b) einsetzen</div>
+          <div class="w">Eine Vierteldrehung ist \(n = \frac{90^\circ}{360^\circ} = 0{,}25\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{s} = 1{,}25\,\text{mm}}} \]</div><div class="o"></div></div>
+      </div>
+    </div>
+  </div>
+  <details class="probe"><summary>Probier selbst: a) Eine M8-Schraube wird 3 Umdrehungen gedreht. Wie weit kommt sie? b) Wie viele Umdrehungen braucht eine M12 für \(18\,\text{mm}\)?
+      c) Eine M20 wird 16-mal gedreht. Weg?</summary>
+    <div class="pb">
+      <p>a) M8: \(P = 1{,}25\,\text{mm}\) → \(s = 3\cdot 1{,}25\,\text{mm} = \underline{\underline{3{,}75\,\text{mm}}}\)</p>
+      <p>b) M12: \(P = 1{,}75\,\text{mm}\) → \(n = \frac{18\,\text{mm}}{1{,}75\,\text{mm}} \approx \underline{\underline{10{,}29\ \text{Umdrehungen}}}\)</p>
+      <p>c) M20: \(P = 2{,}5\,\text{mm}\) → \(s = 16\cdot 2{,}5\,\text{mm} = \underline{\underline{40\,\text{mm}}}\)</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 6 -->
+<section class="sec" id="st-mehrgaengig">
+  <h2>6 · Mehrgängiges Gewinde</h2>
+  <p>Bisher hatte jedes Gewinde <b>einen</b> Gang — eine einzige Schraubenlinie. So ein Gewinde heißt <b>eingängig</b>.
+    Man kann aber auch <b>zwei oder mehr Gänge nebeneinander</b> um den Zylinder wickeln, wie zwei Fahrspuren einer Spiralrampe, die ineinander verschachtelt sind.
+    Das nennt man ein <b>mehrgängiges</b> Gewinde (zweigängig, dreigängig, …).</p>
+  <figure class="fig"><svg viewBox="0 0 560 290" width="644" role="img" aria-label="Oben eingängiges Gewinde, unten zweigängiges Gewinde mit zwei verschachtelten Gängen: Teilung P und Steigung P_h gleich 2 P">
+  <path d="M40,40 L380,40 L380,100 L40,100 z" class="body"/>
+  <g class="ar gR"><line x1="40" y1="40" x2="55" y2="100" class="arl" stroke-width="2.5"/></g>
+  <g class="ar gR"><line x1="70" y1="40" x2="85" y2="100" class="arl" stroke-width="2.5"/></g>
+  <g class="ar gR"><line x1="100" y1="40" x2="115" y2="100" class="arl" stroke-width="2.5"/></g>
+  <g class="ar gR"><line x1="130" y1="40" x2="145" y2="100" class="arl" stroke-width="2.5"/></g>
+  <g class="ar gR"><line x1="160" y1="40" x2="175" y2="100" class="arl" stroke-width="2.5"/></g>
+  <g class="ar gR"><line x1="190" y1="40" x2="205" y2="100" class="arl" stroke-width="2.5"/></g>
+  <g class="ar gR"><line x1="220" y1="40" x2="235" y2="100" class="arl" stroke-width="2.5"/></g>
+  <g class="ar gR"><line x1="250" y1="40" x2="265" y2="100" class="arl" stroke-width="2.5"/></g>
+  <g class="ar gR"><line x1="280" y1="40" x2="295" y2="100" class="arl" stroke-width="2.5"/></g>
+  <g class="ar gR"><line x1="310" y1="40" x2="325" y2="100" class="arl" stroke-width="2.5"/></g>
+  <g class="ar gR"><line x1="340" y1="40" x2="355" y2="100" class="arl" stroke-width="2.5"/></g>
+  <g class="ar gR"><line x1="370" y1="40" x2="380" y2="80" class="arl" stroke-width="2.5"/></g>
+  <line x1="175" y1="103" x2="175" y2="122" class="thin"/>
+  <line x1="205" y1="103" x2="205" y2="122" class="thin"/>
+  <line x1="175" y1="116" x2="205" y2="116" class="dim"/>
+  <text x="213" y="121" class="tx" text-anchor="start">P</text>
+  <text x="392" y="64" class="tv" text-anchor="start">eingängig</text>
+  <text x="392" y="82" class="ts" text-anchor="start">Steigung = Teilung</text>
+  <path d="M40,160 L380,160 L380,220 L40,220 z" class="body"/>
+  <g class="ar gR"><line x1="40" y1="160" x2="70" y2="220" class="arl" stroke-width="2.5"/></g>
+  <g class="ar gU"><line x1="70" y1="160" x2="100" y2="220" class="arl" stroke-width="2.5"/></g>
+  <g class="ar gR"><line x1="100" y1="160" x2="130" y2="220" class="arl" stroke-width="2.5"/></g>
+  <g class="ar gU"><line x1="130" y1="160" x2="160" y2="220" class="arl" stroke-width="2.5"/></g>
+  <g class="ar gR"><line x1="160" y1="160" x2="190" y2="220" class="arl" stroke-width="2.5"/></g>
+  <g class="ar gU"><line x1="190" y1="160" x2="220" y2="220" class="arl" stroke-width="2.5"/></g>
+  <g class="ar gR"><line x1="220" y1="160" x2="250" y2="220" class="arl" stroke-width="2.5"/></g>
+  <g class="ar gU"><line x1="250" y1="160" x2="280" y2="220" class="arl" stroke-width="2.5"/></g>
+  <g class="ar gR"><line x1="280" y1="160" x2="310" y2="220" class="arl" stroke-width="2.5"/></g>
+  <g class="ar gU"><line x1="310" y1="160" x2="340" y2="220" class="arl" stroke-width="2.5"/></g>
+  <g class="ar gR"><line x1="340" y1="160" x2="370" y2="220" class="arl" stroke-width="2.5"/></g>
+  <g class="ar gU"><line x1="370" y1="160" x2="380" y2="180" class="arl" stroke-width="2.5"/></g>
+  <line x1="190" y1="223" x2="190" y2="262" class="thin"/>
+  <line x1="220" y1="223" x2="220" y2="240" class="thin"/>
+  <line x1="250" y1="223" x2="250" y2="262" class="thin"/>
+  <line x1="190" y1="235" x2="220" y2="235" class="dim"/>
+  <text x="228" y="240" class="tx" text-anchor="start">P</text>
+  <line x1="190" y1="257" x2="250" y2="257" class="dim"/>
+  <text x="258" y="262" class="tx" text-anchor="start">P<tspan dy="4" font-size="74%">h</tspan><tspan dy="-4" font-style="normal"> = 2 · P</tspan></text>
+  <text x="392" y="184" class="tv" text-anchor="start">zweigängig</text>
+  <text x="392" y="202" class="ts" text-anchor="start">Gang 1 blau, Gang 2 orange</text>
+  <text x="392" y="220" class="ts" text-anchor="start">Steigung P<tspan dy="4" font-size="74%">h</tspan><tspan dy="-4" font-style="normal"> = 2 · Teilung P</tspan></text>
+</svg>
+    <figcaption>Bild 16: Oben ein eingängiges Gewinde: Nach dem Abstand \(P\) kommt derselbe Gang wieder. Unten ein zweigängiges Gewinde: Gang 1 (blau) und
+      Gang 2 (orange) wechseln sich ab. Benachbarte Spitzen haben den Abstand \(P\) (Teilung), aber derselbe Gang kommt erst nach \(P_h = 2\cdot P\) wieder.
+      Die Gänge sind deshalb steiler.</figcaption>
+  </figure>
+  <p>Beim mehrgängigen Gewinde muss man zwei Abstände unterscheiden:</p>
+  <ul>
+    <li>Die <b>Teilung</b> \(P\): der Abstand von einer Gewindespitze zur <b>nächsten</b> (egal, zu welchem Gang sie gehört). Das sieht man von außen.</li>
+    <li>Die <b>Steigung</b> \(P_h\) (das kleine h unterscheidet sie von der Teilung \(P\)): der Weg, den <b>ein und derselbe Gang</b> bei einer Umdrehung in Achsrichtung vorankommt.
+      Das ist der Weg pro Umdrehung!</li>
+  </ul>
+  <div class="formel"><div class="lbl">Formel · Mehrgängiges Gewinde</div>
+    \[ \cV{P_h} = n_G\cdot P \qquad\qquad \cU{s} = n\cdot \cV{P_h} \qquad\qquad \tan\varphi = \frac{\cV{P_h}}{\cH{\pi\cdot d_2}} \]
+    <p>\(n_G\) = <b>Gangzahl</b> (wie viele Gänge), \(n\) = Anzahl der Umdrehungen. Beim eingängigen Gewinde ist \(n_G = 1\) und damit \(P_h = P\) —
+      darum musste man bisher nicht unterscheiden.</p>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Achtung, zwei verschiedene n</div>
+    <p>Im Tabellenbuch steht oft einfach \(P_h = n\cdot P\) — dort ist \(n\) die <b>Gangzahl</b>. In der Formel \(s = n\cdot P\) ist \(n\) dagegen die Zahl der
+      <b>Umdrehungen</b>. Darum schreiben wir hier für die Gangzahl \(n_G\). Schau immer nach, was mit \(n\) gemeint ist.</p>
+  </div>
+  <p><b>Bezeichnung:</b> <b>Tr 24×10 P5</b> bedeutet: Trapezgewinde, \(d = 24\,\text{mm}\), Steigung \(P_h = 10\,\text{mm}\), Teilung \(P = 5\,\text{mm}\).
+    Die Gangzahl bekommst du durch Teilen: \(n_G = \frac{P_h}{P} = \frac{10\,\text{mm}}{5\,\text{mm}} = 2\) → zweigängig.
+    Das Profil (Zahnform) ist dasselbe wie bei Tr 24×5 — darum ist auch \(d_2 = 21{,}5\,\text{mm}\) gleich.</p>
+
+  <div class="bsp" id="st-bsp16">
+    <div class="bsp-h">Beispiel 16 · Steigungswinkel des zweigängigen Tr 24×10 P5</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Tr 24×10 P5, \(d_2 = 21{,}5\,\text{mm}\)</div>
+        <div><b>Gesucht:</b> Gangzahl \(n_G\) und Steigungswinkel \(\varphi\)</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cV{P_h} = 10\,\text{mm} \qquad P = 5\,\text{mm} \]</div><div class="o">Bezeichnung lesen</div>
+          <div class="w">Die Zahl nach dem „×“ ist die Steigung \(P_h\) (Weg pro Umdrehung), die Zahl nach dem „P“ die Teilung.</div></div>
+        <div class="r"><div class="e">\[ \cV{P_h} = n_G\cdot P \]</div><div class="o">\(:\,P\)</div>
+          <div class="w">Die Formel für mehrgängige Gewinde. Gesucht ist die Gangzahl \(n_G\); sie wird mit \(P\) malgenommen → beide Seiten durch \(P\) teilen.</div></div>
+        <div class="r"><div class="e">\[ n_G = \frac{\cV{P_h}}{P} = \frac{10\,\text{mm}}{5\,\text{mm}} = 2 \]</div><div class="o">einsetzen</div>
+          <div class="w">Die Einheit mm kürzt sich weg. Ergebnis: Das Gewinde ist <b>zweigängig</b>.</div></div>
+        <div class="r"><div class="e">\[ \tan\varphi = \frac{\cV{P_h}}{\cH{\pi\cdot d_2}} = \frac{10\,\text{mm}}{\pi\cdot 21{,}5\,\text{mm}} = \frac{10\,\text{mm}}{67{,}544\,\text{mm}} \approx 0{,}1481 \]</div><div class="o">Tangens</div>
+          <div class="w">Im abgewickelten Steigungsdreieck ist die Höhe jetzt \(P_h\), denn ein Gang steigt bei einer Umdrehung um \(P_h\) — nicht um \(P\).
+            \(P_h\) ist die Gegenkathete, der Umfang \(\pi\cdot d_2\) die Ankathete → Tangens.</div></div>
+        <div class="r res"><div class="e">\[ \varphi = \tan^{-1}(0{,}1481) \approx \underline{\underline{8{,}42^\circ}} \]</div><div class="o">\(\tan^{-1}\)</div></div>
+      </div>
+      <figure class="fig"><svg viewBox="0 0 580 140" width="667" role="img" aria-label="Abwicklung Tr 24 mal 5 eingängig und zweigängig maßstäblich: gleicher Umfang, doppelte Höhe, etwa doppelter Winkel">
+  <path d="M40,105 L310.2,105 L310.2,65 z" class="flowU"/>
+  <path d="M40,105 L310.2,105 L310.2,85 z" class="fillR"/>
+  <g class="ar gH"><line x1="40" y1="105" x2="310.2" y2="105" class="arl" stroke-width="3"/></g>
+  <g class="ar gV"><line x1="310.2" y1="105" x2="310.2" y2="65" class="arl" stroke-width="3"/></g>
+  <g class="ar gR"><line x1="40" y1="105" x2="310.2" y2="85" class="arl" stroke-width="3"/></g>
+  <g class="ar gU"><line x1="40" y1="105" x2="310.2" y2="65" class="arl" stroke-width="3"/></g>
+  <text x="320.2" y="90" class="tv tR" text-anchor="start">eingängig: P = 5 mm → φ ≈ 4,23°</text>
+  <text x="320.2" y="70" class="tv tU" text-anchor="start">zweigängig: P<tspan dy="4" font-size="74%">h</tspan><tspan dy="-4" font-style="normal"> = 10 mm → φ ≈ 8,42°</tspan></text>
+  <text x="175.1" y="127" class="tv tH" text-anchor="middle">π · d<tspan dy="4" font-size="74%">2</tspan><tspan dy="-4"> = π · 21,5 mm ≈ 67,54 mm</tspan></text>
+  <circle cx="40" cy="105" r="3" class="dot"/>
+  <text x="290" y="22" class="ts" text-anchor="middle">maßstäblich: waagerecht und senkrecht gleicher Maßstab</text>
+</svg>
+        <figcaption>Bild 17: Abwicklung maßstäblich. Gleicher Umfang \(\pi\cdot d_2\), aber doppelte Höhe: \(P_h = 10\,\text{mm}\) statt \(5\,\text{mm}\).
+          Der Winkel wird ungefähr doppelt so groß: \(8{,}42^\circ\) statt \(4{,}23^\circ\).</figcaption>
+      </figure>
+      <p>Mit dem <a href="#/tool/steigung/zweigaengig">Werkzeug (Beispiel „zweigängig“)</a> kannst du die Gangzahl verändern.</p>
+    </div>
+  </div>
+
+  <div class="bsp" id="st-bsp17">
+    <div class="bsp-h">Beispiel 17 · Schnelles Verstellen mit zweigängiger Spindel</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Ein Schraubstock bekommt statt Tr 24×5 eine zweigängige Spindel Tr 24×10 P5. Die Kurbel wird \(n = 10\)-mal gedreht.</div>
+        <div><b>Gesucht:</b> Weg \(\cU{s}\) der Backe; Vergleich mit Beispiel 13</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ \cU{s} = n\cdot \cV{P_h} = 10\cdot 10\,\text{mm} \]</div><div class="o">einsetzen</div>
+          <div class="w">Pro Umdrehung kommt die Spindel um die Steigung \(P_h = 10\,\text{mm}\) voran — nicht um die Teilung \(P = 5\,\text{mm}\).</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{s} = 100\,\text{mm}}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Doppelter Weg bei gleich vielen Umdrehungen (eingängig waren es \(50\,\text{mm}\)). Die Zähne sind dabei genauso groß und stabil wie beim eingängigen
+        Gewinde — man hat nur einen zweiten Gang dazwischengesetzt.</p>
+    </div>
+  </div>
+  <div class="box alltag"><div class="lbl">🌍 Wofür mehrgängige Gewinde?</div>
+    <p>Überall dort, wo man mit <b>wenigen Umdrehungen weit kommen</b> will:</p>
+    <ul>
+      <li><b>Schraubdeckel</b> von Marmeladengläsern: Der Deckel sitzt nach weniger als einer Umdrehung fest.</li>
+      <li><b>Verstellspindeln</b> an Maschinen und Pressen, die schnell zustellen sollen.</li>
+      <li><b>Ventile</b>, die mit wenigen Umdrehungen ganz auf- oder zugehen sollen.</li>
+    </ul>
+    <p>Der Preis dafür: Das Gewinde ist steiler — es hält schlechter von selbst (Abschnitt 7) und man braucht mehr Kraft (Abschnitt 8).</p>
+  </div>
+  <details class="probe"><summary>Probier selbst: Tr 24×15 P5 (\(d_2 = 21{,}5\,\text{mm}\)). Gangzahl? Steigungswinkel? Weg bei 4 Umdrehungen?</summary>
+    <div class="pb">
+      \[ n_G = \frac{15\,\text{mm}}{5\,\text{mm}} = \underline{\underline{3}}\ \text{(dreigängig)} \qquad
+         \varphi = \tan^{-1}\!\left(\frac{15\,\text{mm}}{\pi\cdot 21{,}5\,\text{mm}}\right) = \tan^{-1}(0{,}2221) \approx \underline{\underline{12{,}52^\circ}} \qquad
+         s = 4\cdot 15\,\text{mm} = \underline{\underline{60\,\text{mm}}} \]
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 7 -->
+<section class="sec" id="st-selbsthemmung">
+  <h2>7 · Warum Schrauben von selbst halten</h2>
+  <p>Eine angezogene Schraube drückt zwei Bauteile zusammen. Die Bauteile drücken zurück — und versuchen damit, die Schraube wieder herauszuschieben.
+    Warum dreht sie sich trotzdem nicht von allein los? Die Antwort steckt im Steigungswinkel.</p>
+  <h3 id="st-rampen">Der Klotz auf der Rampe</h3>
+  <p>Denk an die schiefe Ebene aus <a href="#/thema/zerlegung/z-ebene">Thema 1</a>: Ein Klotz liegt auf einer Rampe. Die Hangabtriebskraft will ihn
+    hinunterziehen, die <b>Reibung</b> zwischen Klotz und Rampe hält dagegen.</p>
+  <figure class="fig"><svg viewBox="0 0 520 215" width="598" role="img" aria-label="Links ein Klotz auf einer flachen Rampe, er bleibt liegen. Rechts ein Klotz auf einer steilen Rampe, er rutscht hinunter">
+  <path d="M40,165 L240,165 L240,122.5 z" class="body"/>
+  <path d="M30,165 L250,165 L250,173 L30,173 z" class="gnd"/>
+  <line x1="30" y1="165" x2="250" y2="165" class="ln"/>
+  <path d="M144.3,142.8 L175.7,136.2 L170.7,112.7 L139.4,119.3 z" class="body"/>
+  <path d="M82,165 A42,42 0 0 0 81.1,156.3" class="arc"/>
+  <text x="119.6" y="161.6" class="tx" text-anchor="middle">φ</text>
+  <text x="140" y="192" class="tv" text-anchor="middle">flache Rampe: Klotz bleibt liegen</text>
+  <text x="140" y="209" class="ts" text-anchor="middle">Reibung reicht zum Halten</text>
+  <path d="M290,165 L490,165 L490,8.7 z" class="body"/>
+  <path d="M280,165 L500,165 L500,173 L280,173 z" class="gnd"/>
+  <line x1="280" y1="165" x2="500" y2="165" class="ln"/>
+  <path d="M397.4,81.1 L422.6,61.4 L407.8,42.5 L382.6,62.2 z" class="body"/>
+  <line x1="385.3" y1="75.3" x2="341.9" y2="109.2" class="aU"/>
+  <path d="M332,165 A42,42 0 0 0 323.1,139.1" class="arc"/>
+  <text x="342.9" y="151.8" class="tx" text-anchor="middle">φ</text>
+  <text x="390" y="192" class="tv" text-anchor="middle">steile Rampe: Klotz rutscht</text>
+  <text x="390" y="209" class="ts" text-anchor="middle">Reibung reicht nicht</text>
+</svg>
+    <figcaption>Bild 18: Links eine flache Rampe: Die Hangabtriebskraft ist klein, die Reibung hält den Klotz fest. Rechts eine steile Rampe:
+      Die Hangabtriebskraft ist größer als die Reibung, der Klotz rutscht (oranger Pfeil).</figcaption>
+  </figure>
+  <ul>
+    <li>Ist die Rampe <b>flach</b> (kleiner Winkel), bleibt der Klotz liegen. Die Reibung reicht.</li>
+    <li>Ist die Rampe <b>steil</b> (großer Winkel), rutscht der Klotz von allein hinunter.</li>
+  </ul>
+  <p>Bei der Schraube ist es genauso: Die Mutter sitzt auf dem Gewindegang wie der Klotz auf der aufgewickelten Rampe. Die Rampe hat den Winkel \(\varphi\).
+    Die Kraft, mit der die Bauteile zurückdrücken, will die Mutter die Rampe „hinunterschieben“ — das hieße: die Schraube dreht sich los.
+    Ist \(\varphi\) <b>klein</b>, hält die Reibung in den Gewindeflanken die Mutter fest. Die Schraube bleibt von selbst fest. Das nennt man <b>Selbsthemmung</b>.</p>
+
+  <h3 id="st-arten">Befestigungsgewinde und Bewegungsgewinde</h3>
+  <figure class="fig"><svg viewBox="0 0 540 300" width="621" role="img" aria-label="Steigungswinkel verschiedener Gewinde als Balken; ein Band markiert den groben Bereich des Reibungswinkels von 5 bis 10 Grad">
+  <path d="M270,24 L400,24 L400,260 L270,260 z" class="fillV"/>
+  <line x1="140" y1="24" x2="140" y2="260" class="grid"/>
+  <text x="140" y="276" class="ts" text-anchor="middle">0°</text>
+  <line x1="192" y1="24" x2="192" y2="260" class="grid"/>
+  <text x="192" y="276" class="ts" text-anchor="middle">2°</text>
+  <line x1="244" y1="24" x2="244" y2="260" class="grid"/>
+  <text x="244" y="276" class="ts" text-anchor="middle">4°</text>
+  <line x1="296" y1="24" x2="296" y2="260" class="grid"/>
+  <text x="296" y="276" class="ts" text-anchor="middle">6°</text>
+  <line x1="348" y1="24" x2="348" y2="260" class="grid"/>
+  <text x="348" y="276" class="ts" text-anchor="middle">8°</text>
+  <line x1="400" y1="24" x2="400" y2="260" class="grid"/>
+  <text x="400" y="276" class="ts" text-anchor="middle">10°</text>
+  <line x1="452" y1="24" x2="452" y2="260" class="grid"/>
+  <text x="452" y="276" class="ts" text-anchor="middle">12°</text>
+  <line x1="504" y1="24" x2="504" y2="260" class="grid"/>
+  <text x="504" y="276" class="ts" text-anchor="middle">14°</text>
+  <line x1="140" y1="260" x2="504" y2="260" class="axis"/>
+  <line x1="140" y1="24" x2="140" y2="260" class="axis"/>
+  <path d="M140,34 L190.7,34 L190.7,51 L140,51 z" class="fillR"/>
+  <path d="M140,34 L190.7,34 L190.7,51 L140,51 z" class="thin"/>
+  <text x="132" y="47" class="tv" text-anchor="end">M10×1</text>
+  <text x="196.7" y="47" class="ts" text-anchor="start">1,95°</text>
+  <path d="M140,62 L204.5,62 L204.5,79 L140,79 z" class="fillR"/>
+  <path d="M140,62 L204.5,62 L204.5,79 L140,79 z" class="thin"/>
+  <text x="132" y="75" class="tv" text-anchor="end">M24</text>
+  <text x="210.5" y="75" class="ts" text-anchor="start">2,48°</text>
+  <path d="M140,90 L218.7,90 L218.7,107 L140,107 z" class="fillR"/>
+  <path d="M140,90 L218.7,90 L218.7,107 L140,107 z" class="thin"/>
+  <text x="132" y="103" class="tv" text-anchor="end">M10</text>
+  <text x="224.7" y="103" class="ts" text-anchor="start">3,03°</text>
+  <path d="M140,118 L228.5,118 L228.5,135 L140,135 z" class="fillR"/>
+  <path d="M140,118 L228.5,118 L228.5,135 L140,135 z" class="thin"/>
+  <text x="132" y="131" class="tv" text-anchor="end">M6</text>
+  <text x="234.5" y="131" class="ts" text-anchor="start">3,40°</text>
+  <path d="M140,146 L233.5,146 L233.5,163 L140,163 z" class="fillR"/>
+  <path d="M140,146 L233.5,146 L233.5,163 L140,163 z" class="thin"/>
+  <text x="132" y="159" class="tv" text-anchor="end">M4</text>
+  <text x="239.5" y="159" class="ts" text-anchor="start">3,60°</text>
+  <path d="M140,174 L250.1,174 L250.1,191 L140,191 z" class="flowF"/>
+  <path d="M140,174 L250.1,174 L250.1,191 L140,191 z" class="thin"/>
+  <text x="132" y="187" class="tv" text-anchor="end">Tr 24×5</text>
+  <text x="256.1" y="187" class="ts" text-anchor="start">4,23°</text>
+  <path d="M140,202 L358.9,202 L358.9,219 L140,219 z" class="flowF"/>
+  <path d="M140,202 L358.9,202 L358.9,219 L140,219 z" class="thin"/>
+  <text x="132" y="215" class="tv" text-anchor="end">Tr 24×10 (P5)</text>
+  <text x="364.9" y="215" class="ts" text-anchor="start">8,42°</text>
+  <path d="M140,230 L465.5,230 L465.5,247 L140,247 z" class="flowF"/>
+  <path d="M140,230 L465.5,230 L465.5,247 L140,247 z" class="thin"/>
+  <text x="132" y="243" class="tv" text-anchor="end">Tr 24×15 (P5)</text>
+  <text x="471.5" y="243" class="ts" text-anchor="start">12,52°</text>
+  <text x="335" y="18" class="ts" text-anchor="middle">Reibungswinkel ρ′ grob 5° … 10°</text>
+  <text x="322" y="294" class="ts" text-anchor="middle">Steigungswinkel φ</text>
+</svg>
+    <figcaption>Bild 19: Steigungswinkel verschiedener Gewinde. Blau: Befestigungsgewinde (metrisch), rot: Bewegungsgewinde (Trapez).
+      Das grüne Band zeigt grob, wo der Reibungswinkel \(\rho'\) bei Stahlgewinden liegt. Links vom Band hält das Gewinde sicher von selbst,
+      im Band wird es knapp, rechts davon dreht es sich unter Last zurück.</figcaption>
+  </figure>
+  <table>
+    <tr><th></th><th><b>Befestigungsgewinde</b></th><th><b>Bewegungsgewinde</b></th></tr>
+    <tr><td>Aufgabe</td><td>Bauteile festhalten — darf sich nicht lösen</td><td>etwas bewegen oder verstellen</td></tr>
+    <tr><td>Beispiele</td><td>Schrauben und Muttern M4 … M24, Feingewinde</td><td>Schraubstock, Wagenheber, Leitspindel der Drehmaschine (Tr)</td></tr>
+    <tr><td>Steigungswinkel</td><td><b>klein</b>, etwa \(2^\circ\) … \(3{,}6^\circ\)</td><td><b>größer</b>, z. B. \(4{,}23^\circ\) (Tr 24×5), mehrgängig noch viel mehr</td></tr>
+    <tr><td>Selbsthemmung</td><td>ja, sicher</td><td>eingängig meistens ja, mehrgängig oft nein</td></tr>
+  </table>
+  <p>Der Schraubstock mit Tr 24×5 (\(4{,}23^\circ\)) hält auch noch von selbst: Das Werkstück drückt die Backe nicht wieder auf.
+    Eine dreigängige Spindel mit \(12{,}5^\circ\) würde dagegen unter Last zurückdrehen. Es gibt sogar Werkzeuge, die das ausnutzen:
+    Beim <b>Drillschraubendreher</b> drückt man nur auf den Griff, und eine sehr steile Spindel bringt die Klinge zum Drehen.</p>
+
+  <div class="box idee"><div class="lbl">💡 Für Profis: die genaue Regel</div>
+    <p>Jede Materialpaarung hat einen <b>Reibungswinkel</b> \(\rho'\) (Rho Strich). Das ist der Winkel, bei dem ein Klotz auf einer Rampe gerade eben
+      anfängt zu rutschen. Er hängt vom Material und von der Schmierung ab; bei Stahlgewinden liegt er grob zwischen \(5^\circ\) und \(10^\circ\). Es gilt:</p>
+    \[ \varphi < \rho' \quad\Longrightarrow\quad \text{selbsthemmend (hält von selbst)} \qquad\qquad \varphi > \rho' \quad\Longrightarrow\quad \text{dreht unter Last zurück} \]
+    <p>Ausrechnen musst du \(\rho'\) hier nicht — es reicht, dass du verstehst: <b>kleiner Steigungswinkel = flache Rampe = Reibung hält</b>.
+      Eine Folge davon: Ein selbsthemmendes Gewinde verliert immer mehr als die Hälfte der hineingesteckten Arbeit durch Reibung
+      (Wirkungsgrad unter \(50\,\%\), siehe <a href="#/thema/wirkungsgrad">Thema 5 · Wirkungsgrad</a>).</p>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Selbsthemmung ist keine Garantie</div>
+    <p>Bei starken <b>Erschütterungen</b> (Motoren, Fahrzeuge, Rüttelplatten) können sich auch selbsthemmende Schrauben langsam losdrehen.
+      Dann braucht man zusätzlich eine <b>Schraubensicherung</b>, zum Beispiel eine selbstsichernde Mutter oder flüssigen Schraubenkleber.</p>
+  </div>
+  <details class="probe"><summary>Probier selbst: Welche Schraube hält besser von selbst — M10 oder M10×1? Und warum hat ein Schraubstock kein dreigängiges Gewinde?</summary>
+    <div class="pb">
+      <p><b>M10×1</b> (Feingewinde): Ihr Steigungswinkel ist \(1{,}95^\circ\), bei M10 sind es \(3{,}03^\circ\). Die flachere Rampe hält besser.
+        Darum nimmt man Feingewinde gern für Einstellschrauben und Teile, die sich nicht lösen dürfen.</p>
+      <p>Ein dreigängiges Tr 24×15 P5 hätte \(\varphi \approx 12{,}5^\circ\) — mehr als der Reibungswinkel. Die Kraft des eingespannten Werkstücks würde
+        die Spindel zurückdrehen, und der Schraubstock ginge von selbst auf.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 8 -->
+<section class="sec" id="st-kraftweg">
+  <h2>8 · Verbindung zu Kraft × Weg</h2>
+  <p>Mit einem Schraubstock kannst du nur mit der Kraft deiner Hand ein Werkstück so fest einspannen, dass du es mit bloßen Händen nicht mehr herausziehen kannst.
+    Wie geht das? Die Antwort liefert die <b>goldene Regel der Mechanik</b> (ausführlich in <a href="#/thema/kraftweg">Thema 7 · Kraft × Weg</a>):</p>
+  <div class="box merke"><div class="lbl">🧠 Goldene Regel der Mechanik</div>
+    <p><b>Was man an Kraft spart, muss man an Weg zulegen.</b> Die <b>Arbeit</b> \(W = F\cdot s\) (Kraft mal Weg) ist auf beiden Seiten gleich groß —
+      jedenfalls, wenn keine Reibung im Spiel ist.</p>
+  </div>
+  <p>Schauen wir uns <b>eine Umdrehung</b> der Kurbel an:</p>
+  <ul>
+    <li>Die Hand läuft auf einem Kreis mit dem Radius \(r\) (Länge der Kurbel) einmal herum. Ihr Weg ist der Umfang: \(s_{\text{Hand}} = 2\cdot\pi\cdot r\).</li>
+    <li>Die Spindel (und mit ihr die Backe) kommt dabei nur um die Steigung voran: \(s_{\text{Last}} = P\).</li>
+  </ul>
+  <figure class="fig"><svg viewBox="0 0 600 215" width="690" role="img" aria-label="Links die Kurbel mit Radius r, die Hand läuft pro Umdrehung den Weg 2 pi r. Rechts maßstäblich: Weg der Hand 942 mm, Weg der Spindel 5 mm">
+  <circle cx="110" cy="105" r="70" class="help"/>
+  <line x1="110" y1="105" x2="170.6" y2="70" class="ln3"/>
+  <circle cx="110" cy="105" r="6" class="pin"/>
+  <circle cx="170.6" cy="70" r="6" class="pin"/>
+  <text x="136.3" y="79.5" class="tx" text-anchor="middle">r</text>
+  <line x1="174.6" y1="76.9" x2="198.1" y2="117.6" class="aF"/>
+  <text x="206.6" y="134.2" class="tx tF" text-anchor="start">F<tspan dy="4" font-size="74%">Hand</tspan></text>
+  <path d="M47.2,52.3 A82,82 0 0 1 172.8,52.3" class="arcM"/>
+  <text x="110" y="202" class="tv" text-anchor="middle">Weg der Hand: 2π · r</text>
+  <g class="ar gF"><line x1="280" y1="80" x2="580" y2="80" class="arl" stroke-width="5"/></g>
+  <text x="280" y="66" class="tv tF" text-anchor="start">Hand: 2π · 150 mm ≈ 942 mm</text>
+  <g class="ar gU"><line x1="280" y1="150" x2="281.6" y2="150" class="arl" stroke-width="5"/></g>
+  <circle cx="280.8" cy="150" r="4" class="dot"/>
+  <text x="280" y="136" class="tv tU" text-anchor="start">Spindel: P = 5 mm</text>
+  <text x="296" y="155" class="ts" text-anchor="start">← so kurz!</text>
+  <text x="430" y="190" class="ts" text-anchor="middle">rechts maßstäblich gezeichnet</text>
+</svg>
+    <figcaption>Bild 20: Links die Kurbel: Die Hand (Kraft \(F_{\text{Hand}}\)) läuft pro Umdrehung den langen Weg \(2\pi\cdot r\).
+      Rechts maßstäblich: \(942\,\text{mm}\) Weg der Hand gegen nur \(5\,\text{mm}\) Weg der Spindel.</figcaption>
+  </figure>
+  <p>Die Hand läuft also einen <b>sehr langen</b> Weg, die Backe nur einen <b>winzigen</b>. Weil die Arbeit gleich bleibt, muss die Kraft an der Backe
+    genau um diesen Faktor <b>größer</b> sein:</p>
+  <div class="formel"><div class="lbl">Formel · Schraube als Kraftverstärker (ohne Reibung)</div>
+    \[ \cF{F_{\text{Hand}}}\cdot 2\pi\cdot r = \cU{F_{\text{Last}}}\cdot P \qquad\Longrightarrow\qquad \cU{F_{\text{Last}}} = \cF{F_{\text{Hand}}}\cdot\frac{2\pi\cdot r}{P} \]
+    <p>Kleine Steigung \(P\) (flacher Steigungswinkel) → großer Bruch → große Kraft. Aber auch: viele Umdrehungen für wenig Weg.</p>
+  </div>
+
+  <div class="bsp" id="st-bsp18">
+    <div class="bsp-h">Beispiel 18 · Wie stark spannt der Schraubstock?</div>
+    <div class="bsp-b">
+      <div class="gg"><div><b>Gegeben:</b> Schraubstock Tr 24×5 (\(P = 5\,\text{mm}\)), Kurbellänge \(r = 150\,\text{mm}\), Handkraft \(\cF{F_{\text{Hand}}} = 100\,\text{N}\);
+          b) Wirkungsgrad \(\eta = 0{,}4\)</div>
+        <div><b>Gesucht:</b> a) Spannkraft \(\cU{F_{\text{Spann}}}\) ohne Reibung (ideal); b) Spannkraft mit Reibung</div></div>
+      <div class="calc">
+        <div class="r"><div class="e">\[ s_{\text{Hand}} = 2\cdot\pi\cdot r = 2\cdot\pi\cdot 150\,\text{mm} \approx 942{,}48\,\text{mm} \]</div><div class="o">Umfang</div>
+          <div class="w">Die Hand läuft bei einer Umdrehung einmal auf dem Kreis mit Radius \(r = 150\,\text{mm}\) herum. Hier ist der <b>Radius</b> gegeben,
+            darum \(2\cdot\pi\cdot r\) (und nicht \(\pi\cdot r\)!).</div></div>
+        <div class="r"><div class="e">\[ s_{\text{Last}} = P = 5\,\text{mm} \]</div><div class="o">eine Umdrehung</div>
+          <div class="w">Eingängiges Gewinde: Pro Umdrehung bewegt sich die Backe um die Steigung \(P\).</div></div>
+        <div class="r"><div class="e">\[ \cF{F_{\text{Hand}}}\cdot s_{\text{Hand}} = \cU{F_{\text{Spann}}}\cdot s_{\text{Last}} \]</div><div class="o">\(:\, s_{\text{Last}}\)</div>
+          <div class="w">Goldene Regel: Arbeit an der Hand = Arbeit an der Backe (ohne Reibung). Gesucht ist \(F_{\text{Spann}}\), es wird mit \(s_{\text{Last}}\)
+            malgenommen → beide Seiten durch \(s_{\text{Last}}\) teilen.</div></div>
+        <div class="r"><div class="e">\[ \cU{F_{\text{Spann}}} = \cF{F_{\text{Hand}}}\cdot\frac{s_{\text{Hand}}}{s_{\text{Last}}} = 100\,\text{N}\cdot\frac{942{,}48\,\text{mm}}{5\,\text{mm}} \]</div><div class="o">einsetzen</div>
+          <div class="w">Die Einheit mm kürzt sich im Bruch weg, übrig bleibt N. Der Bruch \(\frac{942{,}48}{5} \approx 188{,}5\) sagt: Die Kraft wird gut 188-fach verstärkt.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_{\text{Spann}}} \approx 18\,850\,\text{N} \approx 18{,}85\,\text{kN}}} \]</div><div class="o"></div></div>
+        <div class="r"><div class="e">\[ \cU{F_{\text{Spann,real}}} = \eta\cdot \cU{F_{\text{Spann}}} = 0{,}4\cdot 18\,850\,\text{N} \]</div><div class="o">b) mal \(\eta\)</div>
+          <div class="w">In Wirklichkeit geht im Gewinde viel Arbeit durch Reibung verloren (Wärme). Der Wirkungsgrad \(\eta = 0{,}4\) sagt: Nur \(40\,\%\) kommen an.
+            Siehe <a href="#/thema/wirkungsgrad">Thema 5 · Wirkungsgrad</a>.</div></div>
+        <div class="r res"><div class="e">\[ \underline{\underline{\cU{F_{\text{Spann,real}}} \approx 7540\,\text{N} \approx 7{,}54\,\text{kN}}} \]</div><div class="o"></div></div>
+      </div>
+      <p>Mit \(100\,\text{N}\) an der Hand (so viel, wie ein \(10\,\text{kg}\)-Gewicht wiegt) drückt der Schraubstock mit über \(7\,\text{kN}\) — das entspricht
+        dem Gewicht von etwa \(770\,\text{kg}\). Genau deshalb sind Schrauben so stark.</p>
+    </div>
+  </div>
+  <div class="box warum"><div class="lbl">❓ Und warum ist das mit dem Steigungswinkel verbunden?</div>
+    <p>Im Steigungsdreieck ist \(\tan\varphi = \frac{P}{\pi\cdot d_2}\). Ein <b>kleiner</b> Steigungswinkel heißt: kleines \(P\) im Verhältnis zum Umfang.
+      Dann ist der Weg der Last pro Umdrehung klein — und die Kraft groß. Wie bei der Straße: Auf einer flachen Straße kommt man mit wenig Kraft bergauf,
+      muss aber einen langen Weg fahren. Eine zweigängige Spindel (doppeltes \(P_h\)) bewegt sich doppelt so schnell, liefert aber nur die halbe Kraft.</p>
+  </div>
+  <details class="probe"><summary>Probier selbst: a) Kurbel \(r = 200\,\text{mm}\), Handkraft \(80\,\text{N}\), Tr 24×5 — ideale Spannkraft?
+      b) Wie in Beispiel 18 (\(r = 150\,\text{mm}\), \(100\,\text{N}\)), aber zweigängig Tr 24×10 P5?</summary>
+    <div class="pb">
+      \[ \text{a)}\quad F = 80\,\text{N}\cdot\frac{2\pi\cdot 200\,\text{mm}}{5\,\text{mm}} \approx 80\,\text{N}\cdot 251{,}3 \approx \underline{\underline{20\,106\,\text{N} \approx 20{,}1\,\text{kN}}} \]
+      \[ \text{b)}\quad F = 100\,\text{N}\cdot\frac{2\pi\cdot 150\,\text{mm}}{10\,\text{mm}} \approx 100\,\text{N}\cdot 94{,}25 \approx \underline{\underline{9425\,\text{N} \approx 9{,}42\,\text{kN}}} \]
+      <p>Bei b) muss man mit \(P_h = 10\,\text{mm}\) rechnen (Weg pro Umdrehung) — die Kraft ist halb so groß wie in Beispiel 18.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ================================================================== 9 -->
+<section class="sec" id="st-fallen">
+  <h2>9 · Typische Fallen</h2>
+  <div class="box falle"><div class="lbl">⚠️ Falle 1: Prozent mit Grad verwechselt</div>
+    <p>\(10\,\%\) sind <b>nicht</b> \(10^\circ\), sondern \(5{,}71^\circ\). Und \(100\,\%\) sind <b>nicht</b> \(90^\circ\), sondern \(45^\circ\) (Beispiel 4).
+      Umrechnen geht immer nur über den Tangens: \(\alpha = \tan^{-1}\!\left(\frac{p}{100\,\%}\right)\).</p>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Falle 2: schräge statt waagerechte Länge</div>
+    <p>Die Steigung ist Höhe durch <b>waagerechte</b> Länge. Wer durch die schräge Strecke teilt, rechnet \(\frac{h}{s} = \sin\alpha\) statt \(\tan\alpha\).
+      Bei flachen Straßen fällt das kaum auf, bei steilen Rampen ist es deutlich falsch. Erst schauen: Ist die gegebene Länge waagerecht oder schräg?</p>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Falle 3: \(d\) statt \(d_2\)</div>
+    <p>Falsch für M10: \(\tan\varphi = \frac{1{,}5}{\pi\cdot 10} \Rightarrow \varphi \approx 2{,}73^\circ\). Richtig ist der Flankendurchmesser aus der Tabelle:
+      \(\tan\varphi = \frac{1{,}5}{\pi\cdot 9{,}026} \Rightarrow \varphi \approx 3{,}03^\circ\). Die Zahl im Namen (M10) ist <b>nicht</b> \(d_2\).</p>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Falle 4: Umfang falsch</div>
+    <p>Umfang ist \(\pi\cdot d\) <b>oder</b> \(2\cdot\pi\cdot r\). Falsch sind \(\pi\cdot r\) (halber Umfang) und \(2\cdot\pi\cdot d\) (doppelter Umfang).
+      Bei M10 käme mit \(\pi\cdot\frac{d_2}{2}\) ungefähr der doppelte Winkel heraus (\(6{,}04^\circ\)), mit \(2\pi\cdot d_2\) ungefähr der halbe (\(1{,}52^\circ\)).
+      Plausibilität: Die Regelgewinde M4 bis M24 aus unserer Tabelle liegen alle zwischen etwa \(2{,}5^\circ\) und \(3{,}6^\circ\).
+      Kommt bei so einer Schraube etwas ganz anderes heraus, stimmt der Umfang nicht.</p>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Falle 5: mehrgängig vergessen</div>
+    <p>Bei Tr 24×10 P5 ist der Weg pro Umdrehung \(P_h = 10\,\text{mm}\), nicht \(5\,\text{mm}\). Wer mit \(P = 5\,\text{mm}\) rechnet, bekommt
+      \(4{,}23^\circ\) statt \(8{,}42^\circ\) und nur den halben Weg. Steht in der Bezeichnung ein „P“, ist das Gewinde mehrgängig.</p>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Falle 6: Taschenrechner nicht auf DEG</div>
+    <p>Im Modus RAD liefert \(\tan^{-1}(0{,}0529)\) die Zahl \(0{,}05285…\) — das ist der Winkel im Bogenmaß (einem anderen Winkelmaß), nicht in Grad. Und \(\tan 30\) ergibt im RAD-Modus
+      \(-6{,}41\) statt \(0{,}577\). Vor jeder Rechnung: Steht ein <b>D</b> im Display?</p>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Falle 7: \(\tan^{-1}\) mit dem Kehrwert verwechselt</div>
+    <p>\(\tan^{-1}(0{,}1)\) heißt: „Welcher Winkel hat den Tangens \(0{,}1\)?“ → \(5{,}71^\circ\). Es ist <b>nicht</b> \(\frac{1}{0{,}1} = 10\) und auch nicht \(\frac{1}{\tan 0{,}1}\).
+      Immer die Taste <b>SHIFT tan</b> benutzen.</p>
+  </div>
+  <div class="box falle"><div class="lbl">⚠️ Falle 8: Einheiten gemischt</div>
+    <p>\(P\) und \(d_2\) beide in mm einsetzen; \(h\) und \(l\) beide in m (oder beide in km). Bei \(\frac{250\,\text{m}}{2{,}5\,\text{km}}\) erst umrechnen:
+      \(2{,}5\,\text{km} = 2500\,\text{m}\) → \(\frac{250}{2500} = 0{,}1 = 10\,\%\). Ohne Umrechnen kämen \(10\,000\,\%\) heraus.</p>
+  </div>
+</section>
+
+<!-- ================================================================== 10 -->
+<section class="sec" id="st-blick">
+  <h2>10 · Alles auf einen Blick</h2>
+  <table>
+    <tr><th>Größe</th><th>Formel</th><th>Einheit</th><th>erklärt in</th></tr>
+    <tr><td>Steigung (Dezimalzahl)</td><td>\(\frac{h}{l} = \tan\alpha\)</td><td>keine</td><td><a href="#/thema/steigung/st-hl">Abschnitt 1</a></td></tr>
+    <tr><td>Steigung in Prozent</td><td>\(p = \frac{h}{l}\cdot 100\,\%\)</td><td>\(\%\)</td><td><a href="#/thema/steigung/st-prozent">Abschnitt 1</a></td></tr>
+    <tr><td>Prozent → Winkel</td><td>\(\alpha = \tan^{-1}\!\left(\frac{p}{100\,\%}\right)\)</td><td>\(^\circ\)</td><td><a href="#/thema/steigung/st-umrechnen">Abschnitt 1</a></td></tr>
+    <tr><td>Winkel → Prozent</td><td>\(p = \tan\alpha\cdot 100\,\%\)</td><td>\(\%\)</td><td><a href="#/thema/steigung/st-umrechnen">Abschnitt 1</a></td></tr>
+    <tr><td>Kreisumfang</td><td>\(U = \pi\cdot d = 2\pi\cdot r\)</td><td>mm</td><td><a href="#/thema/steigung/st-umfang">Abschnitt 4</a></td></tr>
+    <tr><td>Steigungswinkel Gewinde</td><td>\(\tan\varphi = \frac{P}{\pi\cdot d_2}\) (mehrgängig: \(P_h\) statt \(P\))</td><td>\(^\circ\)</td><td><a href="#/thema/steigung/st-abwicklung">Abschnitt 4</a></td></tr>
+    <tr><td>Weg beim Schrauben</td><td>\(s = n\cdot P\) bzw. \(s = n\cdot P_h\); \(\;n = \frac{s}{P}\)</td><td>mm</td><td><a href="#/thema/steigung/st-weg">Abschnitt 5</a></td></tr>
+    <tr><td>mehrgängig</td><td>\(P_h = n_G\cdot P\)</td><td>mm</td><td><a href="#/thema/steigung/st-mehrgaengig">Abschnitt 6</a></td></tr>
+    <tr><td>Selbsthemmung</td><td>\(\varphi < \rho'\) (nur qualitativ)</td><td>–</td><td><a href="#/thema/steigung/st-selbsthemmung">Abschnitt 7</a></td></tr>
+    <tr><td>Kraft am Gewinde (ideal)</td><td>\(F_{\text{Last}} = F_{\text{Hand}}\cdot\frac{2\pi\cdot r}{P}\)</td><td>N</td><td><a href="#/thema/steigung/st-kraftweg">Abschnitt 8</a></td></tr>
+  </table>
+  <div class="box kern"><div class="lbl">🎯 Kernidee</div>
+    <p>Steigung = Höhe durch waagerechte Länge = \(\tan\) des Steigungswinkels. Ein Gewinde ist eine aufgewickelte Rampe: Die „Höhe“ ist die Steigung \(P\),
+      die „waagerechte Länge“ der Umfang \(\pi\cdot d_2\). Daraus folgt \(\tan\varphi = \frac{P}{\pi\cdot d_2}\). Pro Umdrehung bewegt sich die Schraube um \(P\)
+      (mehrgängig: \(P_h\)) — kleiner Weg, große Kraft, und bei kleinem \(\varphi\) hält sie von selbst.</p>
+  </div>
+  <p>Jetzt selbst ausprobieren: <a href="#/tool/steigung/strasse10">Straße 10 %</a> · <a href="#/tool/steigung/rampe">Rampe</a> ·
+    <a href="#/tool/steigung/m10">M10</a> · <a href="#/tool/steigung/m24">M24</a> · <a href="#/tool/steigung/tr24">Tr 24×5</a> ·
+    <a href="#/tool/steigung/zweigaengig">zweigängig</a> — im Werkzeug läuft die Rechnung neben der Grafik mit.</p>
+  <p>Weiter geht es mit <a href="#/thema/kraftweg">Thema 7 · Kraft × Weg</a>: Dort rechnest du mit der goldenen Regel an Hebel, Flaschenzug und Schraube.</p>
+</section>

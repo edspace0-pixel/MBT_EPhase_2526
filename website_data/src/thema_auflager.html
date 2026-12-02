@@ -93,6 +93,11 @@
       Dasselbe gilt für Längen: \(400\,\text{mm} = 40\,\text{cm} = 0{,}4\,\text{m}\). Wer N mit mm malnimmt, bekommt Nmm (Newtonmillimeter) —
       das ist tausendmal weniger als Nm.</p>
   </div>
+  <div class="box warum"><div class="lbl">❓ Nm — ist das nicht die Einheit der Arbeit?</div>
+    <p>Ja, auch die <b>Arbeit</b> (Kraft mal Weg) hat die Einheit Nm (\(1\,\text{Nm} = 1\,\text{J}\), Joule). Trotzdem ist ein Moment <b>keine</b> Arbeit:
+      Beim Moment steht der Hebelarm <b>senkrecht</b> zur Kraft, bei der Arbeit liegt der Weg <b>in Richtung</b> der Kraft. Darum schreibt man Momente
+      immer in Nm, nie in Joule. Mehr dazu in <a href="#/thema/kraftweg/kw-moment">Thema 7 · Kraft × Weg</a>.</p>
+  </div>
 
   <h3 id="l-drehsinn">Drehsinn und Vorzeichen</h3>
   <p>Ein Moment kann in zwei Richtungen drehen: <b>im Uhrzeigersinn</b> (so, wie sich die Zeiger einer Uhr drehen: ↻) oder
@@ -174,8 +179,8 @@
   <circle cx="90" cy="105" r="36" class="body"/>
   <path d="M109.1,94 L90,83 L70.9,94 L70.9,116 L90,127 L109.1,116 z" class="body"/>
   <circle cx="90" cy="105" r="8" class="pin"/>
-  <line x1="420" y1="28" x2="420" y2="92" class="aF"/>
-  <text x="430" y="46" class="tx tF">F<tspan font-style="normal"> = 200 N</tspan></text>
+  <line x1="420" y1="28" x2="420" y2="92" class="aU"/>
+  <text x="430" y="46" class="tx tU">F<tspan font-style="normal"> = ?</tspan></text>
   <line x1="420" y1="120" x2="420" y2="172" class="thin"/>
   <line x1="90" y1="165" x2="420" y2="165" class="dim"/>
   <text x="255" y="158" class="tx" text-anchor="middle">l<tspan font-style="normal"> = 0,3 m</tspan></text>
@@ -245,7 +250,8 @@
   </figure>
   <ol>
     <li>Wirkungslinie zeichnen: den Kraftpfeil gestrichelt nach hinten verlängern.</li>
-    <li>Von \(D\) aus eine Linie zur Wirkungslinie zeichnen, die dort im rechten Winkel ankommt (das <b>Lot fällen</b>). Ihre Länge ist der Hebelarm \(d\).</li>
+    <li>Von \(D\) aus eine Linie zur Wirkungslinie zeichnen, die dort im rechten Winkel ankommt (das <b>Lot fällen</b>). Ihre Länge ist der Hebelarm \(d\)
+      (in Abschnitt 1 hieß er \(h\); hier heißt er \(d\), vom englischen Wort <i>distance</i> = Abstand).</li>
     <li>\(d\) im rechtwinkligen Dreieck mit sin/cos ausrechnen.</li>
   </ol>
   <p><b>Das Dreieck genau angeschaut</b> (blau in Bild 4):</p>
@@ -275,9 +281,9 @@
   <p>Man zerlegt \(\cF{F}\) wie in <a href="#/thema/zerlegung">Thema 1</a> in zwei Anteile: einen Anteil <b>längs des Hebels</b>
     (\(\cH{F_\parallel}\), gesprochen „F parallel“) und einen Anteil <b>senkrecht zum Hebel</b> (\(\cV{F_\perp}\), gesprochen „F senkrecht“).</p>
   <figure class="fig">
-    <svg viewBox="0 0 560 290" width="560" role="img" aria-label="Schräge Kraft zerlegt: Anteil längs des Hebels und Anteil senkrecht zum Hebel">
-  <line x1="493.9" y1="170" x2="493.9" y2="230" class="help"/>
-  <line x1="390" y1="230" x2="493.9" y2="230" class="help"/>
+    <svg viewBox="0 135 560 150" width="560" role="img" aria-label="Schräge Kraft zerlegt: Anteil längs des Hebels und Anteil senkrecht zum Hebel">
+  <line x1="491.3" y1="170" x2="491.3" y2="228.5" class="help"/>
+  <line x1="390" y1="228.5" x2="491.3" y2="228.5" class="help"/>
   <line x1="90" y1="170" x2="390" y2="170" class="ln3"/>
   <path d="M90,170 L78,184.4 L102,184.4 z" class="body"/>
   <rect x="72" y="184.4" width="36" height="8" class="gnd"/>
@@ -293,6 +299,7 @@
   <text x="380" y="220" class="tx tV" text-anchor="end">F<tspan dy="4" font-size="74%">⊥</tspan><tspan dy="-4" font-style="normal"> = F · sin α</tspan></text>
   <text x="235" y="158" class="ts" text-anchor="middle">Wirkungslinie von F∥ geht durch D: Hebelarm 0</text>
   <text x="76" y="162" class="tx" text-anchor="end">D</text>
+  <text x="386" y="161" class="tx" text-anchor="end">P</text>
   <line x1="90" y1="196" x2="90" y2="276" class="thin"/>
   <line x1="390" y1="238" x2="390" y2="276" class="thin"/>
   <line x1="90" y1="270" x2="390" y2="270" class="dim"/>
@@ -356,7 +363,7 @@
 
   <div class="box falle"><div class="lbl">⚠️ Typische Falle: der falsche Winkel</div>
     <p>Die Formel \(\cM{M} = \cF{F}\cdot l\cdot\sin\alpha\) gilt nur, wenn \(\alpha\) der Winkel <b>zwischen Kraft und Hebel</b> ist. Ist ein anderer Winkel
-      gegeben (zum Beispiel zur Senkrechten, wenn der Hebel waagerecht liegt), rechne erst den Winkel zum Hebel aus (zum Beispiel \(90^\circ - \gamma\))
+      gegeben (zum Beispiel der Winkel \(\gamma\) zur Senkrechten, wenn der Hebel waagerecht liegt), rechne erst den Winkel zum Hebel aus — hier \(\alpha = 90^\circ - \gamma\)
       — oder zeichne das Dreieck und überlege neu, welche Seite die Gegenkathete ist. Im Zweifel nimm <b>Weg 2</b> und zerlege die Kraft wie in Thema 1.</p>
   </div>
   <div class="box tr"><div class="lbl">🧮 Taschenrechner</div>
@@ -395,6 +402,7 @@
   </div>
 
   <h3 id="l-wippe">Die Wippe (zweiseitiger Hebel)</h3>
+  <p>Bei der Wippe liegt der Drehpunkt <b>zwischen</b> den beiden Kindern. So einen Hebel nennt man <b>zweiseitigen Hebel</b> (mehr dazu unten bei der Brechstange).</p>
   <div class="bsp" id="l-bsp4">
     <div class="bsp-h">Beispiel 4 · Wo muss das schwerere Kind sitzen?</div>
     <div class="bsp-b">
@@ -482,7 +490,7 @@
         <div class="r res"><div class="e">\[ \underline{\underline{\cU{F} = \frac{120\,\text{Nm}}{1{,}2\,\text{m}} = 100\,\text{N}}} \]</div><div class="o"></div></div>
       </div>
       <p>Mit 100 N (etwa die Gewichtskraft von 10 kg) hebst du 1200 N (etwa 120 kg) an. Geschenkt bekommt man das nicht: Die Hand muss dafür einen
-        12-mal so langen Weg machen wie der Stein. Mehr dazu (Arbeit = Kraft mal Weg) im <a href="#/thema/wirkungsgrad">Thema Wirkungsgrad</a>.</p>
+        12-mal so langen Weg machen wie der Stein. Mehr dazu (Arbeit = Kraft mal Weg, „goldene Regel“) im <a href="#/thema/kraftweg/kw-hebel">Thema 7 · Kraft × Weg</a>.</p>
     </div>
   </div>
 
@@ -1244,8 +1252,10 @@
       <div class="box falle"><div class="lbl">⚠️ Richtung beachten</div>
         <p>Würde dieselbe Kraft schräg nach <b>rechts</b> unten drücken, wäre \(\cH{F_H}\) nach rechts gerichtet. Dann hieße es \(\cU{A_H} + 5\,\text{kN} = 0\), also
           \(\cU{A_H} = -5\,\text{kN}\): Das Festlager müsste nach <b>links</b> halten. \(\cU{B}\) und \(\cU{A_V}\) blieben gleich.
-          Und: Wäre der Winkel zur <b>Senkrechten</b> gegeben (\(30^\circ\)), würden sin und cos die Plätze tauschen.
-          <a href="#/tool/auflager/schraeg">Im Werkzeug nachrechnen →</a></p>
+          Und: Wäre der Winkel zur <b>Senkrechten</b> gegeben (\(30^\circ\)), würden sin und cos die Plätze tauschen.</p>
+        <p><a href="#/tool/auflager/schraeg">Im Werkzeug nachrechnen →</a> Achtung: Im Werkzeug drückt die Last zuerst schräg nach <b>rechts</b> unten — also genau
+          die Variante aus diesem Kasten, mit \(\cU{A_H} = -5\,\text{kN}\). Stell dort bei „Neigung“ auf <b>↙ nach links unten</b>, dann siehst du genau Beispiel 10
+          mit \(\cU{A_H} = +5\,\text{kN}\).</p>
       </div>
     </div>
   </div>
@@ -1518,7 +1528,8 @@
   <line x1="112" y1="370" x2="34" y2="370" class="thin"/>
   <line x1="40" y1="100" x2="40" y2="370" class="dim"/>
   <text x="48" y="240" class="tv">4,5 m</text>
-</svg><figcaption>Skizze wie im Aufschrieb: oben das Halslager B, unten das Spurlager C.</figcaption></figure>
+</svg><figcaption>Skizze wie im Aufschrieb: oben das Halslager B, unten das Spurlager C. Der Zugstab ist hier (wie im Werkzeug) in 3 m Höhe am Mast
+          befestigt — für die Lagerkräfte spielt das keine Rolle, weil wir den ganzen Kran freimachen.</figcaption></figure>
         <figure class="fig"><svg viewBox="0 0 500 460" width="500" role="img" aria-label="Freikörperbild des ganzen Drehkrans (oberes Lager B in 4,5 m Höhe)">
   <line x1="130" y1="92" x2="130" y2="42" class="thin"/>
   <line x1="370" y1="92" x2="370" y2="42" class="thin"/>
@@ -1553,7 +1564,7 @@
       <p>Wir machen den <b>ganzen Kran</b> frei: Mast, Zugstab und Druckstab zusammen als <b>ein</b> Körper. Die Kräfte in den Stäben sind dann <b>innere</b> Kräfte
         und tauchen im Freikörperbild nicht auf (die rechnet man in <a href="#/aufgaben/a-55">B 55</a> aus). Unbekannt sind \(\cU{B_H}\) (einwertig) sowie \(\cU{C_H}\)
         und \(\cU{C_V}\) (zweiwertig) → 3 Unbekannte, 3 Gleichungen ✓.</p>
-      <p><b>Schritt 1 · Momente um C</b> (wie im Aufschrieb, grüner Pfeil)</p>
+      <p><b>Schritt 1 · Momente um C</b> (wie im Aufschrieb; dort ist der Drehpfeil grün, im Bild oben violett)</p>
       <div class="calc">
         <div class="r"><div class="e">\[ \sumM M_C = \cU{B_H}\cdot 4{,}5\,\text{m} + \cF{F}\cdot 4\,\text{m} \soll 0 \]</div><div class="o">Ansatz</div>
           <div class="w">Bezugspunkt \(C\): \(\cU{C_H}\) und \(\cU{C_V}\) greifen in \(C\) an → Hebelarm 0, sie fallen heraus.
